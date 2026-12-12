@@ -1,0 +1,12 @@
+{
+  "name": "prompting",
+  "version": "1.0.0",
+  "description": "Skills for writing prompts: turn rough drafts into structured, ready-to-paste prompts.",
+  "author": {
+    "name": "akoooo27"
+  },
+  "icon": "./assets/skill-forge-512.png",
+  "skills": [
+    "./skills/"
+  ]
+}

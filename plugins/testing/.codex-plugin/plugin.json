@@ -1,0 +1,19 @@
+{
+  "name": "testing",
+  "version": "1.0.0",
+  "description": "Skills for automated testing: Khorikov-style unit and integration tests.",
+  "author": {
+    "name": "akoooo27"
+  },
+  "skills": ["./skills/"],
+  "interface": {
+    "displayName": "Skill Forge Testing",
+    "shortDescription": "Khorikov-style automated tests",
+    "longDescription": "Plan, write, run and review unit and integration tests the way Vladimir Khorikov's Unit Testing: Principles, Practices, and Patterns teaches: test observable behavior, keep tests resistant to refactoring, and mock only unmanaged out-of-process dependencies.",
+    "developerName": "akoooo27",
+    "category": "Developer Tools",
+    "composerIcon": "./assets/skill-forge-512.png",
+    "logo": "./assets/skill-forge-512.png",
+    "brandColor": "#FF8544"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "prompting",
+  "version": "1.0.0",
+  "description": "Skills for writing prompts: turn rough drafts into structured, ready-to-paste prompts.",
+  "author": {
+    "name": "akoooo27"
+  },
+  "skills": ["./skills/"],
+  "interface": {
+    "displayName": "Skill Forge Prompting",
+    "shortDescription": "Turn rough notes into prompts",
+    "longDescription": "Turn a rough, rambling or half-formed idea dump into a specific, well-structured, ready-to-paste prompt for Claude, Codex, ChatGPT or an agent, grounded in the techniques from promptingguide.ai.",
+    "developerName": "akoooo27",
+    "category": "Productivity",
+    "composerIcon": "./assets/skill-forge-512.png",
+    "logo": "./assets/skill-forge-512.png",
+    "brandColor": "#FF8544"
+  }
+}
