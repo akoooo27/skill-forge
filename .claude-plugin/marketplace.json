@@ -1,0 +1,27 @@
+{
+  "name": "claude-skills",
+  "description": "Personal Agent Skills for Claude Code, packaged as one plugin per category.",
+  "owner": {
+    "name": "akoooo27"
+  },
+  "plugins": [
+    {
+      "name": "testing",
+      "source": "./plugins/testing",
+      "description": "Skills for automated testing: Khorikov-style unit and integration tests.",
+      "author": {
+        "name": "akoooo27"
+      },
+      "category": "testing"
+    },
+    {
+      "name": "prompting",
+      "source": "./plugins/prompting",
+      "description": "Skills for writing prompts: turn rough drafts into structured, ready-to-paste prompts.",
+      "author": {
+        "name": "akoooo27"
+      },
+      "category": "productivity"
+    }
+  ]
+}
