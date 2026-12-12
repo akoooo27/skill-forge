@@ -1,6 +1,6 @@
 ---
 name: prompt-forge
-description: Turn a rough, messy, rambling or half-formed prompt (an idea dump, a stream of consciousness, a pile of fragments, typos and "idk"s included) into a detailed, well-structured, ready-to-paste prompt built on the prompt-engineering techniques from promptingguide.ai. Use this whenever the user hands over a draft prompt or a jumble of ideas and wants it rewritten, cleaned up, improved, "made into a proper prompt", "prompt-ified", or turned into instructions for Claude, Claude Code, ChatGPT, an agent, or a system prompt, even if they never say "prompt engineering". Not for when the user simply wants the task itself done.
+description: Turn a rough, messy, rambling or half-formed prompt (an idea dump, a stream of consciousness, a pile of fragments, typos and "idk"s included) into a detailed, well-structured, ready-to-paste prompt built on the prompt-engineering techniques from promptingguide.ai. Use this whenever the user hands over a draft prompt or a jumble of ideas and wants it rewritten, cleaned up, improved, "made into a proper prompt", "prompt-ified", or turned into instructions for Claude, Claude Code, Codex, ChatGPT, an agent, or a system prompt, even if they never say "prompt engineering". Not for when the user simply wants the task itself done.
 ---
 
 # Prompt Forge
@@ -19,7 +19,7 @@ Read the whole thing and pull out:
 
 - **Goal**: the outcome the user actually wants. It is often buried mid-ramble or only implied.
 - **Deliverable**: what the model receiving the prompt should produce, such as code changes, a document, an analysis, posts, or ongoing chat behavior.
-- **Target**: who receives the prompt. It could be Claude Code working in this repo, a chat model (Claude.ai, ChatGPT), an API system prompt, an autonomous agent with tools, or custom instructions. The target changes the structure a lot.
+- **Target**: who receives the prompt. It could be Claude Code or Codex working in this repo, a chat model (Claude.ai, ChatGPT), an API system prompt, an autonomous agent with tools, or custom instructions. The target changes the structure a lot.
 - **Inputs**: what the receiving model will be given, such as files, pasted text, a CSV, or user messages at runtime.
 - **Constraints and preferences**: tone, length, technology choices, things to avoid.
 - **Success criteria**: how the user will judge whether the result is good.
@@ -29,7 +29,7 @@ Where the dump contains real data (names, numbers, sample text, code snippets, c
 
 ### 2. Gather repo context when it would sharpen the prompt
 
-Look around the codebase you're in before writing if the dump touches it. Signs include mentions of features, files, bugs, "our app", the stack, or "follow what we already have". Read the convention files (CLAUDE.md and similar), the solution or project layout, the files and areas the task will touch, the dependency setup, and the existing patterns new work should follow. A prompt that names real paths, the real stack and real conventions beats one full of generic placeholders. The receiving model starts from facts instead of rediscovering them or guessing wrong.
+Look around the codebase you're in before writing if the dump touches it. Signs include mentions of features, files, bugs, "our app", the stack, or "follow what we already have". Read the convention files (AGENTS.md, CLAUDE.md and similar), the solution or project layout, the files and areas the task will touch, the dependency setup, and the existing patterns new work should follow. A prompt that names real paths, the real stack and real conventions beats one full of generic placeholders. The receiving model starts from facts instead of rediscovering them or guessing wrong.
 
 Keep this targeted. You are collecting facts to put in the prompt, not auditing the repo, and a handful of reads is usually enough. Skip the step entirely when the dump has nothing to do with the repo, such as a LinkedIn post writer or a budgeting helper. Repo trivia in an unrelated prompt is noise.
 
@@ -43,7 +43,7 @@ To ask well:
 
 - **Ask only what changes the prompt.** If an answer wouldn't change a line of the output, don't ask it.
 - **Don't ask what you already know.** Skip anything the dump or the repo has answered.
-- **Make answering cheap.** Batch the questions into one round of up to about four. Give concrete options with a suggested default so the user can just pick. Use a structured question tool such as AskUserQuestion if you have one.
+- **Make answering cheap.** Batch the questions into one round of up to about four. Give concrete options with a suggested default so the user can just pick. Ask with your structured question tool if you have one (such as AskUserQuestion or request_user_input). Otherwise, send the questions as one numbered message and end your turn so the user can answer. Ask even if you would normally assume and keep going; if no answers come back, use the suggested defaults and continue.
 - **Know where the value is.** The most useful gaps are usually the target model or tool, the real end goal behind the stated request, the output format and length, the audience, scope boundaries, and whether the user has sample inputs or outputs you could use as examples.
 - **Stop after two rounds.** If an answer opens a new gap that matters, a short second round is fine. After that, make a sensible call.
 
@@ -54,11 +54,11 @@ If the dump is already clear and complete, skip the questions and move on.
 Ground the prompt in the source rather than in vague memory. The site is the source of truth, and `references/techniques.md` is a local map of it.
 
 1. Read `references/techniques.md` to see all the techniques and spot which could fit this task.
-2. Fetch from the site with WebFetch, or with a web-fetching subagent if you don't have it:
+2. Open the pages with whatever web access you have: a fetch tool, a web-fetching subagent, web search opened at the exact URL, or `curl -sL <url>` when network access is allowed:
    - https://www.promptingguide.ai/introduction/elements and https://www.promptingguide.ai/introduction/tips, which apply to every prompt.
    - https://www.promptingguide.ai/techniques, to check whether the site lists techniques the local map doesn't cover yet.
    - The page for each candidate technique, usually two to four. The URLs are in the reference.
-3. If the site can't be reached, continue with `references/techniques.md` alone. It summarizes every page.
+3. If the site can't be reached, or a network request needs an approval nobody has given, continue with `references/techniques.md` alone. It summarizes every page.
 
 Step 2 (repo context) and this step don't depend on each other, so run them in parallel when you can.
 
@@ -76,7 +76,7 @@ Pick techniques by the shape of the task, not to tick boxes. A prompt with two w
 | Large task with distinct stages | Prompt chaining | A chain of prompts, or explicit stages with labeled intermediate outputs (for example `<quotes>` then `<answer>`) |
 | Open-ended design or planning with several viable paths | Tree of thoughts | Generate several candidate approaches, judge them against stated criteria, then go deep on the best one |
 | Must be grounded in given documents or a codebase | RAG | Point to the source material, require answers drawn from it and cited, and require saying so when it isn't there |
-| Agent with tools (Claude Code, browsing, APIs) | ReAct | Investigate with tools before concluding, and let each observation decide the next step |
+| Agent with tools (Claude Code, Codex, browsing, APIs) | ReAct | Investigate with tools before concluding, and let each observation decide the next step |
 | Work with checkable feedback: tests, linters, a rubric | Reflexion | Check the result against the criteria; if it fails, state what went wrong and retry with that lesson |
 | High-stakes single answer | Self-consistency | Solve it independently in more than one way, reconcile the results, and flag disagreements |
 | Reusable template applied to many inputs | Meta prompting | An abstract structure of labeled sections for the problem and the answer format |

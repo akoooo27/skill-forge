@@ -58,7 +58,7 @@ Each step produces an artifact. Load the reference named for the step when you r
 | 7 | Verify regression detection | Mutation table; refactoring-resistance list | "Regression check" below |
 | 8 | Self-review, then report | Checklist verdicts; the report | `references/review-checklist.md` |
 
-**Step 1 sources:** the task text, tickets and PR descriptions, requirement docs, the domain code, `CLAUDE.md`/README, existing tests. Read the code to learn *what exists*; take *what is correct* from the requirement sources.
+**Step 1 sources:** the task text, tickets and PR descriptions, requirement docs, the domain code, `AGENTS.md`/`CLAUDE.md`/README, existing tests. Read the code to learn *what exists*; take *what is correct* from the requirement sources.
 
 **Step 2 — test plan table.** One row per behavior, not per method or class:
 
