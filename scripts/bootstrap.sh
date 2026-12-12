@@ -1,16 +1,17 @@
 #!/bin/zsh
-# Set up the skill-forge marketplace on this Mac, and install or update its plugins in a repo.
-# Safe to run again: an existing marketplace is refreshed and installed plugins are updated in place.
+# Set up the skill-forge marketplace on this Mac in Claude Code and Codex (each one that is installed),
+# and install or update its plugins. Safe to run again: existing setups are refreshed in place.
 #
 # Usage:
-#   scripts/bootstrap.sh                          # once per Mac: check gh and git, add or refresh the marketplace
-#   scripts/bootstrap.sh --repo                   # also install/update every plugin in the git repo you are in
+#   scripts/bootstrap.sh                          # once per Mac: add or refresh the marketplace in both tools;
+#                                                 #   Codex also installs or updates every plugin (Codex installs per user)
+#   scripts/bootstrap.sh --repo                   # Claude Code: install/update every plugin in the git repo you are in
 #   scripts/bootstrap.sh --repo testing           # ... or only the plugins you name
 #   scripts/bootstrap.sh --repo --local testing   # ... only for you: .claude/settings.local.json, not committed
-#   scripts/bootstrap.sh --update-all             # refresh the marketplace and update the plugins in every repo
+#   scripts/bootstrap.sh --update-all             # refresh both tools and update every installed plugin
 #
-# Without --local, plugins are installed at project scope: enabled in the repo's .claude/settings.json,
-# which you commit. Like claude itself, the script respects CLAUDE_CONFIG_DIR.
+# Claude Code installs plugins per repo: without --local they are enabled in the repo's .claude/settings.json,
+# which you commit. Codex installs them once per user. Respects CLAUDE_CONFIG_DIR and CODEX_HOME.
 
 emulate -L zsh
 setopt err_exit no_unset pipe_fail
@@ -28,7 +29,7 @@ while (( $# )); do
     --repo)    in_repo=true ;;
     --local)   scope=local ;;
     --update-all) update_all=true ;;
-    -h|--help) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*)        die "unknown option '$1'. See --help." ;;
     *)         wanted+=("$1") ;;
   esac
@@ -41,10 +42,17 @@ if $update_all && $in_repo; then
   die "use --update-all on its own: it updates every repo that has these plugins."
 fi
 
-# 1. Tools
-for tool in claude gh git jq; do
-  command -v "$tool" >/dev/null 2>&1 || die "'$tool' is not on PATH. See 'Set up a new Mac' in the README."
+# 1. Tools: gh, git and jq always; claude and codex when installed (at least one of them)
+for tool in gh git jq; do
+  command -v "$tool" >/dev/null 2>&1 || die "'$tool' is not on PATH. See the Quick start in the README."
 done
+has_claude=false; has_codex=false
+command -v claude >/dev/null 2>&1 && has_claude=true
+command -v codex  >/dev/null 2>&1 && has_codex=true
+$has_claude || $has_codex || die "neither 'claude' nor 'codex' is on PATH. Install Claude Code or Codex first."
+if $in_repo && ! $has_claude; then
+  die "--repo installs Claude Code plugins in a repo, and 'claude' is not on PATH."
+fi
 
 # 2. The repo to install into (checked early, before anything changes)
 if $in_repo; then
@@ -57,7 +65,7 @@ gh auth status --hostname github.com >/dev/null 2>&1 \
   || die "gh is not signed in to github.com. Run: gh auth login --hostname github.com --git-protocol https --web"
 
 # 4. The private repo must be reachable, through the API and through git without a password prompt
-#    (Claude Code clones with git and cannot answer a prompt; it tries SSH first, then HTTPS).
+#    (both tools clone with git and cannot answer a prompt).
 gh repo view "$REPO" --json name >/dev/null 2>&1 \
   || die "cannot reach github.com/$REPO as the account gh is signed in to. Check 'gh auth status' and your network."
 if ! GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code "https://github.com/$REPO.git" HEAD >/dev/null 2>&1 \
@@ -65,77 +73,115 @@ if ! GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code "https://github.com/$REPO.g
   die "git cannot read $REPO without a password prompt. Run: gh auth setup-git"
 fi
 
-marketplace_location() {
+# 5. Claude Code
+claude_marketplace_location() {
   claude plugin marketplace list --json \
     | jq -r --arg m "$MARKETPLACE" '.[] | select(.name == $m) | .installLocation // empty'
 }
 
-# 5. Marketplace: add it, or refresh it if it is already there
-if [[ -n "$(marketplace_location)" ]]; then
-  step "Marketplace $MARKETPLACE is already added; refreshing it"
-  claude plugin marketplace update "$MARKETPLACE"
-else
-  step "Adding marketplace $MARKETPLACE from $REPO"
-  claude plugin marketplace add "$REPO"
-fi
+claude_setup() {
+  if [[ -n "$(claude_marketplace_location)" ]]; then
+    step "Claude Code: marketplace $MARKETPLACE is already added; refreshing it"
+    claude plugin marketplace update "$MARKETPLACE"
+  else
+    step "Claude Code: adding marketplace $MARKETPLACE from $REPO"
+    claude plugin marketplace add "$REPO"
+  fi
 
-location="$(marketplace_location)"
-catalog="$location/.claude-plugin/marketplace.json"
-[[ -n "$location" && -f "$catalog" ]] || die "marketplace $MARKETPLACE was not added: no catalog found."
+  local location catalog
+  location="$(claude_marketplace_location)"
+  catalog="$location/.claude-plugin/marketplace.json"
+  [[ -n "$location" && -f "$catalog" ]] || die "Claude Code: marketplace $MARKETPLACE was not added: no catalog found."
 
-if $update_all; then
-  # Each repo keeps its own install, and 'claude plugin update' only updates the one for the repo it runs in.
-  entries=(${(f)"$(claude plugin list --json \
-    | jq -r --arg suffix "@$MARKETPLACE" \
-        '.[] | select(.id | endswith($suffix)) | [.scope, (.projectPath // "-"), .id] | @tsv')"})
-  (( ${#entries} )) || { step "No plugins from $MARKETPLACE are installed in any repo yet."; exit 0; }
-  failed=0
-  for entry in "${entries[@]}"; do
-    IFS=$'\t' read -r s dir id <<< "$entry"
-    if [[ $dir == - ]]; then
-      step "Updating $id ($s scope)"
-      claude plugin update "$id" --scope "$s" || failed=1
-    elif [[ -d $dir ]]; then
-      step "Updating $id in $dir ($s scope)"
-      (cd "$dir" && claude plugin update "$id" --scope "$s") || failed=1
+  if $update_all; then
+    # Each repo keeps its own install, and 'claude plugin update' only updates the one for the repo it runs in.
+    local -a entries
+    entries=(${(f)"$(claude plugin list --json \
+      | jq -r --arg suffix "@$MARKETPLACE" \
+          '.[] | select(.id | endswith($suffix)) | [.scope, (.projectPath // "-"), .id] | @tsv')"})
+    if (( ${#entries} == 0 )); then
+      step "Claude Code: no plugins from $MARKETPLACE are installed in any repo yet."
+      return 0
+    fi
+    local failed=0 entry s dir id
+    for entry in "${entries[@]}"; do
+      IFS=$'\t' read -r s dir id <<< "$entry"
+      if [[ $dir == - ]]; then
+        step "Claude Code: updating $id ($s scope)"
+        claude plugin update "$id" --scope "$s" || failed=1
+      elif [[ -d $dir ]]; then
+        step "Claude Code: updating $id in $dir ($s scope)"
+        (cd "$dir" && claude plugin update "$id" --scope "$s") || failed=1
+      else
+        step "Claude Code: skipping $id: $dir no longer exists (remove it with: claude plugin uninstall $id --scope $s, run from that path)"
+      fi
+    done
+    (( failed == 0 )) || die "Claude Code: some updates failed; see the messages above."
+    step "Claude Code: done. Restart Claude Code to load the changes."
+    return 0
+  fi
+
+  if ! $in_repo; then
+    step "Claude Code: done. To use the skills in a repo, cd into it and run: $0 --repo"
+    return 0
+  fi
+
+  # Plugins in this repo: install the ones that are missing, update the ones that are installed
+  local -a available installed
+  available=(${(f)"$(jq -r '.plugins[].name' "$catalog")"})
+  (( ${#wanted} )) || wanted=("${available[@]}")
+  local p
+  for p in "${wanted[@]}"; do
+    (( ${available[(Ie)$p]} )) || die "no plugin named '$p' in $MARKETPLACE. Available: ${available[*]}"
+  done
+
+  installed=(${(f)"$(claude plugin list --json \
+    | jq -r --arg suffix "@$MARKETPLACE" --arg scope "$scope" --arg root "$root" \
+        '.[] | select(.scope == $scope and .projectPath == $root and (.id | endswith($suffix))) | .id')"})
+
+  for p in "${wanted[@]}"; do
+    id="$p@$MARKETPLACE"
+    if (( ${installed[(Ie)$id]} )); then
+      step "Claude Code: updating $id in $root ($scope scope)"
+      claude plugin update "$id" --scope "$scope"
     else
-      step "Skipping $id: $dir no longer exists (remove it with: claude plugin uninstall $id --scope $s, run from that path)"
+      step "Claude Code: installing $id in $root ($scope scope)"
+      claude plugin install "$id" --scope "$scope"
     fi
   done
-  (( failed == 0 )) || die "some updates failed; see the messages above."
-  step "Done. Restart Claude Code to load the changes."
-  exit 0
-fi
 
-if ! $in_repo; then
-  step "Done. To use the skills in a repo, cd into it and run: $0 --repo"
-  exit 0
-fi
-
-# 6. Plugins in this repo: install the ones that are missing, update the ones that are installed
-available=(${(f)"$(jq -r '.plugins[].name' "$catalog")"})
-(( ${#wanted} )) || wanted=("${available[@]}")
-for p in "${wanted[@]}"; do
-  (( ${available[(Ie)$p]} )) || die "no plugin named '$p' in $MARKETPLACE. Available: ${available[*]}"
-done
-
-installed=(${(f)"$(claude plugin list --json \
-  | jq -r --arg suffix "@$MARKETPLACE" --arg scope "$scope" --arg root "$root" \
-      '.[] | select(.scope == $scope and .projectPath == $root and (.id | endswith($suffix))) | .id')"})
-
-for p in "${wanted[@]}"; do
-  id="$p@$MARKETPLACE"
-  if (( ${installed[(Ie)$id]} )); then
-    step "Updating $id in $root ($scope scope)"
-    claude plugin update "$id" --scope "$scope"
+  if [[ $scope == project ]]; then
+    step "Claude Code: done. Commit .claude/settings.json in $root, then restart Claude Code in this repo."
   else
-    step "Installing $id in $root ($scope scope)"
-    claude plugin install "$id" --scope "$scope"
+    step "Claude Code: done. Restart Claude Code in this repo."
   fi
-done
+}
 
-if [[ $scope == project ]]; then
-  step "Done. Commit .claude/settings.json in $root, then restart Claude Code in this repo."
-else
-  step "Done. Restart Claude Code in this repo."
-fi
+# 6. Codex: plugins are installed once per user, so every plugin is installed or updated here
+codex_setup() {
+  if codex plugin marketplace list --json \
+      | jq -e --arg m "$MARKETPLACE" '.marketplaces[] | select(.name == $m)' >/dev/null; then
+    step "Codex: marketplace $MARKETPLACE is already added; refreshing it"
+    codex plugin marketplace upgrade "$MARKETPLACE"
+  else
+    step "Codex: adding marketplace $MARKETPLACE from $REPO"
+    codex plugin marketplace add "$REPO"
+  fi
+
+  local -a plugins
+  plugins=(${(f)"$(codex plugin list --marketplace "$MARKETPLACE" --json --available \
+    | jq -r '(.installed + (.available // []))[] | .name')"})
+  (( ${#plugins} )) || die "Codex: marketplace $MARKETPLACE lists no plugins."
+  local p
+  for p in "${plugins[@]}"; do
+    step "Codex: installing or updating $p@$MARKETPLACE"
+    codex plugin add "$p@$MARKETPLACE"
+  done
+  step "Codex: done. Restart Codex to load the changes."
+}
+
+$has_claude && claude_setup
+if $has_codex && ! $in_repo; then codex_setup; fi
+$has_claude || step "Claude Code is not installed; skipped it."
+$has_codex  || step "Codex is not installed; skipped it."
+exit 0
