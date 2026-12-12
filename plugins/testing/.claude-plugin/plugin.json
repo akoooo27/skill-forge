@@ -1,6 +1,6 @@
 {
   "name": "testing",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Skills for automated testing: Khorikov-style unit and integration tests.",
   "author": {
     "name": "akoooo27"
