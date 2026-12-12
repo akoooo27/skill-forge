@@ -1,8 +1,8 @@
 # claude-skills
 
 My personal Agent Skills for Claude Code, packaged as a private Claude Code plugin marketplace.
-Install it on any Mac with a few commands, and the CLI and the Code tab of the Claude desktop
-app both pick the skills up, since they read the same `~/.claude` settings.
+Each Mac adds the marketplace once; then I install the skills **per repo**, only where I want them.
+The CLI and the Code tab of the Claude desktop app read the same settings, so an install works in both.
 
 ## What's in the repo
 
@@ -11,20 +11,21 @@ app both pick the skills up, since they read the same `~/.claude` settings.
 | `testing` | `khorikov-testing` | `/testing:khorikov-testing` | Plan, write, run and review automated tests the way Khorikov's *Unit Testing* teaches. |
 | `prompting` | `prompt-forge` | `/prompting:prompt-forge` | Turn a rough, rambling draft prompt into a structured, ready-to-paste prompt. |
 
-You rarely need to type these commands: Claude picks a skill by its description when a request fits.
+You rarely need to type these commands: in a repo where the plugin is installed, Claude picks a skill by
+its description when a request fits.
 
 ```text
 .claude-plugin/marketplace.json   the catalog: one entry per plugin (this is also each plugin's manifest)
 plugins/<plugin>/skills/<skill>/  SKILL.md plus the skill's references/ and scripts/
 templates/skill/SKILL.md          the skeleton to copy for a new skill
-scripts/bootstrap.sh              set up or update a Mac in one step
+scripts/bootstrap.sh              set up a Mac, install in a repo, or update every repo, in one step
 ```
 
 ### Layout: one plugin per category
 
 Each category is its own plugin (`testing`, `prompting`), the way `dotnet-agent-skills` groups its skills.
 I chose this over one plugin for everything because category names read well as skill prefixes
-(`/testing:khorikov-testing`) and I can install only the categories a machine needs. I chose it over one
+(`/testing:khorikov-testing`) and each repo can install only the categories it needs. I chose it over one
 plugin per skill because that doubles every name (`/prompt-forge:prompt-forge`, which also clashes with the
 `prompt-forge` plugin claude.ai syncs) and adds an install command for every skill. Adding a skill to an
 existing category means adding one folder; a new category adds one entry to `marketplace.json`.
@@ -52,26 +53,47 @@ gh auth setup-git
 `gh auth setup-git` lets git (and so Claude Code) clone this private repo over HTTPS without a password
 prompt. Claude Code never asks for a password: if git can't authenticate silently, the add fails.
 
-Then add the marketplace and install the plugins:
+Then add the marketplace:
 
 ```bash
 claude plugin marketplace add akoooo27/claude-skills
 ```
 
+This makes the skills available to install. Nothing loads until you install a plugin in a repo.
+
+## Install in a repo
+
+Go to the repo's top folder and install the plugins it needs:
+
 ```bash
-claude plugin install testing@claude-skills
+cd ~/path/to/your-repo
 ```
 
 ```bash
-claude plugin install prompting@claude-skills
+claude plugin install testing@claude-skills --scope project
 ```
 
-Restart Claude Code and the Claude desktop app. To install only some skills on a machine, skip the
-plugins you don't want.
+```bash
+claude plugin install prompting@claude-skills --scope project
+```
 
-**Or in one step.** Clone the repo (you'll want a clone anyway to edit skills) and run the bootstrap
-script. It checks that `gh` is signed in and the repo is reachable, then adds the marketplace and installs
-every plugin. It is safe to run again: on a set-up Mac it refreshes the marketplace and updates the plugins.
+Then commit `.claude/settings.json` and restart Claude Code in that repo. Do this in each repo, on each Mac:
+the install itself lives in that Mac's plugin cache.
+
+- `--scope project` enables the plugin in the repo's `.claude/settings.json`, which you commit. Use it in
+  your own repos.
+- `--scope local` enables it in `.claude/settings.local.json` instead, which git ignores. Use it in repos
+  you share with others, so they don't get a reference to a private marketplace they can't reach.
+
+To remove a plugin from a repo, run this in the repo (with the scope you installed it with):
+
+```bash
+claude plugin uninstall testing@claude-skills --scope project
+```
+
+**Or with the script.** Clone this repo (you'll want a clone anyway to edit skills), run the script once per
+Mac, then once in each repo. It checks that `gh` is signed in and the repo is reachable, and it is safe to
+run again.
 
 ```bash
 gh repo clone akoooo27/claude-skills ~/claude-skills
@@ -81,12 +103,32 @@ gh repo clone akoooo27/claude-skills ~/claude-skills
 ~/claude-skills/scripts/bootstrap.sh
 ```
 
-Pass plugin names to install only those, for example `~/claude-skills/scripts/bootstrap.sh testing`.
+Then, inside a repo:
+
+```bash
+~/claude-skills/scripts/bootstrap.sh --repo
+```
+
+`--repo` installs every plugin at project scope. Name plugins to install only those
+(`--repo testing`), and add `--local` for local scope (`--repo --local testing`).
 
 ## Update skills on a machine
 
+Each repo keeps its own install, and `claude plugin update` only updates the install of the repo it runs in.
+The script updates every repo on the Mac in one go:
+
+```bash
+~/claude-skills/scripts/bootstrap.sh --update-all
+```
+
+Without the script, refresh the marketplace once, then update the plugins in each repo:
+
 ```bash
 claude plugin marketplace update claude-skills
+```
+
+```bash
+cd ~/path/to/your-repo
 ```
 
 ```bash
@@ -97,8 +139,8 @@ claude plugin update testing@claude-skills
 claude plugin update prompting@claude-skills
 ```
 
-Then restart Claude Code and the desktop app. Running `~/claude-skills/scripts/bootstrap.sh` does the same
-three steps (pull your clone first with `git -C ~/claude-skills pull` if you also edit skills there).
+Then restart Claude Code and the desktop app. If you also edit skills in your clone, pull it first with
+`git -C ~/claude-skills pull`.
 
 ### Automatic updates (optional)
 
@@ -111,6 +153,7 @@ f="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"; jq -e '.extraKnownMarketp
 ```
 
 Claude Code then refreshes the marketplace and updates its plugins in the background after it starts.
+`--update-all` remains the sure way to bring every repo up to date at once.
 
 **No token in your environment is needed.** The background update clones with git, and git authenticates
 through the credential helper that `gh auth setup-git` installed, which reads gh's token from the macOS
@@ -149,8 +192,10 @@ shell, not the desktop app when you open it from the Dock. Prefer the default se
    ```
 
 7. Commit and push: `git -C ~/claude-skills add -A && git -C ~/claude-skills commit -m "Add <skill-name>" && git -C ~/claude-skills push`.
-8. On every Mac, including this one, run the steps in [Update skills on a machine](#update-skills-on-a-machine).
-   For a new category, also run `claude plugin install <category>@claude-skills`.
+8. On every Mac, including this one, run `~/claude-skills/scripts/bootstrap.sh --update-all` (or the steps in
+   [Update skills on a machine](#update-skills-on-a-machine)). A skill added to an existing plugin then
+   reaches every repo that has that plugin. For a new category, install it in the repos that need it:
+   `claude plugin install <category>@claude-skills --scope project`.
 
 There is no version to bump: without a `version` field, each commit is a new version. If you ever add
 `version` to a plugin, you must raise it on every change, or `claude plugin update` will report
@@ -165,5 +210,5 @@ There is no version to bump: without a `version` field, each commit is a new ver
    `claude plugin validate --strict ~/claude-skills/plugins/<plugin>`.
 3. **Commit and push**: `git -C ~/claude-skills commit -am "Describe the change" && git -C ~/claude-skills push`.
 4. **Update** every Mac, including the one you edited on (the installed copy lives in Claude Code's plugin
-   cache, not in your clone): run the steps in [Update skills on a machine](#update-skills-on-a-machine),
-   then restart Claude Code and the desktop app.
+   cache, not in your clone): run `~/claude-skills/scripts/bootstrap.sh --update-all`, then restart Claude
+   Code and the desktop app.

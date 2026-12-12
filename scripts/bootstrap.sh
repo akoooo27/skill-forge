@@ -7,6 +7,7 @@
 #   scripts/bootstrap.sh --repo                   # also install/update every plugin in the git repo you are in
 #   scripts/bootstrap.sh --repo testing           # ... or only the plugins you name
 #   scripts/bootstrap.sh --repo --local testing   # ... only for you: .claude/settings.local.json, not committed
+#   scripts/bootstrap.sh --update-all             # refresh the marketplace and update the plugins in every repo
 #
 # Without --local, plugins are installed at project scope: enabled in the repo's .claude/settings.json,
 # which you commit. Like claude itself, the script respects CLAUDE_CONFIG_DIR.
@@ -21,12 +22,13 @@ die()  { print -u2 -r -- "bootstrap: error: $*"; exit 1; }
 step() { print -r -- "==> $*"; }
 
 # 0. Arguments
-in_repo=false; scope=project; wanted=()
+in_repo=false; update_all=false; scope=project; wanted=()
 while (( $# )); do
   case "$1" in
     --repo)    in_repo=true ;;
     --local)   scope=local ;;
-    -h|--help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --update-all) update_all=true ;;
+    -h|--help) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*)        die "unknown option '$1'. See --help." ;;
     *)         wanted+=("$1") ;;
   esac
@@ -34,6 +36,9 @@ while (( $# )); do
 done
 if ! $in_repo && { (( ${#wanted} )) || [[ $scope == local ]]; }; then
   die "plugin names and --local need --repo. Run it from inside the repo, for example: bootstrap.sh --repo ${wanted[*]:-testing}"
+fi
+if $update_all && $in_repo; then
+  die "use --update-all on its own: it updates every repo that has these plugins."
 fi
 
 # 1. Tools
@@ -77,6 +82,30 @@ fi
 location="$(marketplace_location)"
 catalog="$location/.claude-plugin/marketplace.json"
 [[ -n "$location" && -f "$catalog" ]] || die "marketplace $MARKETPLACE was not added: no catalog found."
+
+if $update_all; then
+  # Each repo keeps its own install, and 'claude plugin update' only updates the one for the repo it runs in.
+  entries=(${(f)"$(claude plugin list --json \
+    | jq -r --arg suffix "@$MARKETPLACE" \
+        '.[] | select(.id | endswith($suffix)) | [.scope, (.projectPath // "-"), .id] | @tsv')"})
+  (( ${#entries} )) || { step "No plugins from $MARKETPLACE are installed in any repo yet."; exit 0; }
+  failed=0
+  for entry in "${entries[@]}"; do
+    IFS=$'\t' read -r s dir id <<< "$entry"
+    if [[ $dir == - ]]; then
+      step "Updating $id ($s scope)"
+      claude plugin update "$id" --scope "$s" || failed=1
+    elif [[ -d $dir ]]; then
+      step "Updating $id in $dir ($s scope)"
+      (cd "$dir" && claude plugin update "$id" --scope "$s") || failed=1
+    else
+      step "Skipping $id: $dir no longer exists (remove it with: claude plugin uninstall $id --scope $s, run from that path)"
+    fi
+  done
+  (( failed == 0 )) || die "some updates failed; see the messages above."
+  step "Done. Restart Claude Code to load the changes."
+  exit 0
+fi
 
 if ! $in_repo; then
   step "Done. To use the skills in a repo, cd into it and run: $0 --repo"
