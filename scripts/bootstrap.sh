@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Set up the claude-skills marketplace on this Mac, and install or update its plugins in a repo.
+# Set up the skill-forge marketplace on this Mac, and install or update its plugins in a repo.
 # Safe to run again: an existing marketplace is refreshed and installed plugins are updated in place.
 #
 # Usage:
@@ -15,8 +15,8 @@
 emulate -L zsh
 setopt err_exit no_unset pipe_fail
 
-readonly REPO="akoooo27/claude-skills"
-readonly MARKETPLACE="claude-skills"
+readonly REPO="akoooo27/skill-forge"
+readonly MARKETPLACE="skill-forge"
 
 die()  { print -u2 -r -- "bootstrap: error: $*"; exit 1; }
 step() { print -r -- "==> $*"; }

@@ -1,5 +1,5 @@
 {
-  "name": "claude-skills",
+  "name": "skill-forge",
   "description": "Personal Agent Skills for Claude Code, packaged as one plugin per category.",
   "owner": {
     "name": "akoooo27"

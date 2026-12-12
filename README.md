@@ -1,4 +1,4 @@
-# claude-skills
+# Skill Forge
 
 My personal Agent Skills for Claude Code, packaged as a private Claude Code plugin marketplace.
 Each Mac adds the marketplace once; then I install the skills **per repo**, only where I want them.
@@ -56,7 +56,7 @@ prompt. Claude Code never asks for a password: if git can't authenticate silentl
 Then add the marketplace:
 
 ```bash
-claude plugin marketplace add akoooo27/claude-skills
+claude plugin marketplace add akoooo27/skill-forge
 ```
 
 This makes the skills available to install. Nothing loads until you install a plugin in a repo.
@@ -70,11 +70,11 @@ cd ~/path/to/your-repo
 ```
 
 ```bash
-claude plugin install testing@claude-skills --scope project
+claude plugin install testing@skill-forge --scope project
 ```
 
 ```bash
-claude plugin install prompting@claude-skills --scope project
+claude plugin install prompting@skill-forge --scope project
 ```
 
 Then commit `.claude/settings.json` and restart Claude Code in that repo. Do this in each repo, on each Mac:
@@ -88,7 +88,7 @@ the install itself lives in that Mac's plugin cache.
 To remove a plugin from a repo, run this in the repo (with the scope you installed it with):
 
 ```bash
-claude plugin uninstall testing@claude-skills --scope project
+claude plugin uninstall testing@skill-forge --scope project
 ```
 
 **Or with the script.** Clone this repo (you'll want a clone anyway to edit skills), run the script once per
@@ -96,17 +96,17 @@ Mac, then once in each repo. It checks that `gh` is signed in and the repo is re
 run again.
 
 ```bash
-gh repo clone akoooo27/claude-skills ~/claude-skills
+gh repo clone akoooo27/skill-forge ~/skill-forge
 ```
 
 ```bash
-~/claude-skills/scripts/bootstrap.sh
+~/skill-forge/scripts/bootstrap.sh
 ```
 
 Then, inside a repo:
 
 ```bash
-~/claude-skills/scripts/bootstrap.sh --repo
+~/skill-forge/scripts/bootstrap.sh --repo
 ```
 
 `--repo` installs every plugin at project scope. Name plugins to install only those
@@ -118,13 +118,13 @@ Each repo keeps its own install, and `claude plugin update` only updates the ins
 The script updates every repo on the Mac in one go:
 
 ```bash
-~/claude-skills/scripts/bootstrap.sh --update-all
+~/skill-forge/scripts/bootstrap.sh --update-all
 ```
 
 Without the script, refresh the marketplace once, then update the plugins in each repo:
 
 ```bash
-claude plugin marketplace update claude-skills
+claude plugin marketplace update skill-forge
 ```
 
 ```bash
@@ -132,24 +132,24 @@ cd ~/path/to/your-repo
 ```
 
 ```bash
-claude plugin update testing@claude-skills
+claude plugin update testing@skill-forge
 ```
 
 ```bash
-claude plugin update prompting@claude-skills
+claude plugin update prompting@skill-forge
 ```
 
 Then restart Claude Code and the desktop app. If you also edit skills in your clone, pull it first with
-`git -C ~/claude-skills pull`.
+`git -C ~/skill-forge pull`.
 
 ### Automatic updates (optional)
 
 Claude Code doesn't auto-update third-party marketplaces unless you turn it on. To turn it on, run
-`claude`, open `/plugin`, go to **Marketplaces**, pick `claude-skills` and enable auto-update. Or run this
+`claude`, open `/plugin`, go to **Marketplaces**, pick `skill-forge` and enable auto-update. Or run this
 command, which sets `autoUpdate` on the entry that `claude plugin marketplace add` wrote to your user settings:
 
 ```bash
-f="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"; jq -e '.extraKnownMarketplaces["claude-skills"].source' "$f" >/dev/null && jq '.extraKnownMarketplaces["claude-skills"].autoUpdate = true' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+f="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"; jq -e '.extraKnownMarketplaces["skill-forge"].source' "$f" >/dev/null && jq '.extraKnownMarketplaces["skill-forge"].autoUpdate = true' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
 ```
 
 Claude Code then refreshes the marketplace and updates its plugins in the background after it starts.
@@ -173,7 +173,7 @@ shell, not the desktop app when you open it from the Dock. Prefer the default se
 
 ## Add a new skill
 
-1. Get the latest version: `git -C ~/claude-skills pull`.
+1. Get the latest version: `git -C ~/skill-forge pull`.
 2. Pick the plugin (category) it belongs to. For a **new category**, create `plugins/<category>/skills/` and
    add an entry to `.claude-plugin/marketplace.json` with `name`, `source` (`./plugins/<category>`),
    `description`, `author` and `category`, copying the existing entries. Don't add a `version`.
@@ -184,18 +184,18 @@ shell, not the desktop app when you open it from the Dock. Prefer the default se
 6. Validate. Both commands must print `Validation passed` with no warnings:
 
    ```bash
-   claude plugin validate --strict ~/claude-skills
+   claude plugin validate --strict ~/skill-forge
    ```
 
    ```bash
-   claude plugin validate --strict ~/claude-skills/plugins/<plugin>
+   claude plugin validate --strict ~/skill-forge/plugins/<plugin>
    ```
 
-7. Commit and push: `git -C ~/claude-skills add -A && git -C ~/claude-skills commit -m "Add <skill-name>" && git -C ~/claude-skills push`.
-8. On every Mac, including this one, run `~/claude-skills/scripts/bootstrap.sh --update-all` (or the steps in
+7. Commit and push: `git -C ~/skill-forge add -A && git -C ~/skill-forge commit -m "Add <skill-name>" && git -C ~/skill-forge push`.
+8. On every Mac, including this one, run `~/skill-forge/scripts/bootstrap.sh --update-all` (or the steps in
    [Update skills on a machine](#update-skills-on-a-machine)). A skill added to an existing plugin then
    reaches every repo that has that plugin. For a new category, install it in the repos that need it:
-   `claude plugin install <category>@claude-skills --scope project`.
+   `claude plugin install <category>@skill-forge --scope project`.
 
 There is no version to bump: without a `version` field, each commit is a new version. If you ever add
 `version` to a plugin, you must raise it on every change, or `claude plugin update` will report
@@ -203,12 +203,12 @@ There is no version to bump: without a `version` field, each commit is a new ver
 
 ## Edit an existing skill
 
-1. **Edit** the files in `~/claude-skills/plugins/<plugin>/skills/<skill>/`. To try a change before you
+1. **Edit** the files in `~/skill-forge/plugins/<plugin>/skills/<skill>/`. To try a change before you
    push it, start a session with the plugin loaded from your clone:
-   `claude --plugin-dir ~/claude-skills/plugins/<plugin>`.
-2. **Validate**: `claude plugin validate --strict ~/claude-skills` and
-   `claude plugin validate --strict ~/claude-skills/plugins/<plugin>`.
-3. **Commit and push**: `git -C ~/claude-skills commit -am "Describe the change" && git -C ~/claude-skills push`.
+   `claude --plugin-dir ~/skill-forge/plugins/<plugin>`.
+2. **Validate**: `claude plugin validate --strict ~/skill-forge` and
+   `claude plugin validate --strict ~/skill-forge/plugins/<plugin>`.
+3. **Commit and push**: `git -C ~/skill-forge commit -am "Describe the change" && git -C ~/skill-forge push`.
 4. **Update** every Mac, including the one you edited on (the installed copy lives in Claude Code's plugin
-   cache, not in your clone): run `~/claude-skills/scripts/bootstrap.sh --update-all`, then restart Claude
+   cache, not in your clone): run `~/skill-forge/scripts/bootstrap.sh --update-all`, then restart Claude
    Code and the desktop app.
