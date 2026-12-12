@@ -25,13 +25,9 @@ The [README](../README.md) covers everyday use. This page covers everything else
 
 ### Install scopes
 
-- `--scope project` enables a plugin in the repo's `.claude/settings.json`, which you commit. Use it in your
-  own repos.
-- `--scope local` enables it in `.claude/settings.local.json`, which git ignores. Use it in repos you share,
-  so other people don't get a reference to a private marketplace they can't reach.
-
-The script does the same: `bootstrap.sh --repo` installs every plugin in the repo you're in,
-`--repo testing` installs only the plugins you name, and `--repo --local testing` uses local scope.
+- `--scope project` enables a plugin in the repo's `.claude/settings.json`, which you commit, so everyone
+  who works in the repo gets it.
+- `--scope local` enables it in `.claude/settings.local.json`, which git ignores, so only you get it.
 
 To remove a plugin from a repo, run this in the repo, with the scope you installed it with:
 
@@ -41,8 +37,10 @@ claude plugin uninstall testing@skill-forge --scope project
 
 ### Try a change before you push
 
+From the repo root:
+
 ```bash
-claude --plugin-dir ~/skill-forge/plugins/<plugin>
+claude --plugin-dir plugins/<plugin>
 ```
 
 ### Automatic updates
@@ -54,13 +52,6 @@ go to **Marketplaces**, pick `skill-forge` and enable auto-update. Or set it fro
 f="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"; jq -e '.extraKnownMarketplaces["skill-forge"].source' "$f" >/dev/null && jq '.extraKnownMarketplaces["skill-forge"].autoUpdate = true' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
 ```
 
-**You don't need a token in your environment.** Git authenticates through the credential helper that
-`gh auth setup-git` installed, and that helper reads gh's token from the macOS keychain. If gh can't use
-the keychain on some machine, you can export the token from your shell profile instead
-(`echo 'export GH_TOKEN="$(gh auth token)"' >> ~/.zshrc`). The trade-off: every program started from that
-shell can then read a token with full `repo` access, and the token can end up in logs that dump the
-environment. Prefer the keychain.
-
 ## Codex
 
 - **Installs are per user.** `codex plugin add` enables a plugin in `~/.codex/config.toml`, so it applies
@@ -70,11 +61,11 @@ environment. Prefer the keychain.
 - **Updates:** `codex plugin marketplace upgrade skill-forge` pulls the repo and installs any plugin whose
   `version` changed.
 - **Uninstall:** `codex plugin remove testing@skill-forge`.
-- **Try a change before you push.** Install from your clone into a throwaway Codex home, so your real
-  setup isn't touched:
+- **Try a change before you push.** From the repo root, install your clone into a throwaway Codex home, so
+  your real setup isn't touched:
 
   ```bash
-  export CODEX_HOME="$(mktemp -d)" && codex plugin marketplace add ~/skill-forge && codex plugin add testing@skill-forge
+  export CODEX_HOME="$(mktemp -d)" && codex plugin marketplace add "$PWD" && codex plugin add testing@skill-forge
   ```
 
 ## Add a plugin

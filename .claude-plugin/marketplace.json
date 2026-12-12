@@ -1,6 +1,6 @@
 {
   "name": "skill-forge",
-  "description": "Skill Forge: my personal Agent Skills for Claude Code and Codex, one plugin per category.",
+  "description": "Skill Forge: Agent Skills for .NET and C# development in Claude Code and Codex, one plugin per category.",
   "owner": {
     "name": "akoooo27"
   },

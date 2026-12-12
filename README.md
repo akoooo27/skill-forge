@@ -4,9 +4,11 @@
 
 <h1 align="center">Skill Forge</h1>
 
-<p align="center">My personal Agent Skills, written once and installed in both Claude Code and Codex.</p>
+<p align="center">Agent Skills for .NET and C# development, written once and installed in both Claude Code and Codex.</p>
 
 ## Skills
+
+The skills are written for .NET and C# projects and tested on .NET 11.
 
 | Plugin | Skill | Purpose | Claude Code | Codex |
 |---|---|---|---|---|
@@ -15,21 +17,9 @@
 
 You rarely type these. Both tools pick a skill on their own when a request matches its description.
 
-## Quick start
+The `testing` skill runs a small Python script to check that new tests catch bugs, so it needs `python3` on your PATH.
 
-Once per Mac, sign in `gh` and let git use it, so both tools can clone this private repo without a password prompt:
-
-```bash
-gh auth login --hostname github.com --git-protocol https --web && gh auth setup-git
-```
-
-Then set up every installed tool in one step:
-
-```bash
-gh repo clone akoooo27/skill-forge ~/skill-forge && ~/skill-forge/scripts/bootstrap.sh
-```
-
-Or do it by hand.
+## Install
 
 **Claude Code** installs per repo. Add the marketplace once, then run the installs inside each repo and commit `.claude/settings.json`:
 
@@ -51,23 +41,17 @@ Restart the tool afterwards. For local scope, uninstalling and automatic updates
 
 ## Update
 
-```bash
-~/skill-forge/scripts/bootstrap.sh --update-all
-```
-
-By hand:
-
-- **Claude Code:** run `claude plugin marketplace update skill-forge` once, then `claude plugin update <plugin>@skill-forge --scope project` in each repo.
+- **Claude Code:** run `claude plugin marketplace update skill-forge` once, then `claude plugin update <plugin>@skill-forge --scope project` in each repo. To skip this, turn on [automatic updates](docs/advanced.md#automatic-updates).
 - **Codex:** run `codex plugin marketplace upgrade skill-forge`. It installs new versions by itself.
 
 ## Add or edit a skill
 
-1. Run `git -C ~/skill-forge pull`, then edit `plugins/<plugin>/skills/<skill>/`. For a new skill, copy `templates/skill/` there and make `name` match the folder name. For a new plugin, see [docs/advanced.md](docs/advanced.md#add-a-plugin).
+1. Pull the latest `main`, then edit `plugins/<plugin>/skills/<skill>/`. For a new skill, copy `templates/skill/` there and make `name` match the folder name. For a new plugin, see [docs/advanced.md](docs/advanced.md#add-a-plugin).
 2. Bump `version` in **both** `plugins/<plugin>/.claude-plugin/plugin.json` and `plugins/<plugin>/.codex-plugin/plugin.json`, using the same number. Without a bump, neither tool picks up the change.
-3. Validate with `claude plugin validate --strict ~/skill-forge && claude plugin validate --strict ~/skill-forge/plugins/<plugin>`.
+3. From the repo root, validate with `claude plugin validate --strict . && claude plugin validate --strict plugins/<plugin>`.
 4. If you added a skill, add a row to the table above.
 5. Commit and push.
-6. On every Mac, including this one, run `~/skill-forge/scripts/bootstrap.sh --update-all`.
+6. Update both tools as described in [Update](#update).
 
 ## Layout
 
@@ -80,6 +64,10 @@ plugins/<plugin>/
   skills/<skill>/SKILL.md           one copy, read by both tools
   assets/                           plugin icon
 templates/skill/                    skeleton for a new skill
-scripts/bootstrap.sh                set up or update a Mac
 docs/advanced.md                    scopes, auto-update, new plugins, design notes
+LICENSE                             terms of use
 ```
+
+## License
+
+Free to install and use, personally or at work, and to change your own copy for your own use. Do not share, publish, re-host or sell the skills, changed or unchanged. Others install them from this repository. Anything you produce with the skills is yours. See [LICENSE](LICENSE) for the full terms.

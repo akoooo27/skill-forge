@@ -1,0 +1,58 @@
+Skill Forge Personal Use License
+
+Copyright (c) 2026 akoooo27. All rights reserved.
+
+This license covers everything in this repository: the skills, references,
+examples, scripts, templates, images and documentation (the "Material").
+
+1. What you may do
+
+   a. Install the Material in Claude Code, Codex or a similar agent tool, from
+      this repository or its plugin marketplace, and keep it updated.
+   b. Use it for your own work, personal or professional, including in your
+      employer's or clients' projects.
+   c. Change your own copy in any way, for your own use.
+   d. Commit tool settings that point to this repository (for example
+      .claude/settings.json), so that other people install it from here
+      themselves.
+
+2. What you may not do
+
+   a. Share, publish, mirror or re-host the Material or any part of it, changed
+      or unchanged. This includes posting it to another repository, website,
+      skill registry or plugin marketplace, and bundling it into another
+      plugin, skill collection or product.
+   b. Sell, rent or sublicense the Material, or offer it to others as part of
+      a product or service.
+   c. Remove or change this license or the copyright notice in your copy.
+
+   Anyone else who wants the Material installs it from this repository.
+
+3. What you produce
+
+   Code, tests, prompts and other output you create while using the skills
+   are yours. This license puts no restriction on them.
+
+4. GitHub forks
+
+   GitHub's Terms of Service let GitHub users view and fork public
+   repositories on GitHub, and this license does not take that away. A fork
+   grants no other rights: section 2 still applies to it, so do not publish
+   changes in a fork or use one to distribute the Material.
+
+5. Termination
+
+   If you break these terms, your rights under this license end automatically.
+
+6. No warranty
+
+   THE MATERIAL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE
+   LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE MATERIAL
+   OR ITS USE.
+
+Books, authors, websites and tools named in the Material belong to their
+owners. This license covers only what was written for this repository.
+
+For any use not allowed here, ask the author: https://github.com/akoooo27
