@@ -18,6 +18,7 @@ setopt err_exit no_unset pipe_fail
 
 readonly REPO="akoooo27/skill-forge"
 readonly MARKETPLACE="skill-forge"
+readonly SCRIPT="$0"   # inside a function, zsh sets $0 to the function's name
 
 die()  { print -u2 -r -- "bootstrap: error: $*"; exit 1; }
 step() { print -r -- "==> $*"; }
@@ -122,7 +123,7 @@ claude_setup() {
   fi
 
   if ! $in_repo; then
-    step "Claude Code: done. To use the skills in a repo, cd into it and run: $0 --repo"
+    step "Claude Code: done. To use the skills in a repo, cd into it and run: $SCRIPT --repo"
     return 0
   fi
 
