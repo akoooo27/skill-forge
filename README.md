@@ -14,6 +14,7 @@ The skills are written for .NET and C# projects and tested on .NET 11.
 |---|---|---|---|---|
 | `testing` | `khorikov-testing` | Plan, write, run and review tests the way Khorikov's *Unit Testing* teaches. | `/testing:khorikov-testing` | `$testing:khorikov-testing` |
 | `prompting` | `prompt-forge` | Turn a rough idea dump into a structured, ready-to-paste prompt. | `/prompting:prompt-forge` | `$prompting:prompt-forge` |
+| `design` | `nesteruk-patterns` | Choose a design pattern, or decide that none is needed, and refactor C# code toward it the way Nesteruk's *Design Patterns in .NET 6* teaches. | `/design:nesteruk-patterns` | `$design:nesteruk-patterns` |
 
 You rarely type these. Both tools pick a skill on their own when a request matches its description.
 
@@ -27,6 +28,7 @@ The `testing` skill runs a small Python script to check that new tests catch bug
 claude plugin marketplace add akoooo27/skill-forge
 claude plugin install testing@skill-forge --scope project
 claude plugin install prompting@skill-forge --scope project
+claude plugin install design@skill-forge --scope project
 ```
 
 **Codex** installs once for your user:
@@ -35,6 +37,7 @@ claude plugin install prompting@skill-forge --scope project
 codex plugin marketplace add akoooo27/skill-forge
 codex plugin add testing@skill-forge
 codex plugin add prompting@skill-forge
+codex plugin add design@skill-forge
 ```
 
 Restart the tool afterwards. For local scope, uninstalling and automatic updates, see [docs/advanced.md](docs/advanced.md).

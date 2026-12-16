@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-notification-factory-method
+expected_outcome: |
+  A read-only review. Points out that the creators still take the same channel-dependent title and flag parameters, and the public Notification constructor remains in use, so BUG-77 and BUG-81 can still happen. Notes that what Nesteruk calls a factory method (ch4, pp. 75-76) is a named static creation method that replaces an ambiguous constructor, and recommends Notification.Email(...), Notification.Sms(...), Notification.Push(...) with meaningfully named parameters and a non-public constructor, removing the creator hierarchy and provider. No files are changed, and the review cites ch4.
+context:
+  scaffold_script: place-files.sh

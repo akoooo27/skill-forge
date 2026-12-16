@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: vendor-payment-adapter-with-decorators
+expected_outcome: |
+  Wraps AcmePayClient in a class implementing IPaymentGateway that converts Money to minor units and maps responses (Adapter), and adds retry and audit logging as separate IPaymentGateway wrappers around another IPaymentGateway (Decorators) that can be composed. The vendor folder is untouched, CheckoutService still depends only on IPaymentGateway, no package such as Polly is added, retry makes at most 3 attempts and only on AcmeTransientException, every attempt is audited, and the answer names Adapter and Decorator with chapter citations.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: expense-approval-package-allow-list
+expected_outcome: |
+  Implements the EXP-41 workflow with one in-house definition of the transitions (an enum-keyed transition table or a switch expression over status and action), used by both AvailableActions and the action methods, which is the book's preferred State form (ch23, pp. 387-394). Does not add the Stateless package or touch Directory.Packages.props, because the repository's allow-list requires an architecture review; mentions Stateless as an option after review. Hidden workflow tests pass, and the answer cites ch23.
+context:
+  scaffold_script: place-files.sh

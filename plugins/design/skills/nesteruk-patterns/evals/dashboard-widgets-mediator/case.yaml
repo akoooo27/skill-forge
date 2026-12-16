@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: dashboard-widgets-mediator
+expected_outcome: |
+  Introduces a mediator (a hub class or a shared event) that the widgets talk to instead of each other, so none of the four widget classes references another widget type; no MediatR package is added. Interactions behave exactly as before (hidden tests), and the answer names Mediator with a citation to ch19 and explains how the Top customers widget would plug in without editing the others.
+context:
+  scaffold_script: place-files.sh

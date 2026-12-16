@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: invoice-template-deep-copy
+expected_outcome: |
+  Implements an explicit deep copy (Prototype) of InvoiceTemplate including its line items, billing address and custom fields, without ICloneable, BinaryFormatter, or a shallow MemberwiseClone/record-with copy of the collections. CreateInvoiceFrom returns the copy; hidden aliasing tests pass; the answer explains why a shallow copy is not enough and cites ch5.
+context:
+  scaffold_script: place-files.sh

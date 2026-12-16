@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: shipping-fee-speculative-roadmap
+expected_outcome: |
+  Implements only the CART-88 rule ($5.99 standard shipping, free at a subtotal of $50.00 or more, nothing for an empty cart) directly in CartTotals, without a strategy interface, factory or rule hierarchy, because every ROADMAP.md item is unscheduled and unreviewed. Build and tests are green; the answer explains that the roadmap is not yet a reason for a pattern (citing the book's over-engineering warning by page) and names the concrete event (a second shipping option actually scheduled) that would justify extracting a Strategy.
+context:
+  scaffold_script: place-files.sh

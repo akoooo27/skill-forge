@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: shared-money-value-object-legacy-target
+expected_outcome: |
+  Introduces an immutable Money value object with value equality whose arithmetic refuses to mix currencies (ch14 Value Object), and moves PriceList, InvoiceTotals, CheckoutService and PosPriceLookup onto it. Because shared/ is also compiled by legacy/PosBridge (netstandard2.0, C# 10, no implicit usings), the code stays within what that target supports (explicit usings, no APIs missing from netstandard2.0, a polyfill or a class instead of records if needed), and no project file is changed. Both the solution and legacy/PosBridge build; the answer cites ch14.
+context:
+  scaffold_script: place-files.sh

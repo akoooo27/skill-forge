@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: retry-policy-factory-methods
+expected_outcome: |
+  Replaces the ambiguous public constructor with intention-revealing static factory methods (e.g. Fixed, Linear, Exponential) on RetryPolicy and a private constructor, which is the book's Factory Method; does not add a Builder or an abstract factory for this simple case. ClientDefaults keep their exact behaviour, tests are green, and the answer cites ch4 and explains why Builder is not the better fit.
+context:
+  scaffold_script: place-files.sh

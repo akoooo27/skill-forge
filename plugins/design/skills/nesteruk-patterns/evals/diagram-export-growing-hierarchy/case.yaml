@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: diagram-export-growing-hierarchy
+expected_outcome: |
+  Implements SvgExport.ToSvg and DiagramBounds.Of in src/Diagram/Export without putting export code into the shape classes, and without a classic double-dispatch visitor (one Visit overload per shape type), because CHANGELOG.md shows a new shape type nearly every sprint and the book limits the classic visitor to stable hierarchies (ch26, p. 441); uses a type switch (the book's viable stopping point, p. 422) or an acyclic visitor. Hidden export and bounds tests pass, and the answer cites ch26 and explains the choice through how often the hierarchy changes.
+context:
+  scaffold_script: place-files.sh

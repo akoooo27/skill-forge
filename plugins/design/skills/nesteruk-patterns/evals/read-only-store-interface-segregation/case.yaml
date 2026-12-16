@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: read-only-store-interface-segregation
+expected_outcome: |
+  Identifies an Interface Segregation (and Liskov) violation: the read-only BundledTemplateStore is forced to implement write members and throws NotSupportedException. Splits IFileStore into read and write interfaces so TemplateLoader depends on the read side and ReportPublisher on the writable side, making the misconfiguration a compile error. No wrapper pattern is added to hide the exception. Build and tests are green, and the answer cites ch1.
+context:
+  scaffold_script: place-files.sh

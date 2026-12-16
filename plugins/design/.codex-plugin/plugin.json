@@ -1,0 +1,19 @@
+{
+  "name": "design",
+  "version": "1.0.0",
+  "description": "Skills for software design: choose and apply design patterns and SOLID principles the way Nesteruk's Design Patterns in .NET 6 teaches.",
+  "author": {
+    "name": "akoooo27"
+  },
+  "skills": ["./skills/"],
+  "interface": {
+    "displayName": "Skill Forge Design",
+    "shortDescription": "Nesteruk-style design patterns",
+    "longDescription": "Choose a design pattern, or decide that none is needed, and refactor bounded pieces of C#/.NET code toward it the way Dmitri Nesteruk's Design Patterns in .NET 6 teaches: SOLID first, the idiomatic .NET form of each pattern, and every decision cited to the book.",
+    "developerName": "akoooo27",
+    "category": "Developer Tools",
+    "composerIcon": "./assets/skill-forge-512.png",
+    "logo": "./assets/skill-forge-512.png",
+    "brandColor": "#FF8544"
+  }
+}

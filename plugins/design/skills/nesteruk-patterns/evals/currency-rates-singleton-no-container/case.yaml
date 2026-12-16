@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: currency-rates-singleton-no-container
+expected_outcome: |
+  Keeps exactly one CurrencyRates per application by creating it once in the composition root (BillingModule) and passing it to InvoiceService and QuoteService through their constructors, which is the book's advice to keep a singleton a constructor dependency satisfied from one location (ch6 Summary, p. 130); no static CurrencyRates.Instance, and no DI container package added just for this. The rate table is downloaded once across many requests, conversions are unchanged, tests are green, and the answer cites ch6 and explains why the instance is injected rather than reached statically.
+context:
+  scaffold_script: place-files.sh
