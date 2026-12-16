@@ -43,7 +43,9 @@ To ask well:
 
 - **Ask only what changes the prompt.** If an answer wouldn't change a line of the output, don't ask it.
 - **Don't ask what you already know.** Skip anything the dump or the repo has answered.
-- **Make answering cheap.** Batch the questions into one round of up to about four. Give concrete options with a suggested default so the user can just pick. Ask with your structured question tool if you have one (such as AskUserQuestion or request_user_input). Otherwise, send the questions as one numbered message and end your turn so the user can answer. Ask even if you would normally assume and keep going; if no answers come back, use the suggested defaults and continue.
+- **Make answering cheap.** Batch the questions into one round of up to about four. Give concrete options with a suggested default so the user can just pick. Ask with your structured question tool if you have one (such as AskUserQuestion or request_user_input). Otherwise, send the questions as one numbered message and end your turn so the user can answer. Ask even if you would normally assume and keep going.
+- **Wait for the answers.** You asked because the answers change the prompt, so writing it without them brings back the silent guess this step exists to prevent. Write no prompt, draft or "version with the defaults for now" until the user has answered. Use a suggested default only when the user picks it or hands the choice to you ("your call", "whatever you think"). Silence, elapsed time and a preselected option are not answers.
+- **Some question tools don't wait for you.** A tool such as `request_user_input_async` returns at once and delivers the answers later as a new user message, so its return is not an answer. Use the time for work that doesn't depend on the answers, such as the repo reads in step 2 and the technique pages in step 4. If the answers still haven't arrived when that work is done, end your turn with one short line saying you'll write the prompt once they answer. Their reply starts a new turn, and you pick up from there.
 - **Know where the value is.** The most useful gaps are usually the target model or tool, the real end goal behind the stated request, the output format and length, the audience, scope boundaries, and whether the user has sample inputs or outputs you could use as examples.
 - **Stop after two rounds.** If an answer opens a new gap that matters, a short second round is fine. After that, make a sensible call.
 
@@ -120,7 +122,9 @@ If you're unsure how far to take a rewrite, read `references/example.md` once to
 
 ### 7. Review with fresh eyes
 
-Before delivering, reread the prompt as the receiving model would, with zero context:
+If you asked questions in step 3, first check that the user answered each one or handed the choice to you. If an answer is still missing, stop and wait for it instead of delivering.
+
+Then, before delivering, reread the prompt as the receiving model would, with zero context:
 
 - Could you start working without asking anything? If not, add what's missing.
 - Is every instruction specific and checkable? Hunt for vague words such as "good", "clean", "properly", "some" and "etc.", and replace them with what they actually mean.
