@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: bundle-pricing-composite-and-decorator
+expected_outcome: |
+  Models products and bundles behind one abstraction, with bundles holding children of that abstraction and pricing them recursively with their own discount (Composite), and gift wrap as a wrapper around any item adding 4.99 and an optional message (Decorator). The cart accepts any item, rounding happens only on the final total, the existing tests still pass, new tests cover nested bundles and gift-wrapped bundles, and the answer cites ch9 and ch10.
+context:
+  scaffold_script: place-files.sh

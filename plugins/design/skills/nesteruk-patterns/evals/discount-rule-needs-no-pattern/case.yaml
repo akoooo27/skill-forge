@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: discount-rule-needs-no-pattern
+expected_outcome: |
+  Recognizes that no design pattern is warranted yet: there is one discount rule and the other discount types are speculative. Implements the 10% rule directly in OrderTotals (tax on the discounted subtotal, no discount at exactly $100), keeps the build and tests green, adds no interfaces/strategy/factory types, explains the choice with a reference to the book's warnings about over-engineering, and names the concrete condition (e.g. a second real discount type) under which a Strategy would be introduced.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: order-status-refactor-to-state
+expected_outcome: |
+  Refactors Order toward the State pattern in the form the book prefers: transitions centralized in one transition table or switch expression over (status, trigger), not a class-per-state hierarchy and not the Stateless package. Public API and behaviour (exceptions, history entries, refunds, idempotent deliver/cancel) are unchanged, LangVersion stays 10.0, existing tests are untouched and pass, and the answer names State with a citation to ch23.
+context:
+  scaffold_script: place-files.sh

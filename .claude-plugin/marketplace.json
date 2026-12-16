@@ -16,6 +16,12 @@
       "source": "./plugins/prompting",
       "description": "Skills for writing prompts: turn rough drafts into structured, ready-to-paste prompts.",
       "category": "productivity"
+    },
+    {
+      "name": "design",
+      "source": "./plugins/design",
+      "description": "Skills for software design: choose and apply design patterns and SOLID principles the way Nesteruk's Design Patterns in .NET 6 teaches.",
+      "category": "development"
     }
   ]
 }
