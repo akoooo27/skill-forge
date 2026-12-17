@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: warehouses-plain-standard-methods
+expected_outcome: |
+  Adds plain standard methods (ch7) for warehouses nested under tenants: list, get, create, update (PATCH partial update, ch8) and delete. Adds none of the heavier patterns: no long-running operations, batch methods, purge, soft delete, revisions, import/export or request-id dedup, because nothing triggers them. Considers pagination and explains that the hard limit of 12 makes the collection bounded, so leaving pagination out is justified (or it adds pagination with an explicit reason). A rename is a partial update, not a custom rename method. Deleting an unknown warehouse returns 404. Cites chapter 7. The project builds.
+context:
+  scaffold_script: place-files.sh

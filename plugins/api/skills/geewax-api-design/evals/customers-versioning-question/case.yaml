@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: customers-versioning-question
+expected_outcome: |
+  Clients are internal-multi: six teams with their own release schedules, old mobile builds that stay installed for months and a warehouse export that maps JSON fields to columns. 'They are all ours' doesn't make a breaking change safe, because they can't all change in one deploy (§2.2, Table 2.2; §24.2.2). The rename of customerName to displayName is breaking (§24.3.3, p. 349). The tier change from number to string is breaking too, but the book doesn't classify type changes: credit AIP-180 or own reasoning, labeled beyond the book. Adding the optional preferredLanguage field is generally compatible (§24.2.2, p. 339), with a caution for strict consumers such as the warehouse export. The answer offers a non-breaking path (add displayName and a string tier field next to the old ones, deprecate the old ones) as well as a version bump, ties the choice to the book's compatibility-policy guidance or named strategies (perpetual stability, agile instability, semantic versioning; §24.3), asks for a deprecation window, and notes that the book doesn't say where the version goes on the wire (§24.2, p. 336). Cites chapter 24.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: samples-batch-minimal-api
+expected_outcome: |
+  Internal-multi clients (three teams deploying separately), so existing routes stay unchanged and compatibility still matters. Applies the batch operations pattern (ch18): a batch get on the samples collection, GET /v1/labs/{labId}/samples:batchGet?ids=...&ids=..., returning the samples in the same order as the requested ids (§18.3.6, §18.3.3); a batch update on the collection, POST /v1/labs/{labId}/samples:batchUpdate with a list of per-sample update requests (id plus the PATCH fields), not PATCH (§18.3.9). Both are atomic: if any item fails (unknown id, discarded sample) nothing changes and the call returns one error, with no per-item success array (§18.3.1). Documents a maximum batch size of at least 96. In minimal APIs the collection-level routes need the full literal path ("/v1/labs/{labId}/samples:batchGet"), because a group-relative ":batchGet" answers at /samples/:batchGet. The existing list, get and patch endpoints are unchanged. Cites chapter 18.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: inventory-proto-breaking-diff
+expected_outcome: |
+  A review that puts breaking changes first and flags three: (1) renaming quantity to quantity_on_hand keeps field number 4, so binary gRPC clients are fine, but the JSON name changes for the two transcoding partners and the generated C# property changes for all 14 package consumers (ch24 renames); (2) removing warehouse_code breaks clients that read it, and if it is removed anyway, field 5 and the name must be reserved (a protobuf rule, beyond the book); (3) adding pagination to ListItems with a default of 100 silently truncates results for existing clients that never send a page token (ch21, adding pagination later is breaking). The new description = 9 field and the new DeleteItem RPC are additive and not flagged as breaking. Cites chapter 24.
+context:
+  scaffold_script: place-files.sh

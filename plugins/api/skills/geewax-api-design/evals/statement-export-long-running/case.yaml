@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: statement-export-long-running
+expected_outcome: |
+  Designs the export as a long-running operation (ch10): a POST that starts the export (for example POST /v1/accounts/{accountId}/statements:export or similar) and returns an Operation resource with id, done, result (download link) or error (machine-readable code and message), metadata with progress in real terms (transactions processed), and an expiry. Operations live in a top-level collection (/v1/operations/{id}) with get, optionally list and wait, and a POST cancel. A failed export is reported inside the operation, not as a 500 from the status endpoint. Keeps the project's conventions (string ids, maxPageSize/pageToken if listing operations). Optional requestId on the start call for safe retries. The answer cites chapter 10. The project builds.
+context:
+  scaffold_script: place-files.sh

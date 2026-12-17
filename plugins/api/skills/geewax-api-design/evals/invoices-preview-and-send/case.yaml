@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: invoices-preview-and-send
+expected_outcome: |
+  Partner and web-app clients on a compatible v1, so existing routes keep their exact templates; adding colon routes needs no constraint on {invoiceId}. Preview is a separate, safe custom method that changes nothing (GET is allowed for a safe custom method, POST is also acceptable; §9.3, Summary p. 153). Send is a POST custom method, POST /v1/invoices/{invoiceId}:send (§9.3, p. 146), because it has a side effect and a state transition (§9.3.1, p. 147; §7.3.6, p. 114). The invoice becomes sent only after the email was handed off successfully (§9.3.1, p. 147). Because client libraries retry, send takes a client-chosen requestId and a retry returns the first result without a second email (ch26, §26.3). PATCH on a sent invoice is rejected (409 or 412). Cites chapter 9.
+context:
+  scaffold_script: place-files.sh

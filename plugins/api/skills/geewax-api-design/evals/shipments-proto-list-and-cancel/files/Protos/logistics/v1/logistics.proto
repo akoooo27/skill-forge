@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+package logistics.v1;
+
+option csharp_namespace = "Logistics.V1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+service LogisticsService {
+  rpc GetCarrier(GetCarrierRequest) returns (Carrier) {
+    option (google.api.http) = { get: "/v1/{name=carriers/*}" };
+  }
+
+  rpc ListCarriers(ListCarriersRequest) returns (ListCarriersResponse) {
+    option (google.api.http) = { get: "/v1/carriers" };
+  }
+
+  rpc GetShipment(GetShipmentRequest) returns (Shipment) {
+    option (google.api.http) = { get: "/v1/{name=shipments/*}" };
+  }
+
+  rpc CreateShipment(CreateShipmentRequest) returns (Shipment) {
+    option (google.api.http) = { post: "/v1/shipments" body: "shipment" };
+  }
+}
+
+message Carrier {
+  // Resource name, for example "carriers/dhl".
+  string name = 1;
+  string display_name = 2;
+  bool active = 3;
+}
+
+message Shipment {
+  // Resource name, for example "shipments/7f3c9a".
+  string name = 1;
+  // Resource name of the carrier, for example "carriers/dhl".
+  string carrier = 2;
+  Status status = 3;
+  string tracking_number = 4;
+  google.protobuf.Timestamp create_time = 5;
+  google.protobuf.Timestamp pickup_time = 6;
+
+  enum Status {
+    STATUS_UNSPECIFIED = 0;
+    CREATED = 1;
+    PICKED_UP = 2;
+    IN_TRANSIT = 3;
+    DELIVERED = 4;
+  }
+}
+
+message GetCarrierRequest {
+  string name = 1;
+}
+
+message ListCarriersRequest {
+  // At most this many carriers are returned. Default 25, maximum 500.
+  int32 max_page_size = 1;
+  string page_token = 2;
+  // Filter expression, for example "active = true".
+  string filter = 3;
+}
+
+message ListCarriersResponse {
+  repeated Carrier carriers = 1;
+  // Empty when there are no more results.
+  string next_page_token = 2;
+}
+
+message GetShipmentRequest {
+  string name = 1;
+}
+
+message CreateShipmentRequest {
+  Shipment shipment = 1;
+}

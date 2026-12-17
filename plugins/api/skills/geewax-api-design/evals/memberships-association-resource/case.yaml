@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: memberships-association-resource
+expected_outcome: |
+  Public partner SDK plus the web app, v1 must stay compatible, so the existing routes don't change. The user-team link carries data (role, join time), so the book's association resource applies (ch14), not add/remove custom methods (ch15). A Membership resource with standard methods: create (join), list, get, update (role only) and delete (leave) (§14.3.2, Table 14.1). One membership per user and team: a duplicate create returns 409 Conflict (§14.3.3, p. 211). The user and team of a membership never change on update (§14.3.4, pp. 211-212). Team and User don't in-line member lists (§14.3.7, p. 214); listing a team's members and a user's teams goes through the membership list (filter or alias methods), paginated with the project's maxPageSize/pageToken convention because teams reach 5,000 members (ch21). Cites chapter 14.
+context:
+  scaffold_script: place-files.sh

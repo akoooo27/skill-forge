@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: reservations-greenfield-proto
+expected_outcome: |
+  A greenfield resource-oriented design: reservations are children of hotels (hotels/{hotel}/reservations/{reservation}); standard methods Get, List, Create and Update; Update takes the reservation plus a google.protobuf.FieldMask (ch8); List uses page tokens (max_page_size, page_token, next_page_token; ch21) and a single string filter for the check-in range and status (ch22); CreateReservation carries a client-chosen request_id because creating charges a card and partners retry (ch26); CancelReservation is a custom method, POST .../reservations/*}:cancel (ch9), failing with FAILED_PRECONDITION after check-in; no long-running operations. Cites chapter 26 for the dedup decision. Builds.
+context:
+  scaffold_script: place-files.sh

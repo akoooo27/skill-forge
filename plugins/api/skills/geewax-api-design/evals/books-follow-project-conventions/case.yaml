@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: books-follow-project-conventions
+expected_outcome: |
+  Adds a books endpoint group that follows the project's own conventions: /api/books, Guid ids with {id:guid}, page/pageSize paging that returns the existing PagedResult, typed query filters (author, publisher, year range), PATCH partial update with optional fields, a dedicated POST action for marking a book out of print and back in print (like /retire), delete returning 404 for unknown ids. No long-running operations, batch, purge, soft delete, revisions or import/export. The answer records the decisions and mentions the book's token pagination (maxPageSize/pageToken/nextPageToken) or another Geewax convention as an option without applying it. The project builds.
+context:
+  scaffold_script: place-files.sh

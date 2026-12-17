@@ -1,0 +1,136 @@
+PR #311: Trash and restore for projects
+
+Support keeps getting tickets from customers who deleted a project by mistake. This adds a trash:
+DELETE now moves a project to the trash, :undelete restores it, and a nightly job empties the trash
+after 30 days. The nightly job itself is in the worker repo (not part of this PR).
+
+diff --git a/Contracts/Projects.cs b/Contracts/Projects.cs
+index 403d7f4..240f3ba 100644
+--- a/Contracts/Projects.cs
++++ b/Contracts/Projects.cs
+@@ -6,11 +6,14 @@ public sealed record Project(
+     string? Description,
+     string OwnerEmail,
+     DateTimeOffset CreateTime,
+-    DateTimeOffset UpdateTime);
++    DateTimeOffset UpdateTime,
++    bool IsDeleted,            // true while the project is in the trash
++    DateTimeOffset? DeleteTime);
+ 
+ public sealed record ListProjectsResponse(IReadOnlyList<Project> Results, string NextPageToken);
+ 
+ public sealed record CreateProjectRequest(string Name, string? Description, string OwnerEmail, string? RequestId);
+ 
+ // PATCH body: a null property means "leave unchanged".
+-public sealed record UpdateProjectRequest(string? Name, string? Description, string? OwnerEmail);
++// IsDeleted lets the web app move a project to the trash or restore it with a normal PATCH.
++public sealed record UpdateProjectRequest(string? Name, string? Description, string? OwnerEmail, bool? IsDeleted);
+diff --git a/Controllers/ProjectsController.cs b/Controllers/ProjectsController.cs
+index 8475689..9873f61 100644
+--- a/Controllers/ProjectsController.cs
++++ b/Controllers/ProjectsController.cs
+@@ -10,7 +10,7 @@ namespace Projects.Api.Controllers;
+ public sealed class ProjectsController(ProjectStore store, PageTokens tokens) : ControllerBase
+ {
+     [HttpGet]
+-    public ActionResult<ListProjectsResponse> List(int? maxPageSize, string? pageToken)
++    public ActionResult<ListProjectsResponse> List(int? maxPageSize, string? pageToken, bool includeDeleted = false)
+     {
+         var size = maxPageSize ?? 25;
+         if (size < 0) return Problem("maxPageSize must not be negative.", statusCode: 400);
+@@ -18,7 +18,7 @@ public sealed class ProjectsController(ProjectStore store, PageTokens tokens) :
+         string? after = null;
+         if (!string.IsNullOrEmpty(pageToken) && !tokens.TryUnprotect(pageToken, out after))
+             return Problem("Invalid or expired pageToken.", statusCode: 400);
+-        var page = store.ListAfter(after, size + 1);
++        var page = store.ListAfter(after, size + 1, includeDeleted);
+         var results = page.Take(size).ToList();
+         var next = page.Count > size ? tokens.Protect(results[^1].Id) : "";
+         return new ListProjectsResponse(results, next);
+@@ -26,7 +26,7 @@ public sealed class ProjectsController(ProjectStore store, PageTokens tokens) :
+ 
+     [HttpGet("{projectId}")]
+     public ActionResult<Project> Get(string projectId) =>
+-        store.Get(projectId) is { } p ? p : Problem("Project not found.", statusCode: 404);
++        store.Get(projectId) is { IsDeleted: false } p ? p : Problem("Project not found.", statusCode: 404);
+ 
+     [HttpPost]
+     public ActionResult<Project> Create(CreateProjectRequest request)
+@@ -34,7 +34,7 @@ public sealed class ProjectsController(ProjectStore store, PageTokens tokens) :
+         if (request.RequestId is { } rid && store.ProjectForRequest(rid) is { } existingId && store.Get(existingId) is { } existing)
+             return existing;
+         var now = DateTimeOffset.UtcNow;
+-        var project = new Project("prj_" + NewId(), request.Name, request.Description, request.OwnerEmail, now, now);
++        var project = new Project("prj_" + NewId(), request.Name, request.Description, request.OwnerEmail, now, now, false, null);
+         store.Put(project);
+         if (request.RequestId is { } r) store.RememberRequest(r, project.Id);
+         return CreatedAtAction(nameof(Get), new { projectId = project.Id }, project);
+@@ -49,15 +49,35 @@ public sealed class ProjectsController(ProjectStore store, PageTokens tokens) :
+             Name = request.Name ?? p.Name,
+             Description = request.Description ?? p.Description,
+             OwnerEmail = request.OwnerEmail ?? p.OwnerEmail,
++            IsDeleted = request.IsDeleted ?? p.IsDeleted,
++            DeleteTime = request.IsDeleted switch { true => p.DeleteTime ?? DateTimeOffset.UtcNow, false => null, null => p.DeleteTime },
+             UpdateTime = DateTimeOffset.UtcNow,
+         };
+         store.Put(updated);
+         return updated;
+     }
+ 
++    // DELETE moves the project to the trash. ?permanent=true removes it right away.
+     [HttpDelete("{projectId}")]
+-    public IActionResult Delete(string projectId) =>
+-        store.Remove(projectId) ? NoContent() : Problem("Project not found.", statusCode: 404);
++    public IActionResult Delete(string projectId, bool permanent = false)
++    {
++        if (permanent)
++            return store.Remove(projectId) ? NoContent() : Problem("Project not found.", statusCode: 404);
++        if (store.Get(projectId) is not { } p) return Problem("Project not found.", statusCode: 404);
++        if (!p.IsDeleted)
++            store.Put(p with { IsDeleted = true, DeleteTime = DateTimeOffset.UtcNow, UpdateTime = DateTimeOffset.UtcNow });
++        return NoContent();
++    }
++
++    [HttpPost("{projectId}:undelete")]
++    public ActionResult<Project> Undelete(string projectId)
++    {
++        if (store.Get(projectId) is not { } p) return Problem("Project not found.", statusCode: 404);
++        if (!p.IsDeleted) return Problem("Project is not in the trash.", statusCode: 412);
++        var restored = p with { IsDeleted = false, DeleteTime = null, UpdateTime = DateTimeOffset.UtcNow };
++        store.Put(restored);
++        return restored;
++    }
+ 
+     private static string NewId() =>
+         string.Concat(RandomNumberGenerator.GetBytes(12).Select(b => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]));
+diff --git a/Data/ProjectStore.cs b/Data/ProjectStore.cs
+index 442ab49..491e0e0 100644
+--- a/Data/ProjectStore.cs
++++ b/Data/ProjectStore.cs
+@@ -10,8 +10,9 @@ public sealed class ProjectStore
+ 
+     public Project? Get(string id) => _projects.TryGetValue(id, out var p) ? p : null;
+ 
+-    public IReadOnlyList<Project> ListAfter(string? afterId, int count) =>
++    public IReadOnlyList<Project> ListAfter(string? afterId, int count, bool includeDeleted) =>
+         _projects.Values
++            .Where(p => includeDeleted || !p.IsDeleted)
+             .Where(p => afterId is null || string.CompareOrdinal(p.Id, afterId) > 0)
+             .OrderBy(p => p.Id, StringComparer.Ordinal)
+             .Take(count)
+diff --git a/README.md b/README.md
+index 5dd14de..b311c80 100644
+--- a/README.md
++++ b/README.md
+@@ -18,5 +18,9 @@ v1 gets no breaking changes. Anything breaking goes into a v2, announced at leas
+ 
+ ## Deleting projects
+ 
+-`DELETE /v1/projects/{projectId}` permanently removes the project and returns `204`. Several integrators call it
+-when one of their customers asks for their data to be erased.
++`DELETE /v1/projects/{projectId}` moves the project to the trash and returns `204`. A nightly job permanently removes
++projects that have been in the trash for 30 days. `DELETE /v1/projects/{projectId}?permanent=true` removes a project
++right away.
++
++`POST /v1/projects/{projectId}:undelete` restores a project from the trash. Lists leave out projects in the trash
++unless you pass `includeDeleted=true`.

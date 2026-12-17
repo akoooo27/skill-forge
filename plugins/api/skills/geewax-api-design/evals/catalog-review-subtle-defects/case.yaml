@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: catalog-review-subtle-defects
+expected_outcome: |
+  Partner API, not yet shipped, so fixes are still non-breaking. Flags: (1) the list exposes a raw numeric offset (offset/nextOffset) instead of an opaque page token; the book wants opaque tokens so the paging implementation can change, and offsets skip or repeat items as products are added (ch21, §21.3.2); (2) the partner guide's rule to stop when a page has fewer than pageSize items is unreliable: the page size is a maximum, servers may return short pages, and the end must be signalled by an empty next token (§21.3.1, §21.3.2); (3) GET .../{productId}:publish changes state; custom methods use POST (ch9); (4) a reused requestId with a different body silently returns the earlier product; the server should store a fingerprint of the request and reject a mismatch, ideally with 409 (§26.3.4). Does not flag POST :archive, the string filter, or DELETE returning 404 as problems.
+context:
+  scaffold_script: place-files.sh

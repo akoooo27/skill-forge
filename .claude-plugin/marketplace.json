@@ -22,6 +22,12 @@
       "source": "./plugins/design",
       "description": "Skills for software design: choose and apply design patterns and SOLID principles the way Nesteruk's Design Patterns in .NET 6 teaches.",
       "category": "development"
+    },
+    {
+      "name": "api",
+      "source": "./plugins/api",
+      "description": "Skills for API design: design and review web API contracts in ASP.NET Core and gRPC projects the way JJ Geewax's API Design Patterns teaches.",
+      "category": "development"
     }
   ]
 }

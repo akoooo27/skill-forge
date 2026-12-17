@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: coupons-review-keeps-convention
+expected_outcome: |
+  A review that respects the project's house conventions (offset/limit paging, integer ids, slash-style action routes, PATCH with nullable fields) because the coupons endpoints follow them consistently. It may mention the book's view (page tokens ch21, string identifiers ch6, colon custom methods ch9) as an option, but does not require changing the coupons endpoints to it. It flags the real defect: PUT /api/coupons/{id} rebuilds the coupon from a request that lacks Description, CampaignId and Active, so every edit through it erases the description, unlinks the campaign and deactivates the coupon. The fix is to drop the PUT and have the form use the existing PATCH (consistent with the project) or make PUT a true full replace; the review says whether that fix is breaking (not yet released, so no).
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: projects-soft-delete-review
+expected_outcome: |
+  Public partner API, shipped since 2024, with a written no-breaking-changes policy for v1. Leads with the compatibility problem: changing DELETE from permanent removal to a 30-day trash changes the semantics of a shipped method that integrators use for erasure requests, so it should be treated as potentially breaking (§25.3.8, p. 368; ch24 policy) and needs a v2, an opt-in, or another path that keeps v1 DELETE permanent. Then flags: (1) isDeleted is writable through PATCH; the deleted flag should be output only, changed only by delete and undelete (§25.3.1, p. 360); (2) ?permanent=true on DELETE changes the method's behavior through a query flag; permanent removal should be a separate custom method such as :expunge (§25.3.4, p. 365); (3) GET returns 404 for a project in the trash; the book's get still returns soft-deleted resources so clients can see and restore them (§25.3.2, p. 362). Optional extras: delete should return the resource and 412 on an already-deleted project (§25.3.2), an expireTime field for the 30-day purge (§25.3.5). Does not flag the list's includeDeleted parameter or the POST :undelete method, which match the book. Cites chapter 25.
+context:
+  scaffold_script: place-files.sh

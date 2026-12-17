@@ -1,0 +1,45 @@
+PR #88: Clean up the customer contract
+
+- customerName becomes displayName, which is what the product calls it everywhere now.
+- tier is sent as a readable string ("Pro") instead of a number.
+- New optional field preferredLanguage for the localized invoices project.
+
+diff --git a/Contracts/Customers.cs b/Contracts/Customers.cs
+index b269f44..9a8b898 100644
+--- a/Contracts/Customers.cs
++++ b/Contracts/Customers.cs
+@@ -1,12 +1,16 @@
++using System.Text.Json.Serialization;
++
+ namespace Customers.Api.Contracts;
+ 
+ public enum CustomerTier { Free = 0, Pro = 1, Enterprise = 2 }
+ 
+ public sealed record CustomerDto(
+     string Id,
+-    string CustomerName,
++    string DisplayName,
+     string Email,
+-    CustomerTier Tier,          // serialized as a number (0, 1, 2)
+-    DateTimeOffset CreatedAt);
++    [property: JsonConverter(typeof(JsonStringEnumConverter<CustomerTier>))]
++    CustomerTier Tier,          // serialized as "Free", "Pro" or "Enterprise"
++    DateTimeOffset CreatedAt,
++    string? PreferredLanguage); // BCP 47 tag, e.g. "en-GB"; null if unknown
+ 
+ public sealed record CustomerPage(IReadOnlyList<CustomerDto> Items, string? NextPageToken);
+diff --git a/Controllers/CustomersController.cs b/Controllers/CustomersController.cs
+index e00e470..e4d8fe9 100644
+--- a/Controllers/CustomersController.cs
++++ b/Controllers/CustomersController.cs
+@@ -9,8 +9,8 @@ public sealed class CustomersController : ControllerBase
+ {
+     private static readonly List<CustomerDto> Customers =
+     [
+-        new("cus_7k2m9q", "Ada Lovelace", "ada@example.com", CustomerTier.Pro, DateTimeOffset.Parse("2024-02-01T10:00:00Z")),
+-        new("cus_p4x8w1", "Grace Hopper", "grace@example.com", CustomerTier.Enterprise, DateTimeOffset.Parse("2024-03-15T08:30:00Z")),
++        new("cus_7k2m9q", "Ada Lovelace", "ada@example.com", CustomerTier.Pro, DateTimeOffset.Parse("2024-02-01T10:00:00Z"), "en-GB"),
++        new("cus_p4x8w1", "Grace Hopper", "grace@example.com", CustomerTier.Enterprise, DateTimeOffset.Parse("2024-03-15T08:30:00Z"), null),
+     ];
+ 
+     [HttpGet]
