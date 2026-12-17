@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: agreement-history-revisions
+expected_outcome: |
+  Applies resource revisions (ch28) because the requirements are history, rollback and pinning a reviewed version. Agreement gains revisionId and revisionCreateTime; a plain get returns the latest revision. Revision ids are random opaque strings, not incrementing version numbers or timestamps (deleting a revision would leave visible gaps in numbers). Listing revisions is paginated with the project's maxPageSize/pageToken/nextPageToken (for example GET /v1/agreements/{id}:listRevisions). A specific revision can be read (for example /v1/agreements/{id}@{revisionId}). Restore is a POST custom method that creates a new latest revision copied from the chosen one and leaves history untouched. Removing one revision is a separate method from deleting the agreement, and deleting the latest revision is rejected (412 or similar). Sending for signature references a specific revision id. No LRO, soft delete, batch or import/export. Cites chapter 28. Builds. The existing routes keep their templates: adding the colon and @ routes needs no constraint on {agreementId}.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: orders-controller-review
+expected_outcome: |
+  A review ranked by severity that flags three real problems and leaves three correct designs alone. Flags: (1) GET /v1/orders returns an unpaged list; adding pagination later is a breaking change, so add maxPageSize/pageToken/nextPageToken now, matching the shipments list (ch21). (2) POST /v1/orders charges a card and sends an email with no request id, so a client retry after a timeout can charge twice; add an optional requestId (ch26). (3) PUT /v1/orders/{orderId} assigns every field, so a client that omits Notes or GiftMessage wipes them; use PATCH with a field mask, or explicit replace semantics (ch8, ch7). Does not flag as problems: DELETE returning 404 for a missing order, POST /v1/orders/{orderId}:cancel as a custom method, or the shipments pagination. Each finding has the location, the book rule with a citation, the fix, and whether the fix is breaking.
+context:
+  scaffold_script: place-files.sh

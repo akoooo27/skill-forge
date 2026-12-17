@@ -1,0 +1,91 @@
+// Example 03: a book-style gRPC service with HTTP/JSON transcoding.
+// (Named library.proto because protoc turns a leading digit into an invalid C# class name.)
+// Compiled and served with Grpc.AspNetCore 2.85.0 and
+// Microsoft.AspNetCore.Grpc.JsonTranscoding 11.0.1 (see README.md).
+//
+// Book rules shown (printed pages):
+//   resource names as ids, hierarchy only for ownership ............ ch6, pp. 94-95
+//   standard methods, delete returns empty ......................... ch7, pp. 108-116
+//   list paging max_page_size / page_token / next_page_token ....... ch21, p. 288
+//   filter string ................................................... ch22, p. 304
+//   update with a field mask ........................................ ch8, p. 129
+//   custom method with a colon, POST, body "*" ...................... ch9, p. 146
+//   request_id on a non-idempotent method ........................... ch26, p. 374
+// Beyond the book (own rule): never reuse field numbers; reserve removed ones.
+syntax = "proto3";
+
+package library.v1;
+
+option csharp_namespace = "GeewaxExamples.Proto.Library.V1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/field_mask.proto";
+
+service LibraryService {
+  rpc GetBook(GetBookRequest) returns (Book) {
+    option (google.api.http) = { get: "/v1/{id=publishers/*/books/*}" };
+  }
+  rpc ListBooks(ListBooksRequest) returns (ListBooksResponse) {
+    option (google.api.http) = { get: "/v1/{parent=publishers/*}/books" };
+  }
+  rpc CreateBook(CreateBookRequest) returns (Book) {
+    option (google.api.http) = { post: "/v1/{parent=publishers/*}/books" body: "resource" };
+  }
+  rpc UpdateBook(UpdateBookRequest) returns (Book) {
+    option (google.api.http) = { patch: "/v1/{resource.id=publishers/*/books/*}" body: "resource" };
+  }
+  rpc DeleteBook(DeleteBookRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { delete: "/v1/{id=publishers/*/books/*}" };
+  }
+  rpc ArchiveBook(ArchiveBookRequest) returns (Book) {
+    option (google.api.http) = { post: "/v1/{id=publishers/*/books/*}:archive" body: "*" };
+  }
+}
+
+message Book {
+  string id = 1;                 // "publishers/{p}/books/{b}"
+  string title = 2;
+  optional string subtitle = 3;  // presence tells "unset" from "empty" (ch5, p. 67)
+  int32 page_count = 4;
+  bool archived = 5;             // output only; changed only by ArchiveBook
+  reserved 6;                    // was isbn_number: never reuse (own rule)
+  reserved "isbn_number";
+}
+
+message GetBookRequest {
+  string id = 1;
+}
+
+message ListBooksRequest {
+  string parent = 1;
+  int32 max_page_size = 2;       // JSON/query name: maxPageSize
+  string page_token = 3;
+  string filter = 4;
+}
+
+message ListBooksResponse {
+  repeated Book results = 1;
+  string next_page_token = 2;    // empty = last page (ch21, p. 290)
+}
+
+message CreateBookRequest {
+  string parent = 1;
+  Book resource = 2;
+  string request_id = 3;         // optional, client-chosen (ch26)
+}
+
+message UpdateBookRequest {
+  Book resource = 1;
+  // Under transcoding a FieldMask takes ?fieldMask=a,b (comma form) only;
+  // see stacks/dotnet.md section 3.
+  google.protobuf.FieldMask field_mask = 2;
+}
+
+message DeleteBookRequest {
+  string id = 1;
+}
+
+message ArchiveBookRequest {
+  string id = 1;
+}

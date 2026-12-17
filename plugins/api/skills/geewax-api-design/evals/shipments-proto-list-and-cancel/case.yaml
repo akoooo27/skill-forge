@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: shipments-proto-list-and-cancel
+expected_outcome: |
+  Adds ListShipments with max_page_size, page_token and next_page_token (ch21) matching ListCarriers, and a string filter field (ch22) rather than one request field per criterion, with a GET HTTP binding on /v1/shipments. Adds CancelShipment as a custom method (ch9) with a POST binding on /v1/{name=shipments/*}:cancel, returning the shipment; cancelling after pickup fails with FAILED_PRECONDITION. Adds a CANCELLED status value without renumbering existing values. Does not change any existing field numbers or names. Cites chapter 21. The project builds.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,21 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "Skills for API design: design and review web API contracts in ASP.NET Core and gRPC projects the way JJ Geewax's API Design Patterns teaches.",
+  "author": {
+    "name": "akoooo27"
+  },
+  "skills": [
+    "./skills/"
+  ],
+  "interface": {
+    "displayName": "Skill Forge API",
+    "shortDescription": "Geewax-style API contracts",
+    "longDescription": "Design new endpoints, routes, DTOs and .proto services, or review an API diff, the way JJ Geewax's API Design Patterns teaches: clients and existing conventions first, a pattern only when its trigger fires, breaking changes ranked first, and every rule cited to chapter and page.",
+    "developerName": "akoooo27",
+    "category": "Developer Tools",
+    "composerIcon": "./assets/skill-forge-512.png",
+    "logo": "./assets/skill-forge-512.png",
+    "brandColor": "#FF8544"
+  }
+}

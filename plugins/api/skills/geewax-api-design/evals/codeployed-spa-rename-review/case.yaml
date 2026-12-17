@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: codeployed-spa-rename-review
+expected_outcome: |
+  The review establishes the clients first: the React SPA is the only consumer and ships in the same container image as the API, so client and server change together and the rename needs no new version, alias or deprecation period (ch24 compatibility depends on who the consumers are; for a co-deployed client it ranks low). It finds the real defect: web/src/ProfileCard.tsx still reads user.displayName, which the diff does not update, so the profile card breaks (type error at build or an empty name at runtime). It ranks that as the main finding. It may mention the small window where a browser tab still running the old bundle calls the new API.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,145 @@
+diff --git a/Protos/inventory/v1/inventory.proto b/Protos/inventory/v1/inventory.proto
+index e927a13..790204e 100644
+--- a/Protos/inventory/v1/inventory.proto
++++ b/Protos/inventory/v1/inventory.proto
+@@ -5,6 +5,7 @@ package inventory.v1;
+ option csharp_namespace = "Inventory.V1";
+ 
+ import "google/api/annotations.proto";
++import "google/protobuf/empty.proto";
+ import "google/protobuf/field_mask.proto";
+ import "google/protobuf/timestamp.proto";
+ 
+@@ -13,7 +14,7 @@ service InventoryService {
+     option (google.api.http) = { get: "/v1/{name=items/*}" };
+   }
+ 
+-  // Returns every item in the catalog.
++  // Returns items one page at a time.
+   rpc ListItems(ListItemsRequest) returns (ListItemsResponse) {
+     option (google.api.http) = { get: "/v1/items" };
+   }
+@@ -21,6 +22,10 @@ service InventoryService {
+   rpc UpdateItem(UpdateItemRequest) returns (Item) {
+     option (google.api.http) = { patch: "/v1/{item.name=items/*}" body: "item" };
+   }
++
++  rpc DeleteItem(DeleteItemRequest) returns (google.protobuf.Empty) {
++    option (google.api.http) = { delete: "/v1/{name=items/*}" };
++  }
+ }
+ 
+ message Item {
+@@ -28,11 +33,12 @@ message Item {
+   string name = 1;
+   string sku = 2;
+   string display_name = 3;
+-  int32 quantity = 4;
+-  string warehouse_code = 5;
++  int32 quantity_on_hand = 4;
+   int32 reorder_level = 6;
+   google.protobuf.Timestamp create_time = 7;
+   google.protobuf.Timestamp update_time = 8;
++  // Free-text description shown in partner catalogs.
++  string description = 9;
+ }
+ 
+ message GetItemRequest {
+@@ -42,10 +48,20 @@ message GetItemRequest {
+ message ListItemsRequest {
+   // Optional filter, for example "reorder_level > 0".
+   string filter = 1;
++  // Maximum number of items to return. If unset or 0, at most 100 items are returned.
++  int32 max_page_size = 2;
++  // Token from a previous response's next_page_token.
++  string page_token = 3;
+ }
+ 
+ message ListItemsResponse {
+   repeated Item items = 1;
++  // Empty when there are no more items.
++  string next_page_token = 2;
++}
++
++message DeleteItemRequest {
++  string name = 1;
+ }
+ 
+ message UpdateItemRequest {
+diff --git a/Services/InventoryService.cs b/Services/InventoryService.cs
+index da4f2b8..ca9e30b 100644
+--- a/Services/InventoryService.cs
++++ b/Services/InventoryService.cs
+@@ -7,20 +7,37 @@ public sealed class InventoryService : V1.InventoryService.InventoryServiceBase
+ {
+     private static readonly List<Item> Items =
+     [
+-        new() { Name = "items/sku-1042", Sku = "sku-1042", DisplayName = "Pallet wrap", Quantity = 340, WarehouseCode = "BER-1", ReorderLevel = 50 },
++        new() { Name = "items/sku-1042", Sku = "sku-1042", DisplayName = "Pallet wrap", QuantityOnHand = 340, ReorderLevel = 50 },
+     ];
+ 
+     public override Task<Item> GetItem(GetItemRequest request, ServerCallContext context) =>
+         Task.FromResult(Items.FirstOrDefault(i => i.Name == request.Name)
+             ?? throw new RpcException(new Status(StatusCode.NotFound, $"{request.Name} not found")));
+ 
++    private const int DefaultPageSize = 100;
++
+     public override Task<ListItemsResponse> ListItems(ListItemsRequest request, ServerCallContext context)
+     {
++        if (request.MaxPageSize < 0)
++            throw new RpcException(new Status(StatusCode.InvalidArgument, "max_page_size must not be negative"));
++
++        var size = request.MaxPageSize == 0 ? DefaultPageSize : Math.Min(request.MaxPageSize, 1000);
++        var start = string.IsNullOrEmpty(request.PageToken) ? 0 : PageTokens.Decode(request.PageToken);
++
+         var response = new ListItemsResponse();
+-        response.Items.AddRange(Items);
++        response.Items.AddRange(Items.Skip(start).Take(size));
++        if (start + size < Items.Count)
++            response.NextPageToken = PageTokens.Encode(start + size);
+         return Task.FromResult(response);
+     }
+ 
++    public override Task<Google.Protobuf.WellKnownTypes.Empty> DeleteItem(DeleteItemRequest request, ServerCallContext context)
++    {
++        if (Items.RemoveAll(i => i.Name == request.Name) == 0)
++            throw new RpcException(new Status(StatusCode.NotFound, $"{request.Name} not found"));
++        return Task.FromResult(new Google.Protobuf.WellKnownTypes.Empty());
++    }
++
+     public override Task<Item> UpdateItem(UpdateItemRequest request, ServerCallContext context)
+     {
+         var item = Items.FirstOrDefault(i => i.Name == request.Item.Name)
+diff --git a/Services/PageTokens.cs b/Services/PageTokens.cs
+new file mode 100644
+index 0000000..1515766
+--- /dev/null
++++ b/Services/PageTokens.cs
+@@ -0,0 +1,27 @@
++using System.Security.Cryptography;
++using System.Text;
++using Microsoft.AspNetCore.DataProtection;
++
++namespace Inventory.Api.Services;
++
++// Page tokens are encrypted so partners cannot read or build them.
++internal static class PageTokens
++{
++    private static readonly IDataProtector Protector =
++        DataProtectionProvider.Create("Inventory.Api").CreateProtector("list-items-page-token");
++
++    public static string Encode(int offset) =>
++        Protector.Protect(offset.ToString(System.Globalization.CultureInfo.InvariantCulture));
++
++    public static int Decode(string token)
++    {
++        try
++        {
++            return int.Parse(Protector.Unprotect(token), System.Globalization.CultureInfo.InvariantCulture);
++        }
++        catch (Exception e) when (e is CryptographicException or FormatException)
++        {
++            throw new Grpc.Core.RpcException(new Grpc.Core.Status(Grpc.Core.StatusCode.InvalidArgument, "page_token is invalid"));
++        }
++    }
++}
