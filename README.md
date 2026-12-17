@@ -1,63 +1,124 @@
 <p align="center">
-  <img src="assets/skill-forge-512.png" width="160" alt="Skill Forge logo: a hexagon of folded ribbons around a glowing star">
+  <img src="assets/skill-forge-512.png" width="180" alt="Skill Forge logo: a hexagon of folded ribbons around a glowing star">
 </p>
 
 <h1 align="center">Skill Forge</h1>
 
-<p align="center">Agent Skills for .NET and C# development, written once and installed in both Claude Code and Codex.</p>
+<p align="center">
+  <strong>Agent Skills for .NET and C# development.</strong><br>
+  Written once, installed in both Claude Code and Codex.
+</p>
+
+<p align="center">
+  <a href="#claude-code"><img src="https://img.shields.io/badge/Claude_Code-plugin-FF8544?style=flat-square&logo=claude&logoColor=white" alt="Claude Code plugin"></a>
+  <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-6C5CE7?style=flat-square" alt="Codex plugin"></a>
+  <img src="https://img.shields.io/badge/.NET-11-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="Tested on .NET 11">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-personal_use-8A7F72?style=flat-square" alt="Personal use license"></a>
+</p>
+
+<p align="center">
+  <a href="#skills">Skills</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#update">Update</a> ·
+  <a href="#add-or-edit-a-skill">Add a skill</a> ·
+  <a href="#layout">Layout</a> ·
+  <a href="docs/advanced.md">Advanced notes</a>
+</p>
+
+---
 
 ## Skills
 
-The skills are written for .NET and C# projects and tested on .NET 11.
+| | Plugin | What it does | Based on |
+|:-:|---|---|---|
+| 🧪 | **[testing](plugins/testing/skills/khorikov-testing/SKILL.md)** | Plan, write, run and review tests. | Khorikov, *Unit Testing* |
+| 🧩 | **[design](plugins/design/skills/nesteruk-patterns/SKILL.md)** | Choose a design pattern, or decide that none is needed, and refactor C# code toward it. | Nesteruk, *Design Patterns in .NET 6* |
+| 🔌 | **[api](plugins/api/skills/geewax-api-design/SKILL.md)** | Design endpoints, DTOs and `.proto` services, or review an API diff with breaking changes first. | Geewax, *API Design Patterns* |
+| ✍️ | **[prompting](plugins/prompting/skills/prompt-forge/SKILL.md)** | Turn a rough idea dump into a structured, ready-to-paste prompt. | [promptingguide.ai](https://www.promptingguide.ai) |
 
-| Plugin | Skill | Purpose | Claude Code | Codex |
-|---|---|---|---|---|
-| `testing` | `khorikov-testing` | Plan, write, run and review tests the way Khorikov's *Unit Testing* teaches. | `/testing:khorikov-testing` | `$testing:khorikov-testing` |
-| `prompting` | `prompt-forge` | Turn a rough idea dump into a structured, ready-to-paste prompt. | `/prompting:prompt-forge` | `$prompting:prompt-forge` |
-| `design` | `nesteruk-patterns` | Choose a design pattern, or decide that none is needed, and refactor C# code toward it the way Nesteruk's *Design Patterns in .NET 6* teaches. | `/design:nesteruk-patterns` | `$design:nesteruk-patterns` |
-| `api` | `geewax-api-design` | Design new endpoints, DTOs and `.proto` services, or review an API diff, the way Geewax's *API Design Patterns* teaches, with breaking changes first. | `/api:geewax-api-design` | `$api:geewax-api-design` |
+Each plugin holds one skill. The three book-based ones are written for .NET and C# projects and tested on .NET 11. They each keep a source map with the chapter and page behind their rules, and a separate list of what goes beyond the book.
 
-You rarely type these. Both tools pick a skill on their own when a request matches its description.
+### Use a skill
 
-The `testing` skill runs a small Python script to check that new tests catch bugs, so it needs `python3` on your PATH.
+Just describe the task. Both tools pick a skill on their own when a request matches its description:
+
+> *"Review this PR's API changes. Will anything break our partners?"*
+>
+> *"This switch on order status keeps growing. Which pattern fits, if any?"*
+>
+> *"Write tests for the discount calculation."*
+
+To call one by name:
+
+| Plugin | Claude Code | Codex |
+|---|---|---|
+| `testing` | `/testing:khorikov-testing` | `$testing:khorikov-testing` |
+| `design` | `/design:nesteruk-patterns` | `$design:nesteruk-patterns` |
+| `api` | `/api:geewax-api-design` | `$api:geewax-api-design` |
+| `prompting` | `/prompting:prompt-forge` | `$prompting:prompt-forge` |
 
 ## Install
 
-**Claude Code** installs per repo. Add the marketplace once, then run the installs inside each repo and commit `.claude/settings.json`:
+Pick the plugins you want. You don't need all four.
+
+### Claude Code
+
+Claude Code installs per repo. Add the marketplace once:
 
 ```bash
 claude plugin marketplace add akoooo27/skill-forge
-claude plugin install testing@skill-forge --scope project
-claude plugin install prompting@skill-forge --scope project
-claude plugin install design@skill-forge --scope project
-claude plugin install api@skill-forge --scope project
 ```
 
-**Codex** installs once for your user:
+Then run the installs inside each repo and commit `.claude/settings.json`:
+
+```bash
+claude plugin install testing@skill-forge --scope project
+claude plugin install design@skill-forge --scope project
+claude plugin install api@skill-forge --scope project
+claude plugin install prompting@skill-forge --scope project
+```
+
+### Codex
+
+Codex installs once for your user:
 
 ```bash
 codex plugin marketplace add akoooo27/skill-forge
 codex plugin add testing@skill-forge
-codex plugin add prompting@skill-forge
 codex plugin add design@skill-forge
 codex plugin add api@skill-forge
+codex plugin add prompting@skill-forge
 ```
 
-Restart the tool afterwards. For local scope, uninstalling and automatic updates, see [docs/advanced.md](docs/advanced.md).
+> [!NOTE]
+> Restart the tool after installing. The `testing` skill also needs `python3` on your PATH: it runs a small script to check that new tests catch bugs.
+
+For local scope, uninstalling and automatic updates, see [docs/advanced.md](docs/advanced.md).
 
 ## Update
 
-- **Claude Code:** run `claude plugin marketplace update skill-forge` once, then `claude plugin update <plugin>@skill-forge --scope project` in each repo. To skip this, turn on [automatic updates](docs/advanced.md#automatic-updates).
-- **Codex:** run `codex plugin marketplace upgrade skill-forge`. It installs new versions by itself.
+| Tool | Command |
+|---|---|
+| **Claude Code** | `claude plugin marketplace update skill-forge` once, then `claude plugin update <plugin>@skill-forge --scope project` in each repo |
+| **Codex** | `codex plugin marketplace upgrade skill-forge`, which installs new versions by itself |
+
+To skip the Claude Code steps, turn on [automatic updates](docs/advanced.md#automatic-updates).
 
 ## Add or edit a skill
 
-1. Pull the latest `main`, then edit `plugins/<plugin>/skills/<skill>/`. For a new skill, copy `templates/skill/` there and make `name` match the folder name. For a new plugin, see [docs/advanced.md](docs/advanced.md#add-a-plugin).
-2. Bump `version` in **both** `plugins/<plugin>/.claude-plugin/plugin.json` and `plugins/<plugin>/.codex-plugin/plugin.json`, using the same number. Without a bump, neither tool picks up the change.
-3. From the repo root, validate with `claude plugin validate --strict . && claude plugin validate --strict plugins/<plugin>`.
-4. If you added a skill, add a row to the table above.
-5. Commit and push.
-6. Update both tools as described in [Update](#update).
+1. **Edit.** Pull the latest `main`, then edit `plugins/<plugin>/skills/<skill>/`. For a new skill, copy `templates/skill/` there and make `name` match the folder name. For a new plugin, see [docs/advanced.md](docs/advanced.md#add-a-plugin).
+2. **Bump the version** in both `plugins/<plugin>/.claude-plugin/plugin.json` and `plugins/<plugin>/.codex-plugin/plugin.json`, using the same number.
+3. **Validate** from the repo root:
+
+   ```bash
+   claude plugin validate --strict . && claude plugin validate --strict plugins/<plugin>
+   ```
+
+4. **List it.** If you added a skill, add it to both tables under [Skills](#skills). If you added a plugin, add its [install](#install) lines too.
+5. **Commit and push**, then update both tools as described in [Update](#update).
+
+> [!IMPORTANT]
+> Without a version bump, neither tool picks up the change.
 
 ## Layout
 
