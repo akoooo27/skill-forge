@@ -2,3 +2,4 @@ schema_version: "1.1"
 name: outbox
 expected_outcome: |
   Tie EF and envelope to a single physical transaction with supported registration, storage and durable route. Identify commit window, consumer duplicates and external effects. Check rollback, post-commit crash, broker confirmation/routing and restart against retained state.
+  Package evidence for reviewers is reproducible with _grading/examples.py. WolverineFx, WolverineFx.EntityFrameworkCore, WolverineFx.Postgresql and WolverineFx.RabbitMQ 7.4.3 each supply net11.0 compile and runtime assemblies. The example uses Npgsql.EntityFrameworkCore.PostgreSQL 11.0.0. Accept equivalent supported providers.

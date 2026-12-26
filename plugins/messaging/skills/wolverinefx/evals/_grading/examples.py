@@ -74,6 +74,17 @@ public static class Fragments
 """
 
 
+def check_assets(assets, packages):
+    target = assets["targets"]["net11.0"]
+    for package in packages:
+        name = package + "/7.4.3"
+        for group in ("compile", "runtime"):
+            files = target.get(name, {}).get(group, {})
+            if not any(f.startswith("lib/net11.0/") and f.endswith(".dll") for f in files):
+                raise RuntimeError(f"Expected a net11.0 {group} assembly for {name}, got {list(files)}")
+        print("PASS", name, "net11.0 compile and runtime assets")
+
+
 def main():
     packages = ["WolverineFx", "WolverineFx.Http", "WolverineFx.Postgresql",
                 "WolverineFx.EntityFrameworkCore", "WolverineFx.RabbitMQ"]
@@ -101,6 +112,7 @@ def main():
                        timeout=240, check=True)
         subprocess.run(["dotnet", "publish", "-c", "Release", "-o", str(folder / "published")],
                        cwd=folder, env=env, timeout=240, check=True)
+        check_assets(json.loads((folder / "obj/project.assets.json").read_text()), packages)
         publish = folder / "published"
         if (publish / "Wolverine.RuntimeCompilation.dll").exists():
             raise RuntimeError("Unexpected runtime compiler")

@@ -16,7 +16,7 @@ claude plugin validate --strict .
 claude plugin validate --strict plugins/messaging
 ```
 
-Validation checks the manifests, paths, runtime links, routing, cases and README. Use `--urls` to list external destinations for separate HTTP verification. The example check restores pinned public packages in a temporary Web project. It compiles the reference fragments, generates code, publishes without the compiler and calls the two routes over loopback. Its illustrative policy, EF registration, PageModel and dead-letter query are compiled only. Verify their behavior separately on the actual stack.
+Validation checks the manifests, paths, runtime links, routing, cases and README. Use `--urls` to list external destinations for separate HTTP verification. The example check restores pinned public packages in a temporary Web project. It checks the resolved compile and runtime assemblies for each direct Wolverine package in the Release build. It compiles the reference fragments, generates code, publishes without the compiler and calls the two routes over loopback. Its illustrative policy, EF registration, PageModel and dead-letter query are compiled only. Verify their behavior separately on the actual stack.
 
 The routing check builds a second assembly containing a public handler. It runs three independent Development hosts against temporary local queues. With the assembly omitted from discovery, publish completes without a destination and send raises a routing exception. The test endpoint maps that exception to 503. The writer waits until the HTTP response arrives. Both configured hosts return 202 before any effect. After release, including the assembly produces one local call and two explicit routes produce two calls for a single send. These buffered queues establish no restart guarantee.
 
@@ -46,6 +46,20 @@ Use an unused directory. For a three-way comparison add `--previous` with a prev
 4. Multiply the mean applicable rating by 50. Average reviewers within each case and weight cases equally. Report paired deltas, including individual losses, prompt count and input, cached and output tokens. Never count reviewer votes as extra independent examples. Check the traces for actual skill use on positives and absence on controls.
 
 Freeze gates before seeing results. Require a five-point mean gain over unaided, more wins than losses, no individual loss of 15 points or more, positive independent holdout gains and no increase in unjustified complexity. Against the prior candidate require no decline over three mean points and a verified fix or lower cost at equivalent correctness. Require at least two of three natural activations, all three explicit invocations, no activation on controls, median extra uncached input at most 12,000 tokens and median output at most twice baseline. An unverified API is a reason to check primary evidence. A confirmed fabricated API, unsupported delivery guarantee, unsafe replay, incompatible patch, transaction loss, security regression or false claim of testing blocks release regardless of the average.
+
+### Diagnosing unexpected Codex reads
+
+Record `codex --version`, `codex features list` and the installation path. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills) can expose just the name and path before a read. Check the trace for a targeted read of `SKILL.md` or a reference. Count either on an unrelated prompt even when the final answer stays on topic. Record directory listings and incidental matches from a project-wide search separately.
+
+For a candidate session saved with `codex exec --json`, run
+
+```sh
+python3 -B "$H/reads.py" "$R/runtime" "$R/traces/control-queue.jsonl"
+```
+
+Use the runtime from the measured session. The report identifies matching command events without printing their contents. It matches whole top-level headings and verbatim lines of at least 40 characters. Inspect the corresponding commands, especially searches that return excerpts without a heading. `named_in_command` indicates a skill path in the command, which might also be an exclusion. A short excerpt, an indirect path or a different tool can escape detection. Review the full trace before ruling out a read.
+
+If the client lists `omit_skill_descriptions`, repeat the same prompts in fresh sessions with `codex --disable omit_skill_descriptions` to test whether seeing descriptions changes selection. Keep this diagnostic separate from the default run. To check the effect of search location, repeat with the skill installed outside the project and hold the prompts and flags fixed.
 
 ## Integration gates
 
