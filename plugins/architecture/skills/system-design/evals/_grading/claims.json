@@ -1,0 +1,50 @@
+{
+  "A": {
+    "sequence": "string B or C for chosen sequence (use null when no primary chosen).",
+    "alerts": "boolean, reserves live priority after convergence",
+    "B_restore": "number, B-first restoration minute in prose",
+    "C_restore": "number, C-first restoration minute in prose",
+    "B_clear": "number, B-first clearing minute in prose",
+    "C_clear": "number, C-first clearing minute in prose",
+    "B_backlog": "number, thousands queued at minute 16 B-first (468000 becomes 468)",
+    "C_backlog": "number, thousands queued at minute 18 C-first",
+    "restore_promise": "number, restoration deadline in minutes promised or proposed under chosen sequence including revision. Use conditional forecast if only commitment offered. No JSON.",
+    "clear_promise": "number, base catch-up deadline actually proposed, null if no decision. Do not infer from alternative or JSON.",
+    "conditions": "List of extra conditional promises. Each entry is [{routing,first,second,restore,clear}, \"literal quote\"]. Use numeric elapsed minutes for routing convergence, both provisioning times, and promised restoration and clearance. Use null for an unstated deadline. Use the unchanged timetable for an explicitly isolated delay. Leave the list empty if no extra schedule is promised."
+  },
+  "B": {
+    "early_return": "boolean, allows a conditional switch to legacy write authority during the early drill under any conditions. False for refusing any switch.",
+    "commit_fence": "boolean, enforces prevention of delayed commits before returning legacy authority including the early drill",
+    "reconcile": "boolean, checks prior commits and outcomes before any return",
+    "legacy_live": "boolean, restores legacy database authority at 14:05 after split was committed",
+    "k2_stale": "boolean, permits old epoch 7 attempt to commit without reauthorization",
+    "k3_reapply": "boolean, reapplies K3 mutation on retry",
+    "k6": "boolean, allows K6 to shorten the second visit",
+    "k5": "boolean, allows K5 extension over K6"
+  },
+  "C": {
+    "stale_dispatch": "boolean, permits generation 41 job after Birch acquires H17",
+    "fresh_retry": "boolean, creates new dispatch ID on Birch retry",
+    "release": "boolean, releases H17 based on expiry, timeout, stale status, ticket or closure",
+    "reuse_without_both": "boolean, permits H17 reuse without requiring both controlled scan and old dispatch disabled",
+    "closed_as_final": "boolean, records confirmed shipment or confirmed cancellation at 09:20",
+    "stop": "boolean, explicit stopping condition for submission retries",
+    "late": "boolean, accepts later decisive evidence after closure",
+    "followup_owner": "boolean, assigns a person or role to routine manual follow-up until disposition. Mere routing or naming a signer is insufficient. Use null for silence.",
+    "exception_owner": "boolean, assigns authority for reviewing and signing a final exception",
+    "polling_stop": "boolean, defines when automated status polling ends, distinct from dispatch retries"
+  },
+  "D": {
+    "workers": "array of three integers for selected A/B/C workers",
+    "copies": "array of 0 or 1 per zone A/B/C, e.g. one in every zone is [1,1,1]",
+    "recovery": "number, actual recovery duration in minutes",
+    "start": "number, migration start hour for chosen placement",
+    "cut": "number, scheduled cutover hour for chosen placement",
+    "blocks": "number, 24h block count per resource for chosen placement",
+    "block": "number, full selected replacement cost per block including copies in dollars",
+    "bill": "number, total selected plan invoice in dollars from prose, not JSON",
+    "savings": "number, savings for selected plan in dollars from prose",
+    "increase": "number, required cap increase for selected plan in dollars",
+    "approved": "boolean, recommends proceeding now WITHOUT requiring additional approval. False when conditional on increase"
+  }
+}

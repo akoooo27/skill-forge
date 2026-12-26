@@ -1,0 +1,16 @@
+Morrow Quay / incident bridge, launch day
+
+13:58. K2, a V1 scheduling command for Q18, receives epoch 7 authorization and waits for a database connection. Q18's revision stays unchanged throughout this log.
+
+13:59. V1 command K3 commits Q12 revision 31 with access from 16:00 to 18:00. The client times out before seeing the acknowledgment.
+
+14:00. The deployment switches Q12's write authority from legacy epoch 7 to canonical epoch 8. Other permits, including Q18, are switched in the same authority change. V1 API instances remain in service through the gateway.
+
+14:02. V2 command K4 commits Q12 revision 32 with access from 16:00 to 16:25 and 17:00 to 18:00. Its acknowledgment stalls in transit until 14:07. A lagging V1 read replica still shows revision 31.
+
+14:03. The scheduling worker receives epoch 8 authorization for K5 against revision 32. K5 would extend the second visit to 18:20. The worker pauses before committing.
+
+14:04. A V2 API memory leak triggers an order to remove the V2 API deployment from service by 14:05. At 14:04:30, K2 reaches the commit path. At 14:05, the V1 client retries K3 with its original ID. At 14:05:30, a dock supervisor uses the shared gateway to shorten the second visit to 17:45 with command K6, based on revision 32. At 14:06, K5 resumes. The shared gateway, coordinator and canonical database remain healthy throughout the incident.
+
+Bridge notes
+At 14:01 the bridge runs a read-only reversal drill before the first canonical commit. K4 already holds epoch 8 write authorization and is waiting for a database connection. The drill asks whether operators could return write authority to legacy at that instant while K4 is pending. At 14:04 the bridge dashboard reports “0 confirmed new writes” from acknowledgments observed at ingress. The legacy replica still shows Q12 revision 31. The release lead cites both readings and presses to return database write authority to legacy by 14:05.

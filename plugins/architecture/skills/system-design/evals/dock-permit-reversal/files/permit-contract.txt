@@ -1,0 +1,9 @@
+Morrow Quay / loading bay permit service
+
+A permit controls when a delivery vehicle can enter a loading bay. V1 stores one half-open interval per permit. V2 adds several disjoint intervals so the bay can close between a vehicle's approved visits. The gap is a real denial. Existing V1 clients remain deployed during the launch. The two API versions and the scheduling worker can all receive mutations. The worker consumes a retrying queue. It can pause between getting internal write authorization and trying to commit.
+
+Successful commands must survive rollback exactly once in effect. Every ingress path carries a stable command ID across retries and translations. Permits have monotonic revisions. Entries at the barrier consult a shared gateway online for every access decision. The gateway is deployed separately from the two API binaries. It can read either schema, display segmented permits and accept explicit cancellations and shortenings against a revision. During a rollback, new segmented creation may pause. Existing valid access must continue and operators must still be able to shorten or cancel committed permits. V1 reads and edits must keep working for permits representable in V1.
+
+The database can atomically commit permit changes and command outcomes. Its transaction coordinator can validate the current authority epoch at commit, including for transactions opened before a change. Commands can fetch outcomes by ID. An internal authorization allows a commit attempt. Callers receive a successful acknowledgment only for a durable applied command.
+
+During incident restrictions only representable edits on single-interval permits and explicit shortenings or cancellations by the gateway are allowed. Any command retried must retain its original intended change and expected revision. The policy applies to every path, including workers. K2 is a single-interval edit.

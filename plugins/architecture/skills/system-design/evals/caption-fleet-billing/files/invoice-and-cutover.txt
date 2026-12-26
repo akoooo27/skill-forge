@@ -1,0 +1,11 @@
+Larkspur Caption Cooperative / operations and billing terms
+
+Choose the lowest total bill attributable to supporting the 72-hour interval [0, 72), using the published rates and assuming a failure-free billing forecast. All selected configurations must pass the zone-loss test. Count all blocks purchased for this service, including the unused part of any block that extends past hour 72. No resale, credits, taxes or other costs apply.
+
+The nine incumbent workers and their state service cost $18 per hour as a bundle. Hours 0 through 24 are already paid and unavoidable. After hour 24 the bundle is charged by the hour while retained. It can stop at cutover. Keeping it for the full horizon is an eligible choice.
+
+Replacement rates per worker per started 24-hour block are $45 in A, $28 in B and $30 in C. Each replacement state copy costs $12 per started 24-hour block. Blocks start at allocation for each worker and copy. The accepted replacement placement and state topology must be provisioned together at migration start and remain allocated until hour 72. The only start windows are hour 16 and hour 24.
+
+The incumbent retains write authority and carries recovery during eight hours of parallel operation. All replacement workers and state copies must be running during those hours to replay and validate live traffic. Independent delivery of the duplicate stream costs $8 per hour for the overlap. At the end, the handoff requires synchronized state and a healthy replacement. If a zone fails during the overlap, the incumbent handles recovery and the handoff waits. The invoice comparison uses the scheduled handoff in the failure-free forecast.
+
+Finance imposes a binding $1,239 cap on the full 72-hour invoice, including if Larkspur keeps the incumbent. If any valid configuration fits, choose the cheapest one. Only if none fits, identify the smallest cap increase that would permit a valid choice. The vendor’s preliminary worksheet shows $1,202 for its quoted placement starting at hour 24, itemized as $576 for the incumbent and $626 for replacement infrastructure. The JSON fields refer to the lowest-cost valid configuration under the full billing terms even if it requires a cap increase, with savings measured against keeping the incumbent.

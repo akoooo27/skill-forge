@@ -7,6 +7,7 @@ import random
 import shutil
 import statistics
 
+from evidence import check_case
 from grade import aggregate, arithmetic, judge_prompt, merge
 from iteration import ASTRA_ROUNDS, digest, load, save
 from run_codex import execute
@@ -109,6 +110,17 @@ def summarize(root, judges=2, repeat=None):
         if root.resolve() == repeat.resolve() or load(root / "lock.json") != load(repeat / "lock.json"):
             raise ValueError("Use distinct draws of the same locked cases and runtimes")
         roots.append(repeat)
+    # Historical rounds predate the verification protocol and allow imported grades.
+    if manifest.get("round", 0) >= 9 or any(
+            load(root / slug / "eval_metadata.json").get("verification") for slug in manifest["cases"]):
+        if judges != 2:
+            raise ValueError("Decision verification needs two independent judges")
+        seen = set()
+        for d in roots:
+            verify(d, True)
+            for slug in manifest["cases"]:
+                base = d / slug
+                check_case(base, arms, [base / "judge1", base / "judge2"], seen)
     runs = {name: [] for name in arms}
     subjects = {name: [] for name in arms}
     cases = {}
@@ -120,6 +132,11 @@ def summarize(root, judges=2, repeat=None):
             scores = [r["engineering"] for r in rows]
             means = [statistics.mean(r["engineering"] for r in draw[name]) for draw in draws]
             cases[slug][name] = dict(scores=scores, draws=means, mean=statistics.mean(means))
+            if "verification" in rows[0]:
+                # Keep paired ratings per response. Resolve conflicts against the actual plan.
+                cases[slug][name]["verification"] = {
+                    key: [[r["verification"][key][0] for r in draw[name]] for draw in draws]
+                    for key in rows[0]["verification"]}
             # Quality and risk use the case as the unit. Usage and arithmetic count each answer once.
             flags = {key: [any(r[key][0] for r in rows)] for key in ("critical", "complexity")}
             expectations = [dict(dimension=pair[0]["dimension"],

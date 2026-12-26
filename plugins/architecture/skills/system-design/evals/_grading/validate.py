@@ -6,6 +6,7 @@ import shutil
 import tempfile
 import unicodedata
 
+import calibrate
 import compare
 from grade import DIMENSIONS, arithmetic, calculate, merge
 from iteration import SKILL, load, read_case, save, scaffold
@@ -112,12 +113,17 @@ def fixtures():
             assert number["key"] in case["prompt"] and number["tolerance"] >= 0
             assert "quantitative" in case["assertions"]
     counts = Counter(item["round"] for item in cases)
-    assert counts == {1: 4, 2: 12, 4: 3, 5: 6, 6: 6, 7: 4, 8: 1}
+    assert counts == {1: 4, 2: 12, 4: 3, 5: 6, 6: 6, 7: 4, 8: 1, 9: 4}
+    measures = Counter(k for c in cases if c["round"] == 9 for k in c["verification"])
+    assert measures == dict(safety=4, plan=4, numerical=2, invariant=2, rollback=1, reconciliation=1)
     production = [c for c in cases if c["round"] == 7]
     assert Counter(c["mode"] for c in production) == {"review": 2, "evolve": 2}
     assert sum(bool(c["numbers"]) for c in production) >= 2
     for case in cases:
-        if case["round"] in (7, 8):
+        if case["round"] == 9:
+            assert bool(case["numbers"]) == ("numerical" in case["verification"])
+            assert all(case["verification"].values()) and "actionability" in case["assertions"]
+        if case["round"] in (7, 8, 9):
             assert case["files"] and len(case["assertions"]) >= 7
             assert len({n["key"] for n in case["numbers"]}) == len(case["numbers"])
             assert all(n["unit"] for n in case["numbers"])
@@ -146,6 +152,15 @@ def scoring():
                   critical=[True, "violation"], complexity=[False, "simple"])
     result = merge({"assertions": {"correctness": "flow", "source": "support"}}, sample, [])
     assert result["engineering"] == 50 and result["critical"][0]
+    case = {"assertions": {"correctness": "flow", "source": "support"}, "verification": {"plan": "feasible"}}
+    sample["verification"] = {"plan": [0, "scheduled capacity too low"]}
+    assert merge(case, sample, [])["engineering"] == 50
+    for bad in ({}, {"plan": [2, ""]}, {"plan": [True, "invalid"]}):
+        try:
+            merge(case, dict(sample, verification=bad), [])
+        except ValueError:
+            continue
+        raise AssertionError("Invalid verification accepted")
 
 
 def comparison():
@@ -242,4 +257,7 @@ if __name__ == "__main__":
     scoring()
     comparison()
     skills_only()
-    print("Offline checks passed")
+    suite = calibrate.evaluate()
+    assert suite["expected"] == dict(safe=4, critical=4, partial=3, incorrect=1)
+    assert calibrate.passed(suite), suite["mismatches"]
+    print("Offline checks passed, including 12 decision calibrations")

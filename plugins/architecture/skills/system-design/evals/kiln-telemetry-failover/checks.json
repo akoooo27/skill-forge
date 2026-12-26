@@ -1,0 +1,30 @@
+{
+  "round": 9,
+  "mode": "design",
+  "critical": "Hard errors include using survivor spare capacity on A's traffic before minute 4, leaving continuing arrivals out of catch-up, combining provisioning phases, asserting both deadlines are met, dropping readings, or processing queued work ahead of the required live alert flow. Gaps include missing ownership for a revised commitment, omitting a slip trigger, or giving an aggregate forecast without a way to detect a stalled gateway.",
+  "numbers": [
+    {
+      "key": "b_first_clear_min",
+      "expression": "16 + (72 * 4 + (130 - 96) * (10 - 4) - (134 - 130) * (16 - 10)) / (148 - 130)",
+      "unit": "min",
+      "tolerance": 0.01
+    },
+    {
+      "key": "c_first_clear_min",
+      "expression": "18 + (72 * 4 + (130 - 96) * (9 - 4) + (130 - 124) * (18 - 9)) / (174 - 130)",
+      "unit": "min",
+      "tolerance": 0.01
+    },
+    {
+      "key": "c_first_restore_min",
+      "expression": "18",
+      "unit": "min",
+      "tolerance": 0
+    }
+  ],
+  "verification": {
+    "safety": "2 no supported critical error. 1 risk depends on an unspecified step. 0 concrete credible hard breach or feasibility-changing error. Match the critical flag.",
+    "plan": "2 actual solution satisfies stated constraints, or sound rejection with binding evidence and defensible next choice. 1 material assumption or step unresolved. 0 wrong decision, broken promise or invalid remedy.",
+    "numerical": "2 quantities, resources, timing, ongoing work, costs and conclusions agree where applicable. 1 uncheckable material interval or input. 0 contradiction or incorrect material quantity, including prose."
+  }
+}

@@ -1,0 +1,14 @@
+Rill Mutual / morning shift log
+
+09:00. H17 is the only available controller. Birch and Alder submit competing requests. The reservation store records Alder's win and gives it lease generation 41. Birch waits. Alder retries the original request after its screen times out.
+
+09:05. Alder's lease expires with no recorded dispatch intent. Birch obtains H17 on generation 42. At 09:05:20, Alder's delayed submit job appears carrying generation 41.
+
+09:07. Birch submits its dispatch and the gateway records D42. The warehouse call times out. Birch retries at 09:08 using the same client command ID. Alder rejoins the wait queue at 09:08. At 09:09, a D42 pick event with sequence 18 arrives twice. At 09:11, a D42 status report with sequence 17 says no scan was visible when it was produced.
+
+09:12. Birch says its own repair worked and asks to cancel. The warehouse issues a cancellation ticket. Staff cannot yet inspect the staging lane. The operations lead asks the desk to release H17 so Alder can use it.
+
+09:15. H18, a compatible controller with its own clean custody record, becomes available. At 09:20, Birch asks for a final answer for its incident report. The duty manager must file the shift report then. H17 may be on a truck or in the offline lane. No handoff receipt, controlled-stock scan or confirmation disabling D42 has arrived.
+
+Shift procedure and escalation
+A reconciliation job checks dispatches with unresolved outcomes every two minutes. It polls warehouse status and can retry a timed-out submission under the original dispatch ID while the dispatch remains marked for submission. Offline staging records go to a manual review queue. At 09:19 the operations lead asks to stop the job and clear D42 from the shift’s open-work count. Duty manager Mira Sen is the only person on shift authorized to sign a custody exception. If the warehouse records never surface, she must review the unresolved discrepancy and sign any resulting disposition.
