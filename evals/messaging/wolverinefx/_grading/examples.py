@@ -7,7 +7,9 @@ import subprocess
 import tempfile
 import urllib.request
 
-REFS = Path(__file__).resolve().parents[2] / "references"
+from validate import SKILL
+
+REFS = SKILL / "references"
 
 
 def blocks(name):

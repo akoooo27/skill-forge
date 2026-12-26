@@ -5,12 +5,13 @@ from pathlib import Path
 import secrets
 import shutil
 
-from validate import EVALS, HERE, SKILL, fingerprint, load, require, validate
+from validate import EVALS, HERE, PLUGIN, SKILL, fingerprint, load, require, validate
 
 
 def prepare(run, previous):
     validate()
-    require(not run.is_relative_to(SKILL), "Keep runs outside the distributed skill")
+    require(not run.is_relative_to(PLUGIN) and not run.is_relative_to(EVALS),
+            "Keep runs outside the plugin and the evaluation suite")
     run.mkdir(parents=True, exist_ok=False)
     snapshot = run / "runtime"
     snapshot.mkdir()

@@ -1,15 +1,16 @@
 # Evaluating WolverineFx
 
-Keep this folder outside the subject's context. The fixtures are public regressions. Use new independently written problems after each freeze for a holdout. One correct build cannot establish durable delivery.
+Keep the suite outside the installed plugin so project searches cannot expose the prompts or grading criteria through the plugin cache. The fixtures are public regressions. Use new independently written problems after each freeze for a holdout. One correct build cannot establish durable delivery.
 
 ## Repository and executable checks
 
 From the repository root, using Python 3.9+ and the .NET 11 SDK, run
 
 ```sh
-H=plugins/messaging/skills/wolverinefx/evals/_grading
+H=evals/messaging/wolverinefx/_grading
 python3 -B "$H/validate.py"
 python3 -B "$H/test_reads.py"
+python3 -B "$H/test_effects.py"
 python3 -B "$H/examples.py"
 python3 -B "$H/routing.py"
 dotnet run --file "$H/provider.cs"
@@ -22,6 +23,8 @@ Validation checks the manifests, paths, runtime links, routing, cases and README
 The routing check builds a second assembly containing a public handler. It runs three independent Development hosts against temporary local queues. With the assembly omitted from discovery, publish completes without a destination and send raises a routing exception. The test endpoint maps that exception to 503. The writer waits until the HTTP response arrives. Both configured hosts return 202 before any effect. After release, including the assembly produces one local call and two explicit routes produce two calls for a single send. These buffered queues establish no restart guarantee.
 
 The provider check invokes Wolverine against an in-memory service with a simulated clock. It loses a reply after acceptance, retries before and after key expiry, and forces two simultaneous requests past the first key lookup. The final atomic check prevents a duplicate during the race. Verify the actual provider's contract separately.
+
+The SQLite check uses separate connections and transactions for two logical destinations. It forces both workers to observe pending work and tests a retry after only the first destination commits. It checks the application's receipt pattern independently of Wolverine persistence or a remote service.
 
 With a local Docker engine, run the optional PostgreSQL transaction check. Testcontainers starts a disposable PostgreSQL 18.6 container bound to loopback. With no destination, the handler issues SQL before sending. An independent connection sees the committed row after an optional publish and no row after a required send throws. This check covers rollback within EF middleware. Broker routing needs a separate test with a real binding and an unbound exchange.
 

@@ -7,9 +7,9 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 EVALS = HERE.parent
-SKILL = EVALS.parent
-PLUGIN = SKILL.parents[1]
-ROOT = PLUGIN.parents[1]
+ROOT = EVALS.parents[2]
+PLUGIN = ROOT / "plugins" / EVALS.parent.name
+SKILL = PLUGIN / "skills" / EVALS.name
 
 
 def load(path):
@@ -59,6 +59,10 @@ def validate():
     body = entry.read_text()
     require(body.startswith("---\nname: wolverinefx\ndescription: ") and "\n---\n" in body[4:], "front matter")
     refs = set((SKILL / "references").glob("*.md"))
+    for path in PLUGIN.rglob("*"):
+        require(not path.is_symlink(), f"Unexpected package symlink: {path}")
+        require(path.name not in {"evals", "_grading", "case.yaml", "prompt.md", "suite.json"},
+                f"Evaluation material in installed plugin: {path}")
     require(refs and all("references/" + f.name in body for f in refs), "unrouted reference")
     urls = set()
     for f in refs | {entry}:

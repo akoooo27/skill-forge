@@ -65,7 +65,7 @@ To call one by name:
 | `messaging` | `/messaging:wolverinefx` | `$messaging:wolverinefx` |
 | `prompting` | `/prompting:prompt-forge` | `$prompting:prompt-forge` |
 
-For a Wolverine review that forbids commands, start your Codex request with `$messaging:wolverinefx`. This lets Codex include the entry guidance without opening files through the shell. Include the relevant code and configuration in your request.
+For a Wolverine review that forbids commands, start your Codex request with `$messaging:wolverinefx` and include the relevant code and configuration. This lets Codex include the entry guidance without opening files through the shell. For projects that mix frameworks, see [how to limit WolverineFx discovery](docs/advanced.md#limit-wolverinefx-discovery).
 
 ## Install
 
@@ -144,10 +144,13 @@ plugins/<plugin>/
   .codex-plugin/plugin.json         Codex manifest        ┘ and description
   skills/<skill>/SKILL.md           one copy, read by both tools
   assets/                           plugin icon
+evals/messaging/wolverinefx/        WolverineFx evaluation cases and checks
 templates/skill/                    skeleton for a new skill
 docs/advanced.md                    scopes, auto-update, new plugins, design notes
 LICENSE                             terms of use
 ```
+
+The [WolverineFx checks](evals/messaging/wolverinefx/_grading/README.md) run from the repository and stay outside the installed plugin.
 
 ## License
 

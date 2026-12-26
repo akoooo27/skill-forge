@@ -1,12 +1,10 @@
 """Exercise the discovery scanner with synthetic Codex events and the local runtime."""
 from io import StringIO
 import json
-from pathlib import Path
 import unittest
 
 from reads import evidence
-
-RUNTIME = Path(__file__).resolve().parents[2]
+from validate import SKILL as RUNTIME
 
 
 def trace(command, output, event="item.completed"):
