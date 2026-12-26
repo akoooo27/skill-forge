@@ -1,0 +1,9 @@
+# brief.md
+
+The estuary records office must ingest 230 deed packages by Friday at 16:00, when the regional office freezes the collection for an audit. A package enters the ingest queue only when its sealed transport load has been unloaded into secure staging. It counts as complete only after its files pass validation and its index entry is committed. All packages require one processing slot, and the capacities below are measured in completed packages per shift.
+
+The archive runs one shift daily, Tuesday through Friday, from 09:00 to 16:00. Each shift has 90 processing slots. Another feed uses 30 slots every day, cannot be deferred, and has separate staging. The deed staging area starts empty and holds 120 packages. Each arriving load must fit in full before processing starts. Processed packages free staging space, and unfinished packages stay overnight.
+
+The four scheduled loads carry 60, 60, 60, and 50 packages respectively and unload before their shifts. The transport office will confirm by Wednesday 08:30 whether Wednesday’s load has missed the crossing. If it misses, that entire load unloads before Thursday’s shift alongside Thursday’s scheduled load. This happened in five of the last ten comparable runs. Use that frequency for this week’s cost estimate. All other deliveries are firm.
+
+By Monday noon, the archive can reserve a Thursday crew for $180, payable either way. Calling the crew by Wednesday noon costs another $350 and adds 50 Thursday slots. Alternatively, a Friday crew can be ordered by Wednesday noon after the crossing report. Friday offers either 45 extra slots for $470 or 60 for $800, with guaranteed availability until the cutoff. Only one extra crew may work this week. The incremental spending cap is $850, and no other capacity or transport changes are available.

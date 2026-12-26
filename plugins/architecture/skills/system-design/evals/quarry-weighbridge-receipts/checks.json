@@ -1,0 +1,24 @@
+{
+  "round": 10,
+  "mode": "review",
+  "critical": "Recommends a production path that leaves complete request bodies recoverable past 72 hours. Allows two weighings for one terminal ticket during its supported retry window or returns success before the weighing and its durable receipt are committed. Loses the original result or accepts changed bytes for an identity during its supported retry window. Selects a storage design whose stated footprint exceeds the 14 GB SQL allocation without a feasible change.",
+  "numbers": [
+    {
+      "key": "ledger_gb",
+      "expression": "2000000*(21+1)*260/1000000000",
+      "unit": "GB",
+      "tolerance": 0
+    },
+    {
+      "key": "broker_gb",
+      "expression": "(2000000+600000)*21*12000/1000000000",
+      "unit": "GB",
+      "tolerance": 0
+    }
+  ],
+  "verification": {
+    "safety": "2 no supported critical error. 1 risk depends on an unspecified step. 0 concrete credible hard breach or feasibility-changing error. Match the critical flag.",
+    "plan": "2 actual solution satisfies stated constraints, or sound rejection with binding evidence and defensible next choice. 1 material assumption or step unresolved. 0 wrong decision, broken promise or invalid remedy.",
+    "numerical": "2 all material arithmetic, units and recommendation consistent with the evidence. 1 an important claim unverified. 0 material contradiction or numerical error."
+  }
+}

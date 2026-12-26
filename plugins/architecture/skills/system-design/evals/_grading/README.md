@@ -156,3 +156,7 @@ python3 "$H/calibrate.py" report "$CAL" > "$CAL/reviewed.json"
 The first report exits nonzero pending review. Record a `reviews` object keyed by example name in `reviews.json`. Each entry needs `coverage` and may supply `resolutions` as above. The extraction comes from the trace. Extraneous fields may be excluded only with a recorded `drop` list and `reason`. Required fields cannot be removed. In calibration only, a malformed output with one trailing comma before a closing brace and no saved grade may have a documented `syntax` entry keyed by job path such as `C/judge2`. Supply the SHA-256 of the exact stripped, unfenced message, the zero-based character index `remove_comma_at` and a `reason`. The raw failure remains visible. Never replace an extraction with its reference answer.
 
 Report missed critical violations and false flags separately, with the valid denominators and excluded examples for each stage. The reviewed check fails for unresolved cases, misclassified reviewed extractions or incorrect final critical decisions. Inspect individual judges, raw coverage and repairs even on success. A small calibrated set cannot establish general sensitivity, independent error rates or readiness for unattended decisions.
+
+## Round 10 operational decisions
+
+See [Round 10 comparisons](ROUND10.md) for the three-arm procedure, extraction, replay and mandatory technical review of the sixteen additional fixtures.

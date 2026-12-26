@@ -1,0 +1,9 @@
+# Receipt posting recovery
+
+A .NET worker service posts warehouse receipts from a durable queue. The ledger export runs at minute 30 and needs every receipt admitted before then. At minute 0, 1,800 receipts are queued and none are in flight. Another 100 are admitted at the start of each minute from 0 through 29. Receiving stays open at that rate throughout recovery. A receipt counts as complete when its database transaction commits, including commits exactly at minute 30.
+
+Production traces show that a receipt occupies one worker lane and one database slot for six seconds through commit. For this window, plan on ten commits per minute per lane-slot pair while work is waiting. There are no retries in the recovery forecast, and dispatch fills available pairs immediately. Capacity changes take effect on minute boundaries before dispatch. The service has 12 worker lanes. A committed $110 expansion raises the total to 26 at either minute 8 or minute 16, as shown by the live lane count. The extra lanes expire at minute 30.
+
+The shared database has 32 slots. The foreground application has 10 reserved through minute 13 and 16 reserved from minute 14 onward. Those reservations are mandatory even when idle. A shared permit gate already enforces the reservations across worker instances and exposes the current background allowance. Workers can read the allowance and acquire a permit before opening a transaction.
+
+Operations can order one database add-on at any whole minute from 0 through 20. Four additional background slots cost $40, and eight cost $80. The add-on takes one to three whole minutes to become active, appears in the permit gate when ready, and expires at minute 30. Charges are fixed. The recovery cap is $195 including the worker expansion. Worker lanes and the slot add-on are the only capacity changes available during the window.

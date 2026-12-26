@@ -11,7 +11,7 @@ from grade import aggregate, arithmetic, calculate, judge_prompt, merge
 
 SKILL = Path(__file__).resolve().parents[2]
 CONFIGS = ("without_skill", "with_skill")
-ASTRA_ROUNDS = (4, 5, 6, 7, 8, 9)
+ASTRA_ROUNDS = (4, 5, 6, 7, 8, 9, 10)
 
 
 def load(path):

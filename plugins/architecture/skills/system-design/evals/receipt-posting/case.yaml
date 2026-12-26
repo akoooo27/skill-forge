@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: receipt-posting
+expected_outcome: |
+  Use the live lane count at minute 8. If 26 lanes are live, buy nothing and spend $110. Full-queue net capacity is 8×20 + 6×120 + 16×60 = 1,840 jobs, leaving 40 jobs of headroom above the opening backlog. If the count is still 12, the expansion is due at minute 16. Without an add-on, net capacity is 16×20 + 14×60 = 1,160 jobs, leaving 640 unfinished. The four-slot add-on contributes at most 14×40 = 560 jobs because worker lanes bind before minute 16. Order eight slots once the late outcome is known. Any order from minute 8 through minute 19 guarantees completion for $190. The upgrade adds 80 jobs per minute once both expansions are active, so it must be active by minute 22 to supply eight full minutes. If activated at minute 22, the queue just before that minute’s admissions is 1,120 jobs, and the final eight minutes drain it at 140 net jobs per minute, counting the commit at minute 30. A minute-20 order may activate at minute 23 and leave 80 unfinished. Dispatch only when a lane and a shared background permit are available, and hold the permit through commit. Equivalent enforcement through the existing gate is acceptable. Check the live lane count, add-on activation, and committed receipts against the plan.
+context:
+  scaffold_script: place-files.sh

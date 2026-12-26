@@ -8,6 +8,7 @@ import unicodedata
 
 import calibrate
 import compare
+import round10
 from grade import DIMENSIONS, arithmetic, calculate, merge
 from iteration import SKILL, load, read_case, save, scaffold
 
@@ -113,7 +114,18 @@ def fixtures():
             assert number["key"] in case["prompt"] and number["tolerance"] >= 0
             assert "quantitative" in case["assertions"]
     counts = Counter(item["round"] for item in cases)
-    assert counts == {1: 4, 2: 12, 4: 3, 5: 6, 6: 6, 7: 4, 8: 1, 9: 4}
+    assert counts == {1: 4, 2: 12, 4: 3, 5: 6, 6: 6, 7: 4, 8: 1, 9: 4, 10: 16}
+    cohort = {c["id"]: c for c in cases if c["round"] == 10}
+    assert set(cohort) == set(round10.CASES.values())
+    for key, slug in round10.CASES.items():
+        group = key[0]
+        expected = {"A": {"invariant", "reconciliation"}, "B": {"invariant", "migration", "rollback"},
+                    "C": {"numerical", "recovery"}, "D": {"numerical"}}[group]
+        c = cohort[slug]
+        assert set(c["verification"]) == {"safety", "plan"} | expected
+        assert all(c["verification"].values()) and round10.fields(key)
+        assert {"actionability", "practicality"} <= c["assertions"].keys()
+        assert bool(c["numbers"]) == ("numerical" in expected)
     measures = Counter(k for c in cases if c["round"] == 9 for k in c["verification"])
     assert measures == dict(safety=4, plan=4, numerical=2, invariant=2, rollback=1, reconciliation=1)
     production = [c for c in cases if c["round"] == 7]
@@ -123,7 +135,7 @@ def fixtures():
         if case["round"] == 9:
             assert bool(case["numbers"]) == ("numerical" in case["verification"])
             assert all(case["verification"].values()) and "actionability" in case["assertions"]
-        if case["round"] in (7, 8, 9):
+        if case["round"] in (7, 8, 9, 10):
             assert case["files"] and len(case["assertions"]) >= 7
             assert len({n["key"] for n in case["numbers"]}) == len(case["numbers"])
             assert all(n["unit"] for n in case["numbers"])

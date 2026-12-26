@@ -1,0 +1,11 @@
+# North Intake shift handover
+
+North Intake’s billing ledger holds one accumulated litre counter. Dispatch has authorized moving this site from the regional partition to the compact partition during Saturday’s six-hour shift. The same authorization permits a return to regional at any point that shift. Intake cannot pause. Both partitions can drain the backlog faster than it arrives, and the journal can retain the entire shift’s traffic.
+
+Intake acknowledges only after the journal durably admits a reading or signed correction. The journal assigns consecutive site sequence numbers, deduplicates producer retries by event ID, and redelivers unconfirmed entries. Billing requires each admitted delta to affect the total exactly once, in journal order. The committed total must equal the opening total plus precisely the committed journal prefix.
+
+Each partition stores one native counter and its last applied sequence. Only its ledger worker can apply deltas. In one local transaction, an apply checks the open gate and worker epoch, ignores already-applied sequences, and advances the counter and sequence only for the next entry. A timed-out apply can still commit while its epoch remains open. Sealing serializes with applies and returns the durable counter and sequence. Routing can lag, and a routing change does not close a gate.
+
+The existing maintenance job can seal, replace a sealed checkpoint, open under a fresh epoch, and publish a route. It records progress durably and serializes operator requests. Gate and checkpoint commands compare the expected local epoch and state, and the job can read both after a lost reply. No other production edits are authorized.
+
+Regional uses a signed 64-bit counter. Compact accepts only 0 through 4,294,967,295. At shift opening the total is 4,294,967,290. Two approved adjustments, +8 and −6 litres, will be the next entries, but their admission order is pending. After both, all remaining shift traffic has at most two litres of combined absolute change. A reversal returns commit authority to regional and preserves every committed entry. Unapplied entries stay journaled. Maintenance commands can be retried to a known result. Regional starts open and compact sealed.
