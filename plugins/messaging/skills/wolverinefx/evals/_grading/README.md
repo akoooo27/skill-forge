@@ -9,6 +9,7 @@ From the repository root, using Python 3.9+ and the .NET 11 SDK, run
 ```sh
 H=plugins/messaging/skills/wolverinefx/evals/_grading
 python3 -B "$H/validate.py"
+python3 -B "$H/test_reads.py"
 python3 -B "$H/examples.py"
 python3 -B "$H/routing.py"
 dotnet run --file "$H/provider.cs"
@@ -63,11 +64,15 @@ For a candidate session saved with `codex exec --json`, run
 python3 -B "$H/reads.py" "$R/runtime" "$R/traces/control-queue.jsonl"
 ```
 
-Use the runtime from the measured session. The report identifies matching command events without printing their contents. It matches whole top-level headings and verbatim lines of at least 40 characters. Inspect the corresponding commands, especially searches that return excerpts without a heading. `named_in_command` indicates a skill path in the command, which might also be an exclusion. A short excerpt, an indirect path or a different tool can escape detection. Review the full trace before ruling out a read.
+Use the runtime from the measured session. The report identifies matching command events without printing their contents. It matches whole top-level headings and verbatim lines of at least 40 characters. Inspect the corresponding commands, especially searches that return excerpts without a heading. `named_in_command` indicates a skill path, `SKILL.md` or `references/` in the command. These can also appear in exclusions or point to other skills. An excerpt shared by several guides needs a matching file path for attribution. Short excerpts, indirect paths and other tools can escape detection. Review the full trace before ruling out a read.
 
 If the client lists `omit_skill_descriptions`, repeat the same prompts in fresh sessions with `codex --disable omit_skill_descriptions` to test whether seeing descriptions changes selection. Keep this diagnostic separate from the default run. To check the effect of search location, repeat with the skill installed outside the project and hold the prompts and flags fixed.
 
-For a review that forbids commands, test explicit invocation separately. Codex CLI 0.180.0 supplied the entry text for `$messaging:wolverinefx` without a shell read in an installed-plugin test. The trace scanner sees only command output. A silent trace alone proves neither activation nor failure. Verify visibility in a disposable copy with a unique test fact in the entry body, omit that fact from the question and compare explicit and natural requests. Keep this diagnostic out of the quality scores. Treat any command on a no-command request as a failure.
+For a review that forbids commands, test explicit invocation separately. Codex CLI 0.180.0 supplied the entry text for `$messaging:wolverinefx` without a shell read in an installed-plugin test. The trace scanner sees only command output. A silent trace alone proves neither activation nor failure. Verify visibility in a disposable copy with a unique test fact in the entry body, omit that fact from the question and compare explicit and natural requests. Keep this diagnostic out of the quality scores. Use `--no-commands` on restricted traces to fail on any `command_execution` event, even a failed attempt or a successful `pwd`. Review other tool events separately.
+
+```sh
+python3 -B "$H/reads.py" "$R/runtime" "$R/traces/review.jsonl" --no-commands
+```
 
 ## Integration gates
 
