@@ -22,6 +22,12 @@ Inspect the endpoint's effective `DeadLetterStorage` or diagnostic descriptor wh
 
 In a 7.4.3 RabbitMQ classic-queue test a durable-inbox failure produced a delivery-mode-1 native copy that vanished across broker restart. The inline rejected persistent original survived. A separate listener with native dead lettering disabled and working PostgreSQL storage retained its failures in the database. A recovery listener sharing the inbox store consumed two native letters but wrote only the inline ID. The durable-inbox ID already had a Handled row, despite a recovery log. Check every target ID before trusting the bridge. These are configuration-specific observations. Test the intended topology before changing production declarations.
 
+## Before shortening retention
+
+Keep a recoverable copy through the longest expected correction delay plus time to investigate and recover. Verify payload references, keys, metadata and cleanup schedules over that window. A configured dead-letter exchange alone cannot establish a second copy. Check [transfer failures](delivery.md) and whether the original broker delivery was already acknowledged.
+
+In isolation, fail a known message, preserve the proposed backup, then make the original store unavailable. **Restore and replay that same ID using only the backup** in a compatible clean host. Reconcile prior effects and verify one business result and an untouched control. Block cleanup if backup, restore or duplicate protection fails. For a design review, finish with this test and the retention decision.
+
 ## Inspect without mutating
 
 For a **known** ID that should still be unmarked on 7.4.3 use the appropriate `IMessageStore` and its `DeadLetters`. This fragment assumes a verified single-tenant store and a cancellation token.

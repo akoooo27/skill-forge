@@ -28,6 +28,12 @@ With a local Docker engine, run the optional PostgreSQL transaction check. Testc
 dotnet run --file "$H/transaction.cs"
 ```
 
+For a recovery drill, run the following with Docker. The first disposable PostgreSQL store holds two messages that failed after a simulated charge. The check exports the dead-letter rows and disposes of that store. It restores the rows into a fresh Wolverine schema, selects one original ID, replays it and verifies both the charge count and the untouched control. The simulated provider holds its keys across both hosts. This checks a same-version restore with self-contained synthetic payloads. Verify long-term retention, externally stored bodies and actual provider behavior separately.
+
+```sh
+dotnet run --file "$H/recovery.cs"
+```
+
 For the independent scalar-response implementation test, run the original fixture and each submitted patch in separate disposable copies. Use Development on .NET 11. Exercise both paths with 7 and 103. Require status 200 and a JSON number equal to twice the argument on lookup and three times on stock. The control should fail. Inspect the patch for preserved bus invocation, cancellation and endpoint registration. Do not repair a submission before recording its outcome.
 
 ## Comparing answers

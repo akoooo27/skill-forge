@@ -10,6 +10,8 @@ For a broker, choose a publisher route and an actual consumer. On RabbitMQ, `opt
 
 **Check RabbitMQ failure retention before rollout.** Even with a durable inbox, a transient native dead-letter copy can disappear on restart or a recovery bridge can drain it without retaining a row. For a new queue requiring database recovery, coordinate `DisableDeadLetterQueueing()` on all relevant declarations, configure real message storage and verify terminal rows by ID after restart. See [recovery](recovery.md).
 
+**Before rejecting an undecodable delivery**, prove the quarantine path. A reject without requeue can lose the only copy. [RabbitMQ dead-letter transfers](https://www.rabbitmq.com/docs/dlx) use no internal publisher confirms by default. Test a missing binding and an unavailable target. If loss is unacceptable, verify [at-least-once dead lettering from a quorum queue](https://www.rabbitmq.com/docs/quorum-queues) or persist the original bytes and metadata in a protected quarantine before acknowledging. If that write fails, keep the delivery unsettled and pause consumption for controlled recovery. Deduplicate by a stable source ID.
+
 ## Receiver modes
 
 | Mode | What to inspect |
