@@ -52,6 +52,8 @@ builder.Host.UseWolverine(opts =>
 4. Inbox suppression depends on stable identity, configured scope, retention and provider. The 7.4.3 handled retention setting defaults to five minutes. Actual cleanup can lag. Check partitioning and upstream ID mapping. Enforce a business uniqueness key with the state change.
 5. Stop the database. Verify failure propagates or the intended durable owner retains responsibility. For an uncertain commit reconcile by business key before any retry. Create a fresh scope for a safe retry. Check backlog age, duplicates and graceful drain.
 
-Do not promise exactly-once outcomes. On a mixed rollout, preserve old readers, test in-flight wire contracts, apply compatible schema first and ensure only one path publishes. Capture proof before removing the old owner.
+**What executes once?** Separate at-least-once delivery, a database effect guarded by a unique business key in the same transaction, and an external call. Even a perfectly deduplicated database write cannot undo a charge. For an external effect require provider idempotency across the entire retry window or reconcile before resubmitting.
+
+On a mixed rollout, preserve old readers, test in-flight wire contracts, apply compatible schema first and ensure only one path publishes. Capture proof before removing the old owner.
 
 [Evidence and official guides](sources.md#transactions-and-workflows)

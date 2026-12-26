@@ -5,7 +5,7 @@ Begin read-only. Leave listeners and queue contents unchanged. For a triage-only
 ## Reconstruct one timeline
 
 1. Record producer, service version, tenant, UTC range, business operation, envelope ID, correlation and causation, contract alias and original destination. Follow the producer commit, pending outgoing row, broker confirmation, actual binding and receiving endpoint. Keep bodies, credentials, exception text and stack traces out of tickets.
-2. Verify **two separate settings** on the deployed endpoint. Listener mode (inline, buffered or durable) determines when the broker can release a delivery. Dead-letter storage determines where a terminal failure should go. Check the effective [failure policy](failures.md), attempts and actual acknowledgment, rejection or requeue. Trace inbox commit, handler writes, cascades and external acceptance.
+2. Verify **two separate settings** on the deployed endpoint, even when the incident report names a mode. Confirm the listener mode (inline, buffered or durable) against actual acknowledgment timing. Check dead-letter storage independently for the intended failure destination. Trace the effective [failure policy](failures.md), attempts, rejection or requeue, inbox commit, handler writes, cascades and external acceptance.
 3. Locate the surviving copy. Check broker ready, in-flight, delayed, lock and dead-letter state alongside incoming, outgoing, scheduled, handled, archived and replayable records. Include other tenant databases, schemas and old deployment instances. Check move failures, expiry and cleanup. A missing row, a handled inbox entry or a drained queue alone cannot prove business success.
 
 ## Which destination?

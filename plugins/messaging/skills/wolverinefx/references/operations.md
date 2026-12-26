@@ -24,9 +24,7 @@ dotnet publish -c Release
 
 Publish builds by default. With `--no-build`, first rebuild the same configuration with the new sources. If generated files exist but the type is missing, trace the output path, compile globs, `ApplicationAssembly` and copied binaries.
 
-**Verification.** Boot the final image under the deployed profile. Assert Static with no dynamic fallback. Run a representative request or message and verify the changed middleware and handler effects. Startup alone can miss stale code.
-
-A Static runtime requirement is satisfied by this load and execution check. Finish the diagnosis there.
+**Verification.** Test the rebuilt image under the deployed profile. Confirm Static with no dynamic fallback, then exercise the affected path. Assert both the changed middleware's observable behavior and the handler result on that request. A stale adapter can start and return the right result while skipping the middleware. The reported exception already establishes the failure. No rerun of the old image is needed.
 
 ## When the compiler cannot load
 

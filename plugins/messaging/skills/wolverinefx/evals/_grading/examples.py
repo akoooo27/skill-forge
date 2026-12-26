@@ -24,8 +24,13 @@ def application():
     ef_imports, registration = ef.split("builder.Host.UseWolverine", 1)
     query_imports, inspection = query.split("\n\n", 1)
     host = host.replace("var app = builder.Build();", """builder.Services.AddWolverineHttp();
+builder.Services.ConfigureWolverine(opts => opts.Policies.AddMiddleware<BinProbe>());
 var app = builder.Build();
-app.MapWolverineEndpoints();""")
+app.MapWolverineEndpoints();
+app.MapGet("/probe", ([FromServices] WolverineOptions options) => new
+{
+    Mode = options.CodeGeneration.TypeLoadMode.ToString(), Visits = BinProbe.Visits
+});""")
     return f"""
 using Wolverine.Http;
 using Wolverine.ErrorHandling;
@@ -37,6 +42,13 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 {host}
 
 {endpoint}
+
+// A stale generated adapter can still return BinView while skipping this middleware.
+public class BinProbe
+{{
+    public static readonly System.Collections.Concurrent.ConcurrentQueue<int> Visits = new();
+    public static void Before(FindBin query) => Visits.Enqueue(query.Id);
+}}
 
 public class TransientInventoryException : Exception;
 public class InvalidInventoryException : Exception;
@@ -130,7 +142,11 @@ def main():
                         break
                 else:
                     raise RuntimeError("Host did not start")
-                for path, expected in [("/bins/9", {"id": 9}), ("/stock/17", {"value": 17})]:
+                for path, expected in [
+                    ("/bins/9", {"id": 9}),
+                    ("/stock/17", {"value": 17}),
+                    ("/probe", {"mode": "Static", "visits": [9]}),
+                ]:
                     with urllib.request.urlopen(match[1] + path, timeout=15) as response:
                         if response.status != 200 or json.load(response) != expected:
                             raise RuntimeError(path)

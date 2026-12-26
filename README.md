@@ -42,7 +42,7 @@ Each plugin holds one skill. Four skills draw on books and include a source map 
 
 ### Use a skill
 
-Just describe the task. Both tools pick a skill on their own when a request matches its description:
+Describe the task in your own words. Both tools can select a relevant skill automatically.
 
 > *"Review this PR's API changes. Will anything break our partners?"*
 >
@@ -64,6 +64,8 @@ To call one by name:
 | `architecture` | `/architecture:system-design` | `$architecture:system-design` |
 | `messaging` | `/messaging:wolverinefx` | `$messaging:wolverinefx` |
 | `prompting` | `/prompting:prompt-forge` | `$prompting:prompt-forge` |
+
+For a Wolverine review that forbids commands, start your Codex request with `$messaging:wolverinefx`. This lets Codex include the entry guidance without opening files through the shell. Include the relevant code and configuration in your request.
 
 ## Install
 
