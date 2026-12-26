@@ -10,6 +10,8 @@ Reuse the application's storage model. Check which features the exact [package](
 
 For every tenant, derive identity from trusted context. Check propagation through nested calls, remote envelopes, schedules and dead letters. Verify database or row isolation on read and write. Test identical IDs in two tenants, missing identity, a forged header and a retry on another node. Shared database names do not establish a shared transaction or authorization boundary.
 
+For stale projections, compare the stored revision with a cache bypass before changing dispatch. Follow the tenant through strategy selection, storage keys and cache keys. Treat cross-tenant cache hits as possible disclosure. For out-of-order updates, use the source's ordering contract. Test concurrent writers, duplicate revisions, delayed cache fills and rebuild parity. Check affected rows to distinguish a rejected stale write from a missing projection.
+
 ## Stateful work
 
 Use a saga when a process needs persisted state across messages. A chain of immediate local calls rarely needs one. Start with a transition table including correlation key, input, prior state, write, emitted message, timeout and duplicate behavior.

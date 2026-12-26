@@ -2,6 +2,8 @@
 
 ## MVC, Razor Pages and identity
 
+For a proposed change to sign-in, settle [package compatibility](packages.md#compatibility-traps) and the request boundary first. If either rules it out, keep the current pipeline and leave transport design for a separate task. Give a concrete check for the flow you keep. For example, post an untrusted return URL and verify rejection or a safe local fallback.
+
 Wolverine can sit behind the existing surface. No endpoint conversion is needed. Bind and validate the model in the framework already responsible. Preserve antiforgery, authentication, authorization, challenge, lockout and return URL checks. Derive the actor and tenant from trusted server context. Do not accept posted identity or permissions without a resource check.
 
 For existing identity integrations, keep request-dependent services in the PageModel if only a pure decision needs dispatch. When a handler really needs a third-party service, inspect how it is registered. Opaque factories can fail on first execution with `InvalidServiceLocationException`. Check [targeted DI resolution](dispatch.md) and prove that the authenticated request, scope and cancellation still reach the service. Exercise the actual POST. Check exception paths too, including generated record string representations that can expose IDs.

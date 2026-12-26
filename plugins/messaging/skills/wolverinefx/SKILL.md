@@ -1,40 +1,39 @@
 ---
 name: wolverinefx
-description: WolverineFx and Wolverine.Http integration, handler discovery, dispatch and recovery for .NET. Search or read this directory only for Wolverine requests or apps using Wolverine. Installed examples are outside the app. Skip standalone EF Core, generic queue concepts and other libraries. On 7.4.3 PublishAsync allows zero routes, SendAsync throws on zero and delivers to multiple routes. Buffered work can vanish on exit. Check provider atomicity and key expiry before retrying external effects.
+description: Use when the request or affected .NET project identifies WolverineFx, Wolverine.Http or Wolverine as the library under review. Skip this directory entirely for framework-neutral messaging (queues, pub/sub, fanout, competing consumers), EF Core mapping and unrelated frameworks.
 ---
 
 # WolverineFx
 
-For a specific defect, give the cause, smallest fix and a direct check. Stop there. Omit unrelated setup, alternative versions and speculative follow-up errors. For an incident locate the message and any committed effects before proposing a change. Keep reviews read-only unless asked to implement.
+Use the request or the executable project's dependencies to establish scope. Installed examples and search hits in this directory do not establish that an app uses Wolverine.
 
-## Find the boundary
+- **Feasibility** — Give the verdict, the binding constraint and what stays in place. If asked for a first slice, name one suitable operation and its prerequisite. End there.
+- **Defect** — Connect the observation to the cause, give the smallest change and show a check that fails before and passes after. End with that check.
+- **Incident** — Locate the message and committed effects. State what remains unknown and what evidence permits the next action. Keep reviews and triage read-only.
+- **Implementation** — Read project instructions. Trace one path in the executable host. Preserve its architecture, public API, caller identity, validation, DI scope and conditional builds. Reuse an existing dispatcher or direct call when it already meets the requirement.
 
-1. Read applicable project instructions. Identify the executable host, target framework and **resolved** Wolverine packages, including extensions. Check SDK pins, central versions, locks and project references. A version in a shared props file alone proves neither installation nor use.
-2. Follow one actual request or message from entry point through dispatch, validation, authorization, handler discovery, DI scope and persistence to its observable effect. Inspect tests, analyzer rules, conditional publish targets, deployment profile and startup wiring. Stop investigating when the evidence answers the question.
-3. Name the completion condition. For a single-owner command, verify one intended destination and test missing and extra routes. Before acknowledging or advancing a checkpoint, prove the required effect or durable handoff. Compare caller identity and middleware on each entry path. Preserve the existing architecture. Say when a direct call or existing dispatcher already meets the need.
-4. Match guidance to the installed version. Examples here target **7.4.3**. For another version, a disagreement or an unfamiliar feature use [source and version checks](references/sources.md). Start with one official page or a matching section of the LLM guide. Never assume the current website describes an older binary.
+## Choose the first reference
 
-## Read by task
+Start with one guide. Read the relevant section, then decide if a specific question remains. Skip unrelated guides even if they mention the same package.
 
-Start with the symptom. Open one reference and stop when it answers the question. Follow a link only for an unresolved dependency or a distinct part of the request.
-
-| Need | Reference |
+| Task | Guide |
 |---|---|
-| Package selection, compatibility or a less common integration | [Package families](references/packages.md) |
-| New host, existing architecture, shared kernel, worker, DI or Aspire | [Integration](references/integration.md) |
-| Commands, queries, missing handlers, accepted requests with no effect, route counts, validation or cascades | [Dispatch](references/dispatch.md) |
-| Razor Pages, controllers, Wolverine HTTP, gRPC or identity flows | [Request boundaries](references/requests.md) |
-| Local queues, brokers, wire formats, concurrency or backpressure | [Delivery](references/delivery.md) |
-| EF Core, transaction ownership, inbox, outbox, duplicates or external effects | [Consistency](references/consistency.md) |
-| Marten, other stores, sagas, scheduling or tenancy | [State and time](references/state.md) |
-| Exceptions, attempts, cooldown, poison messages or send failures | [Failure policies](references/failures.md) |
-| Locate, inspect, retain or recover a dead letter | [Incident procedure](references/recovery.md) |
-| Code generation, startup, upgrades, testing or production diagnostics | [Build and operate](references/operations.md) |
+| Package selection or framework compatibility | [Compatibility](references/packages.md) |
+| New host, worker, Aspire or existing architecture | [Integration](references/integration.md) |
+| Missing handler, invocation, routing, middleware or DI | [Dispatch](references/dispatch.md) |
+| HTTP return types, Razor Pages, identity or gRPC | [Requests](references/requests.md) |
+| Wolverine listener, transport or local endpoint configuration | [Delivery](references/delivery.md) |
+| Wolverine EF Core transactions, inbox, outbox and duplicates | [Transactions and external effects](references/consistency.md) |
+| Sagas, schedules, tenants or Marten | [State](references/state.md) |
+| Retries, cooldown, unknown messages or send errors | [Failure policies](references/failures.md) |
+| Dead letters and replay decisions | [Recovery](references/recovery.md) |
+| Static generation, deployment or diagnostics | [Operations](references/operations.md) |
+| Native AOT publish | [Artifact constraints](references/native-aot.md) |
 
-## Deliver and verify
+## Establish the guarantee
 
-Implement one slice in the existing host or infrastructure extension. Preserve conditional builds, public type rules, scoped DI and migration conventions. Before injecting a dependency into a handler, check [generated access and factories](references/dispatch.md#generated-dependencies). When the choice is open, compare reliability, compatibility, maintenance, testability and cost. Name the deciding constraint.
+Use the supplied version for snippet questions. In a repository check the host SDK, target framework and resolved packages, including extensions. Central pins alone cannot establish use. Examples target **7.4.3**. For version differences or uncertainty consult [matching sources](references/sources.md).
 
-For code changes, establish the baseline, build the affected host and run the relevant tests. Exercise the real dispatch path in isolation. Check response, business state and message disposition separately. For durability, inject failure at commit and delivery boundaries, restart against retained state and check for duplicates. Distinguish observed behavior from expected behavior and list any checks still blocked.
+For a single-owner command, test missing and extra routes. Verify durable acceptance separately from completion. Advance a checkpoint only on the required result or committed handoff. On worker paths prove the authorized identity and tenant.
 
-Use synthetic payloads and isolated dependencies. Never infer exactly-once effects from delivery. An external idempotency key alone proves nothing about concurrency, scope or retention. Verify the provider's contract across the entire retry window, including lost responses, or reconcile before retrying. Require explicit scoped authorization before replay, deletion, provisioning or any other live mutation. If the original effect is uncertain, keep recovery read-only.
+After a code change build the affected host and exercise the real path. Distinguish observed results from proposed checks. Use isolated infrastructure and synthetic data. External retries need verified atomic deduplication across concurrent submissions and the full recovery window, or reconciliation. Keep unknown outcomes on hold. Require explicit scoped authorization for live changes, including replay and provisioning.

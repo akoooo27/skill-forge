@@ -5,12 +5,12 @@ Begin read-only. Leave listeners and queue contents unchanged. For a triage-only
 ## Reconstruct one timeline
 
 1. Record producer, service version, tenant, UTC range, business operation, envelope ID, correlation and causation, contract alias and original destination. Follow the producer commit, pending outgoing row, broker confirmation, actual binding and receiving endpoint. Keep bodies, credentials, exception text and stack traces out of tickets.
-2. Identify receiver version, node, listener mode, serializer, selected chain and [failure stage](failures.md). Compare handler calls with broker deliveries and configured slots. Check when the broker acknowledged, whether the inbox committed, what the handler wrote, what cascaded and what external systems accepted.
+2. Verify **two separate settings** on the deployed endpoint. Listener mode (inline, buffered or durable) determines when the broker can release a delivery. Dead-letter storage determines where a terminal failure should go. Check the effective [failure policy](failures.md), attempts and actual acknowledgment, rejection or requeue. Trace inbox commit, handler writes, cascades and external acceptance.
 3. Locate the surviving copy. Check broker ready, in-flight, delayed, lock and dead-letter state alongside incoming, outgoing, scheduled, handled, archived and replayable records. Include other tenant databases, schemas and old deployment instances. Check move failures, expiry and cleanup. A missing row, a handled inbox entry or a drained queue alone cannot prove business success.
 
 ## Which destination?
 
-Inspect the endpoint's effective `DeadLetterStorage` or diagnostic descriptor where available. `Durable` points to Wolverine storage, `Native` to the broker, and `NativeWithRecovery` indicates a bridge. Verify the store exists, the listener actually covers this destination and forwarding succeeded. Starting a recovery listener can consume existing backlog. A buffered native move can fall back to the database after failed sends, or discard without a store. A durable dead-letter interceptor or write failure can schedule the original body for execution again. Check for automatic re-execution before intervening.
+Inspect the endpoint's effective `DeadLetterStorage` or diagnostic descriptor where available. `Durable` points to Wolverine storage, `Native` to the broker, and `NativeWithRecovery` indicates a bridge. For a bridge, verify coverage, forwarding and the final stored record **by envelope ID**. Starting a recovery listener can consume existing backlog. A buffered native move can fall back to the database after failed sends, or discard without a store. A durable dead-letter interceptor or write failure can schedule the original body for execution again. Check for automatic re-execution before intervening.
 
 | Path | Evidence to seek |
 |---|---|
@@ -38,11 +38,23 @@ if (page.TotalCount != 1 || page.Envelopes.Single().Id != id)
 
 Compare the replay ID and destination with existing inbox identity and retention. A reused ID may be suppressed while a new ID can bypass suppression. Test that behavior without changing IDs to force delivery. Check stored endpoint, actual tenant ownership, archive and replay status separately. `TenantId` can select a database and can be ignored by a single-database store. It is **not authorization**. Verify provider capabilities. For group diagnosis distinguish sent time from failure time. Check `RangeOn` and `FailedAt` support, including old rows. V7 normally expires newly persisted dead letters after ten days unless overridden, including by a delivery deadline. Check actual expiry, restored defaults, archive retention and cleanup jobs. Monitor time left to investigate.
 
+## Decide whether an effect can run again
+
+Reconcile each effect with its system of record. Use the tenant and business operation key across all attempts, including new envelope IDs.
+
+| Observed outcome | Permitted next step |
+|---|---|
+| Accepted | Preserve the effect. Recover only missing work through a path proven to skip it. |
+| Pending, ambiguous or conflicting | Hold. Resolve the uncertainty with the provider before another submission. |
+| Definitively absent | Rule out in-flight and competing attempts. Even a first successful retry can lose its reply. Require duplicate protection before recovery. |
+
+For **any** path that can charge, notify or otherwise repeat a side effect, verify [atomic deduplication](consistency.md#duplicate-and-recovery-tests) for concurrent submissions, lost replies and the entire recovery window. If the original key has expired, stop until a safe alternative is proven.
+
 ## Gate every mutation
 
 For incident answers include the actual mode, policy and acknowledgment, committed effects, where the copy lives, who authorizes intervention and what gets audited. Prefer the decision over an inventory of APIs.
 
-- Establish the bug is fixed with a representative isolated replay. Reconcile any payment, notification, state transition, subsequent event or compensation. Check [external effects](consistency.md#duplicate-and-recovery-tests), including concurrent submissions and key expiry. Require a stable idempotency guard that still works outside the original retention window.
+- Prove the fix in isolation. Replay the same operation twice and count business effects independently. Test a lost response after the first acceptance.
 - Obtain explicit authorization for environment, operation, store or queue, tenant, **nonempty exact IDs**, expected count and stop conditions. Capture an access-controlled audit record and recovery plan. Re-read immediately before acting. Reject ambiguous scope, changed counts, concurrent recovery, expired payload references or missing bodies. **An empty ID filter can match everything. Paging limits reads, not mutations.**
 - Only for an approved Wolverine-store canary, use the version's supported operation such as `ReplayMatchingAsync` with the verified selection. Check the affected count if reported. Marking a record merely makes it eligible for the durability agent. Observe pickup, retries, final business effect and disposition of untouched records. A replay can reset attempts. For a native broker prove the selected method can isolate that exact ID without consuming other records. Otherwise stop.
 - Stop on count mismatch, repeated fault, saturation, unexpected routing or duplicate effect. Audit the authorization, exact selection, action, counts and outcome. Decide separately on any further batch. Editing with `EditAndReplayAsync` also requests replay. Explicit IDs can include archived records even for discard. Verify the archive scope. Restore, discard, purge and retention changes each need separate authorization. Do not use an unfiltered CLI action, ad hoc SQL update or public admin endpoint as a shortcut.

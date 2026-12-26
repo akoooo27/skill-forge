@@ -2,13 +2,15 @@
 
 ## When development works and deployment fails
 
-Check exact versions, target framework, actual environment and JasperFx profile, generation mode, assembly location, extension discovery, build flags and container contents. On 7.x the Production profile normally uses Static. Development normally compiles dynamically. Inspect explicit overrides and `RestoreV6Defaults()` before concluding. A Release build alone does not tell you the runtime profile.
+In 7.x the Production profile normally loads prebuilt types (Static). Development normally compiles on demand. Check the effective JasperFx profile, including overrides such as `RestoreV6Defaults()`. A Release build alone cannot establish the profile.
 
-- **Missing compiler**. The 7.4.3 core package alone does not supply runtime compilation. Include matching `WolverineFx.RuntimeCompilation` when using Dynamic, generating code or relying on Auto fallback. With `ExtensionDiscovery.ManualOnly` check explicit `opts.UseRuntimeCompilation()`. Static loading and excluding Roslyn from the artifact are different requirements. Only if exclusion is required, condition the reference on the generation build and exclude corresponding compiler calls from the final build.
-- **Missing prebuilt types**. Compare discovered handlers, endpoints and middleware during generation with the effective Production configuration. Fix a missing registration before regenerating. If the graph matches, trace the missing adapter from generated source to the published assembly. Establish that the executable dispatches JasperFx commands, e.g. `return await app.RunJasperFxCommands(args);` with `using JasperFx;`. Without this wiring a command line can start the actual application. Review startup side effects, connections and credentials before invoking it.
-- **Stale but present**. Regenerate after handler, middleware, dependency graph or route changes. A startup existence check can miss stale behavior. Check `ApplicationAssembly`, generated output path, project compile globs and the assembly actually deployed.
+**For `MissingPreBuiltTypesException`**, identify the missing adapter and follow it through the build.
 
-In a clean isolated build tree with the correct startup project, safe configuration and the intended feature graph, check command availability, generate, then **compile the output before publishing**.
+**Discovery.** Compare handlers, endpoints, middleware and feature flags in generation and Production. If the handler is absent from the generation graph, fix registration first.
+
+**Generation.** Use the executable host with its matching SDK, target framework and `WolverineFx.RuntimeCompilation` in the generation build. Check that startup dispatches JasperFx commands, e.g. `return await app.RunJasperFxCommands(args);` with `using JasperFx;`. Otherwise a command can start the application. Check startup side effects and use isolated configuration.
+
+**Compilation.** In a clean build tree run the following from the host project. Keep generated sources through publish. Verify that the project includes them and the intended assembly reaches the image.
 
 ```sh
 dotnet run -- help
@@ -16,7 +18,15 @@ dotnet run -- codegen write
 dotnet publish -c Release
 ```
 
-Use the correct SDK, TFM, configuration and conditional references for each step. Supply necessary configuration without provisioning live resources. Keep generated files through the final build. Publish builds by default. If using `--no-build`, first build the same configuration with the newly generated files. Verify the runtime dependency graph and test the published executable with the target profile and no dynamic fallback. Start it and exercise affected paths. Do not suppress the assertion to make startup green. [Native AOT](https://wolverinefx.net/guide/aot) adds trimming, serialization and transport constraints beyond static adapters. Inspect conditional MSBuild properties and CI runtime identifiers. Under warnings-as-errors the JasperFx CLI itself can fail native publish with IL2026 or IL3050. Run generation in the managed build. Preserve the original host startup in native builds, condition compiler dependencies and verify a native publish and request. Confirm the native binary still uses the intended handler. Disabling Wolverine in that build removes the tested integration. Never silence all trim warnings. Check [serverless](https://wolverinefx.net/guide/serverless) lifecycle and who drains persisted work after the invocation ends.
+Publish builds by default. With `--no-build`, first rebuild the same configuration with the new sources. If generated files exist but the type is missing, trace the output path, compile globs, `ApplicationAssembly` and copied binaries.
+
+**Verification.** Boot the final image under the deployed profile. Assert Static with no dynamic fallback. Run a representative request or message and verify the changed middleware and handler effects. Startup alone can miss stale code.
+
+A Static runtime requirement is satisfied by this load and execution check. Finish the diagnosis there.
+
+## When the compiler cannot load
+
+Check for a matching `WolverineFx.RuntimeCompilation` package on the path doing the compilation. In 7.4.3 the core package alone cannot supply the compiler for generation, Dynamic or Auto fallback. With `ExtensionDiscovery.ManualOnly` verify explicit `opts.UseRuntimeCompilation()` in that host.
 
 ## Explain a running path
 
@@ -31,6 +41,8 @@ dotnet run -- wolverine-diagnostics codegen-preview --handler PlaceOrder
 Compare the selected assembly, services, middleware order, transaction, validation, outgoing messages and endpoint with the deployed artifact. `describe` can require prebuilt types. `capabilities` can start the host. Inspect before running any command. Resource setup, schema changes, queue management and recovery operations require scoped authorization in a live environment.
 
 ## Deployment and feedback
+
+For [serverless](https://wolverinefx.net/guide/serverless) deployments, identify who drains persisted work after the invocation ends. Prove [durable acceptance](consistency.md) before acknowledging work.
 
 - Assign schema, queue and migration ownership. Inspect startup creation settings including `AutoBuildMessageStorageOnStartup`. Explicit resource setup can have wider effects. Review generated SQL and permissions, stage backward-compatible changes and rehearse rollback with old and new readers. Check node roles, service identity, heartbeats, ownership and expired leases before overriding a stuck listener.
 - On 7.x check OpenTelemetry tracing with `AddSource("Wolverine")` and metrics with `AddMeter("Wolverine")`. Older meter names could include the service. Confirm ingestion and service attribution. Correlate IDs in protected traces, avoid payloads and high-cardinality metric labels. Alert on queue age, latency, failure and replay rates, stalled outgoing rows, dead-letter age, connection saturation and stopped listeners. A healthy web endpoint does not prove delivery.
