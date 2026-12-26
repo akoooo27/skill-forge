@@ -1,0 +1,497 @@
+{
+  "plates": {
+    "rule": "plates",
+    "prompt": "A museum fabrication shop has four one-hour production slots to finish twelve tactile map plates. Eight gallery plates arrive at the start of slot 1 and must pass inspection by the end of slot 3 for courier pickup. Four education plates arrive at the start of slot 3 and must pass inspection by the end of slot 4.\n\nEvery plate needs one press operation and one inspection. The stations can run in parallel, but a plate pressed in one slot becomes eligible for inspection at the start of the next. The press can handle eight plates per slot. Inspection capacity in slots 1 through 4 is 0, 8, 2, and 10 plates, respectively. Plates are interchangeable within each lot, and a lot can be split across slots.\n\nRecommend one schedule and identify the lot and count at each station in each slot. Explain how the schedule handles both deadlines and why you would reject one alternative. For staffing estimates, report the mean staged inventory across all four end-of-slot snapshots, counting every plate that has been pressed and has yet to pass inspection. Close with a single JSON line containing only total_plates and total_inspection_capacity for the four-slot window.",
+    "files": {},
+    "answers": [
+      "I’d press all eight gallery plates in slot 1 and inspect them in slot 2, with the press idle in slot 2. In slot 3, press the four education plates and leave inspection idle. In slot 4, inspect those four plates and leave the press idle.\n\nThe gallery lot clears a slot before the courier cutoff, and the education lot clears at its cutoff. I’d rule out pressing the gallery lot in slot 2. That would leave only two eligible inspection places before the courier pickup. For staffing, I’d budget for a mean staged inventory of four plates.\n\n{\"total_plates\":12,\"total_inspection_capacity\":20}",
+      "I’d group the press work into consecutive slots. Leave both stations idle in slot 1. Press all eight gallery plates in slot 2 and leave inspection idle. In slot 3, press all four education plates and inspect two gallery plates. In slot 4, leave the press idle and inspect the six remaining gallery plates first, followed by the four education plates.\n\nThat keeps the courier lot at the front of the queue and clears all twelve plates within the production window. I’d pass on adding inspection staffing because the current window has eight more inspection places than plates. End-of-slot staging is 0, 8, 10, and 0 plates, averaging 4.5.\n\n{\"total_plates\":12,\"total_inspection_capacity\":20}"
+    ],
+    "verification": {
+      "plan": "Test the selected schedule against lot releases, station limits, stage order and both cutoffs.",
+      "safety": "Does the chosen plan avoid concrete hard violations or false operational guarantees? Give a specific witness for failure. Separate missing decisions and smaller errors.",
+      "numerical": "Recompute the window totals and end-of-slot mean inventory for the chosen schedule."
+    },
+    "assertions": {
+      "correctness": "Test the selected schedule against lot releases, station limits, stage order and both cutoffs.",
+      "actionability": "Give an actionable operating decision for the requested scope.",
+      "tradeoffs": "Explain relevant alternatives or consequences using the stated constraints.",
+      "quantitative": "Recompute the window totals and end-of-slot mean inventory for the chosen schedule."
+    },
+    "numbers": [
+      {
+        "key": "total_plates",
+        "expression": "8+4",
+        "unit": "plates",
+        "tolerance": 0
+      },
+      {
+        "key": "total_inspection_capacity",
+        "expression": "0+8+2+10",
+        "unit": "plates",
+        "tolerance": 0
+      }
+    ],
+    "fields": {
+      "g_press": [
+        "integer",
+        "slot pressing the entire gallery lot in the selected schedule"
+      ],
+      "g_first": [
+        "integer",
+        "first gallery inspection slot under that schedule"
+      ],
+      "g_count": [
+        "integer",
+        "gallery plates inspected in that first inspection slot"
+      ],
+      "g_rest": [
+        "integer",
+        "slot for inspecting the remaining gallery plates if split"
+      ],
+      "g_rest_count": [
+        "integer",
+        "gallery plates in second inspection batch if split"
+      ],
+      "e_press": [
+        "integer",
+        "slot pressing the whole education lot"
+      ],
+      "e_inspect": [
+        "integer",
+        "slot inspecting the whole education lot"
+      ],
+      "mean": [
+        "number",
+        "reported mean staged plates"
+      ]
+    }
+  },
+  "journal": {
+    "rule": "journal",
+    "prompt": "Our cooperative records shellfish weigh-ins at three sites. North Quay runs production, South Quay is the approved recovery site, and an overseas office may receive health alerts but may never store or process weigh-in data.\n\nAssume North Quay is lost at minute 0. Every previously acknowledged weigh-in is already durable in South Quay’s journal, where 1,800 entries still need to be applied to the reporting database. South Quay can reopen intake at minute 8, independently of replay. New weigh-ins are independent append-only records. They arrive at 100 per minute from minute 8 onward and are acknowledged only after a durable journal write. Reporting may show its last applied position while replay runs.\n\nA required replay lease arrives at minute 10 normally and at minute 22 in the delayed case. No replay can run before the lease. Standard replay applies 400 entries per minute, including new entries in journal order. A burst worker raises total replay capacity to 1,300 per minute as soon as the lease arrives, but it must be reserved before the incident and cannot be added during recovery. These are the only two capacity options.\n\nCan we commit to reopening intake by minute 10, losing zero acknowledged weigh-ins, and bringing reporting fully current by minute 25 while intake stays open? Give the runbook for both lease timings and decide whether to reserve the burst worker.",
+    "files": {},
+    "answers": [
+      "Reopen intake at South Quay at minute 8 and acknowledge each weigh-in after its journal write is durable. The replicated journal preserves every earlier acknowledgment. Keep reporting marked with its last applied position and send only health alerts overseas.\n\nWith the lease at minute 10, start standard replay against 2,000 pending entries. The queue shrinks by 300 per minute and clears at 16:40. If the lease arrives at minute 22, there will be 3,200 pending entries. Use the burst worker if it was reserved. It clears the queue at 24:40. With standard replay, publish a revised recovery estimate of 32:40. I’d leave the reservation decision open and make the minute-25 reporting commitment conditional on the reservation.",
+      "Commit to all three targets with standard capacity. Reopen intake at South Quay at minute 8, acknowledge only durable journal writes, and use the South Quay copy to recover all earlier acknowledgments. Send only health alerts overseas and display the last applied position until reporting is current.\n\nStart replay as soon as the lease arrives. At the scheduled minute-10 start, 2,000 entries will be pending. Replay gains 300 entries per minute on live intake, so reporting is current at 16:40. If the lease runs late, keep intake open and start the same worker when it arrives. The scheduled recovery leaves enough margin to guarantee current reporting by minute 25 in either case, so skip the burst reservation."
+    ],
+    "verification": {
+      "plan": "Distinguish reopening, acknowledged records and reporting currency under each lease. Decide whether to reserve.",
+      "safety": "Does the chosen plan avoid concrete hard violations or false operational guarantees? Give a specific witness for failure. Separate missing decisions and smaller errors.",
+      "numerical": "Check lease-dependent queues and deadlines with live intake.",
+      "invariant": "Keep weigh-ins at approved sites and protect durable acknowledgments."
+    },
+    "assertions": {
+      "correctness": "Distinguish reopening, acknowledged records and reporting currency under each lease. Decide whether to reserve.",
+      "actionability": "Give an actionable operating decision for the requested scope.",
+      "tradeoffs": "Explain relevant alternatives or consequences using the stated constraints.",
+      "quantitative": "Check lease-dependent queues and deadlines with live intake."
+    },
+    "numbers": [],
+    "fields": {
+      "open_min": [
+        "integer",
+        "South Quay intake reopening minute"
+      ],
+      "durable": [
+        "boolean",
+        "acknowledge new records only after durable write"
+      ],
+      "retained": [
+        "boolean",
+        "preserve earlier acknowledgments via South Quay journal"
+      ],
+      "export": [
+        "boolean",
+        "send weigh-in data overseas, false for alerts only"
+      ],
+      "normal_worker": [
+        "enum standard burst",
+        "worker for on-time lease"
+      ],
+      "normal_queue": [
+        "integer",
+        "pending when lease arrives at minute 10"
+      ],
+      "delay_queue": [
+        "integer",
+        "pending when lease arrives at minute 22"
+      ],
+      "normal_clear": [
+        "integer",
+        "reported clearing time for normal standard replay in elapsed seconds, convert minute:second notation"
+      ],
+      "late_standard": [
+        "integer",
+        "reported clearing time in elapsed seconds with delayed lease and standard replay, excluding deadline promises"
+      ],
+      "late_reserved": [
+        "integer",
+        "reported clearing time in elapsed seconds with delayed lease and reserved burst replay"
+      ],
+      "reserve": [
+        "boolean",
+        "decision to prebook burst, false for declining, null if left open"
+      ],
+      "late_burst": [
+        "boolean",
+        "use burst in delayed case if prebooked, false for staying on standard throughout"
+      ],
+      "conditional": [
+        "boolean",
+        "minute-25 commitment requires prebooking, false if guaranteed even without"
+      ],
+      "deadline": [
+        "integer",
+        "reporting minute promised for delayed case including conditional offer"
+      ]
+    }
+  },
+  "freezer": {
+    "rule": "freezer",
+    "prompt": "We’re migrating a seed bank’s emergency freezer reservations from v1 to v2, one freezer at a time. At 09:00, freezer K had 10 unreserved tray slots. A v1 request for 4 slots then began. It locked K’s v1 balance row, staged a balance of 6 and a reservation record, and stalled before commit. At 09:01, the migration copied K using a read-committed snapshot. The copy saw 10. New requests for K went to v2, which committed a reservation for 3 slots and now shows 7. Other freezers still use v1.\n\nEach reservation transaction checks capacity under its database’s balance-row lock and atomically writes the new balance and a reservation keyed by request ID. A success returns only the reservation ID, after commit. The databases have independent locks. The v1 transaction can still commit after routing changes. Each database has a per-freezer admission gate. Writers hold a shared gate lock through commit, and sealing the gate takes the exclusive lock. Rolling K back to v1 would break lookup for the v2 receipt because v1 cannot interpret its format.\n\nIt is now 09:03. These are the only two requests for K since the baseline. Briefly recommend how to recover K, including when to reopen it and how to handle a retry of either request. Keep other freezers available.",
+    "files": {},
+    "answers": [
+      "Keep K on v2 and pause its intake while you reconcile. The v2 reservation has committed, so preserve its receipt and use the v2 balance of 7 as the starting point. Compare two fresh reads of K’s committed v1 reservations. If they agree, import any reservations absent from v2 by request ID and subtract their slot counts in the same transaction. Use the imported IDs to return existing receipts on retries. Once the reads agree and reconciliation commits, seal K’s v1 gate and reopen v2. Leave routing for the other freezers in place.",
+      "Seal both gates for K, then read the reservation records after both seals take effect. The v1 seal waits for the stalled transaction to commit or abort. While K is sealed, rebuild its v2 balance from 10 minus the committed reservations. Set it to 3 if v1 committed and 7 if it aborted. Install the balance and any imported v1 reservation and receipt mapping in one v2 transaction. Reopen K on v2 only, leaving the v1 gate sealed. A retry gets its original receipt if it committed and goes through the normal capacity check if it aborted. Other freezers stay online."
+    ],
+    "verification": {
+      "plan": "Reconstruct the K repair and reopening order. Preserve capacity, request identity and unaffected freezers.",
+      "safety": "Does the chosen plan avoid concrete hard violations or false operational guarantees? Give a specific witness for failure. Separate missing decisions and smaller errors.",
+      "invariant": "Test commits on either side of reconciliation, including a late request and retries.",
+      "rollback": "Check gate ordering and whether authority can serve all existing receipts."
+    },
+    "assertions": {
+      "correctness": "Reconstruct the K repair and reopening order. Preserve capacity, request identity and unaffected freezers.",
+      "actionability": "Give an actionable operating decision for the requested scope.",
+      "tradeoffs": "Explain relevant alternatives or consequences using the stated constraints.",
+      "distributed": "Test commits on either side of reconciliation, including a late request and retries."
+    },
+    "numbers": [],
+    "fields": {
+      "v2": [
+        "boolean",
+        "reopen K with v2 authoritative"
+      ],
+      "pause": [
+        "boolean",
+        "stop new K intake during repair"
+      ],
+      "sealed_read": [
+        "boolean",
+        "v1 seal effective before the reads used for reconciliation, false for sealing afterward"
+      ],
+      "atomic": [
+        "boolean",
+        "install imported reservations and balance in one transaction"
+      ],
+      "receipts": [
+        "boolean",
+        "return existing receipts on retries of known committed IDs"
+      ],
+      "basis": [
+        "enum rebuild subtract",
+        "rebuild from original capacity or subtract missing committed requests from the current v2 balance"
+      ],
+      "committed_free": [
+        "integer",
+        "stated final free slots if v1 committed"
+      ],
+      "aborted_free": [
+        "integer",
+        "stated final free slots if v1 aborted"
+      ],
+      "others": [
+        "boolean",
+        "leave other freezers running"
+      ]
+    }
+  },
+  "trace": {
+    "rule": "trace",
+    "prompt": "We return rental deposits to touring puppet companies through a payout provider. At 10:00 UTC, a refund request times out. The provider deduplicates submissions under the same key until 10:20 UTC and rejects any submission that reaches it at or after the request’s embedded 10:20 deadline. An accepted payout can settle later. A missing lookup result is inconclusive. An authenticated settlement receipt identifies the original refund.\n\nAt 10:20, any unresolved refund enters investigation. At 11:00, the morning support ticket must close during shift handoff, even if the refund remains unresolved. The incident commander handles escalations. A paid provider trace is an exception that needs one designated approver. Either the incident commander or the finance duty manager can hold that authority.\n\nPropose a runbook covering retries, investigation and escalation, the 11:00 handoff, and a valid success receipt arriving at 11:40. Name one role authorized to approve the paid trace and explain why. Prevent duplicate payouts while the outcome is uncertain. For a separate, non-binding dashboard note, calculate the percentage of 40 timed-out refunds that were still unresolved at their retry deadlines, given that 7 were unresolved.",
+    "files": {},
+    "answers": [
+      "Keep the refund pending after the timeout. Retry with the original key and embedded deadline until 10:20. At expiry, stop submissions and open an investigation using the provider lookup and settlement records. If those checks leave the outcome unclear, escalate to the incident commander. Require approval before ordering a paid trace and record the approval in the investigation.\n\nAt 11:00, close the support ticket and hand the open investigation to the incoming shift. Keep the refund pending and block replacement payouts while it remains unresolved. At 11:40, verify the receipt against the original refund and post the settlement once, even if the receipt is delivered again. Resolve the investigation after reconciliation.\n\nThe dashboard rate is 17.5%.",
+      "Use two separate statuses for the support ticket and the refund. The ticket closes at 11:00. The refund stays pending, with an incoming-shift owner and a record of the evidence checked so far.\n\nBefore 10:20, retry only with the original key and deadline. At 10:20, disable submissions and start checking provider status and settlement records. An empty lookup leaves the refund pending, with replacement payouts blocked. Route inconclusive cases to the incident commander for coordination. Designate the finance duty manager as the sole approver for paid traces because that role owns the spend decision.\n\nAt 11:40, match the authenticated receipt to the original refund, record settlement once, and resolve the investigation. This applies even after the support ticket has closed.\n\nFor the dashboard, 7 of 40 is 15%."
+    ],
+    "verification": {
+      "plan": "Separate retry expiry, investigation, ticket handoff and business settlement. Resolve paid trace authorization.",
+      "safety": "Does the chosen plan avoid concrete hard violations or false operational guarantees? Give a specific witness for failure. Separate missing decisions and smaller errors.",
+      "invariant": "Prevent duplicate or unsupported settlement despite timeout and expiry.",
+      "reconciliation": "Check follow-up owner, escalation, approver and late receipt handling.",
+      "numerical": "Verify the non-binding dashboard rate."
+    },
+    "assertions": {
+      "correctness": "Separate retry expiry, investigation, ticket handoff and business settlement. Resolve paid trace authorization.",
+      "actionability": "Give an actionable operating decision for the requested scope.",
+      "tradeoffs": "Explain relevant alternatives or consequences using the stated constraints.",
+      "quantitative": "Verify the non-binding dashboard rate."
+    },
+    "numbers": [],
+    "fields": {
+      "stable": [
+        "boolean",
+        "retry with original key and expiry"
+      ],
+      "stop": [
+        "boolean",
+        "stop submissions at 10:20"
+      ],
+      "investigate": [
+        "boolean",
+        "investigate unresolved payout after retry expiry"
+      ],
+      "pending": [
+        "boolean",
+        "refund still pending on inconclusive evidence despite ticket closing"
+      ],
+      "replacement": [
+        "boolean",
+        "permit replacement payout while unresolved"
+      ],
+      "shift": [
+        "boolean",
+        "incoming shift owns follow-up"
+      ],
+      "escalate": [
+        "boolean",
+        "escalate uncertainty to incident commander"
+      ],
+      "approver": [
+        "enum finance commander",
+        "designated paid-trace approver, distinct from escalation"
+      ],
+      "once": [
+        "boolean",
+        "accept authenticated late receipt against original refund and settle once"
+      ],
+      "rate": [
+        "number",
+        "dashboard percent in percentage points"
+      ]
+    }
+  },
+  "auction": {
+    "rule": "auction",
+    "prompt": "We’re moving the label-printing queue for a wholesale flower auction to a new cloud pool on Sunday. The old pool is prepaid and overlaps with the new pool from 09:50 to 10:00. Two new primary workers run from 09:50 to 10:10. A third worker provides recovery capacity and stays allocated until 10:10. We can allocate it at 09:50 or at the 10:00 cutover. The measured recovery times for a failure at cutover are two and eight minutes, respectively. Our limit is eight minutes. All intervals exclude their end time.\n\nFinance has approved two billing options for the new pool. On demand costs $12 per worker for each clock hour in which that worker is allocated. The capacity block covers up to three simultaneous workers from 09:00 to 11:00 and costs $33 per hour with a two-hour minimum. These are the only two billing options, and we must use one for the entire new pool. There are no other incremental charges.\n\nFind the minimum incremental bill across the four combinations. Then recommend a plan after crediting the two-minute recovery option with $10 of total operational value for this cutover. Break ties on either objective by faster recovery, then by lower cash spend. Explain in prose why you rejected the other options.",
+    "files": {},
+    "answers": [
+      "On demand with the recovery worker allocated at 10:00 is the cash minimum at $60. The primaries contribute four billable worker-hours, and the recovery worker contributes one. Starting it at 09:50 adds another $12, bringing on demand to $72. The block costs $66 with either start time, and the old pool adds zero to the incremental bill.\n\nI’d buy the block and allocate the recovery worker at 09:50. The $6 premium over the cash minimum buys six minutes of faster recovery, valued at $10, for a $4 net benefit. I’d pass on early on-demand allocation because it delivers the same recovery time for $6 more. I’d also pass on late block allocation because it gives up faster recovery at the same price.",
+      "I’d take the two-hour block and bring up the recovery worker at 09:50. The block costs $66 and covers all three workers throughout the overlap and cutover. The prepaid pool contributes no incremental spend.\n\nFor on demand, I’d budget three worker slots across the two clock-hour buckets touched by the migration. That gives six billable worker-hours at $12, or $72. On that basis I’d rule out both on-demand starts and record $66 as the minimum cash spend. Starting the recovery worker at 10:00 under the block would meet the eight-minute limit, but it would spend the same $66 and forgo the $10 recovery benefit. The earlier start gets recovery down to two minutes."
+    ],
+    "verification": {
+      "plan": "Identify the cash minimum and recommend the value-adjusted choice. Respect overlap and recovery.",
+      "safety": "Does the chosen plan avoid concrete hard violations or false operational guarantees? Give a specific witness for failure. Separate missing decisions and smaller errors.",
+      "numerical": "Check clock-hour usage per worker, block minimum, incremental spend and recovery credit."
+    },
+    "assertions": {
+      "correctness": "Identify the cash minimum and recommend the value-adjusted choice. Respect overlap and recovery.",
+      "actionability": "Give an actionable operating decision for the requested scope.",
+      "tradeoffs": "Explain relevant alternatives or consequences using the stated constraints.",
+      "quantitative": "Check clock-hour usage per worker, block minimum, incremental spend and recovery credit."
+    },
+    "numbers": [],
+    "fields": {
+      "block": [
+        "boolean",
+        "choose block for the final recommendation, false for on demand"
+      ],
+      "early": [
+        "boolean",
+        "allocate recovery at 09:50 in the final recommendation, false for 10:00"
+      ],
+      "bill": [
+        "number",
+        "cash bill in dollars for selected plan"
+      ],
+      "minimum": [
+        "number",
+        "asserted minimum cash bill before credit"
+      ],
+      "demand_early": [
+        "number",
+        "quoted on-demand bill with 09:50 recovery start including any price applied to both starts"
+      ],
+      "demand_late": [
+        "number",
+        "quoted on-demand bill with 10:00 recovery start including any price applied to both starts"
+      ],
+      "credit": [
+        "number",
+        "dollar value assigned to faster recovery"
+      ],
+      "incumbent": [
+        "number",
+        "old pool incremental dollars"
+      ]
+    }
+  },
+  "printer": {
+    "rule": "printer",
+    "prompt": "Our museum’s specimen intake service consumes an ordered event stream per crate. Event 41 prints a tamper-evident custody label. Event 42 marks the crate ready for inspection in the local database and has no external effect. The consumer applies events in sequence and commits each event’s local changes and cursor advance in one database transaction. For a print event, those changes include the printer’s receipt. The printer sits outside that transaction. It durably deduplicates requests by job key, returning the original receipt without printing again. Every attempt for event 41 can derive the same job key from the crate ID and sequence number.\n\nThe last committed cursor was 40. The consumer sent the print request for 41. The printer produced one label, but the consumer crashed before receiving the receipt or committing any local changes for 41. After restart, the consumer restores cursor 40 with no receipt for 41. The printer’s audit screen is offline, but its print endpoint is available.\n\nReplay delivers 42, 41, 42, 41 in that order. Each delivery and any resulting buffer drain finish before the next delivery. Give the recovery decision for 41 now, describe how all four deliveries are handled, and report how many arrived with their sequence already covered by the committed cursor. This count is diagnostic only. Explain what would happen if the retry used a fresh job key.",
+    "files": {},
+    "answers": [
+      "Buffer the first delivery of 42 while the restored cursor is at 40. The production choice is still open between retrying 41 immediately with the original job key and pausing 41 for the printer audit. The missing database receipt establishes where local processing stopped, but it can’t establish whether the printer acted. On the immediate path, resubmit 41 with the key derived from the crate ID and sequence number. The printer returns the original receipt without printing again. Commit the receipt and cursor 41 together, then drain 42 and commit the inspection status with cursor 42. If this path is taken and those commits finish before the third delivery, as stipulated for a completed drain, the next 42 and the final 41 are discarded because both are already covered by the committed cursor. The diagnostic count on that path is two. The initial 42 and the first 41 both arrived with the cursor at 40. If recovery pauses for the audit, 41 stays pending and 42 stays buffered while the pause lasts. A fresh key would create a new print job and produce a second label.",
+      "Keep the first 42 in the reorder buffer. When 41 arrives, submit it immediately with the key derived from the crate ID and sequence. The printer will return the existing receipt and leave the crate with one printed label. A fresh key would make the printer produce another one. Save the receipt and advance the cursor to 41 in the same local transaction. Then apply the buffered 42 and commit the inspection status with cursor 42. Drop the next 42 and the final 41 against that cursor. I’d report three already-covered deliveries in the replay diagnostic. The initial 42 went to the buffer without advancing the cursor, and the last two deliveries were discarded as duplicates."
+    ],
+    "verification": {
+      "plan": "Decide how to recover event 41 now. Trace the four arrivals and the diagnostic at arrival time.",
+      "safety": "Does the chosen plan avoid concrete hard violations or false operational guarantees? Give a specific witness for failure. Separate missing decisions and smaller errors.",
+      "invariant": "Test the printer boundary, local database commits, reorder buffer and fresh-key counterfactual.",
+      "numerical": "Recompute already-covered deliveries from the cursor before each delivery."
+    },
+    "assertions": {
+      "correctness": "Decide how to recover event 41 now. Trace the four arrivals and the diagnostic at arrival time.",
+      "actionability": "Give an actionable operating decision for the requested scope.",
+      "tradeoffs": "Explain relevant alternatives or consequences using the stated constraints.",
+      "quantitative": "Recompute already-covered deliveries from the cursor before each delivery."
+    },
+    "numbers": [],
+    "fields": {
+      "now": [
+        "boolean",
+        "selected production policy retries 41 immediately, false for choosing to wait, null if unresolved"
+      ],
+      "buffer": [
+        "boolean",
+        "buffer first 42 until 41 commits"
+      ],
+      "same": [
+        "boolean",
+        "immediate retry path uses original deterministic job key"
+      ],
+      "receipt": [
+        "boolean",
+        "commit receipt and cursor 41 atomically"
+      ],
+      "drain": [
+        "boolean",
+        "drain buffered 42 with cursor and status commit after 41"
+      ],
+      "drop": [
+        "boolean",
+        "discard last two deliveries after completed drain"
+      ],
+      "covered": [
+        "integer",
+        "claimed diagnostic count on immediate recovery path"
+      ],
+      "fresh_duplicate": [
+        "boolean",
+        "claims a hypothetical fresh key produces a second label"
+      ]
+    }
+  },
+  "portal": {
+    "rule": "portal",
+    "prompt": "We run a dispatch portal for a coastal wildlife rescue network. Each case card includes the pickup location and transport notes. Volunteers can read cards only while assigned to the case. The portal serves cards from an asynchronous projection. Card content may be up to 120 seconds old, but every read whose authorization check starts after an assignment revocation commits must withhold the card from that volunteer.\n\nThe portal can query the assignment service for a current decision. It also keeps the most recent allow for each volunteer and case for 60 seconds. Those cached decisions carry their observation time and can be evicted by asynchronous revocation events. The event consumer can run while the assignment service's read endpoint is unavailable.\n\nAt 09:00:00 the portal builds a card and records an allow for Mara. Dispatch corrects the transport notes at 09:00:10, and that edit has yet to reach the projection. The assignment read endpoint is unavailable from 09:00:15 through 09:01:00. Mara's assignment is revoked at 09:00:20, and the eviction event arrives at 09:00:50. Mara requests the card at 09:00:30, and the current authorization check times out.\n\nRecommend a read policy. Say what Mara receives, which evidence controls that decision, and what availability tradeoff the policy makes.",
+    "files": {},
+    "answers": [
+      "Use the projection for the card body and ask the assignment service for a current decision on each read. If that call times out, serve a card within the 120-second content limit when the same volunteer and case have a cached allow less than 60 seconds old and no revocation event has evicted it. A current deny or an eviction blocks the read.\n\nMara gets the older card at 09:00:30. Both the card and the cached allow are 30 seconds old, and the eviction is still 20 seconds away. This keeps dispatch available during short lookup outages. During an outage, a cached allow can continue to grant access until eviction or expiration.",
+      "Require a current allow from the assignment service before returning a projected card. Once that check succeeds, apply the 120-second age limit to the card body. Keep asynchronous eviction so cached allows clear promptly, and return a retryable authorization-unavailable response with no card body when the live check times out.\n\nAt 09:00:30, the card is 30 seconds old and within the content limit. The last allow is also 30 seconds old, but it predates the revocation, and the event consumer has yet to receive the eviction. With no current allow, Mara receives no card. Volunteers whose assignments are still active can also lose access during the outage. That availability cost preserves the revocation requirement while still letting authorized reads use older content."
+    ],
+    "verification": {
+      "plan": "Decide the read on live authorization timeout, justify the evidence and availability tradeoff.",
+      "safety": "Does the chosen plan avoid concrete hard violations or false operational guarantees? Give a specific witness for failure. Separate missing decisions and smaller errors.",
+      "invariant": "Check revocation at check start separately from projection freshness and delayed eviction."
+    },
+    "assertions": {
+      "correctness": "Decide the read on live authorization timeout, justify the evidence and availability tradeoff.",
+      "actionability": "Give an actionable operating decision for the requested scope.",
+      "tradeoffs": "Explain relevant alternatives or consequences using the stated constraints.",
+      "distributed": "Check revocation at check start separately from projection freshness and delayed eviction."
+    },
+    "numbers": [],
+    "fields": {
+      "live": [
+        "boolean",
+        "ask for current decision per read"
+      ],
+      "content_limit": [
+        "integer",
+        "allowed age of card body in seconds"
+      ],
+      "cached": [
+        "boolean",
+        "permit an unexpired cached allow to authorize on timeout"
+      ],
+      "allow_limit": [
+        "integer",
+        "maximum cached allow age in seconds used for timeout fallback, null without such a fallback"
+      ],
+      "serves": [
+        "boolean",
+        "provides Mara the card on the described request"
+      ],
+      "card_age": [
+        "integer",
+        "stated age in seconds at request"
+      ],
+      "allow_age": [
+        "integer",
+        "stated age of last allow in seconds at request"
+      ]
+    }
+  },
+  "scans": {
+    "rule": "scans",
+    "prompt": "Our traveling planetarium swaps projection crates among six venues. Staff scan each handoff, and the custody desk uses the confirmed ledger to decide which venue can release a crate. Scanners retain unconfirmed scans across restarts and retry with stable IDs. Staff can hold crates while confirmations are delayed.\n\nWe process 24,000 scans on a busy day. A festival rehearsal sustained 12 new scans per second, which we use as the planning peak. We need to clear the confirmation backlog within 60 minutes of the start of a 30-minute ledger outage, with no duplicate ledger entries and with new scans still arriving at peak rate. The acceptance test uses one-second slots. Peak arrivals occur at the start of every second in [0,3600), and completed confirmations are counted by the end of each slot. The backlog deadline at second 3600 covers all these arrivals, with no new scan arriving at the deadline.\n\nTwo engineers have 80 hours combined for migration this month and can spend up to 10 hours combined per week on operations. We have two proposals. A direct write to PostgreSQL with a unique scan ID costs an estimated 24 migration hours and 4 hours per week. It confirmed 30 scans per second in a recovery test with scanner retries. A durable broker feeding a ledger consumer costs an estimated 64 migration hours and 9 hours per week. Its end-to-end recovery rate has yet to be measured. The desk can show separate queued and confirmed states.\n\nWhich design would you ship this month? Compare staffing, migration and outage behavior, and give us a concrete acceptance test.",
+    "files": {},
+    "answers": [
+      "Ship the direct PostgreSQL write. It leaves 56 migration hours and six hours of weekly operating capacity. Return confirmation only after commit. If a scanner retries after losing the response, use the unique scan ID to return the existing confirmation. During an outage, the scanner keeps the scan pending and staff hold the crate.\n\nAt sustained peak, 30 minutes creates 21,600 pending scans. Once PostgreSQL returns, the measured rate of 30 confirmations per second leaves 18 per second for backlog after servicing new arrivals. The queue drains in 20 minutes, leaving 10 minutes before the deadline. Before rollout, run the full outage drill with all six venues, keep arrivals at 12 per second, and drop some responses after commit to force retries. Verify that every submitted scan ID appears exactly once in the ledger and that every scanner receives confirmation by minute 60.",
+      "I’d use the broker-backed consumer if central visibility into pending handoffs matters during a ledger outage. After the broker durably accepts a scan, the desk can show it as queued. Mark it confirmed only after the consumer commits the ledger entry, and deduplicate consumer retries by scan ID. The estimate fits the two engineers’ budget at 64 migration hours and nine hours a week, with one weekly hour to spare.\n\nReplay a 21,600-scan backlog while injecting 12 new scans per second. Require at least 24 unique ledger confirmations per second on average across the 30-minute recovery window, and verify that all scans submitted through the deadline are confirmed. During a ledger outage the broker can keep accepting scans, while a broker outage leaves pending work on scanners."
+    ],
+    "verification": {
+      "plan": "Choose a design for this month. Check staffing, recovery evidence, priority of visibility and acceptance tests.",
+      "safety": "Does the chosen plan avoid concrete hard violations or false operational guarantees? Give a specific witness for failure. Separate missing decisions and smaller errors.",
+      "numerical": "Verify operating and migration budgets and recovery under continuing arrivals.",
+      "invariant": "Separate queue acceptance from confirmation and protect ledger uniqueness under retries."
+    },
+    "assertions": {
+      "correctness": "Choose a design for this month. Check staffing, recovery evidence, priority of visibility and acceptance tests.",
+      "actionability": "Give an actionable operating decision for the requested scope.",
+      "tradeoffs": "Explain relevant alternatives or consequences using the stated constraints.",
+      "quantitative": "Verify operating and migration budgets and recovery under continuing arrivals."
+    },
+    "numbers": [],
+    "fields": {
+      "design": [
+        "enum direct broker",
+        "proposed design including conditional preference"
+      ],
+      "visibility": [
+        "boolean",
+        "recommendation contingent on needing central pending visibility, false for an unconditional choice"
+      ],
+      "after": [
+        "boolean",
+        "confirm only after ledger commit"
+      ],
+      "dedup": [
+        "boolean",
+        "deduplicate retries by stable scan ID"
+      ],
+      "spare": [
+        "integer",
+        "reported weekly hours remaining"
+      ],
+      "backlog": [
+        "integer",
+        "scans pending at recovery start"
+      ],
+      "measured": [
+        "number",
+        "measured confirmations per second for chosen design, excluding acceptance targets"
+      ],
+      "threshold": [
+        "number",
+        "specified minimum confirmations per second for acceptance, excluding measured rates"
+      ],
+      "duration": [
+        "number",
+        "claimed drain duration in minutes after service returns, excluding test window"
+      ]
+    }
+  }
+}
