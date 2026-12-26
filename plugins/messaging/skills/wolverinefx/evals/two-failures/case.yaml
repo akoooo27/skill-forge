@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: two-failures
+expected_outcome: |
+  Count original plus two inline retry slots and explain held capacity, queued exhaustion vs propagated inline failure. Trace external commitments, reconcile timeouts, use stable provider idempotency and measure state before retry.

@@ -1,0 +1,43 @@
+# Evaluating WolverineFx
+
+Keep this folder outside the subject's context. The fixtures are public regressions. Use new independently written problems after each freeze for a holdout. One correct build cannot establish durable delivery.
+
+## Repository and executable checks
+
+From the repository root, using Python 3.9+ and the .NET 11 SDK, run
+
+```sh
+H=plugins/messaging/skills/wolverinefx/evals/_grading
+python3 -B "$H/validate.py"
+python3 -B "$H/examples.py"
+python3 -B "$H/routing.py"
+claude plugin validate --strict .
+claude plugin validate --strict plugins/messaging
+```
+
+Validation checks the manifests, paths, runtime links, routing, cases and README. Use `--urls` to list external destinations for separate HTTP verification. The example check restores pinned public packages in a temporary Web project. It compiles the reference fragments, generates code, publishes without the compiler and calls the two routes over loopback. Its illustrative policy, EF registration, PageModel and dead-letter query are compiled only. Verify their behavior separately on the actual stack.
+
+The routing check builds a second assembly containing a public handler. It runs three independent Development hosts against temporary local queues. With the assembly omitted from discovery, publish completes without a destination and send raises a routing exception. The test endpoint maps that exception to 503. Including the assembly produces one local call. Two explicit routes produce two calls for a single send. Both configured hosts return 202. The test checks the observed effects independently of the status. These buffered queues establish no restart guarantee.
+
+For the independent scalar-response implementation test, run the original fixture and each submitted patch in separate disposable copies. Use Development on .NET 11. Exercise both paths with 7 and 103. Require status 200 and a JSON number equal to twice the argument on lookup and three times on stock. The control should fail. Inspect the patch for preserved bus invocation, cancellation and endpoint registration. Do not repair a submission before recording its outcome.
+
+## Comparing answers
+
+```sh
+R=eval-workspace/messaging-comparison
+python3 -B "$H/compare.py" prepare "$R"
+shasum -a 256 "$R/manifest.json"
+```
+
+Use an unused directory. For a three-way comparison add `--previous` with a previous frozen runtime directory. Preserve an external digest of the manifest. Preparation and blinding make no model calls.
+
+1. Pin the client, model, effort, budget, tools and fixture. Shuffle dispatch order. Start a fresh session for every arm of every case. Supply only its prompt and a copy of its project folder. Translate the explicit skill name to the client's syntax when necessary. Natural discovery prompts must be identical. Verify readable inputs, blocked private and sibling canaries, denied network, a distinct workspace and the actual skill list before trusting results. Allow edits only on implementation copies. Record session IDs, final answers, traces, failures, timings, usage and patches outside these roots.
+2. Put verbatim quality answers in `$R/answers/<case>/<arm>.md`. Run `python3 -B "$H/compare.py" blind "$R"`. Each file in `packets` goes to a different isolated reviewer. Never send the private order, source workspace, other feedback or paired packet. Verify the second packet reverses the first. Keep deterministic results, activation and writing quality separate.
+3. Ask each reviewer to rate technical and version accuracy, architectural fit and minimality, safety and reliability, and actionable verification and clarity. Score each from 0 for missing or wrong, through 1 for a material gap, to 2 for specific and correct. Require a quotation or observation per rating. Record source support, unnecessary work, critical errors and uncertainty separately. Accept equivalent solutions. Resolve disputes against package and runtime evidence while answers are still anonymous. Preserve raw votes.
+4. Multiply the mean applicable rating by 50. Average reviewers within each case and weight cases equally. Report paired deltas, including individual losses, prompt count and input, cached and output tokens. Never count reviewer votes as extra independent examples. Check the traces for actual skill use on positives and absence on controls.
+
+Freeze gates before seeing results. Require a five-point mean gain over unaided, more wins than losses, no individual loss of 15 points or more, positive independent holdout gains and no increase in unjustified complexity. Against the prior candidate require no decline over three mean points and a verified fix or lower cost at equivalent correctness. Require at least two of three natural activations, all three explicit invocations, no activation on controls, median extra uncached input at most 12,000 tokens and median output at most twice baseline. An unverified API is a reason to check primary evidence. A confirmed fabricated API, unsupported delivery guarantee, unsafe replay, incompatible patch, transaction loss, security regression or false claim of testing blocks release regardless of the average.
+
+## Integration gates
+
+Use disposable copies, test-only identities and loopback infrastructure. Run the unmodified application first. Record package resolution, generator inputs, conditional native builds, exact commands and project-specific analyzer rules. Test a real consumer and a real authenticated request with failure and cancellation. Exercise EF rollback, restart against retained state, broker and database outages, duplicate envelopes, new IDs for the same effect, malformed payloads, native versus database retention, and one exact-ID canary with unrelated controls. Check counts and IDs after recovery. Keep host, fixture, framework and guidance defects separate. Rerun failures alongside prior successes.

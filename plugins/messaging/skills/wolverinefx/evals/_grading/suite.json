@@ -1,0 +1,11 @@
+{
+  "lost-handler": "natural",
+  "static": "explicit",
+  "two-failures": "natural",
+  "missing-letter": "explicit",
+  "outbox": "natural",
+  "version-fit": "explicit",
+  "control-dotnet": "negative",
+  "control-queue": "negative",
+  "control-other": "negative"
+}

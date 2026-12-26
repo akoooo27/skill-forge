@@ -35,9 +35,10 @@
 | 🧩 | **[design](plugins/design/skills/nesteruk-patterns/SKILL.md)** | Choose a design pattern, or decide that none is needed, and refactor C# code toward it. | Nesteruk, *Design Patterns in .NET 6* |
 | 🔌 | **[api](plugins/api/skills/geewax-api-design/SKILL.md)** | Design endpoints, DTOs and `.proto` services, or review an API diff with breaking changes first. | Geewax, *API Design Patterns* |
 | 🏗️ | **[architecture](plugins/architecture/skills/system-design/SKILL.md)** | Design a system, review production risks or plan a migration against workload, cost and team constraints. | Newman, *Building Microservices* · Xu, *System Design Interview* · Richards & Ford, *Fundamentals of Software Architecture* |
+| 📨 | **[messaging](plugins/messaging/skills/wolverinefx/SKILL.md)** | Add Wolverine to .NET, diagnose delivery failures and plan safe recovery. | [Wolverine documentation](https://wolverinefx.net/) · [NuGet packages](https://www.nuget.org/packages/WolverineFx) |
 | ✍️ | **[prompting](plugins/prompting/skills/prompt-forge/SKILL.md)** | Turn a rough idea dump into a structured, ready-to-paste prompt. | [promptingguide.ai](https://www.promptingguide.ai) |
 
-Each plugin holds one skill. Four skills draw on books and include a source map plus separate notes on additional guidance. The testing, design and API skills target .NET and C# projects and were tested on .NET 11. Architecture works across stacks and includes optional .NET guidance.
+Each plugin holds one skill. Four skills draw on books and include a source map plus separate notes on additional guidance. The testing, design, API and messaging skills target .NET and C# projects and were tested on .NET 11. The WolverineFx [source map](plugins/messaging/skills/wolverinefx/references/sources.md) connects the guidance to documentation, release code and runtime checks. Architecture works across stacks and includes optional .NET guidance.
 
 ### Use a skill
 
@@ -49,6 +50,8 @@ Just describe the task. Both tools pick a skill on their own when a request matc
 >
 > *"Write tests for the discount calculation."*
 >
+> *"Our Wolverine handler failed after charging the customer. Where did the message go, and is it safe to replay?"*
+>
 > *"Our queue grows during the nightly import. Can we catch up before opening time?"*
 
 To call one by name:
@@ -59,6 +62,7 @@ To call one by name:
 | `design` | `/design:nesteruk-patterns` | `$design:nesteruk-patterns` |
 | `api` | `/api:geewax-api-design` | `$api:geewax-api-design` |
 | `architecture` | `/architecture:system-design` | `$architecture:system-design` |
+| `messaging` | `/messaging:wolverinefx` | `$messaging:wolverinefx` |
 | `prompting` | `/prompting:prompt-forge` | `$prompting:prompt-forge` |
 
 ## Install
@@ -80,6 +84,7 @@ claude plugin install testing@skill-forge --scope project
 claude plugin install design@skill-forge --scope project
 claude plugin install api@skill-forge --scope project
 claude plugin install architecture@skill-forge --scope project
+claude plugin install messaging@skill-forge --scope project
 claude plugin install prompting@skill-forge --scope project
 ```
 
@@ -93,6 +98,7 @@ codex plugin add testing@skill-forge
 codex plugin add design@skill-forge
 codex plugin add api@skill-forge
 codex plugin add architecture@skill-forge
+codex plugin add messaging@skill-forge
 codex plugin add prompting@skill-forge
 ```
 

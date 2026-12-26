@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: outbox
+expected_outcome: |
+  Tie EF and envelope to a single physical transaction with supported registration, storage and durable route. Identify commit window, consumer duplicates and external effects. Check rollback, post-commit crash, broker confirmation/routing and restart against retained state.

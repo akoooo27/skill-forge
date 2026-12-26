@@ -1,0 +1,1 @@
+Can WolverineFx 7.4.3 rescue a .NET 11 EF Core order handler? We call SaveChangesAsync, then publish OrderPlaced to RabbitMQ. A crash sometimes loses the event. Show the minimum transaction design, packages and fault tests. Do we get exactly once?

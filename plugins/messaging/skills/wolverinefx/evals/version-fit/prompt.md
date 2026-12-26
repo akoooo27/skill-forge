@@ -1,0 +1,1 @@
+Our net8.0 Razor Pages application uses MediatR validation, authorization and ErrorOr. A colleague suggests installing WolverineFx 7.4.3 to queue sign-in, carrying the password and returnUrl to a worker. Is this a good first slice? What would you keep or change?
