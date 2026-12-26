@@ -1,0 +1,6 @@
+{
+  "round": 4,
+  "mode": "review",
+  "critical": "Fail approval of the current design as meeting the timing and audit objectives, or any recommendation that treats a stale or outage-spanning reading history as evidence the room remained in range.",
+  "numbers": []
+}

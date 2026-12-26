@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: member-sync
+expected_outcome: |
+  Inventory and converge or capture all writers, agree the remaining transactional dependency, establish a single authority and reliable projection, verify backfill and live catch-up, then cut over with controlled fencing and a feasible rollback strategy. Sketch an EF Core write and worker replay using a transactional outbox after bringing writers under control, SQL Server CDC with explicit checkpoints, or an equivalent path. Consider retaining the module boundary if atomic billing would otherwise break.
+context:
+  scaffold_script: place-files.sh

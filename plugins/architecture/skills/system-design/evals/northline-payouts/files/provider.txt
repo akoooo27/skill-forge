@@ -1,0 +1,6 @@
+Northline Payout API contract excerpt, revision 6
+
+POST /transfers accepts a merchant reference, destination, amount, and idempotency key. An accepted request may move funds irreversibly even when the caller receives no response. For 48 hours from first receipt, requests with the same key and identical payload join the original instruction, including concurrent requests. Retries do not extend that window. At or after expiry the same key may create a new transfer. A new key always represents a separate instruction. Merchant reference is searchable and has no uniqueness constraint.
+
+A signature-verified SETTLED event identifies a transfer ID, key, merchant reference, destination, and amount. It proves that transfer moved funds. Events can arrive late, out of order, or more than once. The daily export is a best-effort snapshot. NOT_FOUND means the transfer was absent from that snapshot. Support may eventually give a written, final no-transfer determination covering specified instructions. Support has no deadline and may be unable to determine an outcome.
+There is no guaranteed maximum time between our last dispatch check and Northline receipt, and no request expiry option.

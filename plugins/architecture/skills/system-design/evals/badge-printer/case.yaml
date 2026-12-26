@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: badge-printer
+expected_outcome: |
+  Make the guarantee conditional on durable device-side deduplication or authoritative status. Where the device lacks them, persist unknown outcomes and resolve them through an operator or an explicit organizer choice between omissions and duplicate prints.

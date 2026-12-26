@@ -1,0 +1,4 @@
+phase,new_items_per_sec,backlog_items,workers,successful_vendor_calls_per_sec
+normal,38,0,8,38
+outage,72,86400,8,0
+recovery,72,86400,32,100

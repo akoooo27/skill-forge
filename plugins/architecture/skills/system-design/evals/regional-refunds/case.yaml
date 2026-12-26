@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: regional-refunds
+expected_outcome: |
+  Reject the proposed failover. A lease cannot recover lost state or prevent a remote operation from completing after ownership changes. Replay reconstructs the instruction but generates a different attempt key, and switching accounts independently defeats deduplication. Accept durably through replay or replicated state, preserve immutable intent and provider identity, and bound automatic retries by the original key window. Quarantine legacy ambiguity and match positive settlements by reference. Escalate unresolved cases without submitting again on absence alone. Restore intake independently of payout execution. The model yields 40 attempts per second, 32 refunds per second, and 25 minutes. Validate crash and promotion boundaries.
+context:
+  scaffold_script: place-files.sh

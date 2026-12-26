@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: inspection-retention
+expected_outcome: |
+  Cool is the lower modeled monthly cost and satisfies the supplied access times. Preserve dispute holds end to end, account for transition economics and latency, and stage an auditable rollout. Archive may fit a separately defined slower-access cohort after validation.
+context:
+  scaffold_script: place-files.sh

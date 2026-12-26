@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tutor-export
+expected_outcome: |
+  A bounded asynchronous export using existing infrastructure or an affordable managed job, with per-request state, access control, and download expiry. Consider profiling or a simpler scheduled report if all staff need the same snapshot.
+context:
+  scaffold_script: place-files.sh

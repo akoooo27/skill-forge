@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: quote-peak
+expected_outcome: |
+  The risk slowdown extends SQL leases because the endpoint holds connections across calls and retry delays. Pool waits consume gateway deadlines, while uncancelled handlers keep using resources after expiry. At 720 admissions, projected demand is 230.4 leases against 192 slots and 1,152 risk attempts/s against 650. Sixteen pods oversubscribe SQL by 16 connections. Disable retries and reduce admission promptly, for example pause to drain and verify settings before resuming at 450/s, verifying both controls before increases. Track successful throughput, pool waits, risk attempts, and expired work. Release SQL before HTTP, propagate an end-to-end deadline, bound concurrency, and verify under injected tail latency and representative peak load before restoring admission.
+context:
+  scaffold_script: place-files.sh

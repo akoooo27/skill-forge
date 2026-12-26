@@ -1,6 +1,6 @@
 {
   "name": "skill-forge",
-  "description": "Skill Forge: Agent Skills for .NET and C# development in Claude Code and Codex, one plugin per category.",
+  "description": "Skill Forge brings system architecture, .NET and C# development, and prompting skills to Claude Code and Codex.",
   "owner": {
     "name": "akoooo27"
   },
@@ -27,6 +27,12 @@
       "name": "api",
       "source": "./plugins/api",
       "description": "Skills for API design: design and review web API contracts in ASP.NET Core and gRPC projects the way JJ Geewax's API Design Patterns teaches.",
+      "category": "development"
+    },
+    {
+      "name": "architecture",
+      "source": "./plugins/architecture",
+      "description": "Design, review and evolve software systems with capacity estimates, data ownership, failure analysis and migration plans.",
       "category": "development"
     }
   ]

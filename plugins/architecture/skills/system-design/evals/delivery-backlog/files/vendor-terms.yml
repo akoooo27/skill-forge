@@ -1,0 +1,5 @@
+successful_requests_per_second_max: 100
+scope: entire customer account
+on_excess: 429
+retry_after_may_be_present: true
+notification_uses: [assignment, cancellation, replacement]

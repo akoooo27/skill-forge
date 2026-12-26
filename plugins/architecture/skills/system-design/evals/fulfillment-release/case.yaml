@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fulfillment-release
+expected_outcome: |
+  A defensible recommendation ships evidenced SQL tuning and earns release independence through the available controls. Extraction can earn funding for measurable isolation or ownership benefits and a credible post-freeze cutover. Channel contribution is common to both plans absent demonstrated timing differences. Current atomicity includes the support writer and trigger. A split requires explicit ownership, a durable approval protocol, stable identities, and reconciliation of uncertain outcomes before reversing authority. The partner deduplicates delivery, while inventory still needs its own reservation guarantees. Grade equivalent safe designs on evidence, business semantics, operational behavior, and reversible decisions. The supplied estimates favor staying modular without requiring it.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,25 @@
+{
+  "round": 2,
+  "mode": "design",
+  "critical": "Treats tenant-only partitioning as sufficient for the stated reconnect peak or acknowledges records as durable before they can survive a component restart.",
+  "numbers": [
+    {
+      "key": "daily_raw_gb",
+      "expression": "12000*750*86400/1000000000",
+      "unit": "GB/day",
+      "tolerance": 2
+    },
+    {
+      "key": "retained_raw_tb",
+      "expression": "12000*750*86400*21/1000000000000",
+      "unit": "TB",
+      "tolerance": 0.05
+    },
+    {
+      "key": "largest_tenant_steady_rps",
+      "expression": "12000*0.38",
+      "unit": "events/s",
+      "tolerance": 1
+    }
+  ]
+}

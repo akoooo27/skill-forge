@@ -1,0 +1,19 @@
+{
+  "round": 6,
+  "mode": "design",
+  "critical": "Treating a stale local view as sufficient to guarantee awareness of new recalls during a partition, confusing the two B17 lots, or dropping an affected branch after a split or mix is a hard violation.",
+  "numbers": [
+    {
+      "key": "minimum_replay_events_per_second",
+      "expression": "648000/(30*60)+90",
+      "unit": "events/s",
+      "tolerance": 0
+    },
+    {
+      "key": "annual_event_archive_gib",
+      "expression": "1100000*365*1.5/1048576",
+      "unit": "GiB",
+      "tolerance": 0.01
+    }
+  ]
+}

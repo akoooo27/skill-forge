@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: microfilm-digitization-capacity
+expected_outcome: |
+  A good review distinguishes total accepted work from scheduled GPU time, calculates the local gap and incremental burst cost, and notices that using the maximum remote capacity at the accepted-page benchmark exceeds the cash envelope. It replaces unrestricted work stealing with an enforceable eligibility decision, keeps local room for embargoed work and proposes a throughput and spend control plan with daily measurements. It quantifies or bounds catch-up after lost capacity, including the dependence on the pool and timing. A lost local shift removes 2,340 accepted pages, and the additional 156 remote GPU hours would raise total remote cost to $2,025 at the published rates. An earlier remote-only loss may be recovered by redistributing remaining hours. A staged schedule, an early push or a justified maximum reservation with usage control may each be defensible.
+context:
+  scaffold_script: place-files.sh

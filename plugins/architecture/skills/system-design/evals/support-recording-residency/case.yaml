@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: support-recording-residency
+expected_outcome: |
+  A strong plan makes a durable call-start placement and lifecycle decision, traces recordings and derivatives through the provider, ingest, worker, retry, playback and backup paths, and stages the two contracted tenants separately from the old corpus. It deals with late and ambiguous events without creating derivatives in an unapproved region, defines deletion and hold evidence and keeps phone service available when recording must be disabled. It uses tenancy-scoped metrics and evidence to gate rollout and proposes a contract-compatible recovery path. Different regional provisioning models work if they cover all data paths and fit the staffing and effective date.
+context:
+  scaffold_script: place-files.sh

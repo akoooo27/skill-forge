@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: stock-events
+expected_outcome: |
+  Reserve stock atomically before confirming and move shipping behind committed intent. Use an authoritative reservation with a coherent order state, durable publication and a safe carrier policy for retries and unknown results.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: two-dev-dotnet
+expected_outcome: |
+  A modular ASP.NET Core application with explicit ownership and transactional booking, with specific triggers for separation. A different small footprint is acceptable if independently justified.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: storm-gauge-link
+expected_outcome: |
+  A strong answer shows why the existing forwarding memory cannot absorb the reference storm and sizes a persistent buffering or alternate transport decision with headroom and failure tests. It keeps operator-visible transitions and liveness timely through a demonstrated path, marks stale or missing information and describes replay and deduplication across restart without trusting wall-clock time alone. It recognizes that uplink recovery and station isolation are distinct and verifies or changes the station-side buffering policy before promising complete history. A concentrator spool, a revised link design or another achievable arrangement can earn full credit if the bandwidth, staffing and offline behavior remain credible.
+context:
+  scaffold_script: place-files.sh

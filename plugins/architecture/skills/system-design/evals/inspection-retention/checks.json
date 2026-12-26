@@ -1,0 +1,19 @@
+{
+  "round": 2,
+  "mode": "evolve",
+  "critical": "Moves open-dispute originals to a tier without immediate access, expires held objects, or chooses 12-hour archive as satisfying the four-hour bound.",
+  "numbers": [
+    {
+      "key": "archive_usd_month",
+      "expression": "40000*0.004+6500*0.065",
+      "unit": "USD/month",
+      "tolerance": 0.5
+    },
+    {
+      "key": "cool_usd_month",
+      "expression": "40000*0.012+6500*0.010",
+      "unit": "USD/month",
+      "tolerance": 0.5
+    }
+  ]
+}

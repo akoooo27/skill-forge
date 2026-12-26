@@ -1,0 +1,15 @@
+# Production deployment and autoscaler excerpts
+deployment:
+  replicas: 12
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+autoscaler:
+  minReplicas: 12
+  maxReplicas: 16
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 70}
+# CPU figures in incident.txt are percentages of requested CPU.

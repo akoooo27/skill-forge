@@ -1,0 +1,1 @@
+The CMS stores release_at and visibility. Authors can move release_at later or set a published piece back to private. Today search returns IDs and snippets to the press API, which suppresses each hit using the CMS record before returning the result. Index lag is normally 2 seconds. Publish and revoke events share the pipeline. No maximum lag is promised.

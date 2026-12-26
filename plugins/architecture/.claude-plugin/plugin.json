@@ -1,0 +1,12 @@
+{
+  "name": "architecture",
+  "version": "1.0.0",
+  "description": "Design, review and evolve software systems with capacity estimates, data ownership, failure analysis and migration plans.",
+  "author": {
+    "name": "akoooo27"
+  },
+  "icon": "./assets/skill-forge-512.png",
+  "skills": [
+    "./skills/"
+  ]
+}

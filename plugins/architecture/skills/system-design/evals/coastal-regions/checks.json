@@ -1,0 +1,19 @@
+{
+  "round": 2,
+  "mode": "evolve",
+  "critical": "Claims the current async replica guarantees the two-minute objective from observed lag, or promotes an alternate writable primary without fencing or equivalent split-brain protection.",
+  "numbers": [
+    {
+      "key": "current_rto_minutes",
+      "expression": "4+6+18+8",
+      "unit": "minutes",
+      "tolerance": 0.1
+    },
+    {
+      "key": "observed_rpo_minutes",
+      "expression": "7",
+      "unit": "minutes",
+      "tolerance": 0.1
+    }
+  ]
+}

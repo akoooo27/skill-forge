@@ -1,0 +1,4 @@
+duplicate_detection: true
+dedup_key: message_id
+delivery: at_least_once
+producer_message_id: generated_uuid_per_publish_attempt

@@ -1,0 +1,8 @@
+Quote production controls, on-call notes
+
+Gateway admission is a global rate limit, currently 720 requests/s and reasonably evenly distributed. Rejections return 429. The gateway does not retry. Its 450 ms deadline starts at admission and it aborts the upstream HTTP request at expiry. On-call can change the rate and hot-reload MaxAttempts, currently 2, across all pods within 30 seconds. Verify convergence using per-pod settings metrics. Existing handlers keep the attempt limit they read at entry.
+
+Quote runs ASP.NET Core 10 with Microsoft.Data.SqlClient, one process and one SQL pool per pod with Max Pool Size=16 and Connect Timeout=2 seconds. Quote has a 240-connection allocation after reservations for other services. The shorter acquisition timer is in application code. Capacity review counts configured pool maxima across all live pods, including rollout surge. A rolling code deploy needs one additional pod and takes about 20 minutes. Connection allocation cannot increase during this incident.
+
+Platform proposes moving directly to 16 replicas because it helped during a prior CPU-bound promotion. Product wants to keep admission near 720 to minimize visible 429s. The incident commander prioritizes successful firm prices and protecting the shared SQL service. The gateway exposes status and latency by outcome, and Quote emits pool wait, lease duration, attempt count, and handler completion after gateway expiry.
+Risk measures the 650 attempts/s operating budget as a rolling minute average and tolerates brief bursts. The gateway can add a trusted absolute deadline on a code rollout. Today the app only receives a disconnect signal.

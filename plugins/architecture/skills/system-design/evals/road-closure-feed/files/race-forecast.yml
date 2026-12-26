@@ -1,0 +1,9 @@
+peak_total_read_rps: 16000
+warm_hit_rate_pct: 98
+cold_hit_rate_immediately_after_full_purge_pct: 0
+busiest_route_fraction: 0.55
+max_update_visibility_seconds: 10
+origin_read_limit_rps: 500
+proposed_cache:
+  ttl_seconds: 180
+  on_edit: purge_every_route

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: roadworks-feed-cutover
+expected_outcome: |
+  A credible evolution plan keeps an authoritative editing model, establishes durable mappings and explicit revision and cancellation behavior, and explains how both feeds behave through the example and at least one later correction. It chooses a defensible conservative legacy view, negotiates or bounds any false-positive period and uses shadow comparisons or partner checks before switching readers. It handles identity and cached state during cutover or rollback, retains a manageable path for the small team and makes the slow consumer timeline explicit.
+context:
+  scaffold_script: place-files.sh

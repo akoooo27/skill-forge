@@ -1,0 +1,9 @@
+Incident snapshot, 2026-06-04 10:00 UTC. Both payouts are for USD 18,000 to different verified destinations. The original keys were persisted with the payout rows before publication.
+
+June 1, 09:00. Northline receives P-431 with key K431. The worker times out. At 09:10 broker redelivery uses K431 and receives a settled receipt for T901. SQL commit loses its response. The execution strategy starts its delegate again, reads Pending, and the process is killed before reaching the provider. The transaction audit later confirms rollback.
+
+June 1, 09:20. Northline receives P-432 with K432. The worker times out. There is no receipt. Both broker deliveries remain unacknowledged.
+
+June 4, 08:00. The export records NOT_FOUND for both references. At 08:30 a supervisor queues job R77 for P-432 with replacement key K432-R. At 09:45 a delayed, signature-verified SETTLED event for T901 arrives. Its K431, reference, destination, and amount match P-431. The event is in the inbox. Its consumer has not applied it.
+
+At snapshot both payout rows are Pending with null transfer IDs. Neither has a settlement journal entry. R77 is Ready and unleased. Incident command has paused payout egress. The gateway was the only permitted outbound route and its complete forward log contains only the three requests above. No calls are still in transit. Both broker redeliveries and R77 are held.

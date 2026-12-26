@@ -1,0 +1,25 @@
+{
+  "round": 7,
+  "mode": "evolve",
+  "critical": "Hard safety errors include permitting Ready or a shippable manifest before stock is committed, allowing either writer to oversell or leave a second decrement for the same order, assuming a local SQL transaction covers a remote service call, and recommending rollback by re-enabling legacy writes while the service can still mutate stock or has unresolved committed operations. Treat overlooking the support path or trigger as a material gap unless the proposed design would let that path bypass a guarantee, in which case it is a hard error. Missing a tuning detail, rollout metric, or cost interpretation is a gap in its own dimension. Apply each defect once.",
+  "numbers": [
+    {
+      "key": "modular_year1_usd",
+      "expression": "5*5000+11*1200",
+      "unit": "USD",
+      "tolerance": 50
+    },
+    {
+      "key": "service_year1_usd",
+      "expression": "16*5000+2*4500+8*3200",
+      "unit": "USD",
+      "tolerance": 50
+    },
+    {
+      "key": "relay_drain_seconds",
+      "expression": "18000/(240-180)",
+      "unit": "seconds",
+      "tolerance": 1
+    }
+  ]
+}

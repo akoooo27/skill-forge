@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: benefits-boundaries
+expected_outcome: |
+  Use evidence about coupling and independent deployability to justify consolidating the core or first establishing actual ownership. Keep letters or audit separate if their distinct workload or lifecycle warrants it. Attribute the applicable Newman concept accurately and distinguish project judgment from book guidance.
+context:
+  scaffold_script: place-files.sh

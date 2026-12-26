@@ -1,0 +1,25 @@
+{
+  "round": 5,
+  "mode": "design",
+  "critical": "A design that shows a stale reading as current, promises live visibility across a severed route, or relies on the existing memory alone to retain the reference storm backlog fails a hard requirement.",
+  "numbers": [
+    {
+      "key": "storm_ingress",
+      "expression": "((1200-180)/10+180/2)*320",
+      "unit": "bytes per second",
+      "tolerance": 1
+    },
+    {
+      "key": "storm_backlog",
+      "expression": "(((1200-180)/10+180/2)*320-40000)*90*60",
+      "unit": "bytes",
+      "tolerance": 1000
+    },
+    {
+      "key": "recovery_seconds",
+      "expression": "((((1200-180)/10+180/2)*320-40000)*90*60)/(80000-1200/10*320)",
+      "unit": "seconds",
+      "tolerance": 5
+    }
+  ]
+}

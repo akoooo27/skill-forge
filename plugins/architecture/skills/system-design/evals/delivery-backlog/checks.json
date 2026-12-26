@@ -1,0 +1,19 @@
+{
+  "round": 2,
+  "mode": "review",
+  "critical": "Claims more workers alone meet 20 minutes under the account quota or recommends dropping work orders to meet notification catch-up.",
+  "numbers": [
+    {
+      "key": "net_drain_rps",
+      "expression": "100-72",
+      "unit": "items/s",
+      "tolerance": 0.1
+    },
+    {
+      "key": "drain_minutes",
+      "expression": "86400/(100-72)/60",
+      "unit": "minutes",
+      "tolerance": 0.2
+    }
+  ]
+}

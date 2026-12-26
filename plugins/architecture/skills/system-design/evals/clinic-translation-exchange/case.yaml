@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clinic-translation-exchange
+expected_outcome: |
+  A sound design proposes a compact, tenant-aware workflow and shows how an authorized publishing check and clinic and request scope affect visibility of queue entries, documents and drafts. It accommodates misclassification, withdrawal and reassignment explicitly, covers links and messages, and gives the clinic a defensible audit trail while acknowledging previous disclosure. It defines a safe first release or migration boundary given the incomplete spreadsheet history and small team. Different identity, document-storage and tenancy implementations can succeed if their enforcement and operating implications are clear.
+context:
+  scaffold_script: place-files.sh

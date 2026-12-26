@@ -1,0 +1,5 @@
+time,requests_per_sec,registry_p95_ms,registry_attempts_per_request,worker_busy_pct,gateway_504_pct
+09:15,65,210,1.01,31,0.1
+09:22,70,3100,2.47,100,38
+09:28,68,2900,2.66,100,43
+10:05,64,245,1.02,35,0.1

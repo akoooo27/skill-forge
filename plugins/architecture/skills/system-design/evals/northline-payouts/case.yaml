@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: northline-payouts
+expected_outcome: |
+  Apply T901 to P-431 and post one settlement entry. Retire its redelivery durably. Hold P-432 as unknown, suppress its redelivery and cancel R77. An export miss cannot override settlement or authorize replay. Persist immutable intent and dispatch evidence before calling Northline outside EF’s retried transaction. Coordinate worker and operator transitions, enforce a safe retry cutoff, and account for stale workers and ambiguous commits. Reconcile late evidence idempotently. Assign staff ownership and escalation, preserve the reserve pending Finance disposition, and allow audited administrative closure with uncertainty intact and reopening on new evidence. Accept equivalent designs with explicit assumptions and equivalent safety behavior.
+context:
+  scaffold_script: place-files.sh

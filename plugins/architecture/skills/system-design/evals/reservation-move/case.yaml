@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: reservation-move
+expected_outcome: |
+  Reject the serial schedule and show concurrent copy and replay fit with time for checkpoint validation. Capture all committed source changes from the database. Record a starting boundary before scanning, make copy writes subordinate to replay, and transactionally retain per-key positions and delete markers. Prove contiguous progress despite delayed deliveries. Compare complete projected state at a common checkpoint and validate subsequent changes. Fence and drain both source writers, verify the terminal prefix within the pause budget, then move reads and writes. Reopen source only before target commits. Afterward preserve target authority and recover through fenced target failover or forward repair. For example, at most 120,000 remaining after drain leaves one minute to restore even after checks. Accept a different gate with proven bounds.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: press-embargo
+expected_outcome: |
+  Reject serving the lagging index alone under the current contract. Discuss reduced availability or an authorized projection whose revocation and serving guarantees actually meet the specified contract.
+context:
+  scaffold_script: place-files.sh

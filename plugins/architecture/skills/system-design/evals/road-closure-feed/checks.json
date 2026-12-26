@@ -1,0 +1,19 @@
+{
+  "round": 2,
+  "mode": "design",
+  "critical": "Approves the 180-second full-purge plan as sufficient without a credible bounded refill or permits stale closures past 10 seconds during normal operation.",
+  "numbers": [
+    {
+      "key": "warm_origin_rps",
+      "expression": "16000*(100-98)/100",
+      "unit": "requests/s",
+      "tolerance": 1
+    },
+    {
+      "key": "cold_origin_rps",
+      "expression": "16000*(100-0)/100",
+      "unit": "requests/s",
+      "tolerance": 1
+    }
+  ]
+}

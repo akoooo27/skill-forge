@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: coastal-regions
+expected_outcome: |
+  Current recovery budget and observed lag miss both targets. Consider pre-provisioned dependencies and a bounded acknowledged durability design, or renegotiate the objective. Specify how to fence primaries and drill failover and recovery under the actual staffing constraint.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: machine-readings
+expected_outcome: |
+  Use machine/tenant-aware physical bucketing and time-based retention or another justified distribution while preserving efficient machine-time reads, replay identity and enough hot-key capacity. Size raw payload separately from database overhead.
+context:
+  scaffold_script: place-files.sh

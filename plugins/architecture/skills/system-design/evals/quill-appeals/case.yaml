@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: quill-appeals
+expected_outcome: |
+  Good plans introduce independent effective actions and a durable decision history, preserve uncertainty for incomplete legacy evidence, and establish a safe and reviewable export transition before taking new partial appeals into production. They distinguish the determinable North actions from Birch's missing disposition, give review ownership and temporary operational handling, and reject fallbacks that erase new semantics. Additive schema and selective backfill, staged migration, or an equivalent compatibility approach can work.
+context:
+  scaffold_script: place-files.sh

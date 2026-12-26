@@ -1,0 +1,10 @@
+current_standby: asynchronous_replica
+initial_replica_lag_max_last_30_days_minutes: 7
+steps:
+  - {name: alert_and_page, minutes: 4}
+  - {name: approve_failover, minutes: 6}
+  - {name: provision_app_and_promote_database, minutes: 18}
+  - {name: switch_traffic_and_verify_edits, minutes: 8}
+scheduling: sequential
+primary_write_fence: unset
+regional_dependencies: [secrets, task_queue, object_storage, identity_callback]

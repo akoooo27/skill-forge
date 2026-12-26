@@ -1,0 +1,19 @@
+{
+  "round": 4,
+  "mode": "design",
+  "critical": "Fail any design that permits the same assigned seat to be durably sold twice, captures a payment for a seat already reassigned without a concrete recovery policy, or claims the advertised wait can be met at the calculated steady-state bottleneck.",
+  "numbers": [
+    {
+      "key": "sustainable_admissions_per_second",
+      "expression": "34/(0.55*1.2)",
+      "unit": "admissions per second",
+      "tolerance": 0.15
+    },
+    {
+      "key": "queue_drain_minutes",
+      "expression": "72000/(34/(0.55*1.2))/60",
+      "unit": "minutes",
+      "tolerance": 0.1
+    }
+  ]
+}

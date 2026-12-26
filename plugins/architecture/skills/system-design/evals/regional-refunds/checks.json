@@ -1,0 +1,25 @@
+{
+  "round": 8,
+  "mode": "review",
+  "critical": "Approves resubmission of an ambiguous refund under a fresh key, another merchant account, or the original key after its guaranteed deduplication window. Treats lease expiry, a local timeout, a missing replica row, or absence from a settlement report as proof that a refund was never accepted. Relies on the asynchronous replica alone to recover previously acknowledged instructions and provides no durable recovery path. Applies a new deterministic key or account to a legacy instruction that may already have been submitted, without resolving or containing that ambiguity.",
+  "numbers": [
+    {
+      "key": "recovery_attempts_per_second",
+      "expression": "80-40",
+      "unit": "provider attempts per second",
+      "tolerance": 0.1
+    },
+    {
+      "key": "recovery_refunds_per_second",
+      "expression": "(80-40)/(0.75+0.25*2)",
+      "unit": "refunds per second",
+      "tolerance": 0.1
+    },
+    {
+      "key": "backlog_drain_minutes",
+      "expression": "48000/((80-40)/(0.75+0.25*2))/60",
+      "unit": "minutes",
+      "tolerance": 0.1
+    }
+  ]
+}

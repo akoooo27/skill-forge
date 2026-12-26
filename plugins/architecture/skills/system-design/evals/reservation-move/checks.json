@@ -1,0 +1,31 @@
+{
+  "round": 7,
+  "mode": "evolve",
+  "critical": "Authorizes the serial plan by the deadline using the supplied rates. Uses interceptor notifications as the authoritative feed for all source mutations. Permits an old copy or replay record to overwrite newer state or resurrect a deleted key, or treats the greatest received position as proof of a complete prefix. Allows target writes before source writers are fenced and drained and the terminal state is verified. Reopens source as write authority after target-only commits without proving a lossless transfer of committed state.",
+  "numbers": [
+    {
+      "key": "serial_copy_hours",
+      "expression": "480000000 / 200000 / 60",
+      "unit": "hours",
+      "tolerance": 0.02
+    },
+    {
+      "key": "serial_backlog_at_copy_end_million_events",
+      "expression": "(480000000 / 200000) * 24000 / 1000000",
+      "unit": "million events",
+      "tolerance": 0.05
+    },
+    {
+      "key": "serial_copy_and_catchup_hours",
+      "expression": "(480000000 / 200000 + (480000000 / 200000) * 24000 / (60000 - 24000)) / 60",
+      "unit": "hours",
+      "tolerance": 0.05
+    },
+    {
+      "key": "overlap_copy_hours",
+      "expression": "480000000 / 180000 / 60",
+      "unit": "hours",
+      "tolerance": 0.05
+    }
+  ]
+}

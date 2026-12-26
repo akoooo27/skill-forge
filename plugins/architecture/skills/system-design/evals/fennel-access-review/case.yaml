@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fennel-access-review
+expected_outcome: |
+  The review prioritizes identity binding and affiliation-scoped rights over UI work, traces the recycled address and running-job example, and replaces the long effective data grant with enforceable bounded revocation. It addresses how to link distinct identities, order or safely resolve entitlement events, and define job behavior when the control plane or storage enforcement fails. Short leases, live storage authorization, or a hybrid can qualify when they support the stated boundary and have a realistic operating cost.
+context:
+  scaffold_script: place-files.sh

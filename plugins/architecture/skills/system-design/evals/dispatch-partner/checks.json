@@ -1,0 +1,6 @@
+{
+  "round": 2,
+  "mode": "evolve",
+  "critical": "Turns on row-change-driven dispatch or parallel manual and automated dispatch without a credible mechanism to prevent duplicate or superseded driver actions.",
+  "numbers": []
+}

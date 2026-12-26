@@ -1,0 +1,9 @@
+sequenceDiagram
+    Checkout->>Inventory: read available(sku)
+    Inventory-->>Checkout: available = 1
+    Checkout->>OrdersDB: insert Confirmed order
+    Checkout->>Broker: publish ReserveAndShip(orderId, sku)
+    Checkout-->>Shopper: confirmation
+    Broker->>Fulfillment: ReserveAndShip
+    Fulfillment->>Inventory: decrement available(sku)
+    Fulfillment->>Carrier: create label

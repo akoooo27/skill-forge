@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: permit-timeout
+expected_outcome: |
+  Connect registry slowdown to amplified work and cancellation mismatch. Bound attempts and concurrency within the caller budget, decide fail-fast or a clearly labeled fallback, and test the next slow-dependency episode.
+context:
+  scaffold_script: place-files.sh

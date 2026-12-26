@@ -1,0 +1,6 @@
+{
+  "round": 5,
+  "mode": "evolve",
+  "critical": "Sending a covered recording or derivative through an unapproved region, falling back to Central or the other region for covered calls, or restoring expired records into normal access fails a hard requirement.",
+  "numbers": []
+}
