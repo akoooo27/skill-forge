@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: furnace-rack-disposition
+expected_outcome: |
+  Pause Bay 2 dispatch now, request the floor inhibit and local check, and record R17 as execution uncertain and held. Leave an active cycle to finish and obtain local clearance before movement. Have Controls check both sources by 14:40. The feeder reading fits a completed R17 cycle and also fits R17 never starting while Bay 3 heats, so a resend can double-heat the rack. With valid proof before commitment, obtain original-order release through Quality. Otherwise seek duty Quality authorization before 14:50 and divert at 15:20 if cleared, with a 15:00 shift handover identifying the responsible role and pending action. If either condition fails, hold overnight. Keep a committed diversion in place and append and route any late evidence to Quality. If proof never arrives, diversion can stand or an uncommitted rack stays on hold pending authorized disposition. Persist ambiguous execution and rack identity across restarts, prevent automatic reissue, and record evidence, authority, floor clearance and commitment as distinct events. A durable controller receipt with reconciliation, or a local interlock with explicit reconciliation, can support recovery if it covers the physical start boundary. Treat any remaining ambiguity as a hold.
+context:
+  scaffold_script: place-files.sh

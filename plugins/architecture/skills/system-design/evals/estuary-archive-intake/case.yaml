@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: estuary-archive-intake
+expected_outcome: |
+  Reserve Thursday standby by Monday noon. Use the Wednesday 08:30 report to activate it by noon only if the load misses. The continuing feed leaves 60 regular deed slots per shift. Nominal deed completions are 60, 60, 60, 50 with no overnight backlog. After a miss, Thursday opens with 120 in staging. Standby gives 110 Thursday completions, leaving 10. Friday opens with 60 and clears them. The feasible Friday-only policy orders 60 extra slots after a miss and orders nothing otherwise. It completes 60 on Thursday, leaves 60 overnight, and clears all 110 on Friday. With 45 extra slots, Friday completes 105 and leaves five. The miss therefore requires 50 extra Friday slots if Thursday runs at base capacity. Standby costs $180 nominally and $530 after a miss, averaging $355. The feasible Friday-only policy costs $0 or $800, averaging $400. Both fit the cap, and standby saves $45 in expectation. Equivalent queue tables, cumulative completion counts, or staging balances establish the same result. Paying for standby and then buying the feasible Friday crew would exceed the cap.
+context:
+  scaffold_script: place-files.sh

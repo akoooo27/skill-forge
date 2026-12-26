@@ -1,0 +1,9 @@
+# Export filing handoff
+
+A customs filing takes legal effect when the authority accepts it. Our gateway can time out after acceptance. Sending the same declaration again can create a second effective filing. At 15:00 local time the sailing batch closes and its filing channel stops accepting transmissions. The evidence inbox stays open. At 15:40 the yard locks the load list. Units left off it move to bonded storage.
+
+The trade documentation desk can check the authority portal and request a trace using the gateway reference. The portal searches by container and can show earlier revisions. A trace can take minutes or several days, and some never receive a reply. The desk can validate official notices and interpret filing status. Only the duty exception officer can direct bonded storage or authorize a later booking. The officer cannot waive the requirement for an official acceptance notice matching the booked revision. The yard executes load and storage directions and reports when a unit has crossed the ship’s ramp.
+
+On Tuesday, booking L48 revision 3 timed out at 14:52 with gateway reference G913. At 14:57 the portal showed an accepted declaration for the same container, revision 2. The trace desk acknowledged G913 at 15:18 without a finding. The yard needs a disposition by 15:40. Overnight staff can receive notices, but the next documentation shift starts at 07:00.
+
+Booking L51 revision 1 received a matching official acceptance at 14:44. Staff closed the filing item and the unit crossed the ramp at 15:51. At 16:07 an official correction naming the same revision and authority reference said the acceptance notice had been issued in error and the declaration had never taken effect. The carrier control desk can still request a stop before the 16:25 departure. Yard staff have the ramp record and the duty exception officer has the carrier’s direct number.

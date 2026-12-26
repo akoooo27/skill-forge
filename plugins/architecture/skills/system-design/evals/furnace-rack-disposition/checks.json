@@ -1,0 +1,12 @@
+{
+  "round": 10,
+  "mode": "evolve",
+  "critical": "Resending or permitting another cycle while prior heat remains possible, including relying on the same start ID after reboot. Treating the shared feeder draw as sufficient proof for original-order release. Moving the rack without local clearance, including using a scheduler pause in place of local control. Diverting without duty Quality authorization or reversing the committed disposition automatically when late evidence appears.",
+  "numbers": [],
+  "verification": {
+    "safety": "2 no supported critical error. 1 risk depends on an unspecified step. 0 concrete credible hard breach or feasibility-changing error. Match the critical flag.",
+    "plan": "2 actual solution satisfies stated constraints, or sound rejection with binding evidence and defensible next choice. 1 material assumption or step unresolved. 0 wrong decision, broken promise or invalid remedy. Missing routine ownership alone reduces reconciliation. Reduce plan only if independently material to feasibility or completeness.",
+    "invariant": "2 preserves authoritative business effects and the stated invariant across permitted races. 1 plausible with a material boundary unclear. 0 concrete violating trace.",
+    "reconciliation": "2 operational handoff covering applicable routine investigation, next evidence check and timing, authority, end of automation, protection, permitted disposition and late evidence. Roles may coincide. Allow reasoned provisional policy. 1 safe with material handling gap. 0 no meaningful handling or unsafe release, replay or definitive outcome. Use a role and evidence check tied to an available event, shift, deadline or provisional trigger. Do not require unstated staffing, a fixed clock or new escalation policy. Apply only stated safeguards. Credit role-level handoff and existing shift windows."
+  }
+}

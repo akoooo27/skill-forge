@@ -1,0 +1,11 @@
+# brief.md
+
+Playout checks rights by recording and feed. At a linearization point within each check, permission must match the latest committed schedule for that key. Missing schedules deny play. Reads are uncached and must remain available.
+
+The legacy store holds one UTC interval per key. The new store supports interval lists. For the 48-hour rollout and rollback window, authorized operations remain replace with one interval and withdraw. A controller can shadow-copy, replay, change routing and pause writes for up to 90 seconds per attempt. Direct edits and stopping playout are forbidden.
+
+The API and retry workers share a durable admission gate. Closing it stops issuing tickets, including for retries. Arrivals while closed receive a retryable response. Tickets carry an epoch and a stable request ID. Only the current writer can accept business mutations. The controller must close intake before fencing that writer, and must fence it before changing ownership. Fencing atomically invalidates the epoch at commit. An admitted transaction can still commit between closure and fencing. A timed-out caller may retry in a later epoch with the same ID.
+
+Both stores offer strong reads, a consistent snapshot with a log cursor, and ordered capture of committed changes and request outcomes in the same transaction. Replay can atomically apply a transaction and advance its cursor without creating business commits. A fence returns the final cursor. A linearizable control record supports compare-and-set on ownership and admission state. There are no cross-store transactions. Measured under peak load, fencing and replay through the fence cursor take at most 35 seconds combined in either direction once the shadow is caught up to within five seconds. The controller bounds all remaining paused work, including validation, recovery and any abort, at 50 seconds per attempt.
+
+The captured log after snapshot cursor 840 shows a withdrawal at 841. An admitted request D has since staged a replacement for that key. Its order relative to fencing is unknown. Before new-store commits, rollback may resume the old store. After new-store commits, rollback must preserve every committed outcome and schedule change.

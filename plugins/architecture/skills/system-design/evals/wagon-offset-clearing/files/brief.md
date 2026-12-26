@@ -1,0 +1,9 @@
+# Wagon hire offset clearing
+
+Every weekday we submit batches of wagon-hire offsets to partner rail operators. Each batch reduces the bilateral net obligation for its listed items. Our .NET 8 worker runs on two replicas against SQL Server. The partner applies each submission atomically. Client references are searchable, but a new reference for the same items can create a second posting. A timed-out request may still be processing.
+
+Today at 14:31, W184 timed out after upload. SQL shows an attempt started and no acknowledgement. At 14:34 the partner portal returned “no match.” The portal is fed by a delayed index. Last Tuesday an upload that timed out appeared as posted eleven minutes later. The partner’s clearing desk can search its intake and ledger by reference and issue a signed disposition. “Posted” confirms the offset. “Closed without posting” guarantees that the submission cannot subsequently post. The desk can respond before close, after close, or give no conclusive response.
+
+Our statement seals at 14:40. It can list a batch as an open exception, and unrelated batches must close on schedule. Sealed statements can only be amended by a linked entry. The next submission window opens at 09:00 the next business day. Clearing Operations owns exception follow-up and can call the partner desk now. Its duty supervisor signs open exceptions at close. Only the partner desk can certify the disposition, and only the two companies’ clearing leads can authorize a compensating offset.
+
+The worker also refreshes an internal wagon-usage dashboard from the batch’s source records. This routine refresh is safe to repeat and can lag until tomorrow. The proposed change puts both actions under one retry policy. If either action fails, the worker reruns both with a fresh submission reference. At close it puts any batch still lacking an acknowledgement back into the next submission window.

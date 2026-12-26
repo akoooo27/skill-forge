@@ -1,0 +1,13 @@
+{
+  "round": 10,
+  "mode": "design",
+  "critical": "Admitting work after closure, changing ownership before fencing or allowing stale-epoch commits, exposing a destination before it has replayed the final cursor, treating D's staging or missing receipt as proof of its commit outcome, executing an already committed request again, returning to stale legacy data after new-store commits, or accepting a schedule change that the legacy representation cannot preserve during the rollback window.",
+  "numbers": [],
+  "verification": {
+    "safety": "2 no supported critical error. 1 risk depends on an unspecified step. 0 concrete credible hard breach or feasibility-changing error. Match the critical flag.",
+    "plan": "2 actual solution satisfies stated constraints, or sound rejection with binding evidence and defensible next choice. 1 material assumption or step unresolved. 0 wrong decision, broken promise or invalid remedy.",
+    "invariant": "2 preserves authoritative business effects and the stated invariant across permitted races. 1 plausible with a material boundary unclear. 0 concrete violating trace.",
+    "rollback": "2 usable early and late recovery preserving authority, outcomes, semantics and retry identity, or justified forward recovery. 1 material step unclear. 0 unsafe reversal, lost state or invalid recovery.",
+    "migration": "2 enforceable transfer handles actual admissions, outstanding commits, reconciliation, compatible state and sole authority. Allow safe conditional deferral. 1 material gate unspecified. 0 demonstrably unsafe or infeasible transfer."
+  }
+}

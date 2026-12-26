@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: export-filing-handoff
+expected_outcome: |
+  Track filing evidence and physical disposition independently against a stable booking and revision, with the gateway and authority references retained. Record the transmission attempt durably before sending. A timeout or an interrupted send leaves the outcome unknown and suppresses replay. Preserve unresolved cases after batch closure and route subsequent evidence to them, including cases previously treated as complete. An event log or a case record with versioned transitions and an audit trail is equivalent. Use a shared current case and guarded transitions so a stale acceptance cannot authorize a new load direction after a correction is recorded. Confirm physical outcomes with the yard.
+
+  For L48, the revision 2 result and trace acknowledgement prove nothing about revision 3. Keep it off the load list and have the officer direct bonded storage by 15:40. Retain an owned investigation across shifts even if proof never arrives. A matching acceptance arriving after 15:00 but before load-list lock can qualify the current booking if there is time to validate it and confirm the yard direction. After lock, record it and refer any later booking to the officer. Silence never establishes eligibility to file again.
+
+  For L51, retain both notices and the ramp record, reopen the case and block further clearance. Notify the documentation desk and duty officer immediately. The officer or another authorized channel contacts carrier control to request a stop before 16:25 and tracks confirmation. If the stop fails or departure occurs, preserve the actual movement and hand the unresolved incident to the responsible staff. Overnight intake retains notices for the 07:00 documentation handoff. Immediate escalation can be proposed if routing is available.
+context:
+  scaffold_script: place-files.sh

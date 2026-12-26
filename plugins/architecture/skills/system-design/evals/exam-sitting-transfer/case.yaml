@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: exam-sitting-transfer
+expected_outcome: |
+  Before upload durably and exclusively claim the right to submit by case reference. Accept equivalent controls. Treat an attempt that may have been sent as unresolved across restarts and redelivery. Prevent another submission for that case while its outcome is uncertain. Process approved letters independently of transfer status. For T-418, retain the upload timestamp and incomplete-batch evidence and have Registry open the trace. Accept a matching terminal result from the complete batch or written registrar proof. Before lock, applied means afternoon and a definitive rejection means morning. At lock, unresolved means Exams withholds Friday admission and can offer the reserved sitting. Persist that decision separately from the registrar outcome. With proof that never arrives, retain the unresolved registrar case and the local deferment. With late proof, record the result and route any roster correction through the registrar while honoring the communicated deferment. T-390 could be a stale display while T-418 is still capable of committing. Assume durable local storage and an available upload timestamp, recorded with new attempts. Separate queues or independent dispatch within one worker both satisfy the decision.
+context:
+  scaffold_script: place-files.sh

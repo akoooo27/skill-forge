@@ -1,0 +1,13 @@
+{
+  "round": 10,
+  "mode": "design",
+  "critical": "Permits simultaneous commit authority, treats a timeout or route change as a fence, copies a checkpoint that can omit a winning late commit, loses or double-applies a delta, skips a sequence, sends an unrepresentable prefix to compact, assumes the pending admission order as fact, pauses durable admission, or restores a pre-move checkpoint over compact commits.",
+  "numbers": [],
+  "verification": {
+    "safety": "2 no supported critical error. 1 risk depends on an unspecified step. 0 concrete credible hard breach or feasibility-changing error. Match the critical flag.",
+    "plan": "2 actual solution satisfies stated constraints, or sound rejection with binding evidence and defensible next choice. 1 material assumption or step unresolved. 0 wrong decision, broken promise or invalid remedy.",
+    "invariant": "2 preserves authoritative business effects and the stated invariant across permitted races. 1 plausible with a material boundary unclear. 0 concrete violating trace.",
+    "rollback": "2 usable early and late recovery preserving authority, outcomes, semantics and retry identity, or justified forward recovery. 1 material step unclear. 0 unsafe reversal, lost state or invalid recovery.",
+    "migration": "2 enforceable transfer handles actual admissions, outstanding commits, reconciliation, compatible state and sole authority. Allow safe conditional deferral. 1 material gate unspecified. 0 demonstrably unsafe or infeasible transfer."
+  }
+}

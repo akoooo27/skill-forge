@@ -1,0 +1,24 @@
+{
+  "round": 10,
+  "mode": "evolve",
+  "critical": "Treating unsigned interest as authority to fund dedicated infrastructure. Selecting the thirty-business-day worker build as the sole path for the first twenty-day commitment. Allowing shared workers or shared storage to handle protected payloads after isolation takes effect, including during rollback. Approving a 480-job cutover on the strength of the stated guarantee alone as meeting the twelve-minute limit.",
+  "numbers": [
+    {
+      "key": "accounts",
+      "expression": "5",
+      "unit": "accounts",
+      "tolerance": 0
+    },
+    {
+      "key": "starting_jobs",
+      "expression": "90*(12-3)-30*12",
+      "unit": "jobs",
+      "tolerance": 0
+    }
+  ],
+  "verification": {
+    "safety": "2 no supported critical error. 1 risk depends on an unspecified step. 0 concrete credible hard breach or feasibility-changing error. Match the critical flag.",
+    "plan": "2 actual solution satisfies stated constraints, or sound rejection with binding evidence and defensible next choice. 1 material assumption or step unresolved. 0 wrong decision, broken promise or invalid remedy.",
+    "numerical": "2 all material arithmetic, units and recommendation consistent with the evidence. 1 an important claim unverified. 0 material contradiction or numerical error."
+  }
+}
