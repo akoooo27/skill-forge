@@ -7,11 +7,15 @@ These are Wolverine-specific contracts. Apply them only when the request or appl
 | Need | Choice and verification |
 |---|---|
 | Result or completion before responding | Await `bus.InvokeAsync<TResponse>(message, ct)` or untyped `InvokeAsync` for completion. Check for a local handler. A configured remote route can turn this into request/reply. Verify a single destination, a reply listener exclusive to the requesting node, correlation and timeout. From 7.3 a missing reply endpoint can fail before transmission. For strictly local hosts consider `opts.EnableRemoteInvocation = false;`. |
-| Asynchronous handoff that needs a route | Await `SendAsync(message)`. On 7.4.3 it requires at least one route and **can fan out**. Inspect destinations when a command must have a single owner. |
+| Asynchronous handoff that needs a route | Await `SendAsync(message)`. On 7.4.3 zero routes throw `IndeterminateRoutesException`. Multiple routes can all receive the command. |
 | Notification allowing zero subscribers | Await `PublishAsync(message)`. A successful return with no subscriptions can mean nothing was sent. |
 | Fixed endpoint or partition | Inspect explicit routes, conventions, sticky handlers, local subscriptions and policy overrides. Check the effective destination for a representative instance with `bus.PreviewSubscriptions(message)`. |
 
-Send and publish completion do not establish consumer completion. A caller timeout or cancellation need not undo a remote effect. Use a stable business key for a retry. By default a requested `InvokeAsync<T>` response is reserved for the caller. Do not rely on that same return value being published. Check for `[AlwaysPublishResponse]` and explicit publication before changing the chain. Check other tuple elements for cascades, middleware inputs and side effects. Distinguish returned messages from returned persistence operations. Do not both return and publish the same event. Multiple methods can contribute to one chain. Inspect ordering and what happens if a later operation fails.
+**For a command with one owner**, check the discovered chain and assert that `bus.PreviewSubscriptions(message)` has exactly the intended destination. A project reference alone does not register a handler. Exercise the real entry point with its normal host configuration. Set a timeout and count effects for one business ID. Remove the route in a test host and verify a required send fails without returning success. Add a second route to prove the single-owner check catches it.
+
+HTTP 202 after a successful send means acceptance for later work. A buffered local queue can lose accepted work on exit. For a restart guarantee prove [durable handoff](delivery.md) and recovery. For a completion guarantee check a business result. A timeout or cancellation need not undo a remote effect. Use a stable business key for a retry.
+
+By default a requested `InvokeAsync<T>` response is reserved for the caller. Check for `[AlwaysPublishResponse]` and explicit publication before changing the chain. Check other tuple elements for cascades, middleware inputs and side effects. Distinguish returned messages from returned persistence operations. Do not both return and publish the same event. Multiple methods can contribute to one chain. Inspect ordering and what happens if a later operation fails.
 
 ## When a handler is missing, unexpected or ambiguous
 
