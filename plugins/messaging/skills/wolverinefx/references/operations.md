@@ -1,5 +1,9 @@
 # Build, diagnose and operate
 
+## Is there a build failure?
+
+Compiler troubleshooting requires an observed generation, compilation or loading error. A method excluded by [handler discovery](dispatch.md) never reaches generation. If the return type explains the failure, give the corrected caller and handler, check the result through the bus and stop. For an [HTTP response](requests.md), verify status and body. Omit hypothetical build failures and compiler setup from both diagnoses.
+
 ## When development works and deployment fails
 
 In 7.x the Production profile normally loads prebuilt types (Static). Development normally compiles on demand. Check the effective JasperFx profile, including overrides such as `RestoreV6Defaults()`. A Release build alone cannot establish the profile.
