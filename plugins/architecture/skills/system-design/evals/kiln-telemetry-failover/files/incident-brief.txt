@@ -1,0 +1,7 @@
+Calder Signal / production incident exercise
+
+Calder processes temperature, pressure and vibration readings from industrial kilns. Plant controllers independently handle emergency shutdown. The central service supports a separate operator response workflow and reconstructs exposure histories after incidents. Historically, overdue histories have delayed decisions to bring a kiln back into service.
+
+At declaration, region A loses all processing capacity. Its offered load is 72,000 readings per minute. Regions B and C continue to receive 38,000 and 20,000 readings per minute respectively. B can process 58,000 per minute and C can process 38,000 per minute. These rates include processing and durable indexing. All three offered loads continue unchanged for the exercise. The unprocessed queue is empty at declaration.
+
+Plant gateways retain every reading and retry with stable IDs. A's gateways cannot reach either survivor until the routing change takes effect at minute 4. B and C process their own arrivals normally before then. After minute 4, a shared dispatcher can send buffered and new readings to either survivor over links already sized for both recovery plans. Treat readings as a continuous flow. Throughput figures are net of retries, deduplication and indexing. Edge storage has room for the full exercise, including either recovery plan.

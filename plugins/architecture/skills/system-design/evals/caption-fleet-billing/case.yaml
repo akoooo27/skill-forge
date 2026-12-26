@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: caption-fleet-billing
+expected_outcome: |
+  Five workers must survive in any pair of zones because additional slots take nine minutes. With A capped at two, A=0 is infeasible, A=1 requires B=C=4, and A=2 requires at least three in B and C. The cheapest placements for those feasible A counts cost $277 and $264 per block. All three state copies are needed to leave two survivors ready for recovery in seven minutes. Thus 2/3/3 with three copies costs $300 per block. The 2/3/2 bid can leave only four slots, and two copies can leave one survivor with no timely second copy. The incumbent costs $1,296. Starting at hour 16 costs $432 + 3×$300 + $64 = $1,396. Starting at hour 24 and cutting over at hour 32 costs $432 + $144 + 2×$300 + $64 = $1,240, saving $56. The incumbent protects the overlap. Verify synchronized state and a healthy replacement before handing over write authority. No option meets $1,239. Request $1 more before ordering. The vendor omitted $64, giving a corrected $1,266 for its own 1/4/4 placement.
+context:
+  scaffold_script: place-files.sh

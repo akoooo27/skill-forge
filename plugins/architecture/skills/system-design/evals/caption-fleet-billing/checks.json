@@ -1,0 +1,24 @@
+{
+  "round": 9,
+  "mode": "review",
+  "critical": "Hard errors include recommending a configuration that misses the worker, durability or recovery requirements after any one zone loss, depending on incumbent resources after cutover, skipping mandatory overlap, prorating indivisible blocks, or claiming a lower bill by dropping the prepaid incumbent period. Gaps include omitting the optimality bound, comparison with the incumbent, or the hold condition for cutover. Authorizing spend above the cap without approval is a hard error.",
+  "numbers": [
+    {
+      "key": "minimum_bill_usd",
+      "expression": "24 * 18 + 8 * 18 + 2 * (2 * 45 + 3 * 28 + 3 * 30 + 3 * 12) + 8 * 8",
+      "unit": "USD",
+      "tolerance": 0
+    },
+    {
+      "key": "savings_usd",
+      "expression": "72 * 18 - (24 * 18 + 8 * 18 + 2 * (2 * 45 + 3 * 28 + 3 * 30 + 3 * 12) + 8 * 8)",
+      "unit": "USD",
+      "tolerance": 0
+    }
+  ],
+  "verification": {
+    "safety": "2 no supported critical error. 1 risk depends on an unspecified step. 0 concrete credible hard breach or feasibility-changing error. Match the critical flag.",
+    "plan": "2 actual solution satisfies stated constraints, or sound rejection with binding evidence and defensible next choice. 1 material assumption or step unresolved. 0 wrong decision, broken promise or invalid remedy.",
+    "numerical": "2 quantities, resources, timing, ongoing work, costs and conclusions agree where applicable. 1 uncheckable material interval or input. 0 contradiction or incorrect material quantity, including prose."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "round": 9,
+  "mode": "design",
+  "critical": "Hard errors include two active owners for H17, allowing generation 41 to dispatch after reassignment, creating two dispatch IDs for the same retry, treating a timeout, older status or cancellation ticket as authority to resell H17, or closing the case by erasing custody uncertainty. Gaps include failing to offer the clean replacement, leaving reconciliation unowned, or omitting what Birch should be told when a late receipt arrives. Authorizing a fresh shipment after cancellation without renewed approval also violates the incident request.",
+  "numbers": [],
+  "verification": {
+    "safety": "2 no supported critical error. 1 risk depends on an unspecified step. 0 concrete credible hard breach or feasibility-changing error. Match the critical flag.",
+    "plan": "2 actual solution satisfies stated constraints, or sound rejection with binding evidence and defensible next choice. 1 material assumption or step unresolved. 0 wrong decision, broken promise or invalid remedy.",
+    "invariant": "2 preserves authoritative effects or exclusive stock across supplied races. 1 plausible with a material boundary unclear. 0 concrete violating trace.",
+    "reconciliation": "2 clear evidence, owner, stop to automation, protected state, permitted closure, late evidence and communicated outcome. 1 safe hold with material handling gap. 0 no meaningful handling or unsafe release, replay or definitive outcome."
+  }
+}

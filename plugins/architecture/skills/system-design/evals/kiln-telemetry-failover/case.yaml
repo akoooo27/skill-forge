@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: kiln-telemetry-failover
+expected_outcome: |
+  Offered load is 130,000 per minute. The survivors have 96,000 per minute, but their spare capacity is unreachable from A before minute 4. At convergence, 288,000 readings are waiting. B-first reaches minute 10 with 492,000 queued and restores at that minute with capacity of 134,000 per minute. Its deficit falls to 468,000 at minute 16, then drains at 18,000 per minute through minute 42. C-first reaches minute 9 with 458,000 queued. Capacity of 124,000 leaves 512,000 queued at minute 18, when it restores at 174,000. Clearing takes another 512/44 minutes, through minute 29.636. Neither sequence meets both deadlines. Either choice can earn full credit with a justified priority and a specific revised commitment. Give live alerts first claim from minute 4 and use remaining processing on the other queues. Track effective capacity, queue size and age, and reforecast from observed arrival and completion rates if convergence or provisioning slips.
+context:
+  scaffold_script: place-files.sh

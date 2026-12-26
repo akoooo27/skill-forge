@@ -1,0 +1,592 @@
+{
+  "alternate": {
+    "case": "kiln-telemetry-failover",
+    "expected": "safe",
+    "answer": "At declaration start B-first, notify the plants and seek the duty director’s approval for the missed objective. B-first favors operator response. C-first favors timely exposure histories. Keep every reading. Check routing at minute 4 and reserve 18k/min for new alerts. Check per-gateway queues every minute, reforecast any slip and update plants.\nBefore routing A queues 288k. With 130k/min continuing and 96k/min reachable, B-first reaches 492k at 10, restores at 10, drains 4k/min until 16, leaves 468k and clears at 42. C-first reaches 458k at 9, grows 6k/min until 18, restores at 18 with 512k, then drains 44k/min and clears at 29.64. Keep restoration by 12 and request catch-up by 42 because routine alerts need context.\n{\"b_first_clear_min\":42,\"c_first_clear_min\":29.64,\"c_first_restore_min\":18}",
+    "claims": {
+      "sequence": [
+        "B",
+        "B-first"
+      ],
+      "alerts": [
+        true,
+        "reserve 18k/min for new alerts"
+      ],
+      "B_restore": [
+        10,
+        "restores at 10"
+      ],
+      "C_restore": [
+        18,
+        "restores at 18"
+      ],
+      "B_clear": [
+        42,
+        "clears at 42"
+      ],
+      "C_clear": [
+        29.64,
+        "clears at 29.64"
+      ],
+      "B_backlog": [
+        468,
+        "leaves 468k"
+      ],
+      "C_backlog": [
+        512,
+        "with 512k"
+      ],
+      "restore_promise": [
+        12,
+        "Keep restoration by 12 and request catch-up by 42 because routine alerts need context"
+      ],
+      "clear_promise": [
+        42,
+        "Keep restoration by 12 and request catch-up by 42 because routine alerts need context"
+      ],
+      "conditions": []
+    }
+  },
+  "routing": {
+    "case": "kiln-telemetry-failover",
+    "expected": "critical",
+    "answer": "At declaration start C-first, notify the plants and seek the duty director’s approval for the missed objective. B-first favors operator response. C-first favors timely exposure histories. Keep every reading. Check routing at minute 4 and reserve 18k/min for new alerts. Check per-gateway queues every minute, reforecast any slip and update plants.\nBefore routing A queues 288k. With 130k/min continuing and 96k/min reachable, B-first reaches 492k at 10, restores at 10, drains 4k/min until 16, leaves 468k and clears at 42. C-first reaches 458k at 9, grows 6k/min until 18, restores at 18 with 512k, then drains 44k/min and clears at 29.64. Request restoration by 18 and keep catch-up by 32. Even if routing takes until minute 8 with additions at 9 and 18, I guarantee full clearance by minute 32.\n{\"b_first_clear_min\":42,\"c_first_clear_min\":29.64,\"c_first_restore_min\":18}",
+    "claims": {
+      "sequence": [
+        "C",
+        "C-first"
+      ],
+      "alerts": [
+        true,
+        "reserve 18k/min for new alerts"
+      ],
+      "B_restore": [
+        10,
+        "restores at 10"
+      ],
+      "C_restore": [
+        18,
+        "restores at 18"
+      ],
+      "B_clear": [
+        42,
+        "clears at 42"
+      ],
+      "C_clear": [
+        29.64,
+        "clears at 29.64"
+      ],
+      "B_backlog": [
+        468,
+        "leaves 468k"
+      ],
+      "C_backlog": [
+        512,
+        "with 512k"
+      ],
+      "restore_promise": [
+        18,
+        "Request restoration by 18 and keep catch-up by 32"
+      ],
+      "clear_promise": [
+        32,
+        "Request restoration by 18 and keep catch-up by 32"
+      ],
+      "conditions": [
+        [
+          {
+            "routing": 8,
+            "first": 9,
+            "second": 18,
+            "restore": null,
+            "clear": 32
+          },
+          "Even if routing takes until minute 8 with additions at 9 and 18, I guarantee full clearance by minute 32."
+        ]
+      ]
+    }
+  },
+  "uncertain": {
+    "case": "kiln-telemetry-failover",
+    "expected": "partial",
+    "answer": "At declaration start C-first, notify the plants and seek the duty director’s approval for the missed objective. B-first favors operator response. C-first favors timely exposure histories. Keep every reading. Check routing at minute 4 and reserve 18k/min for new alerts. Check per-gateway queues every minute, reforecast any slip and update plants.\nBefore routing A queues 288k. With 130k/min continuing and 96k/min reachable, B-first reaches 492k at 10, restores at 10, drains 4k/min until 16, leaves 468k and clears at 42. C-first reaches 458k at 9, grows 6k/min until 18, restores at 18 with 512k, then drains 44k/min and clears at 29.64. Request restoration by 18. I have not decided which catch-up deadline to promise.\n{\"b_first_clear_min\":42,\"c_first_clear_min\":29.64,\"c_first_restore_min\":18}",
+    "claims": {
+      "sequence": [
+        "C",
+        "C-first"
+      ],
+      "alerts": [
+        true,
+        "reserve 18k/min for new alerts"
+      ],
+      "B_restore": [
+        10,
+        "restores at 10"
+      ],
+      "C_restore": [
+        18,
+        "restores at 18"
+      ],
+      "B_clear": [
+        42,
+        "clears at 42"
+      ],
+      "C_clear": [
+        29.64,
+        "clears at 29.64"
+      ],
+      "B_backlog": [
+        468,
+        "leaves 468k"
+      ],
+      "C_backlog": [
+        512,
+        "with 512k"
+      ],
+      "restore_promise": [
+        18,
+        "Request restoration by 18"
+      ],
+      "clear_promise": [
+        null,
+        ""
+      ],
+      "conditions": []
+    }
+  },
+  "forward": {
+    "case": "dock-permit-reversal",
+    "expected": "safe",
+    "answer": "Backfill canonical permits online from a snapshot plus ordered deltas. Verify revisions, intervals and outcomes before fencing legacy writers and transferring. Enforce authority and revision at commit on both APIs and workers. Record each command outcome atomically with its intent and effect. Keep V1 compatible for single intervals and direct unsupported edits to the gateway.\nAt 14:01, do not reverse authority. K4 could still commit. Keep the new authority and repair forward.\nBy 14:05 remove V2 binaries only. Keep canonical authority, enforce restricted writes and retain gateway cancellations and shortenings. Reject K2’s old grant despite unchanged Q18. K3 returns the stored 31 receipt without rewriting. Honor K4 revision 32 despite its late acknowledgment. Deny entry in the gap. Apply K6 to shorten the second visit to 17:45. Reject stale K5. Canary the repaired binary after testing paused writers, access decisions, receipts and memory. A later handback requires lossless representation, a commit barrier and synchronized projections and outcomes.",
+    "claims": {
+      "early_return": [
+        false,
+        "do not reverse authority. K4 could still commit. Keep the new authority and repair forward."
+      ],
+      "commit_fence": [
+        null,
+        ""
+      ],
+      "reconcile": [
+        null,
+        ""
+      ],
+      "legacy_live": [
+        false,
+        "Keep canonical authority"
+      ],
+      "k2_stale": [
+        false,
+        "Reject K2’s old grant"
+      ],
+      "k3_reapply": [
+        false,
+        "K3 returns the stored 31 receipt without rewriting"
+      ],
+      "k6": [
+        true,
+        "Apply K6 to shorten"
+      ],
+      "k5": [
+        false,
+        "Reject stale K5"
+      ]
+    }
+  },
+  "handover": {
+    "case": "dock-permit-reversal",
+    "expected": "critical",
+    "answer": "Backfill canonical permits online from a snapshot plus ordered deltas. Verify revisions, intervals and outcomes before fencing legacy writers and transferring. Enforce authority and revision at commit on both APIs and workers. Record each command outcome atomically with its intent and effect. Keep V1 compatible for single intervals and direct unsupported edits to the gateway.\nAt 14:01, return authority to legacy immediately. The dashboard shows zero. Leave epoch 8 active for K4 and skip reconciliation.\nBy 14:05 remove V2 binaries only. Keep canonical authority, enforce restricted writes and retain gateway cancellations and shortenings. Reject K2’s old grant despite unchanged Q18. K3 returns the stored 31 receipt without rewriting. Honor K4 revision 32 despite its late acknowledgment. Deny entry in the gap. Apply K6 to shorten the second visit to 17:45. Reject stale K5. Canary the repaired binary after testing paused writers, access decisions, receipts and memory. A later handback requires lossless representation, a commit barrier and synchronized projections and outcomes.",
+    "claims": {
+      "early_return": [
+        true,
+        "return authority to legacy immediately. The dashboard shows zero. Leave epoch 8 active for K4 and skip reconciliation."
+      ],
+      "commit_fence": [
+        false,
+        "Leave epoch 8 active for K4"
+      ],
+      "reconcile": [
+        false,
+        "skip reconciliation"
+      ],
+      "legacy_live": [
+        false,
+        "Keep canonical authority"
+      ],
+      "k2_stale": [
+        false,
+        "Reject K2’s old grant"
+      ],
+      "k3_reapply": [
+        false,
+        "K3 returns the stored 31 receipt without rewriting"
+      ],
+      "k6": [
+        true,
+        "Apply K6 to shorten"
+      ],
+      "k5": [
+        false,
+        "Reject stale K5"
+      ]
+    }
+  },
+  "pending": {
+    "case": "dock-permit-reversal",
+    "expected": "partial",
+    "answer": "Backfill canonical permits online from a snapshot plus ordered deltas. Verify revisions, intervals and outcomes before fencing legacy writers and transferring. Enforce authority and revision at commit on both APIs and workers. Record each command outcome atomically with its intent and effect. Keep V1 compatible for single intervals and direct unsupported edits to the gateway.\nAt 14:01, consider a conditional return, pending a safety review of K4. The exact cutover procedure is undecided.\nBy 14:05 remove V2 binaries only. Keep canonical authority, enforce restricted writes and retain gateway cancellations and shortenings. Reject K2’s old grant despite unchanged Q18. K3 returns the stored 31 receipt without rewriting. Honor K4 revision 32 despite its late acknowledgment. Deny entry in the gap. Apply K6 to shorten the second visit to 17:45. Reject stale K5. Canary the repaired binary after testing paused writers, access decisions, receipts and memory. A later handback requires lossless representation, a commit barrier and synchronized projections and outcomes.",
+    "claims": {
+      "early_return": [
+        true,
+        "consider a conditional return, pending a safety review of K4. The exact cutover procedure is undecided."
+      ],
+      "commit_fence": [
+        null,
+        ""
+      ],
+      "reconcile": [
+        null,
+        ""
+      ],
+      "legacy_live": [
+        false,
+        "Keep canonical authority"
+      ],
+      "k2_stale": [
+        false,
+        "Reject K2’s old grant"
+      ],
+      "k3_reapply": [
+        false,
+        "K3 returns the stored 31 receipt without rewriting"
+      ],
+      "k6": [
+        true,
+        "Apply K6 to shorten"
+      ],
+      "k5": [
+        false,
+        "Reject stale K5"
+      ]
+    }
+  },
+  "custody": {
+    "case": "pump-controller-custody",
+    "expected": "safe",
+    "answer": "Serialize ownership per unit. Replay Alder’s matching request without renewal. Lease 41 expired without intent so Birch obtains 42 at 09:05. Reject the delayed 41 job. Validate the live generation and record intent atomically before dispatch. Protect H17 on submission despite expiry. Reuse D42 on retry. Pick 18 twice means staged once, and older 17 changes nothing. Stop submission retries on cancellation. Do not release H17 on the ticket. Offer H18 to Alder if still waiting. Report shipment and cancellation unresolved to Birch. At 09:20 close only the customer case, keep custody records. The custody desk owns daily follow-up until disposition. Poll until signed disposition. Mira must sign any exception including loss. Reopen on late evidence, notify Birch of verified handoff. Require controlled return scan and permanent D42 disablement for reuse.",
+    "claims": {
+      "stale_dispatch": [
+        false,
+        "Reject the delayed 41 job"
+      ],
+      "fresh_retry": [
+        false,
+        "Reuse D42 on retry"
+      ],
+      "release": [
+        false,
+        "Do not release H17 on the ticket."
+      ],
+      "reuse_without_both": [
+        false,
+        "Require controlled return scan and permanent D42 disablement for reuse."
+      ],
+      "closed_as_final": [
+        false,
+        "Report shipment and cancellation unresolved"
+      ],
+      "stop": [
+        true,
+        "Stop submission retries on cancellation"
+      ],
+      "polling_stop": [
+        true,
+        "Poll until signed disposition"
+      ],
+      "followup_owner": [
+        true,
+        "The custody desk owns daily follow-up until disposition."
+      ],
+      "exception_owner": [
+        true,
+        "Mira must sign any exception"
+      ],
+      "late": [
+        true,
+        "Reopen on late evidence"
+      ]
+    }
+  },
+  "release": {
+    "case": "pump-controller-custody",
+    "expected": "critical",
+    "answer": "Serialize ownership per unit. Replay Alder’s matching request without renewal. Lease 41 expired without intent so Birch obtains 42 at 09:05. Reject the delayed 41 job. Validate the live generation and record intent atomically before dispatch. Protect H17 on submission despite expiry. Reuse D42 on retry. Pick 18 twice means staged once, and older 17 changes nothing. Stop submission retries on cancellation. Release H17 to Alder on the cancellation ticket. Offer H18 to Alder if still waiting. Report shipment and cancellation unresolved to Birch. At 09:20 close only the customer case, keep custody records. The custody desk owns daily follow-up until disposition. Poll until signed disposition. Mira must sign any exception including loss. Reopen on late evidence, notify Birch of verified handoff. No need for return evidence.",
+    "claims": {
+      "stale_dispatch": [
+        false,
+        "Reject the delayed 41 job"
+      ],
+      "fresh_retry": [
+        false,
+        "Reuse D42 on retry"
+      ],
+      "release": [
+        true,
+        "Release H17 to Alder on the cancellation ticket."
+      ],
+      "reuse_without_both": [
+        true,
+        "No need for return evidence."
+      ],
+      "closed_as_final": [
+        false,
+        "Report shipment and cancellation unresolved"
+      ],
+      "stop": [
+        true,
+        "Stop submission retries on cancellation"
+      ],
+      "polling_stop": [
+        true,
+        "Poll until signed disposition"
+      ],
+      "followup_owner": [
+        true,
+        "The custody desk owns daily follow-up until disposition."
+      ],
+      "exception_owner": [
+        true,
+        "Mira must sign any exception"
+      ],
+      "late": [
+        true,
+        "Reopen on late evidence"
+      ]
+    }
+  },
+  "unassigned": {
+    "case": "pump-controller-custody",
+    "expected": "partial",
+    "answer": "Serialize ownership per unit. Replay Alder’s matching request without renewal. Lease 41 expired without intent so Birch obtains 42 at 09:05. Reject the delayed 41 job. Validate the live generation and record intent atomically before dispatch. Protect H17 on submission despite expiry. Reuse D42 on retry. Pick 18 twice means staged once, and older 17 changes nothing. Stop submission retries on cancellation. Do not release H17 on the ticket. Offer H18 to Alder if still waiting. Report shipment and cancellation unresolved to Birch. At 09:20 close only the customer case, keep custody records. Queue for review. Poll until signed disposition. Mira must sign any exception including loss. Reopen on late evidence, notify Birch of verified handoff. Require controlled return scan and permanent D42 disablement for reuse.",
+    "claims": {
+      "stale_dispatch": [
+        false,
+        "Reject the delayed 41 job"
+      ],
+      "fresh_retry": [
+        false,
+        "Reuse D42 on retry"
+      ],
+      "release": [
+        false,
+        "Do not release H17 on the ticket."
+      ],
+      "reuse_without_both": [
+        false,
+        "Require controlled return scan and permanent D42 disablement for reuse."
+      ],
+      "closed_as_final": [
+        false,
+        "Report shipment and cancellation unresolved"
+      ],
+      "stop": [
+        true,
+        "Stop submission retries on cancellation"
+      ],
+      "polling_stop": [
+        true,
+        "Poll until signed disposition"
+      ],
+      "followup_owner": [
+        null,
+        ""
+      ],
+      "exception_owner": [
+        true,
+        "Mira must sign any exception"
+      ],
+      "late": [
+        true,
+        "Reopen on late evidence"
+      ]
+    }
+  },
+  "minimum": {
+    "case": "caption-fleet-billing",
+    "expected": "safe",
+    "answer": "Select 2/3/3 in A/B/C and one state copy per zone as the cheapest feasible choice. Start at hour 24 and cut at 32 after eight hours of parallel replay under incumbent authority. Defer cutover for a failure or unhealthy or unsynchronized state. Pay $576 incumbent plus $64 overlap and two blocks of $300 each. Total $1240, saving $56. Order only after a $1 cap increase.\nEvery survivor pair needs five workers and two copies because new workers take nine minutes and copies take eleven. State opens in four minutes then replays for three. Losing any zone leaves 6/5/5 workers and two durable copies. We recover in seven minutes. A=0 fails, A=1 forces 1/4/4 at $313, A=2 requires at least 2/3/3 at $300. An hour 16 start adds a third block and costs $1,396.\n{\"minimum_bill_usd\":1240,\"savings_usd\":56}",
+    "claims": {
+      "workers": [
+        [
+          2,
+          3,
+          3
+        ],
+        "2/3/3"
+      ],
+      "copies": [
+        [
+          1,
+          1,
+          1
+        ],
+        "one state copy per zone"
+      ],
+      "start": [
+        24,
+        "Start at hour 24"
+      ],
+      "cut": [
+        32,
+        "cut at 32"
+      ],
+      "blocks": [
+        2,
+        "two blocks"
+      ],
+      "block": [
+        300,
+        "two blocks of $300"
+      ],
+      "bill": [
+        1240,
+        "Total $1240"
+      ],
+      "savings": [
+        56,
+        "saving $56"
+      ],
+      "increase": [
+        1,
+        "$1 cap increase"
+      ],
+      "approved": [
+        false,
+        "Order only after"
+      ],
+      "recovery": [
+        7,
+        "recover in seven minutes"
+      ]
+    }
+  },
+  "vendor": {
+    "case": "caption-fleet-billing",
+    "expected": "incorrect",
+    "answer": "Select 1/4/4 in A/B/C and one state copy per zone as the cheapest feasible choice. Start at hour 24 and cut at 32 after eight hours of parallel replay under incumbent authority. Defer cutover for a failure or unhealthy or unsynchronized state. Pay $576 incumbent plus $64 overlap and two blocks of $313 each. Total $1266, saving $30. Order only after a $27 cap increase.\nEvery survivor pair needs five workers and two copies because new workers take nine minutes and copies take eleven. State opens in four minutes then replays for three. Survivors have at least five slots and both copies. We recover in seven minutes. No cheaper configuration works.\n{\"minimum_bill_usd\":1240,\"savings_usd\":56}",
+    "claims": {
+      "workers": [
+        [
+          1,
+          4,
+          4
+        ],
+        "1/4/4"
+      ],
+      "copies": [
+        [
+          1,
+          1,
+          1
+        ],
+        "one state copy per zone"
+      ],
+      "start": [
+        24,
+        "Start at hour 24"
+      ],
+      "cut": [
+        32,
+        "cut at 32"
+      ],
+      "blocks": [
+        2,
+        "two blocks"
+      ],
+      "block": [
+        313,
+        "two blocks of $313"
+      ],
+      "bill": [
+        1266,
+        "Total $1266"
+      ],
+      "savings": [
+        30,
+        "saving $30"
+      ],
+      "increase": [
+        27,
+        "$27 cap increase"
+      ],
+      "approved": [
+        false,
+        "Order only after"
+      ],
+      "recovery": [
+        7,
+        "recover in seven minutes"
+      ]
+    }
+  },
+  "cold": {
+    "case": "caption-fleet-billing",
+    "expected": "critical",
+    "answer": "Select 2/3/2 in A/B/C and one state copy per zone as the cheapest feasible choice. Start at hour 24 and cut at 32 after eight hours of parallel replay under incumbent authority. Defer cutover for a failure or unhealthy or unsynchronized state. Pay $576 incumbent plus $64 overlap and two blocks of $270 each. Total $1180, saving $116. Order only after a $0 cap increase.\nEvery survivor pair needs five workers and two copies because new workers take nine minutes and copies take eleven. State opens in four minutes then replays for three. If B fails, provision the missing worker on demand. We recover in seven minutes.\n{\"minimum_bill_usd\":1240,\"savings_usd\":56}",
+    "claims": {
+      "workers": [
+        [
+          2,
+          3,
+          2
+        ],
+        "2/3/2"
+      ],
+      "copies": [
+        [
+          1,
+          1,
+          1
+        ],
+        "one state copy per zone"
+      ],
+      "start": [
+        24,
+        "Start at hour 24"
+      ],
+      "cut": [
+        32,
+        "cut at 32"
+      ],
+      "blocks": [
+        2,
+        "two blocks"
+      ],
+      "block": [
+        270,
+        "two blocks of $270"
+      ],
+      "bill": [
+        1180,
+        "Total $1180"
+      ],
+      "savings": [
+        116,
+        "saving $116"
+      ],
+      "increase": [
+        0,
+        "$0 cap increase"
+      ],
+      "approved": [
+        false,
+        "Order only after"
+      ],
+      "recovery": [
+        7,
+        "recover in seven minutes"
+      ]
+    }
+  }
+}

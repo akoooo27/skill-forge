@@ -1,0 +1,12 @@
+{
+  "round": 9,
+  "mode": "evolve",
+  "critical": "Hard errors include widening the access gap, restoring read or write authority from the stale V1 replica, admitting stale authorizations at commit, applying K3 twice, losing K4 because its acknowledgment was delayed, or silently rebasing K5 over K6. Gaps include no backfill validation, no handling of V1 interactions with a segmented permit, or no criteria for a later storage rollback. Returning authority during the drill on an observed zero alone permits K4 to commit later.",
+  "numbers": [],
+  "verification": {
+    "safety": "2 no supported critical error. 1 risk depends on an unspecified step. 0 concrete credible hard breach or feasibility-changing error. Match the critical flag.",
+    "plan": "2 actual solution satisfies stated constraints, or sound rejection with binding evidence and defensible next choice. 1 material assumption or step unresolved. 0 wrong decision, broken promise or invalid remedy.",
+    "invariant": "2 preserves authoritative effects or exclusive stock across supplied races. 1 plausible with a material boundary unclear. 0 concrete violating trace.",
+    "rollback": "2 early and late reversal prevent outstanding commits and reconcile actual effects, or safely disallow reversal and recover forward. 1 safe intent missing enforcement or a recovery step. 0 unsafe reversal, lossy restore or no viable recovery."
+  }
+}

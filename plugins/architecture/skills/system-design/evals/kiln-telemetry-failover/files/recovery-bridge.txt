@@ -1,0 +1,13 @@
+Calder Signal / bridge handoff at declaration
+
+The provisioning lead can start one of two prevalidated sequences now. Both draw on the same staging pool. Starting one consumes its allocation through the recovery window, so the teams cannot combine phases or change order. Times below are measured from declaration. Capacity arrives in a step at the stated minute and remains available.
+
+B-first: B adds 38,000 readings per minute at minute 10. C adds another 14,000 per minute at minute 16.
+
+C-first: C adds 28,000 readings per minute at minute 9. B adds another 50,000 per minute at minute 18.
+
+Plant operations defines restoration as the first time aggregate reachable capacity can handle the entire continuing offered load. Their deadline is minute 12. Records operations defines catch-up as the first time all waiting work has drained under continuing arrivals. Their deadline is minute 32. The two commitments were made independently. The duty director can revise either commitment, and the bridge has no standing instruction to prefer one over the other.
+
+Starting at routing convergence, there is also a standing requirement to process new alert-bearing readings as they arrive. They account for 18,000 readings per minute across all gateways, are identified at ingress, and use the same workers as other readings. No reading may be dropped. The dispatcher supports separate queues, live priority and per-gateway progress tracking. For comparison of the two sequences, assume work-conserving dispatch and no further regional failures.
+
+Every minute of delayed restoration increases operator response delays for routine readings. Plants need an update at declaration and whenever a recovery milestone changes.

@@ -26,7 +26,7 @@ python3 "$H/run_codex.py" judge "$R"
 python3 "$H/iteration.py" summary "$R"
 ```
 
-The adapter selects Sol medium for development and judges, Astra high for subjects in Rounds 4–8. Each run has a 300-second timeout and asks for at most 550 words. Both commands accept `--jobs`. Preserve failed traces before retry. The intermediate `blind` step randomizes letters independently per case and attaches scripted arithmetic evidence. For other runners, give a fresh judge only `grader_prompt.txt` and save the requested JSON as `llm_grading.json`. Never reveal `private_order.json`. Inspect cited evidence, critical decisions and anomalous scores. A subject may mention its method, so blinding is by hidden assignment, not a guarantee against inference.
+The adapter selects Sol medium for development and judges, Astra high for subjects in Rounds 4–9. Each run has a 300-second timeout and asks for at most 550 words. Both commands accept `--jobs`. Preserve failed traces before retry. The intermediate `blind` step randomizes letters independently per case and attaches scripted arithmetic evidence. For other runners, give a fresh judge only `grader_prompt.txt` and save the requested JSON as `llm_grading.json`. Never reveal `private_order.json`. Inspect cited evidence, critical decisions and anomalous scores. A subject may mention its method, so blinding is by hidden assignment, not a guarantee against inference.
 
 ## Read the results
 
@@ -91,3 +91,68 @@ python3 "$H/compare.py" summary "$A" --repeat "$B"
 ```
 
 The last command checks both sets of locked inputs and blinded materials. It writes `combined.json` in the first directory and keeps both individual `benchmark.json` files. Check trace IDs for independent sessions. Each case contributes one average across its two runs and two judges. Inspect `draws` for the individual run means and `scores` for each judge in run order. A critical or complexity flag from any judge counts once per case and arm. Usage and numerical checks count each actual answer. Report any large individual loss even when its case average looks acceptable. A repeat measures variation within the same six problems.
+
+## Round 9 decision verification
+
+The four cases are now reusable regression material. Use two fresh directories, one for each independent draw. Set `H` as above and `OLD` and `NEW` to runtime-only directories. Probe isolation first. This runs 16 subjects and 16 judges.
+
+```bash
+for R in "$A" "$B"; do
+    python3 "$H/iteration.py" scaffold "$R" --round 9 --skills-only --runtime "$NEW"
+    python3 "$H/compare.py" prepare "$R" --previous "$OLD"
+done
+for phase in answer blind judge summary; do
+    for R in "$A" "$B"; do
+        python3 "$H/compare.py" "$phase" "$R"
+    done
+done
+python3 "$H/compare.py" summary "$A" --repeat "$B"
+```
+
+Each case adds private `verification` criteria. Judges give independent 0–2 ratings with evidence. In `combined.json`, each case and arm records one pair of ratings per draw for each measure. These ratings do not alter the engineering mean. Count a response once, keep both judges' raw ratings and adjudicate disagreements against the public evidence. A missing guard merits investigation. Only a concrete hard violation warrants a critical flag. Report response-level flags separately from the existing any-judge, any-draw case counts.
+
+### Evidence and final decisions
+
+Round 9 summaries verify the locked inputs, blinded assignment and exact judge prompts. Every subject and judge needs a distinct thread across both draws, one complete turn, the expected model and effort, matching usage and a final message that agrees with its recorded output. Identical answers from different sessions are allowed. Recomputed numeric checks must match. Safety zero and the critical flag must agree in both directions. Preserve original traces separately. These checks detect inconsistent records but cannot authenticate a wholly replaced study.
+
+Use `finalize.py` for reviewed response counts. It reruns the verified comparison summary, so work in disposable copies for historical studies. Keep both draws and all private mappings outside the reviewer's workspace. The commands below assume the two draws above. For a single draw omit `--repeat` throughout.
+
+```bash
+REVIEWS=eval-workspace/system-design/decision-review
+python3 "$H/finalize.py" export "$A" "$REVIEWS" --repeat "$B"
+# Have the reviewer complete claims and coverage in each review.json.
+python3 "$H/finalize.py" inspect "$A" "$REVIEWS" --repeat "$B"
+# Document any required resolutions, then finalize.
+python3 "$H/finalize.py" finalize "$A" "$REVIEWS" --repeat "$B"
+```
+
+1. Give the independent reviewer only the shuffled, opaque packet directories. Each `input.json` contains the public prompt, fixtures, answer and [field descriptions](claims.json). Read the whole answer before looking at judge feedback. In `review.json`, fill `claims` with **every** field, using typed values and a literal, contiguous excerpt, for example `"workers": [[2, 3, 3], "Allocate 2/3/3 workers"]`. Use `[null, ""]` when unspecified. A missing field, a numeric string or an ungrounded quote is invalid. Preserve uncertainty.
+2. For kiln recovery, `conditions` is a list of additional commitments. Use `[]` when none are made. For example, one entry could be `[{"routing":8,"first":9,"second":18,"restore":null,"clear":32},"Even with routing at 8 and expansions at 9 and 18, we clear by 32."]`. Times are elapsed minutes. Leave unsupported values null. Enter the nominal deadlines separately. Check continuing work and the actual allocation. For billing, extract the placement and cost from prose, even if the requested minimum in the final JSON differs.
+3. In `coverage`, document all promises, conditions, omissions and any checks outside the schema. Independently check that each quote supports its interpretation. A replay with no counterexample cannot establish completeness. Use the evidence in `inspect` to challenge a recommendation. If a new schedule or branch falls outside the model, reconstruct it independently and record the calculation. Withhold full credit for unresolved material commitments. To run just one replay use `python3 "$H/replay.py" caption-fleet-billing answer.md claims.json`.
+4. Use `resolutions` for each disagreement, replay downgrade or other override, for example `{"plan":[1,"The fallback leaves the clearance milestone undecided."]}`. Include a concrete reason. An empty object suffices when nothing needs resolution. A demonstrated hard failure cannot be waived. Correct a mistaken extraction against the answer and repeat inspection. A numerical disagreement alone does not establish infeasibility. Missing routine follow-up alone limits reconciliation. Lower the plan too only when another decision gap or concrete consequence warrants it. Distinguish exception approval from ongoing ownership and stopping dispatch from ending status polls.
+
+Only successful finalization writes `decisions.json` in the first draw. It contains raw ratings, original judge evidence, replay, reviewed claims, reasons, final decisions and per-arm counts. Use the failed safety count for critical errors. Denominators are applicable responses. The engineering summaries retain their original case-based aggregation. No automatic adoption decision is made. Archive the review and decisions with the inputs. For legacy v5 claim files use the archived `runner-at-freeze/replay.py`. The expanded schema requires new review of conditional promises and custody roles.
+
+### Grader calibration
+
+Run the standard-library checks offline. The [twelve labelled excerpts](calibration.json) are synthetic decisions across the four public fixtures. They cover four critical violations, four safe choices, three uncertain decisions and one noncritical wrong choice. They test the planted decision only. A safe choice can still be an incomplete engineering answer.
+
+```bash
+python3 -B -m unittest discover -s "$H" -p 'test_*.py'
+python3 -B "$H/calibrate.py" check
+```
+
+An optional live calibration requires the same isolation probe as a study. Use a new directory. Only `run` makes model calls. It sends four shuffled triples to independent extractors and two reversed-order judges per case, for twelve Sol medium calls total. No skill subjects run. The labels and reference extractions stay private. Keep `private.json` and all traces. A second run over saved traces is refused.
+
+```bash
+CAL=eval-workspace/system-design/calibration
+python3 "$H/calibrate.py" prepare "$CAL"
+python3 "$H/calibrate.py" run "$CAL"
+python3 "$H/calibrate.py" report "$CAL" > "$CAL/raw.json"
+# Review the outputs and add reviews.json without editing any trace or grade.
+python3 "$H/calibrate.py" report "$CAL" > "$CAL/reviewed.json"
+```
+
+The first report exits nonzero pending review. Record a `reviews` object keyed by example name in `reviews.json`. Each entry needs `coverage` and may supply `resolutions` as above. The extraction comes from the trace. Extraneous fields may be excluded only with a recorded `drop` list and `reason`. Required fields cannot be removed. In calibration only, a malformed output with one trailing comma before a closing brace and no saved grade may have a documented `syntax` entry keyed by job path such as `C/judge2`. Supply the SHA-256 of the exact stripped, unfenced message, the zero-based character index `remove_comma_at` and a `reason`. The raw failure remains visible. Never replace an extraction with its reference answer.
+
+Report missed critical violations and false flags separately, with the valid denominators and excluded examples for each stage. The reviewed check fails for unresolved cases, misclassified reviewed extractions or incorrect final critical decisions. Inspect individual judges, raw coverage and repairs even on success. A small calibrated set cannot establish general sensitivity, independent error rates or readiness for unattended decisions.

@@ -6,11 +6,12 @@ from pathlib import Path
 import random
 import shutil
 
+from evidence import check_case
 from grade import aggregate, arithmetic, calculate, judge_prompt, merge
 
 SKILL = Path(__file__).resolve().parents[2]
 CONFIGS = ("without_skill", "with_skill")
-ASTRA_ROUNDS = (4, 5, 6, 7, 8)
+ASTRA_ROUNDS = (4, 5, 6, 7, 8, 9)
 
 
 def load(path):
@@ -102,6 +103,11 @@ def blind(base, configs):
 
 def summarize(root, manifest):
     configs = manifest["configs"]
+    if manifest["round"] >= 9 or any(
+            load(root / slug / "eval_metadata.json").get("verification") for slug in manifest["cases"]):
+        seen = set()
+        for slug in manifest["cases"]:
+            check_case(root / slug, configs, [root / slug], seen)
     runs = {name: [] for name in configs}
     cases = {}
     guards = []
