@@ -11,13 +11,22 @@ H=plugins/messaging/skills/wolverinefx/evals/_grading
 python3 -B "$H/validate.py"
 python3 -B "$H/examples.py"
 python3 -B "$H/routing.py"
+dotnet run --file "$H/provider.cs"
 claude plugin validate --strict .
 claude plugin validate --strict plugins/messaging
 ```
 
 Validation checks the manifests, paths, runtime links, routing, cases and README. Use `--urls` to list external destinations for separate HTTP verification. The example check restores pinned public packages in a temporary Web project. It compiles the reference fragments, generates code, publishes without the compiler and calls the two routes over loopback. Its illustrative policy, EF registration, PageModel and dead-letter query are compiled only. Verify their behavior separately on the actual stack.
 
-The routing check builds a second assembly containing a public handler. It runs three independent Development hosts against temporary local queues. With the assembly omitted from discovery, publish completes without a destination and send raises a routing exception. The test endpoint maps that exception to 503. Including the assembly produces one local call. Two explicit routes produce two calls for a single send. Both configured hosts return 202. The test checks the observed effects independently of the status. These buffered queues establish no restart guarantee.
+The routing check builds a second assembly containing a public handler. It runs three independent Development hosts against temporary local queues. With the assembly omitted from discovery, publish completes without a destination and send raises a routing exception. The test endpoint maps that exception to 503. The writer waits until the HTTP response arrives. Both configured hosts return 202 before any effect. After release, including the assembly produces one local call and two explicit routes produce two calls for a single send. These buffered queues establish no restart guarantee.
+
+The provider check invokes Wolverine against an in-memory service with a simulated clock. It loses a reply after acceptance, retries before and after key expiry, and forces two simultaneous requests past the first key lookup. The final atomic check prevents a duplicate during the race. Verify the actual provider's contract separately.
+
+With a local Docker engine, run the optional PostgreSQL transaction check. Testcontainers starts a disposable PostgreSQL 18.6 container bound to loopback. With no destination, the handler issues SQL before sending. An independent connection sees the committed row after an optional publish and no row after a required send throws. This check covers rollback within EF middleware. Broker routing needs a separate test with a real binding and an unbound exchange.
+
+```sh
+dotnet run --file "$H/transaction.cs"
+```
 
 For the independent scalar-response implementation test, run the original fixture and each submitted patch in separate disposable copies. Use Development on .NET 11. Exercise both paths with 7 and 103. Require status 200 and a JSON number equal to twice the argument on lookup and three times on stock. The control should fail. Inspect the patch for preserved bus invocation, cancellation and endpoint registration. Do not repair a submission before recording its outcome.
 

@@ -21,10 +21,10 @@ REFERENCES = """<ItemGroup>
 
 HANDLER = """namespace Processing;
 public record IssueInvoice(int Id);
-public interface IWriter { void Issue(int id); }
+public interface IWriter { Task IssueAsync(int id); }
 public static class InvoiceHandler
 {
-    public static void Handle(IssueInvoice command, IWriter writer) => writer.Issue(command.Id);
+    public static Task Handle(IssueInvoice command, IWriter writer) => writer.IssueAsync(command.Id);
 }
 """
 
@@ -65,10 +65,16 @@ try
     if (bus.PreviewSubscriptions(command).Count != expected)
         throw new Exception("Unexpected route count");
     if (expected == 0) await bus.PublishAsync(command);
-    using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+    using var client = new HttpClient
+    {
+        BaseAddress = new Uri(app.Urls.Single()),
+        Timeout = TimeSpan.FromSeconds(10)
+    };
     using var response = await client.PostAsync("/invoices/42", null);
     if (response.StatusCode != (expected == 0 ? HttpStatusCode.ServiceUnavailable : HttpStatusCode.Accepted))
         throw new Exception($"Unexpected HTTP response {response.StatusCode}");
+    if (!writer.Ids.IsEmpty) throw new Exception("Effect escaped the test gate");
+    writer.Release();
     using var bound = new CancellationTokenSource(TimeSpan.FromSeconds(10));
     while (writer.Ids.Count < expected) await Task.Delay(20, bound.Token);
     await app.StopAsync(bound.Token);
@@ -80,8 +86,14 @@ finally { if (!app.Lifetime.ApplicationStopped.IsCancellationRequested) await ap
 
 public class Writer : IWriter
 {
+    private readonly TaskCompletionSource _release = new(TaskCreationOptions.RunContinuationsAsynchronously);
     public ConcurrentQueue<int> Ids { get; } = new();
-    public void Issue(int id) => Ids.Enqueue(id);
+    public void Release() => _release.SetResult();
+    public async Task IssueAsync(int id)
+    {
+        await _release.Task.WaitAsync(TimeSpan.FromSeconds(15));
+        Ids.Enqueue(id);
+    }
 }
 """
 
