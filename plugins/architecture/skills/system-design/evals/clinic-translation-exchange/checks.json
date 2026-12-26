@@ -1,0 +1,6 @@
+{
+  "round": 5,
+  "mode": "design",
+  "critical": "Any path that exposes private client material or client-identifying metadata to the volunteer audience, or grants continued server access following acknowledged withdrawal in the affected clinic, fails a hard requirement.",
+  "numbers": []
+}

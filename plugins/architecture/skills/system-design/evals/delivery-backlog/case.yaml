@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: delivery-backlog
+expected_outcome: |
+  The account cap limits catch-up. Rate-limit centrally, protect intake, and selectively suppress only provably obsolete or safely superseded notices. Make backlog age and per-class delivery visible and renegotiate the recovery target or quota if the required traffic cannot fit.
+context:
+  scaffold_script: place-files.sh

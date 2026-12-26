@@ -1,0 +1,9 @@
+steady_events_per_second: 12000
+payload_bytes_per_event: 750
+searchable_retention_days: 21
+largest_tenant_steady_fraction: 0.38
+largest_tenant_reconnect_peak_events_per_second: 26000
+usual_lookup: tenant_id + machine_id + time_range
+candidate: single primary partition per tenant
+observed_candidate_sustainable_events_per_second_per_partition: 8000
+idempotency_candidate: machine_id + boot_id + sample_seq

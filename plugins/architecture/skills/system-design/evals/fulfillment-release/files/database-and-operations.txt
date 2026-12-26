@@ -1,0 +1,11 @@
+A database trigger used by both writers is deployed from the SQL project. Its body is shown below. ManifestOutbox has a unique key on OrderId. Partners treat a manifest as permission to ship and deduplicate deliveries by OrderId.
+
+CREATE TRIGGER dbo.QueueManifest ON dbo.Orders AFTER UPDATE AS
+INSERT dbo.ManifestOutbox (OrderId)
+SELECT i.OrderId FROM inserted AS i
+JOIN deleted AS d ON d.OrderId = i.OrderId
+WHERE i.State = 'Ready' AND d.State <> 'Ready'
+
+The relay marks a row delivered after partner acknowledgment. An acknowledgment can be lost after the partner accepts it. The business forbids overselling and any manifest for an order without a committed reservation. Normal approval p99 must be at most 250 ms, and normal manifest delivery p99 at most 60 seconds after approval. The recovery drill allows six minutes from relay resumption to clear accumulated work.
+
+Average approval traffic is 45/s and sustained peak is 180/s, each approval producing one manifest. In the recovery drill, 18,000 rows are pending at resumption. With the tuned SQL plan and peak approval traffic running, the relay completes 240 distinct rows/s including the effect of retries. Assume new manifest arrivals remain at peak and that completion rate holds during the drill.

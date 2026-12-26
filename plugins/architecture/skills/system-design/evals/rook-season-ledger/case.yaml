@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: rook-season-ledger
+expected_outcome: |
+  A good evolution adds stable attempt identity, roster-at-start attribution, corrections and an auditable cutoff, while keeping the existing regional finish path. It handles report retry and invalidation with consistent semantics for live standings and official versions. It distinguishes retaining dispute history from replaying it for the worldwide board, quantifies the proposed cutover, and makes a sensible choice between a new-season start, ongoing replay outside the window, or a larger tier where replay has independent value.
+context:
+  scaffold_script: place-files.sh

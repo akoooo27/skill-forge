@@ -1,0 +1,23 @@
+# Security and operations
+
+## Place trust on the operation path
+
+Trace one critical operation from actor to resource through ingress, workers, storage, telemetry, and operator access. Identify who can impersonate an actor, cross tenant boundaries, misuse a privileged service, or exhaust shared capacity. The gateway can authenticate callers and apply coarse policy. The resource owner checks the action on the specific resource using trusted caller and delegated actor context. Give services and operators least-privilege credentials and plan for rotation and revocation. [BM24]
+
+**Production extensions.** Set trusted token issuers and audiences, use established identity and transport libraries, encrypt sensitive data in transit and at rest, and scope secrets by workload and environment. Require audited, time-bounded elevation for exceptional administrative access. Protect backups and audit records with separate access controls. Name the credential rotation owner and test that revocation takes effect on both synchronous and delayed paths.
+
+## Production extensions for tenant isolation
+
+- **Access.** Derive tenant context from verified identity and membership. Authorize every resource access within that scope. Carry trusted scope into queued work and recheck authority for delayed privileged actions. Scope cache keys, storage paths, queries, exports, and telemetry access. For shared storage, enforce tenant isolation on the data path and test using the actual runtime identity. Choose separate schemas or stores when required isolation or restore granularity justifies additional provisioning and recovery work.
+- **Abuse and lifecycle.** Enforce resource quotas at tenant scope. Provision identities and policies before enabling access. On offboarding, revoke access and queued work, then apply the agreed retention and deletion policy across data, derived copies, exports, and backups. Restore into isolation and reapply current revocations and deletions before exposing recovered data. Test with two tenants, including cached results, background jobs, and a tenant-scoped restore. [OWASP tenant security guidance](https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html)
+
+## Measure the journey and give someone the page
+
+Define a service level indicator (SLI) with good events, eligible events, exclusions, and a measurement boundary. Set a service level objective (SLO) and window. For example, require 99.9% of eligible exports to be ready within five minutes over 28 days. Count expired or failed exports as bad events and measure from acceptance to download readiness. For a request-based SLO, the error budget is the allowed bad fraction of eligible events. Track tail latency and use synthetic journeys when organic traffic leaves gaps. [BM23] [FA6]
+
+**Production extensions.** Give each operation an owner with authority to halt rollout, mitigate incidents, and coordinate dependency teams. Page on sustained fast budget burn and assign slower burn to a ticket when response can wait. Burn rate is the observed bad-event fraction divided by the fraction the SLO allows. Agree on which releases to pause if the budget runs out. Include impact, the affected region or cohort, a dashboard, and the first safe mitigation in the page. During diagnosis, start at the failing journey, then check release changes, dependency latency, saturation, and pending age as relevant. Propagate request and workflow identifiers into spans and logs across queues. Redact sensitive fields and use bounded metric dimensions. Rehearse that an on-call responder can trace an alert to a failing dependency. [BM22] [BM23] [Google SRE alerting guidance](https://sre.google/workbook/alerting-on-slos/)
+
+## Synthesis for release and cost decisions
+
+- **Release evidence.** Deploy before activating behavior. Choose a representative canary and compare user outcomes before expanding. Shadow comparisons need suppressed side effects. [BM19] Set the cohort, observation window, and abort thresholds for errors, tail latency, and invariant violations. Assign who stops rollout. Test flag disablement or binary rollback against the data already written. When prior code cannot safely read or write that state, use a rehearsed forward repair or reconciled cutover. See [migration](migration.md).
+- **Operating cost.** Compare viable options at the same demand, recovery objectives, and tenant commitments. Estimate cost per completed business operation and peak-period spend. Include idle recovery capacity, storage and egress, telemetry ingestion and retention, and staff time for releases, upgrades, incidents, and drills. Name the cost owner, the assumption that could reverse the choice, and the measurement that will test it.

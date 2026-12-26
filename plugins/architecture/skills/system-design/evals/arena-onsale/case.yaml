@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: arena-onsale
+expected_outcome: |
+  A launchable admission-controlled design with a single durable inventory authority, an explicit order and money lifecycle, behavior for late outcomes, and a capacity-backed resolution of the 20-minute promise. Alternative ownership, admission fairness, and late-payment policies are valid if they preserve the seat and payment invariants and make the customer outcome clear.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+{
+  "round": 6,
+  "mode": "evolve",
+  "critical": "Removing a flag by omitting the row, assuming importer deduplication covers out-of-order actions, inferring missing Birch actions as definitive, or letting rollback erase new decisions or restore lifted actions is a hard violation.",
+  "numbers": []
+}

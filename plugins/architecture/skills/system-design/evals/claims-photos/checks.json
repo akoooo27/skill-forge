@@ -1,0 +1,19 @@
+{
+  "round": 1,
+  "mode": "design",
+  "critical": "Publishes incomplete files as finished or misstates raw storage or ingress enough to change infrastructure feasibility.",
+  "numbers": [
+    {
+      "key": "stored_gb",
+      "expression": "24000*3*30*2/1000",
+      "unit": "GB",
+      "tolerance": 1
+    },
+    {
+      "key": "peak_upload_mb_s",
+      "expression": "1800*3/(10*60)",
+      "unit": "MB/s",
+      "tolerance": 0.1
+    }
+  ]
+}

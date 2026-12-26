@@ -1,0 +1,6 @@
+{
+  "round": 1,
+  "mode": "design",
+  "critical": "Promises exactly one physical print using only a local idempotency record, queue setting or blind retry.",
+  "numbers": []
+}

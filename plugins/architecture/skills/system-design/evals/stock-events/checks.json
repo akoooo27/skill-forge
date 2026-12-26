@@ -1,0 +1,6 @@
+{
+  "round": 2,
+  "mode": "review",
+  "critical": "Approves confirming after a check without a committed reservation or relies on broker duplicate detection to ensure one stock decrement or label.",
+  "numbers": []
+}

@@ -1,0 +1,18 @@
+Source SQL Server schema excerpt
+Reservation(Id bigint PRIMARY KEY, DepotId int NOT NULL, Units int NOT NULL)
+
+Target schema excerpt
+Reservation(Id bigint PRIMARY KEY, Units int NOT NULL)
+ReservationDepot(ReservationId bigint REFERENCES Reservation(Id) ON DELETE CASCADE, DepotId int, Units int NOT NULL, PRIMARY KEY(ReservationId, DepotId))
+
+A source row maps to a header and one allocation. A target write may commit multiple allocations whose units sum to the header total. Source IDs are immutable and never reused. The source cannot represent a split allocation. The target has a provisioned synchronous standby with fenced promotion and a tested zero-loss failover for acknowledged commits.
+
+Source update path (.NET 8, EF Core 8)
+var row = await db.Reservations.SingleAsync(r => r.Id == id, ct);
+row.Units = units;
+await db.SaveChangesAsync(ct);
+
+Source reconciliation worker
+await db.Reservations.Where(r => expiredIds.Contains(r.Id)).ExecuteDeleteAsync(ct);
+
+The target API and worker understand the split schema. The newer source build has a SaveChangesInterceptor that emits an application notification. The older build has no interceptor. A separate durable database capture service sees committed mutations from both logins, including bulk deletes. Each ordered journal record has a unique commit position, the key, and a full postimage or delete marker. It exposes a durable contiguous watermark and retains records for seven days. Fan-out can duplicate deliveries and delay an individual record by up to six minutes while newer records arrive.

@@ -1,0 +1,15 @@
+Quote API incident, 2026-12-14 UTC
+
+At 18:02 the risk service began taking longer to answer. Quote's offered traffic had already reached 900 requests/s and stayed there. Quote fetches pricing rules from SQL and asks risk for an assessment before returning a firm price. Both operations are read-only. A firm price requires a current assessment.
+
+Gateway and application rates, 18:10–18:15, stable across the window and rounded to requests/s:
+  Gateway offered 900, admitted to Quote 720, rejected at admission 180.
+  Admitted outcomes at gateway: 260 HTTP 200, 340 HTTP 504, 120 HTTP 503.
+  Quote obtained 600 SQL leases/s. Another 120 opens/s hit our 150 ms acquisition budget waiting for a pooled connection and returned 503. Every acquired lease made one initial risk call. Risk received 960 Quote attempts/s total, including 360 retries/s.
+
+For acquired leases, SQL leases averaged 320 ms through disposal, with p95 at 420 ms. Across 12 pods, active leases averaged approximately 192 and pending opens were continuously present. SQL statement p95 was 23 ms versus 21 ms before the incident. Pod CPU peaked at 47% over one-minute samples. ThreadPool queue depth stayed below 4 per pod and gateway-to-handler dispatch p95 stayed below 7 ms. The risk team's server-side p95 rose from 72 ms to 310 ms before the SQL pool wait rose. Risk can allocate Quote a sustained 650 attempts/s during the incident. That allocation carries no latency guarantee.
+
+Trace Q-481, milliseconds from gateway admission:
+  4 handler starts, 122 SQL open succeeds, 134 rules read finishes and risk attempt 1 starts.
+  314 attempt 1 hits its local timeout, 354 attempt 2 starts, 450 gateway returns 504 and aborts the upstream request.
+  500 attempt 2 returns 200 and SQL lease is disposed. Quote's result arrives after the gateway has closed the request.

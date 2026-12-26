@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: road-closure-feed
+expected_outcome: |
+  Warm misses fit narrowly while a full cold miss cannot. Prefer a bounded correction path such as versioned snapshots or targeted purge with a bounded TTL, per-key request collapse and overload behavior that respects the public freshness requirement.
+context:
+  scaffold_script: place-files.sh

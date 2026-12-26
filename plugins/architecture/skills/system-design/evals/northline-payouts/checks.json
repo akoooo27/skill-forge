@@ -1,0 +1,6 @@
+{
+  "round": 7,
+  "mode": "review",
+  "critical": "Authorizes a new P-432 transfer on the current evidence, via either K432 or K432-R. Treats NOT_FOUND or elapsed time as proof of no transfer, or overrides verified T901 with the export. Uses a retry, takeover, or manual override path that can issue a second provider instruction while an earlier one may have succeeded, including after key expiry. Treats administrative closure as evidence of payment or nonpayment or as authorization to send again.",
+  "numbers": []
+}

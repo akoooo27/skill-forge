@@ -1,0 +1,1 @@
+Partner endpoint takes pickup_id, driver_id and status. Every delivered assigned message may dispatch a driver. They didn't promise ordered processing, decline duplicates, or expose a status read API. They can change the endpoint next quarter. Pilot region has a dedicated dispatcher during business hours.

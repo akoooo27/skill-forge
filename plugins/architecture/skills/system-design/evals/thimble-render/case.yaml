@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: thimble-render
+expected_outcome: |
+  A solid answer uses a fixed per-attempt input and a coherent release manifest, arranges retry and publication so a stale writer cannot replace the selected output, and schedules graph dependencies with explicit capacity and release criteria. The aggregate plan puts the cloud spend below the allowance while leaving very little headroom at the GPU cap. The tight dependency chain warrants a separate go or fallback decision based on approval, stage timings, and delivery overhead. Multiple queue, scheduler, storage, or workload placement options are valid when completion and revision guarantees hold.
+context:
+  scaffold_script: place-files.sh

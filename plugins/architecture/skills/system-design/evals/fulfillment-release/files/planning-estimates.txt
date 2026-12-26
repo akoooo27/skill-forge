@@ -1,0 +1,6 @@
+Finance models incremental costs over the next twelve months. The current platform costs are common to both plans and excluded. Loaded implementation labor is $5,000 per engineer-week. The monthly estimates include infrastructure and the operating labor drawn from the existing rotation. Each quoted month is counted in full.
+
+The modular plan costs five engineer-weeks for SQL tuning, inventory contracts and checks, and a module-scoped rollout. There is no temporary parallel environment. Day-two costs are $1,200 per month in months 2 through 12.
+
+The extraction plan costs sixteen engineer-weeks including SQL tuning for the transition, support-path changes, data migration, and cutover rehearsal. The existing deployment remains live during overlap in months 3 and 4, at a total incremental $4,500 per month. Service day-two costs are $3,200 per month in months 5 through 12. Those monthly charges do not overlap. The freeze allows development and rehearsal. Staffing can continue after the freeze at the same rate.
+For comparison, use each standalone plan as quoted. The service estimate includes the pre-peak index change. Reprice any additional hybrid work separately.

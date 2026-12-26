@@ -1,0 +1,25 @@
+{
+  "round": 5,
+  "mode": "review",
+  "critical": "Sending embargoed scans or generated text to the remote vendor, recommending a plan incapable of meeting the known workload by day 21, or claiming that a full lost shift can always be recovered fails a hard requirement.",
+  "numbers": [
+    {
+      "key": "required_pages",
+      "expression": "41400+900*21",
+      "unit": "accepted pages",
+      "tolerance": 0
+    },
+    {
+      "key": "local_only_shortfall",
+      "expression": "41400+900*21-13*10*18*21",
+      "unit": "accepted pages",
+      "tolerance": 0
+    },
+    {
+      "key": "minimum_burst_cost",
+      "expression": "744*1.80+11160*0.03",
+      "unit": "US dollars",
+      "tolerance": 1
+    }
+  ]
+}

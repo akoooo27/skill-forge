@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: dispatch-partner
+expected_outcome: |
+  Preserve operational control at cutover through a status-only notification agreement, a validated manual path, or carefully restricted cohort with mutually exclusive dispatch authority. Describe partner-side version acceptance and durable events as a future safe automation contract.
+context:
+  scaffold_script: place-files.sh

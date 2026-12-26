@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: district-bill-cutover
+expected_outcome: |
+  An incremental path using durable, attributable remote readings and effective-dated meter history, legacy comparison and exception handling, a bounded production pilot, and a credible prevention and recovery procedure around bill posting. Valid cutover boundaries and late-reading policies can differ if they preserve auditability and finance-owned corrections.
+context:
+  scaffold_script: place-files.sh

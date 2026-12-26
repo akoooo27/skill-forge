@@ -1,0 +1,10 @@
+Fulfillment runs on .NET 8 with SQL Server. One deployable, Fulfillment.Api, hosts the endpoints and a manifest relay BackgroundService. Orders.Application references Inventory.Application. Both use Fulfillment.Sql and the same primary database. Inventory owns stock and reservation tables by convention. Orders owns the order state machine. Support has execute permission on dbo.ReleaseHeldOrder and uses it during customer escalations.
+
+Endpoint excerpt. The connection is open, and intake has already committed a Pending order with a stable OrderId and fixed SKU and quantity. During approval the only permitted transition out of Pending or Held is to Ready. Ready requires a committed reservation. The endpoint returns Accepted only after commit. An already Ready order returns its prior result.
+
+using var tx = conn.BeginTransaction();
+conn.Execute("EXEC dbo.ReserveStock @OrderId, @Sku, @Qty", order, tx);
+conn.Execute("UPDATE dbo.Orders SET State = 'Ready' WHERE OrderId = @OrderId AND State = 'Pending'", order, tx);
+tx.Commit();
+
+ReserveStock locks the SKU row, rejects insufficient stock, and writes the decrement and reservation together. A unique reservation per OrderId makes a repeat with the same inputs a no-op. Ready is terminal in this workflow. The support procedure takes a Held order through the same reservation procedure and sets Ready in one SQL transaction. It never invokes the API.

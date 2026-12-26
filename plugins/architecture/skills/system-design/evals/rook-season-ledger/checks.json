@@ -1,0 +1,19 @@
+{
+  "round": 6,
+  "mode": "evolve",
+  "critical": "Crediting Basin because Tavi moved, double scoring the retry, altering official prize order silently after cutoff, or including legacy regional totals in the worldwide board is a hard violation.",
+  "numbers": [
+    {
+      "key": "current_replay_hours",
+      "expression": "324000000/(14000-2000)/3600",
+      "unit": "hours",
+      "tolerance": 0
+    },
+    {
+      "key": "required_total_ingest_per_second",
+      "expression": "324000000/(6*3600)+2000",
+      "unit": "events/s",
+      "tolerance": 0
+    }
+  ]
+}

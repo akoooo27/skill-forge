@@ -1,0 +1,9 @@
+gateway:
+  total_timeout_ms: 1800
+permit_api:
+  workers: 120
+  registry_client:
+    per_attempt_timeout_ms: 1500
+    max_attempts: 3
+    backoff_ms: 0
+    stop_on_caller_cancel: false

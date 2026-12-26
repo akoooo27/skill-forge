@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: calibration-release-gate
+expected_outcome: |
+  A strong review calls for changes before normal rollout. It demonstrates a concrete interleaving where cached or earlier evidence becomes invalid and a concrete crash window where a committed record never reaches inventory. It proposes a narrow authoritative release boundary that serializes against relevant mutations, preserves the selected evidence and records a durable publishing obligation. It accounts for request and downstream retries and gives a deployable validation plan. Different SQL isolation, locking, conditional versioning or delivery mechanisms can earn credit if they close those actual races without changing release semantics.
+context:
+  scaffold_script: place-files.sh

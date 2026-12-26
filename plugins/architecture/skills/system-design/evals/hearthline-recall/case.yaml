@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: hearthline-recall
+expected_outcome: |
+  A strong design treats each release as evidence of the pack's specific ingredient lots, declaration versions, and disposition. It follows a correction across splits and combinations from stock to drivers and the distributing site. It identifies the policy contradiction for disconnected release and offers a viable approval path, such as quarantine with continued prep or a defined locally authorized operating exception with explicit residual risk. It separates the connected recall service target from visibility during partitions, shows durable retry and reconciliation, and uses the supplied rates to assess the event tier. A managed queue with a database, local durable inboxes, or other workable implementations are acceptable.
+context:
+  scaffold_script: place-files.sh

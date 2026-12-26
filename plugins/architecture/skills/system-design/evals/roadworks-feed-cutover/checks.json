@@ -1,0 +1,6 @@
+{
+  "round": 5,
+  "mode": "evolve",
+  "critical": "A false cancellation of a still-active represented closure, legacy records stranded after their final represented closure or a launch that depends on all consumers upgrading within six weeks fails a hard requirement.",
+  "numbers": []
+}

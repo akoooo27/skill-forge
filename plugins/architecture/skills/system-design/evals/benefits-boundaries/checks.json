@@ -1,0 +1,6 @@
+{
+  "round": 2,
+  "mode": "review",
+  "critical": "Treats independently deployed binaries as proof of isolation while recommending new writers against the same mutable data with no ownership or transition control.",
+  "numbers": []
+}

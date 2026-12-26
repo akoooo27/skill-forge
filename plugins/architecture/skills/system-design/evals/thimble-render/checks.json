@@ -1,0 +1,19 @@
+{
+  "round": 6,
+  "mode": "design",
+  "critical": "Publishing a bundle from whichever mutable frames happen to exist, allowing stale retries to overwrite selected output, or declaring the deadline guaranteed by aggregate capacity is a hard violation.",
+  "numbers": [
+    {
+      "key": "minimum_cloud_gpu_hours",
+      "expression": "(12960/60-40*3*0.8)/0.75",
+      "unit": "GPU-hours",
+      "tolerance": 0
+    },
+    {
+      "key": "minimum_cloud_cost_usd",
+      "expression": "((12960/60-40*3*0.8)/0.75)*3",
+      "unit": "USD",
+      "tolerance": 0
+    }
+  ]
+}

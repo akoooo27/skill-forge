@@ -5,7 +5,7 @@
 <h1 align="center">Skill Forge</h1>
 
 <p align="center">
-  <strong>Agent Skills for .NET and C# development.</strong><br>
+  <strong>Agent Skills for software architecture and .NET development.</strong><br>
   Written once, installed in both Claude Code and Codex.
 </p>
 
@@ -34,9 +34,10 @@
 | 🧪 | **[testing](plugins/testing/skills/khorikov-testing/SKILL.md)** | Plan, write, run and review tests. | Khorikov, *Unit Testing* |
 | 🧩 | **[design](plugins/design/skills/nesteruk-patterns/SKILL.md)** | Choose a design pattern, or decide that none is needed, and refactor C# code toward it. | Nesteruk, *Design Patterns in .NET 6* |
 | 🔌 | **[api](plugins/api/skills/geewax-api-design/SKILL.md)** | Design endpoints, DTOs and `.proto` services, or review an API diff with breaking changes first. | Geewax, *API Design Patterns* |
+| 🏗️ | **[architecture](plugins/architecture/skills/system-design/SKILL.md)** | Design a system, review production risks or plan a migration against workload, cost and team constraints. | Newman, *Building Microservices* · Xu, *System Design Interview* · Richards & Ford, *Fundamentals of Software Architecture* |
 | ✍️ | **[prompting](plugins/prompting/skills/prompt-forge/SKILL.md)** | Turn a rough idea dump into a structured, ready-to-paste prompt. | [promptingguide.ai](https://www.promptingguide.ai) |
 
-Each plugin holds one skill. The three book-based ones are written for .NET and C# projects and tested on .NET 11. They each keep a source map with the chapter and page behind their rules, and a separate list of what goes beyond the book.
+Each plugin holds one skill. Four skills draw on books and include a source map plus separate notes on additional guidance. The testing, design and API skills target .NET and C# projects and were tested on .NET 11. Architecture works across stacks and includes optional .NET guidance.
 
 ### Use a skill
 
@@ -47,6 +48,8 @@ Just describe the task. Both tools pick a skill on their own when a request matc
 > *"This switch on order status keeps growing. Which pattern fits, if any?"*
 >
 > *"Write tests for the discount calculation."*
+>
+> *"Our queue grows during the nightly import. Can we catch up before opening time?"*
 
 To call one by name:
 
@@ -55,11 +58,12 @@ To call one by name:
 | `testing` | `/testing:khorikov-testing` | `$testing:khorikov-testing` |
 | `design` | `/design:nesteruk-patterns` | `$design:nesteruk-patterns` |
 | `api` | `/api:geewax-api-design` | `$api:geewax-api-design` |
+| `architecture` | `/architecture:system-design` | `$architecture:system-design` |
 | `prompting` | `/prompting:prompt-forge` | `$prompting:prompt-forge` |
 
 ## Install
 
-Pick the plugins you want. You don't need all four.
+Pick the plugins you want.
 
 ### Claude Code
 
@@ -75,6 +79,7 @@ Then run the installs inside each repo and commit `.claude/settings.json`:
 claude plugin install testing@skill-forge --scope project
 claude plugin install design@skill-forge --scope project
 claude plugin install api@skill-forge --scope project
+claude plugin install architecture@skill-forge --scope project
 claude plugin install prompting@skill-forge --scope project
 ```
 
@@ -87,6 +92,7 @@ codex plugin marketplace add akoooo27/skill-forge
 codex plugin add testing@skill-forge
 codex plugin add design@skill-forge
 codex plugin add api@skill-forge
+codex plugin add architecture@skill-forge
 codex plugin add prompting@skill-forge
 ```
 

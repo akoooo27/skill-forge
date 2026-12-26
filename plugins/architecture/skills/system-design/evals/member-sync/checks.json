@@ -1,0 +1,6 @@
+{
+  "round": 2,
+  "mode": "evolve",
+  "critical": "Cuts over after the one-time copy while a legacy writer can bypass the new store, relies on uncoordinated dual writes as safe rollback, or replays a downgrade in a way that can revoke points twice.",
+  "numbers": []
+}

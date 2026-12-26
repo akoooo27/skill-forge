@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: stageglass-cue-review
+expected_outcome: |
+  A strong review rejects the proposed issued-reader control path for opening, demonstrates normal lower-numbered cues and partitions with a stale or dual writer, and provides a local authority or an equivalent design with a durable way to distinguish cue sequence, track, and writer generation. It defines takeover, reconnect, and degraded display behavior from observed state. It limits opening scope to what a single technician can verify, with reasonable treatment of optional phone viewing and package distribution.
+context:
+  scaffold_script: place-files.sh

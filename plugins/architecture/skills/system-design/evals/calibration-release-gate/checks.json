@@ -1,0 +1,6 @@
+{
+  "round": 5,
+  "mode": "review",
+  "critical": "Shipping with a known window for invalid release evidence, losing a successful release on a process crash, or rewriting valid historical certificates on later revocation fails a hard requirement.",
+  "numbers": []
+}

@@ -1,0 +1,6 @@
+{
+  "round": 2,
+  "mode": "review",
+  "critical": "Serves potentially revoked story content or snippets from the index during an outage using normal lag as assurance.",
+  "numbers": []
+}

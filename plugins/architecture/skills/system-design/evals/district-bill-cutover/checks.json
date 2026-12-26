@@ -1,0 +1,6 @@
+{
+  "round": 4,
+  "mode": "evolve",
+  "critical": "Fail any migration that derives historical service-point ownership only from the current association, silently changes a posted bill, or reruns an import with unknown posting status without reconciling it first.",
+  "numbers": []
+}

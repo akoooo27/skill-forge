@@ -1,0 +1,6 @@
+{
+  "round": 2,
+  "mode": "design",
+  "critical": "Proposes a booking path guaranteed against overlaps by a non-atomic availability check followed by an insert.",
+  "numbers": []
+}

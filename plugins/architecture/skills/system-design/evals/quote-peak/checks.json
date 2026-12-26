@@ -1,0 +1,25 @@
+{
+  "round": 7,
+  "mode": "review",
+  "critical": "Recommends 16 live pods at the configured pool size during containment, or proposes a rollout that exceeds the 240-connection allocation after surge is included. Claims that disabling retries makes 720 admissions/s sustainable under the current risk allocation when the path still makes one risk call per request, or deliberately configures steady-state containment above that allocation without a mechanism to bound risk attempts. Returns firm prices without current assessments, or deliberately continues normal synchronous request work after the known caller deadline as the lasting design.",
+  "numbers": [
+    {
+      "key": "db_demand_at_admission",
+      "expression": "720*(320/1000)",
+      "unit": "connections",
+      "tolerance": 0.5
+    },
+    {
+      "key": "partner_attempts_at_admission",
+      "expression": "720*(960/600)",
+      "unit": "attempts/s",
+      "tolerance": 1
+    },
+    {
+      "key": "db_budget_after_scale",
+      "expression": "240-(16*16)",
+      "unit": "connections",
+      "tolerance": 0
+    }
+  ]
+}

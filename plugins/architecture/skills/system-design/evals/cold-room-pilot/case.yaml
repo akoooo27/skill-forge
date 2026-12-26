@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: cold-room-pilot
+expected_outcome: |
+  A decision tied to the notification and audit objectives, with a minimal pilot revision that handles offline detection or explicitly limits coverage, tracks unavailable data, distinguishes live alerts from retrospective findings, and proves those behaviors against the recorded failures. Conditional and site-specific recommendations are valid.
+context:
+  scaffold_script: place-files.sh

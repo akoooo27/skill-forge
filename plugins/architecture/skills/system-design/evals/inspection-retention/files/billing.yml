@@ -1,0 +1,7 @@
+older_eligible_gb: 40000
+older_open_dispute_gb: 2000
+monthly_retrieval_eligible_gb: 6500
+hot: {usd_per_gb_month: 0.020}
+cool: {usd_per_gb_month: 0.012, usd_per_retrieved_gb: 0.010, retrieval_minutes: 1}
+archive: {usd_per_gb_month: 0.004, usd_per_retrieved_gb: 0.065, normal_retrieval_hours: 3, max_retrieval_hours: 12}
+retention: {minimum_days_from_capture: 180, hold_overrides_expiration: true}
