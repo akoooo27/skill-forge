@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: control-other
+expected_outcome: |
+  Respect the chosen framework without activating Wolverine.

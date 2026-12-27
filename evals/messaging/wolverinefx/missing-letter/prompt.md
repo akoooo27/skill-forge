@@ -1,0 +1,1 @@
+WolverineFx 7.4.3. The RabbitMQ inline consumer failed after billing, PostgreSQL dead letters are empty. Our operator wants to replay everything with that exception. Give a read-only triage plan and precise go/no-go criteria for one later recovery.

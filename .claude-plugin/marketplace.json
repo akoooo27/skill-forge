@@ -36,6 +36,12 @@
       "category": "development"
     },
     {
+      "name": "messaging",
+      "source": "./plugins/messaging",
+      "description": "Integrate, test and troubleshoot WolverineFx in .NET applications, from local handlers to durable messaging and dead-letter recovery.",
+      "category": "development"
+    },
+    {
       "name": "persistence",
       "source": "./plugins/persistence",
       "description": "Design, implement and review EF Core data access, diagnose query costs and verify writes and schema changes.",
