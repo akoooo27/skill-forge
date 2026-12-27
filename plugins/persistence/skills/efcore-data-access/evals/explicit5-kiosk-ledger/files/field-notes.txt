@@ -1,0 +1,31 @@
+The kiosk and supervisor agent write through this same handler using separate
+short-lived contexts and separate SQLite connections to one kiosk-local file.
+SQLite 3.45.1; WAL mode, foreign_keys=ON. No ambient or explicit transaction
+wraps the handler. Drawer IDs are never reused. Drawers are never reopened. No
+other writer changes drawer or receipt rows after creation in the Open state.
+
+Close contract: exactly one matching receipt for a closed drawer. If the same
+command is sent after a committed close with the same drawer and amount, report
+the prior success. An attempt with a different command or amount loses. Command
+IDs are scoped to a drawer. A transport timeout can occur after a commit.
+
+Trace A for drawer 65 originally Open with amount 0:
+  SELECT returned State='Open', CountedCents=0
+  UPDATE Drawers SET State='Closed', CountedCents=7600 WHERE Id=65; rows=1
+  SaveChanges BEGIN
+  UPDATE Drawers SET State='Open', CountedCents=0, ReceiptLabel=... WHERE Id=65
+  INSERT INTO Receipts (...) VALUES (65, ..., 7600)
+  SaveChanges COMMIT
+
+Trace B: the first UPDATE completed for drawer 72, then the process exited
+before SaveChanges began. On restart drawer 72 was Closed with no matching receipt.
+
+Two-request test sample: both connections SELECT an Open row before either writes.
+The shown SQL is unconditional on state. Receipts has a PK on DrawerId, but the
+bulk UPDATE runs outside the subsequent SaveChanges transaction.
+
+The runtime returns the number of rows affected by ExecuteUpdateAsync. It performs
+SQL immediately and does not refresh tracked entities. SQLite has one file writer
+at a time and may surface SQLITE_BUSY or SQLITE_BUSY_SNAPSHOT on an attempted writer
+upgrade from a stale read snapshot. The affected attempt cannot promote a stale
+snapshot by retrying only its UPDATE.

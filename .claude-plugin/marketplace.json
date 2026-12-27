@@ -34,6 +34,12 @@
       "source": "./plugins/architecture",
       "description": "Design, review and evolve software systems with capacity estimates, data ownership, failure analysis and migration plans.",
       "category": "development"
+    },
+    {
+      "name": "persistence",
+      "source": "./plugins/persistence",
+      "description": "Design, implement and review EF Core data access, diagnose query costs and verify writes and schema changes.",
+      "category": "development"
     }
   ]
 }

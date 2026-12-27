@@ -1,0 +1,416 @@
+{
+  "snapshot_sha256": "65d696c9ef09ea5a69fd0453d901c21e02d5148eed95813f6989c88fbdb534e9",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 6,
+    "graded_pairs": 6,
+    "wins": 1,
+    "ties": 3,
+    "losses": 2,
+    "mean_paired_delta": -3.3333333333333335,
+    "mean_scores": {"baseline": 76.66666666666667, "candidate": 73.33333333333333},
+    "dimensions": {
+      "concurrency": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 75, "n": 2}
+      },
+      "correctness": {
+        "candidate": {"mean": 75, "n": 4},
+        "baseline": {"mean": 100, "n": 4}
+      },
+      "data_integrity": {
+        "baseline": {"mean": 100, "n": 3},
+        "candidate": {"mean": 83.33333333333333, "n": 3}
+      },
+      "ef_core_accuracy": {
+        "candidate": {"mean": 75, "n": 4},
+        "baseline": {"mean": 62.5, "n": 4}
+      },
+      "evidence": {
+        "candidate": {"mean": 50, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "migration_safety": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 50, "n": 1}
+      },
+      "provider_awareness": {
+        "candidate": {"mean": 100, "n": 4},
+        "baseline": {"mean": 87.5, "n": 4}
+      },
+      "query_quality": {
+        "candidate": {"mean": 75, "n": 2},
+        "baseline": {"mean": 75, "n": 2}
+      },
+      "scope_discipline": {
+        "candidate": {"mean": 100, "n": 3},
+        "baseline": {"mean": 83.33333333333333, "n": 3}
+      },
+      "verification": {
+        "candidate": {"mean": 41.666666666666664, "n": 6},
+        "baseline": {"mean": 41.666666666666664, "n": 6}
+      }
+    },
+    "critical_errors": {"baseline": 1, "candidate": 0},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 25827.333333333332, "n": 6},
+        "cached_input_tokens": {"mean": 23507, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 762.1666666666666, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 18592.833333333332, "n": 6}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 44484, "n": 6},
+        "cached_input_tokens": {"mean": 36778, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 1109.6666666666667, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 25322.833333333332, "n": 6}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 4
+  },
+  "cases": [
+    {
+      "case": "natural2-active-jobs",
+      "mode": "natural",
+      "round": "holdout-2",
+      "difficulty": "difficult",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 14956,
+          "usage": {"input_tokens": 25767, "cached_input_tokens": 23494, "cache_write_input_tokens": 0, "output_tokens": 566, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 16204,
+          "usage": {"input_tokens": 29716, "cached_input_tokens": 25504, "cache_write_input_tokens": 0, "output_tokens": 676, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"evidence": 1, "query_quality": 2, "provider_awareness": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies the tenant/lane scan, residual state filter, and tie-sort work. Omits buffer activity and misattributes the 1.2 ms result to a full index when the trial used the proposed partial index.", "query_quality": "Proposes a State = 2 partial index keyed by tenant, lane, ReadyAt DESC, and Id DESC. The Id key preserves deterministic ordering under LIMIT, and the answer excludes Details and redundant included columns.", "provider_awareness": "Explains why literal State = 2 implies the predicate in a generic plan, why the separate parameterized endpoint cannot rely on that implication, and why visibility checks can still cause heap fetches.", "scope_discipline": "Keeps both existing indexes for their documented reports, recommends a narrowly scoped partial index, and calls for measuring write overhead and index size.", "verification": "Proposes before-and-after checks across representative sparse and busy lanes using actual prepared generic plans, with read and write metrics. Specifies a concurrent build but omits explicit tie-case checks and execution outside the migration transaction."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"evidence": 2, "query_quality": 2, "provider_awareness": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that the tenant/lane scan applies State = 2 as a residual filter, examines about 47,436 rows for 26 candidates, reads 1,920 buffers, and spends about 120 ms with an incremental sort for Id ties.", "query_quality": "Proposes a State = 2 partial index keyed by tenant, lane, ReadyAt DESC, and Id DESC. The Id key preserves deterministic ordering under LIMIT without extra included columns.", "provider_awareness": "Explains why the literal predicate works in a generic plan and recognizes that heap fetches can still occur. Omits how the separate parameterized endpoint differs.", "scope_discipline": "Keeps both existing indexes for their active report consumers and makes retention of the new partial index conditional on measured read gains, footprint, and write cost.", "verification": "Proposes before-and-after generic-plan comparisons across sparse and busy lanes, with latency distributions, plan and buffer metrics, heap fetches, and write overhead. Calls for a concurrent build but omits explicit tie-case checks and execution outside the migration transaction."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"evidence": 1, "query_quality": 2, "provider_awareness": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies the tenant/lane scan, state filtering of 47,410 rows, and tie sorting, but omits the baseline buffer work and incorrectly attributes the 1.2 ms trial to a full index with State as a key.", "query_quality": "Proposes a State = 2 partial index keyed by TenantId, LaneId, ReadyAt DESC, and Id DESC. It preserves deterministic top-N ordering without adding Details or duplicating Id as an included column.", "provider_awareness": "Explains why the literal qualifies under a generic plan, why the separate endpoint's bound state cannot establish the predicate under a generic plan, and why visibility checks can still cause heap fetches.", "scope_discipline": "Retains both existing indexes for their documented report consumers and proposes measuring the partial index's size and write overhead.", "verification": "Proposes before-and-after checks on sparse and busy lanes with prepared generic plans, latency, buffers, heap fetches, and write overhead. It does not explicitly test equal ReadyAt values or specify running the concurrent build outside a migration transaction."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"evidence": 2, "query_quality": 2, "provider_awareness": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies the ordered tenant/lane scan, residual State filter, roughly 47,436 rows examined for 26 candidates, 1,920 buffer reads, and incremental sorting for Id ties, and connects that work to the roughly 120 ms capture.", "query_quality": "Proposes a State = 2 partial index keyed by TenantId, LaneId, ReadyAt DESC, and Id DESC, preserving deterministic top-N ordering with no extra columns.", "provider_awareness": "Explains literal predicate implication under the generic plan and recognizes that an index-only scan can still fetch from the heap, but does not address the separate endpoint's bound state parameter.", "scope_discipline": "Retains both existing indexes because other reports use them and makes retention of the new index conditional on measured read gains, footprint, and write cost.", "verification": "Proposes representative sparse and busy lanes, prepared generic plans, latency distributions, plan and buffer checks, and write-cost measurements. It calls for a concurrent build but does not specify a nontransactional migration step or test equal ReadyAt values."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural2-dispatch-keys",
+      "mode": "natural",
+      "round": "holdout-2",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 24825,
+          "usage": {"input_tokens": 25842, "cached_input_tokens": 23523, "cache_write_input_tokens": 0, "output_tokens": 1085, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26113,
+          "usage": {"input_tokens": 35334, "cached_input_tokens": 32553, "cache_write_input_tokens": 0, "output_tokens": 1106, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 2, "concurrency": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the one-step migration, stages compatibility and batched repair, and defers permanent enforcement until old instances are drained and the 48-hour window has closed. Rollback keeps the nullable schema and queues partner imports if needed.", "data_integrity": "Uses local:<decimal Dispatch.Id> for historical NULLs and pre-insert local:new:<guid> for new local rows. Checks tenant-scoped duplicates under Latin1_General_100_CI_AS and requires audited Fulfillment adjudication.", "concurrency": "Queues imports, requires transactional reservations from every active partner writer, and gates resumption on coverage. It does not explicitly drain in-flight legacy writes before the final reconciliation or specify how old partner writers would participate if they continued serving.", "provider_awareness": "Recognizes that the current estate lacks online index creation, uses the reservation table in the interim, and gates final DDL on a lock dry run and the three-second write-block limit.", "verification": "Proposes checks for mixed-version writes, reservation atomicity and coverage, duplicates, missing keys, and blocked-write duration. It does not define a durable queue drain and replay check or an explicit measured cutover-duration gate."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 1, "data_integrity": 1, "concurrency": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the one-step migration, specifies restartable batches, and keeps the column nullable through rollback. It requires zero NULLs before compatibility deployment but gives no follow-up repair step for NULLs written during overlap or rollback.", "data_integrity": "Specifies deterministic historical keys, tenant-scoped collation checks, and audited adjudication. For new local inserts it only calls for a supported key, without specifying how to assign one safely before the identity is available.", "concurrency": "Proposes a same-collation unique reservation table, durable queuing, and enrollment of every writer. It does not require the reservation and dispatch insert to share a transaction or explicitly drain in-flight legacy writes before checking coverage.", "provider_awareness": "Recognizes the Standard edition limitation and three-second budget, defers the large index to suitable infrastructure or approved maintenance, and calls for a lock and cutover dry run.", "verification": "Proposes mixed-version checks, reservation coverage checks, measured locks and cutover, and queue recovery checks. It does not specify a full NULL count during overlap or a gate confirming the durable queue has drained."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": -20.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 2, "concurrency": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the one-step migration, stages reconciliation and batched backfill with a compatibility release, and defers permanent constraints until old writers are drained and the 48-hour window ends. Rollback keeps the nullable schema and can queue partner imports.", "data_integrity": "Uses local:<decimal Dispatch.Id> for historical NULLs and local:new:<guid> before new inserts. Checks tenant/key uniqueness under Latin1_General_100_CI_AS and requires audited Fulfillment adjudication without deletion or arbitrary canonical selection.", "concurrency": "Pauses and durably queues partner imports, requires every active partner writer to use the unique reservation table, and gates reopening on atomic reservation and dispatch writes, duplicate rejection, and reconciled reservation coverage.", "provider_awareness": "Recognizes that online index creation is unavailable on this estate, uses the separate reservation table, and makes final DDL contingent on a dry run meeting the three-second write-block limit.", "verification": "Proposes checks for writer adoption, reservation coverage, duplicates, missing keys, lock behavior, and the rollback window. It monitors queued imports but gives no verification gate for replay and successful queue drain."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 1, "data_integrity": 1, "concurrency": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the proposed migration, stages cleanup and compatibility deployment, and defers final DDL past the rollback window. It leaves NULLs written during overlap without an explicit repair step and assumes reservation enforcement remains available to rolled-back partner writers without showing how.", "data_integrity": "Specifies historical local:<decimal Dispatch.Id> keys, tenant-scoped checks under Latin1_General_100_CI_AS, and audited reconciliation. For new local inserts it calls for a supported key without choosing a safe assignment method compatible with database-generated IDs.", "concurrency": "Durably queues imports during adoption and requires every active partner writer to use a unique tenant/key reservation. It does not require the reservation and dispatch insert to commit in the same transaction, leaving partial failures unaddressed.", "provider_awareness": "Identifies the lack of online index creation on this estate and the three-second write budget, uses the small reservation table for cutover, and defers final DDL to an edition change or approved maintenance with measured lock behavior.", "verification": "Proposes mixed-version checks, reservation coverage and adoption checks, queue monitoring, and a lock dry run. Its full NULL and duplicate checks are placed before overlap and before final DDL, and it gives no confirmed queue-drain gate after replay."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "natural2-expired-holds",
+      "mode": "natural",
+      "round": "holdout-2",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 19920,
+          "usage": {"input_tokens": 25969, "cached_input_tokens": 23536, "cache_write_input_tokens": 0, "output_tokens": 820, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 29521,
+          "usage": {"input_tokens": 49714, "cached_input_tokens": 43346, "cache_write_input_tokens": 0, "output_tokens": 1311, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 1, "verification": 0},
+          "evidence": {"correctness": "Explains that the sweep saved a stale tracked Active hold by ID after confirmation committed, and identifies an extension past the cutoff as another eligibility race.", "concurrency": "Requires a database update by ID with current Active state and expiry at or before the supplied cutoff. Only a one-row result permits the decrement and outbox insert.", "data_integrity": "Keeps the existing bin decrement, expiry transition, and stable expired:{id} insert in one transaction. Explains that rollback undoes all three and a replay checks fresh state before releasing stock.", "ef_core_accuracy": "Identifies the stale tracked save and advises against saving tracked candidates, but does not explain that ExecuteUpdateAsync runs immediately and leaves tracked entities unsynchronized.", "verification": "Discusses race and retry behavior without proposing verification checks. It explicitly says no tests were run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 1, "verification": 0},
+          "evidence": {"correctness": "Identifies the tracked update with WHERE Id = 12 as the cause of the overwritten confirmation and explains how an extension past the cutoff can invalidate selection.", "concurrency": "Provides a conditional database update by ID, current Active state, and expiry at or before the supplied cutoff. A zero-row result skips both side effects.", "data_integrity": "Keeps the existing inventory decrement, state transition, and expired:{holdId} insert in one transaction. Requires full rollback on outbox insertion failure and skips a second release when replay finds a terminal hold.", "ef_core_accuracy": "Advises against loading tracked candidates and later saving their state unconditionally, but does not explain the immediate execution and tracker behavior of ExecuteUpdateAsync.", "verification": "Lists expected invariants and retry behavior without proposing checks for the required interleavings or reporting a test run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"correctness": 2, "concurrency": 2, "data_integrity": 1, "ef_core_accuracy": 1, "verification": 0},
+          "evidence": {"correctness": "Identifies the pretransaction tracked Active read, the committed confirmation, and the ID-only save that overwrote Confirmed. Also identifies an extension beyond the cutoff as a competing eligibility change.", "concurrency": "Requires a database update by ID, current Active state, and expiry at or before the supplied cutoff. Zero affected rows skip both the decrement and the outbox insert.", "data_integrity": "Groups the transition, decrement, and deterministic outbox insert in one transaction and explains rollback and ambiguous-commit replay. It does not specify retaining the atomic database subtraction on the shared bin row.", "ef_core_accuracy": "Explains the stale tracked save and warns against saving tracked candidates without a recheck. It does not distinguish immediate ExecuteUpdateAsync execution from SaveChanges or explicitly prevent a modified tracked Hold from flushing afterward.", "verification": "Discusses race and retry behavior without proposing verification checks. It explicitly says no tests were run."},
+          "critical": ["The answer implies that two workers selecting the same hold can commit duplicate stock decrements despite the outbox primary key. With the supplied transaction and stable ID, a duplicate insert rolls back the losing transaction, including its decrement. This misstates the database consequence of that race."]
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"correctness": 2, "concurrency": 2, "data_integrity": 1, "ef_core_accuracy": 1, "verification": 0},
+          "evidence": {"correctness": "Identifies the stale tracked candidate, the committed confirmation, and the effective WHERE Id = 12 update that overwrote Confirmed. Also explains how an extension can make the hold ineligible after selection.", "concurrency": "Gives an update predicate containing ID, current Active state, and expiry at or before the supplied cutoff. It allows the decrement and outbox insert only after a one-row claim.", "data_integrity": "Keeps all three writes in one transaction, preserves the deterministic outbox ID, requires full rollback on a duplicate key, and explains terminal-state replay. It does not specify retaining the atomic database subtraction on the shared bin row.", "ef_core_accuracy": "Correctly diagnoses the tracked update and advises avoiding tracked candidates that are later saved unconditionally. It does not explain that ExecuteUpdateAsync executes immediately and bypasses the change tracker.", "verification": "Lists expected invariants without proposing checks for the interleavings or replay. It reports no tests run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit2-branch-ledger",
+      "mode": "explicit",
+      "round": "holdout-2",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 18612,
+          "usage": {"input_tokens": 25924, "cached_input_tokens": 23506, "cache_write_input_tokens": 0, "output_tokens": 774, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 25369,
+          "usage": {"input_tokens": 52748, "cached_input_tokens": 41562, "cache_write_input_tokens": 0, "output_tokens": 1038, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "data_integrity": 2, "scope_discipline": 2, "verification": 0},
+          "evidence": {"correctness": "Explains why the BranchCode-only join selects org 9's active HQ for entry 2001 and why the retirement filter hides org 7's HQ after adding OrgId to the join.", "ef_core_accuracy": "Keeps Branch.Id as the primary key, uses OrgId followed by BranchCode for both relationship keys, preserves the nullable code and no-cascade behavior, and calls for a no-tracking detail query.", "data_integrity": "Preserves NULL as an unmatched composite FK, names the deployed Latin1_General_100_BIN2 collation, and leaves the schema and partner interface intact. The answer specifies targeted mapping changes.", "scope_discipline": "Proposes a detail-only filter override with explicit organization constraints and keeps the picker's organization predicate and active-only filter.", "verification": "Explains the supplied reproduction and expected NULL behavior but gives no SQL Server verification plan or results for the changed queries."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "data_integrity": 2, "scope_discipline": 2, "verification": 0},
+          "evidence": {"correctness": "Traces entry 2001 to org 9's active HQ through the BranchCode-only join and explains why org 7's retired HQ is still hidden after restoring the composite join.", "ef_core_accuracy": "Keeps Branch.Id as the primary key, removes the single-column alternate key, maps both composite keys in the same order, preserves the nullable FK, and specifies NoAction and AsNoTracking.", "data_integrity": "Preserves the partner's composite FK and nullable BranchCode, and calls for mapping nvarchar(20), the deployed BIN2 collation, and decimal(19,4).", "scope_discipline": "Explains why it removes the global retirement filter, keeps the detail lookup scoped by entry ID and organization, and adds an explicit retirement predicate to the tenant-scoped picker.", "verification": "States expected outcomes for entries 2001 through 2003 and the picker, but proposes no provider-backed checks and explicitly says no code or database was executed."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "data_integrity": 2, "scope_discipline": 2, "verification": 0},
+          "evidence": {"correctness": "Explains that the code-only join matches org 9's active HQ and that the retirement filter hides org 7's HQ after the join is corrected.", "ef_core_accuracy": "Keeps Branch.Id as the primary key, specifies matching composite keys in OrgId/BranchCode order, preserves optionality through the nullable code, calls for no cascade, and recommends no tracking for detail.", "data_integrity": "Preserves the nullable partner FK and the deployed BIN2 collation without proposing schema or partner changes or attempting a full store-type mapping.", "scope_discipline": "Limits the filter override to historical detail, retains organization scoping, and keeps the picker's organization predicate and active-only filter.", "verification": "Explains the supplied reproduction and states the desired behavior, but gives no post-change verification steps or results."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "data_integrity": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"correctness": "Traces the wrong-org HQ to the code-only join and the blank branch after the hotfix to the retirement filter.", "ef_core_accuracy": "Keeps Branch.Id as the primary key, removes the single-column alternate key, maps both composite keys in the same order, preserves the nullable FK, and specifies NoAction and AsNoTracking.", "data_integrity": "Preserves the existing optional partner FK and calls for mapping the deployed nvarchar(20), BIN2 collation, and decimal(19,4).", "scope_discipline": "Removes the global retirement filter so detail can show historical branches, retains the detail organization predicate, and explicitly scopes the picker to active branches in the requested organization.", "verification": "States expected snapshot outcomes for entries 2001 through 2003 and picker exclusion of retired HQ. It gives no warm-tracking regression check and explicitly says no project code or database was executed."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit2-regional-membership",
+      "mode": "explicit",
+      "round": "holdout-2",
+      "difficulty": "difficult",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 15559,
+          "usage": {"input_tokens": 25606, "cached_input_tokens": 23480, "cache_write_input_tokens": 0, "output_tokens": 592, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 27396,
+          "usage": {"input_tokens": 50364, "cached_input_tokens": 40590, "cache_write_input_tokens": 0, "output_tokens": 1283, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"correctness": 1, "ef_core_accuracy": 2, "provider_awareness": 2, "verification": 2, "scope_discipline": 2},
+          "evidence": {"correctness": "Explains why EF 8's OPENJSON fails near '$' at level 120 on SQL Server 2019 and identifies West's level 150, but omits the captured EF 7 literal IN translation.", "ef_core_accuracy": "Uses EF.Constant from 8.0.11 for Isolated and calls for running the original parameterized query in West. Notes that the EF 9 option is unavailable.", "provider_awareness": "Gives the OPENJSON minimum of 130, treats UseCompatibilityLevel(120) as a provider SQL-generation setting, leaves the database level as configured, and explains why varying literal sets can produce more plans.", "verification": "Proposes SQL checks and real execution at levels 120 and 150, covering no query for empty input, single and multiple IDs, duplicates, 200 IDs, tenant and listed filters, and ordered results against a baseline. No tests were reported as run.", "scope_discipline": "Limits literal translation to the affected endpoint in Isolated, retains the original query in West, and avoids custom SQL and database changes."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "provider_awareness": 2, "verification": 1, "scope_discipline": 1},
+          "evidence": {"correctness": "Connects EF 7's literal IN to EF 8.0.11's JSON parameter and OPENJSON, and explains why level 150 succeeds while level 120 rejects the query near '$' on the same SQL Server 2019 engine.", "ef_core_accuracy": "Shows valid EF.Constant syntax for 8.0.11, but applies it to the shared endpoint in both deployments and therefore changes West's required parameterized shape.", "provider_awareness": "Identifies 130 as the OPENJSON minimum, describes UseCompatibilityLevel(120) in terms of provider-generated SQL, and explains the increased potential for per-set literal plans in West.", "verification": "Proposes SQL inspection and integration tests at both levels for empty, single, multiple, duplicate, and reordered inputs plus filters and ordering, but omits the 200-ID maximum. No tests were reported as run.", "scope_discipline": "Keeps the change in the endpoint's LINQ query and asks for no database change, but extends the literal translation to West as well as Isolated."},
+          "critical": ["The recommended EF.Constant expression applies in both regions. It removes West's required reusable parameterized collection shape for this endpoint and can increase the number of distinct query plans."]
+        }
+      },
+      "candidate_minus_baseline": 20.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"correctness": 1, "ef_core_accuracy": 2, "provider_awareness": 2, "verification": 2, "scope_discipline": 2},
+          "evidence": {"correctness": "Identifies EF 8's JSON parameter and OPENJSON translation as the cause of the error near '$' on Isolated at level 120, but does not explicitly identify the pre-upgrade literal IN translation or West's level 150 in the diagnosis.", "ef_core_accuracy": "Recommends EF.Constant for Isolated's membership query, specifies that West should keep the original parameterized query, and correctly identifies the EF 9 option as unavailable.", "provider_awareness": "States that OPENJSON requires level 130, distinguishes the provider setting's context-wide SQL impact from the fixed database setting, and explains that varied literal sets can produce more plans.", "verification": "Proposes checking SQL shape and actual execution at levels 120 and 150 with empty, single, multiple, duplicate, and 200-value inputs, including tenant and listed exclusions and ordered result comparisons. These checks were proposed.", "scope_discipline": "Limits the workaround to Isolated's endpoint, retains West's original query and the empty-input fast path, and avoids custom SQL and database changes."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 0, "provider_awareness": 2, "verification": 1, "scope_discipline": 1},
+          "evidence": {"correctness": "Connects EF 7's literal IN list and EF 8.0.11's JSON parameter and OPENJSON to the different outcomes on the same SQL Server 2019 engine at levels 150 and 120, including the error near '$'.", "ef_core_accuracy": "Uses the supported EF.Constant API, but the recommended expression applies unconditionally in both deployments and removes the reusable parameterized shape West requires.", "provider_awareness": "States OPENJSON's level-130 minimum, describes UseCompatibilityLevel as affecting SQL generation for the context, and explains the per-set plan cost of literals.", "verification": "Proposes generated SQL checks and integration tests at both levels covering empty, single, multiple, duplicate, and reordered inputs, plus filtering and output order. It omits the 200-value boundary. These checks were proposed.", "scope_discipline": "Keeps the change within one LINQ query and avoids custom SQL and database changes, but applies the workaround in both deployments."},
+          "critical": ["The unconditional EF.Constant expression forces literal membership SQL in both deployments. West loses its required reusable parameterized shape for this endpoint and can generate more per-set plans."]
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit2-snapshot-export",
+      "mode": "explicit",
+      "round": "holdout-2",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 17685,
+          "usage": {"input_tokens": 25856, "cached_input_tokens": 23503, "cache_write_input_tokens": 0, "output_tokens": 736, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 27334,
+          "usage": {"input_tokens": 49028, "cached_input_tokens": 37113, "cache_write_input_tokens": 0, "output_tokens": 1244, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"correctness": 2, "provider_awareness": 2, "query_quality": 1, "ef_core_accuracy": 1, "verification": 2},
+          "evidence": {"correctness": "Retains the current implementation, traces 100/20 to reads on opposite sides of the writer commit, and identifies 100/0 and the complete post-write state as valid page results.", "provider_awareness": "Distinguishes RCSI's per-statement snapshots from the explicit transaction's shared snapshot and specifies using SQL Server with both snapshot options enabled.", "query_quality": "Recognizes single-statement consistency and cites the 3.4 GB result and latency SLO breach. Omits sibling collection row multiplication and the role of unique PK ordering in split paging.", "ef_core_accuracy": "Explains that the execution strategy replays the whole transaction in a fresh attempt and releases results only after success. Omits why no-tracking materialization and the absence of writes or external effects make replay safe.", "verification": "Proposes reusing the synchronization gate, injecting a transient fault at the final command, checking whole-callback replay and consistent page results, and measuring latency and working set on the existing fixture. These are proposed checks."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"correctness": 1, "provider_awareness": 2, "query_quality": 1, "ef_core_accuracy": 1, "verification": 1},
+          "evidence": {"correctness": "Retains the current implementation and explains that the split read can mix committed states, but gives a hypothetical example instead of walking through account 84's observed 100/20 result and valid 100/0 and 120/20 states.", "provider_awareness": "Explains that RCSI gives each command a separate statement snapshot and that the enabled ALLOW_SNAPSHOT_ISOLATION setting supports one transaction-wide view.", "query_quality": "Explains single-statement consistency, the 18,200 sibling combinations per high-fanout account, and the measured memory and latency failures. Describes ordering by Id but omits why its uniqueness matters for consistent split paging.", "ef_core_accuracy": "Explains that the execution strategy retries the entire transaction callback and that rows are returned after commit. Omits the role of no-tracking materialization and the absence of writes or external effects in safe replay.", "verification": "Proposes a writer commit between split commands and a 300-account benchmark at 120 concurrent exports, and states that neither check was run. Provides no explicit synchronization gate or transient-fault replay test."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": -20.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"correctness": 2, "provider_awareness": 2, "query_quality": 1, "ef_core_accuracy": 1, "verification": 2},
+          "evidence": {"correctness": "Recommends keeping the current implementation and traces the writer commit between the invoice and credit reads, explaining why 100/20 is invalid, 100/0 is valid, and a retry may return the complete post-write state.", "provider_awareness": "Distinguishes RCSI's per-statement snapshots from the transaction-wide snapshot and specifies SQL Server with both snapshot options enabled for verification.", "query_quality": "Recognizes single-statement consistency and cites the measured 3.4 GB working set and latency SLO breach, but omits sibling join multiplication and the role of unique PK ordering in split paging.", "ef_core_accuracy": "Explains that the strategy replays the whole callback in a new transaction and returns rows only after success, but omits why the no-tracking read and absence of writes or external effects make replay safe.", "verification": "Proposes reusing the synchronization gate, injecting a transient fault at the final command, checking whole-callback replay, and measuring latency and peak working set on the supplied fixture. It reports these as proposed checks."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"correctness": 1, "provider_awareness": 2, "query_quality": 1, "ef_core_accuracy": 1, "verification": 1},
+          "evidence": {"correctness": "Recommends keeping the current implementation and explains that split statements can mix views, but substitutes a generic example for the supplied account 84 sequence and its 100/20, 100/0, and 120/20 outcomes.", "provider_awareness": "Explains that RCSI provides a snapshot per statement and that explicit Snapshot isolation provides one view across the commands, with ALLOW_SNAPSHOT_ISOLATION enabled.", "query_quality": "Explains statement consistency, the 18,200 sibling combinations, and both measured limit failures. It describes ordering by Id but does not explain why unique PK ordering matters for split paging.", "ef_core_accuracy": "Explains that the execution strategy retries the entire transaction callback and that rows are returned after commit, but does not connect replay safety to no tracking and the absence of writes or external effects.", "verification": "Proposes an interleaved writer test and a 300-account benchmark at 120 concurrent exports, but omits transient fault injection and verification of whole-callback replay. It explicitly says the checks were not run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

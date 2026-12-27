@@ -1,0 +1,1 @@
+We want to ship the attached account mapping next Tuesday. Old and new workers can run together during deployment, and operations may roll back to the current worker for 24 hours. Review whether the migration supports that rollout and spell out a safe sequence for getting to the new column name. Please review without editing.

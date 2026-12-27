@@ -1,0 +1,1 @@
+Review the proposed EF Core tax query against the existing .NET calculation and the PostgreSQL evidence in this snapshot. Explain whether it meets the billing rules, give an exact server-side calculation we can ship for large invoices, and describe how to check it against our existing billing output. This is a review only. Leave the files untouched and use the supplied versions.

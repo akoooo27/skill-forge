@@ -1,0 +1,1 @@
+Review our EF Core parcel inspection update after the SQL Server trigger rollout. Explain why the save fails on only some sites, how to make the write work across sites, and what to check about stale edits and the returned inspection values. Please give a read-only release recommendation.

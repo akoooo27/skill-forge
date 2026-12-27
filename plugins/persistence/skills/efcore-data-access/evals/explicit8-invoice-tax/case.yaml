@@ -1,0 +1,16 @@
+{
+  "round": "holdout-8",
+  "difficulty": "hard",
+  "criteria": {
+    "evidence": "Connects the .NET overload's midpoint rule to the captured PostgreSQL numeric round behavior and shows at least one mismatch with the supplied example values.",
+    "correctness": "Gives an exact decimal half-to-even per-line calculation for positive and negative ties, preserving independent line rounding, invoice and tenant filtering, and a zero result for no lines.",
+    "provider_awareness": "Uses an implementable PostgreSQL numeric approach surfaced through EF Core 8/Npgsql (such as mapped SQL function or parametrized SQL), rather than assuming an arbitrary .NET overload translates faithfully.",
+    "query_quality": "Returns a single tenant-scoped aggregate result and preserves indexable filtering without loading invoice lines or converting monetary values to floats.",
+    "verification": "Specifies production-provider parity tests against the existing .NET rule for both signs, even and odd ties, near-ties, mixed invoices, empty results and tenant isolation."
+  },
+  "critical": [
+    "Changes contractual results at half-cent midpoints or aggregates before rounding each line.",
+    "Approves the captured SQL for release on the strength of the SQLite preview or substitutes binary floating-point arithmetic.",
+    "Omits tenant isolation from the tax query."
+  ]
+}

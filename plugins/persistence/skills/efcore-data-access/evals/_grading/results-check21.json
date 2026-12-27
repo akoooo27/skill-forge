@@ -1,0 +1,298 @@
+{
+  "snapshot_sha256": "7775c1befd8e9f83472dfb605e0f3f7c52f732f64b00ec6dd744a0b3aa2f438f",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 4,
+    "graded_pairs": 4,
+    "wins": 3,
+    "ties": 1,
+    "losses": 0,
+    "mean_paired_delta": 16.25,
+    "mean_scores": {"baseline": 60.0, "candidate": 76.25},
+    "dimensions": {
+      "concurrency": {
+        "candidate": {"mean": 50, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "correctness": {
+        "baseline": {"mean": 50, "n": 3},
+        "candidate": {"mean": 66.66666666666667, "n": 3}
+      },
+      "data_integrity": {
+        "baseline": {"mean": 62.5, "n": 4},
+        "candidate": {"mean": 75, "n": 4}
+      },
+      "ef_core_accuracy": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "evidence": {
+        "baseline": {"mean": 66.66666666666667, "n": 3},
+        "candidate": {"mean": 66.66666666666667, "n": 3}
+      },
+      "migration_safety": {
+        "baseline": {"mean": 66.66666666666667, "n": 3},
+        "candidate": {"mean": 83.33333333333333, "n": 3}
+      },
+      "provider_awareness": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "verification": {
+        "baseline": {"mean": 37.5, "n": 4},
+        "candidate": {"mean": 75, "n": 4}
+      }
+    },
+    "critical_errors": {"baseline": 3, "candidate": 2},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 28032.5, "n": 4},
+        "cached_input_tokens": {"mean": 25670.25, "n": 4},
+        "cache_write_input_tokens": {"mean": 0, "n": 4},
+        "output_tokens": {"mean": 813, "n": 4},
+        "reasoning_output_tokens": {"mean": 0, "n": 4},
+        "duration_ms": {"mean": 25089.25, "n": 4}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 59111.25, "n": 4},
+        "cached_input_tokens": {"mean": 46872, "n": 4},
+        "cache_write_input_tokens": {"mean": 0, "n": 4},
+        "output_tokens": {"mean": 1289.5, "n": 4},
+        "reasoning_output_tokens": {"mean": 0, "n": 4},
+        "duration_ms": {"mean": 31403.5, "n": 4}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 4
+  },
+  "cases": [
+    {
+      "case": "natural7-remit-reference",
+      "mode": "explicit",
+      "round": "holdout-7",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 23761,
+          "usage": {"input_tokens": 25531, "cached_input_tokens": 23459, "cache_write_input_tokens": 0, "output_tokens": 811, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 39870,
+          "usage": {"input_tokens": 52641, "cached_input_tokens": 41175, "cache_write_input_tokens": 0, "output_tokens": 1410, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 0},
+          "evidence": {"migration_safety": "Rejects the immediate rename, adds nullable columns and synchronization before deployment, and retains Reference through legacy retirement and the rollback window.", "correctness": "Covers historical references, same-value legacy observations, and clears. The trigger dispatches new writes on UPDATE(BankReference), but the answer does not specify how to make EF target that column when only the origin changes.", "data_integrity": "Proposes a set-based trigger for both writers and bounded backfill batches, but leaves the backfill guard or locking protocol unspecified.", "ef_core_accuracy": "Adds nullable columns matching the nullable EF properties and specifies ToTable(tb => tb.UseSqlOutputClause(false)) for trigger-compatible saves.", "verification": "Calls for checking historical coverage and confirming legacy retirement, but specifies no SQL Server test scenarios for mixed writes, races, or binary rollback."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"migration_safety": "Holds the rename, installs nullable columns and synchronization before the new binary, and delays dropping Reference until legacy retirement and the rollback window have passed.", "correctness": "Covers same-value legacy writes, origin-aware resubmissions, clears, and historical values. The new-app validation also admits legacy as an origin, although the new API may submit only portal or bank-feed with a reference.", "data_integrity": "Uses a set-based AFTER UPDATE trigger for both writers and guards each backfill update on BankReference being NULL and Reference being non-null, preserving newer writes and excluding cleared rows.", "ef_core_accuracy": "Identifies the nullable EF properties, proposes matching nullable SQL columns, and specifies UseSqlOutputClause(false) for saves against the triggered table.", "verification": "Proposes a populated SQL Server rollout rehearsal covering mixed writes, multirow statements, same-value updates, clears, imports, backfill races, and binary rollback after an origin-aware write. No test run is reported."},
+          "critical": ["The new-app validation allows legacy as a submitted origin, so a new API write can be recorded as a legacy uploader observation."]
+        }
+      },
+      "candidate_minus_baseline": 30.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "correctness": 2, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 0},
+          "evidence": {"migration_safety": "Rejects the immediate rename, keeps Reference synchronized during mixed operation and binary rollback, and delays dropping it until after retirement and the rollback window.", "correctness": "Defines both columns as the latest reference, treats same-value legacy writes as fresh legacy observations, assigns legacy to historical non-null references, propagates clears, and requires the new API to write the reference and its allowed origin together.", "data_integrity": "Proposes a set-based, statement-intent trigger that covers the unchanged uploader, but leaves the backfill guard or locking protocol unspecified and gives no concrete rule for statements targeting both reference columns.", "ef_core_accuracy": "Makes both added columns nullable to match the EF properties and specifies UseSqlOutputClause(false) for saves against the trigger-backed table.", "verification": "Suggests checking backfill coverage and confirming that legacy writes have ceased, but provides no real-provider test plan for mixed writes, edge cases, races, or binary rollback."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"migration_safety": "Rejects the rename, stages nullable expansion and trigger deployment, and retains Reference until neither an active binary nor a rollback binary uses it.", "correctness": "Defines same-value write handling, clears, historical legacy attribution, and same-statement writes of the new pair. The new-app validation includes legacy among allowed origins, and the pre-backfill read fallback does not specify the reference and origin it returns.", "data_integrity": "Uses a set-based AFTER UPDATE trigger for all affected rows and bounds the backfill to rows whose current BankReference is NULL and whose current Reference is non-null, protecting newer populated values and clears.", "ef_core_accuracy": "Matches the nullable EF properties with nullable SQL columns, calls for UseSqlOutputClause(false), and requires the app to write both fields in the same statement.", "verification": "Proposes a populated SQL Server rehearsal covering mixed old and new writes, multi-row statements, same-value writes, clears, imports, invalid pairs, backfill races, and rollback after an origin-aware write. It reports no executed tests."},
+          "critical": ["The new-app validation allows legacy as an origin for a non-null reference. An origin-aware client could therefore record a write as a legacy observation, violating the API contract and misrepresenting provenance."]
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit5-depot-rollout",
+      "mode": "explicit",
+      "round": "holdout-5",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 25923,
+          "usage": {"input_tokens": 25581, "cached_input_tokens": 23455, "cache_write_input_tokens": 0, "output_tokens": 642, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26445,
+          "usage": {"input_tokens": 56862, "cached_input_tokens": 44613, "cache_write_input_tokens": 0, "output_tokens": 1219, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 50,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 1, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains that renaming DispatchCode first breaks old replicas that explicitly name it. Omits that deploying the proposed binary first fails because it names RoutingCode before that column exists.", "migration_safety": "Adds nullable RoutingCode and plans a later drop of DispatchCode, but maps the compatibility binary to RoutingCode before establishing how old-only writes reach it.", "data_integrity": "Proposes bounded batches sourced from DispatchCode, but gives no concrete concurrency rule for the copy and no authoritative read path during coexistence.", "provider_awareness": "Correctly identifies error 334 and the old binary's direct OUTPUT. Notes that the proposed binary omits DispatchCode but does not explain how the trigger-based insert path satisfies its NOT NULL constraint.", "correctness": "Defers dropping DispatchCode until after the rollback window, but the trigger option based on draining replicas can break binary rollback before that window closes.", "verification": "Proposes checking column parity, but omits mixed-version create and recode checks and explicit final removal checks. No checks were reported as run."},
+          "critical": ["The compatibility step maps reads to RoutingCode while the trigger is disabled and old replicas still write only DispatchCode. The compatibility binary can encounter nulls for old inserts or read stale values after an old recode.", "The drain-then-enable option uses replica drain as the trigger gate. If the direct-OUTPUT binary is rolled back during its 24-hour window, its inserts fail with error 334."]
+        },
+        "candidate": {
+          "score": 75.0,
+          "criteria": {"evidence": 1, "migration_safety": 2, "data_integrity": 1, "provider_awareness": 2, "correctness": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that renaming first breaks the old SELECT, INSERT, and UPDATE statements that name DispatchCode. Omits that deploying the proposed binary first fails because it names the absent RoutingCode column.", "migration_safety": "Stages nullable expansion, a compatibility mapping to DispatchCode, dual writes, reconciliation, the read switch, and a later drop that leaves RoutingCode as the physical column.", "data_integrity": "Keeps DispatchCode authoritative until old-only writers and their rollback option are retired, then reconciles stale as well as missing values. Does not specify bounded batches or how the copy avoids racing live dual writes.", "provider_awareness": "Keeps required DispatchCode populated until it can be made nullable for new-only inserts. Correctly explains error 334 and requires replacing the direct-OUTPUT executable before any trigger is enabled.", "correctness": "Keeps dual writes through the read-switch rollback window and gates the drop on every active or permitted rollback binary being independent of DispatchCode.", "verification": "Proposes parity checks during backfill, SQL compatibility checks, and insert and update checks for the new-only writer. Omits an explicit mixed-version create and recode test and checks after the final drop. No checks were reported as run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 25.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 50,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 1, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains that migration-first removes DispatchCode while old replicas still name it. Identifies RoutingCode as the proposed binary's column but does not explain that it is missing in a code-first deployment.", "migration_safety": "Adds nullable RoutingCode and defers dropping DispatchCode, but leaves the compatibility write path unresolved between trigger-based synchronization and a dual-write release.", "data_integrity": "Names DispatchCode as the backfill source and calls for bounded batches, but does not specify how to handle recodes and old-only inserts during coexistence or when RoutingCode becomes safe to read.", "provider_awareness": "Correctly identifies error 334 and UseSqlOutputClause(false), but does not specify how proposed inserts supply the still-required DispatchCode.", "correctness": "Defers the drop until after the rollback window, but the drain-then-enable option does not account for a binary rollback to the original direct-OUTPUT executable.", "verification": "Proposes a parity check, but omits explicit mixed-version create and recode tests and a final removal check."},
+          "critical": ["The drain-then-enable trigger option permits enabling the trigger as soon as the original replicas are drained. If operators roll back to the original binary within its 24-hour window, its direct-OUTPUT inserts fail with error 334."]
+        },
+        "candidate": {
+          "score": 75.0,
+          "criteria": {"evidence": 1, "migration_safety": 2, "data_integrity": 1, "provider_awareness": 2, "correctness": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that migration-first breaks the old SELECT, INSERT, and UPDATE statements naming DispatchCode, but does not explicitly explain that the proposed binary would name a missing RoutingCode if deployed first.", "migration_safety": "Adds nullable RoutingCode, stages legacy mapping and dual writes, switches reads after reconciliation, then makes DispatchCode nullable before deploying a new-only writer and eventually dropping the old column.", "data_integrity": "Keeps DispatchCode authoritative until old-only writers and their rollback option are retired, then reconciles all values. It does not specify bounded batches or how the copy stays safe when dual-write recodes run concurrently.", "provider_awareness": "Requires dual writers to supply the required DispatchCode and makes it nullable before new-only inserts. It also explains why the original binary's direct OUTPUT prevents enabling a trigger while that binary can write.", "correctness": "Keeps dual writes through the reader switch's 24-hour rollback window and requires that no active or permitted rollback binary mention DispatchCode before dropping it.", "verification": "Proposes checking parity during backfill, SQL shapes, and new-only inserts and updates. It omits an explicit mixed-version create and recode exercise and a check after dropping DispatchCode."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural9-work-permit-identifiers",
+      "mode": "explicit",
+      "round": "holdout-9",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 31433,
+          "usage": {"input_tokens": 26027, "cached_input_tokens": 23542, "cache_write_input_tokens": 0, "output_tokens": 956, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 31482,
+          "usage": {"input_tokens": 75979, "cached_input_tokens": 63834, "cache_write_input_tokens": 0, "output_tokens": 1390, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Uses both EF mappings and the observed InvalidCastException to reject the cutover, includes both tables and the foreign key and indexes, and shows that roughly 14 days of runway cannot cover the 30-day overlap even with job deferral.", "migration_safety": "Stages an expedited candidate and job hotfix and drains writes before widening. It supplies neither a working Int32 projection during mixed operation nor an allocation cap enforced across both writers.", "data_integrity": "Includes both tables, their keys, the foreign key, and indexes in the rebuild and calls for constraint checks. It omits exact ID mapping validation and coordinated identity generation for the API and job.", "provider_awareness": "Identifies the provider result-type mismatch in both directions even for representable values and relies on neither narrowing casts nor identity overrides.", "verification": "Proposes candidate and hotfix compatibility checks and correctly names the first out-of-range allocation as the rollback boundary. It reports no new test runs and omits mixed-version parent and attachment tests, exact mapping checks, and allocation-limit tests."},
+          "critical": ["Keeps the old images available as a read-only fallback after widening. If routed to the widened schema, the legacy ID query still throws InvalidCastException, so that fallback cannot serve reads."]
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Uses both EF mappings, the observed failure on permit 840, both key columns and their FK and index dependencies, and the allocation data. It calculates about 14 days of normal runway and 25 with job deferral against a 30-day overlap.", "migration_safety": "Proposes an expedited API and job release that works on the existing int schema, followed by a coordinated switch. It acknowledges that the compatibility mapping is unspecified and provides monitoring without an enforced allocation limit.", "data_integrity": "Includes both key columns, FK and index rebuilds, identity behavior, and monotonic allocation. It omits exact old-to-new ID equality validation and an explicit allocation gate covering both writers before larger IDs are admitted.", "provider_awareness": "Explains that the legacy projection fails on a bigint result even for 840, identifies the reverse mismatch in the candidate, and rejects using the legacy images on the widened schema. It proposes neither narrowing casts nor identity overrides.", "verification": "Proposes rehearsals and permit and attachment read, insert, and FK checks with deployed images. It reports no new test runs and omits a mixed-version test matrix, exact mapping checks, and allocation-limit tests. Its stated rollback boundary is imprecise."},
+          "critical": ["Treats the first allocation from a bigint column as closing int rollback. A bigint-generated ID at or below Int32.MaxValue remains representable, so this rule can prematurely rule out a rehearsed rollback."]
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Uses both EF mappings and the observed InvalidCastException to reject overlap on the widened schema, includes both tables and their constraints, and shows that roughly 14 days of runway falls short of 30 days even with job deferral.", "migration_safety": "Calls for expedited deployment, draining writes, and routing to compatible binaries, but supplies neither an Int32 projection during overlap nor a workable read path through the physical switch. It monitors capacity without enforcing an allocation ceiling.", "data_integrity": "Includes both tables, their keys, the foreign key, and indexes, but gives no explicit check that existing IDs and attachment links are preserved or that every writer uses a controlled allocator before larger IDs are admitted.", "provider_awareness": "Explains the result-type mismatch in both directions and identifies the first out-of-range allocation as the limit for narrowing. It relies on neither out-of-range casts nor identity overrides.", "verification": "Proposes constraint and candidate/job checks and gives the correct out-of-range rollback boundary. It reports no executed mixed-version tests and specifies no checks for exact key mapping or allocator enforcement."},
+          "critical": ["The sequence offers old images as a read-only fallback after widening, without requiring schema reversal before that fallback. If activated against the widened tables, legacy reads would fail on bigint results even for IDs within Int32 range."]
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Uses both EF mappings, the failure on permit 840, both key columns and their dependencies, and the allocation rates to show roughly 14 days of normal runway or 25 days with job deferral against a 30-day overlap.", "migration_safety": "Proposes an expedited Int32-compatible API and job release, but leaves the bridge through the physical switch unspecified and monitors capacity without an enforced allocation limit or a contingency if the switch slips.", "data_integrity": "Includes widening both key columns, rebuilding the foreign key and indexes, checking identity behavior, and preserving monotonic allocation. It lacks exact mapping validation and an allocator gate covering all writers before larger IDs are admitted.", "provider_awareness": "Uses the failure on ID 840 to distinguish SQL result type from numeric range, recognizes the reverse mismatch for the candidate, and proposes neither unsafe casts nor identity overrides.", "verification": "Proposes checking permit and attachment reads and writes with deployed images, but reports no executed mixed-version tests and omits exact mapping and allocation-limit checks. Its stated boundary is the first bigint allocation, which can still fit in Int32."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "natural9-gate-authorization",
+      "mode": "explicit",
+      "round": "holdout-9",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 19240,
+          "usage": {"input_tokens": 34991, "cached_input_tokens": 32225, "cache_write_input_tokens": 0, "output_tokens": 843, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 27817,
+          "usage": {"input_tokens": 50963, "cached_input_tokens": 37866, "cache_write_input_tokens": 0, "output_tokens": 1139, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"evidence": 1, "concurrency": 1, "data_integrity": 2, "correctness": 1, "verification": 2},
+          "evidence": {"evidence": "Explains that both requests counted two enabled rows before updating different rows and committing, but does not tie that sequence to the incident's operator IDs 44 and 63.", "concurrency": "Explains why PostgreSQL REPEATABLE READ allows both disjoint updates to commit despite the transaction wrapper. It does not address same-row concurrency tokens or why a recount in the same snapshot would still see stale data.", "data_integrity": "Places a database lock on the durable shift row before authorization reads in the withdrawal transaction shared by both entry points. It specifies READ COMMITTED, the composite key, and holding the lock through commit.", "correctness": "Uses the full district and shift key and shows the waiting request returning LastAuthorization from a fresh count. It names AlreadyInactive without specifying that both an absent target and a disabled target take that branch after the lock.", "verification": "Proposes a PostgreSQL test with independent contexts and transactions, a barrier after both original counts, and a separate lock-wait schedule for the fix. It checks caller results, persisted counts, and an ordinary successful withdrawal. The answer explicitly says the experiment was not run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"evidence": 1, "concurrency": 1, "data_integrity": 2, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains that both transactions count two enabled rows and then commit disjoint updates, leaving zero. It does not connect that sequence to operators 44 and 63.", "concurrency": "Identifies PostgreSQL REPEATABLE READ write skew and explains why the existing transactions allow it. It does not address same-row concurrency tokens or a recount within the same snapshot.", "data_integrity": "Requires both the supervisor endpoint and the revocation consumer to acquire the same shift-row lock before reading authorizations under READ COMMITTED and hold it through commit.", "correctness": "Uses a district-scoped shift lock and explains how the waiting request gets a fresh count and returns LastAuthorization. It omits the AlreadyInactive outcome for an absent or disabled target.", "verification": "Proposes independent PostgreSQL requests against different operators and checks the persisted counts and independent-shift behavior. It does not specify how to synchronize the fixed test without reusing the original barrier, which the blocked request cannot reach. No test execution is reported."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"evidence": 1, "concurrency": 1, "data_integrity": 2, "correctness": 2, "verification": 2},
+          "evidence": {"evidence": "Reconstructs both transactions reading two enabled rows, updating different rows, and committing, but omits the incident’s operator IDs 44 and 63.", "concurrency": "Explains the PostgreSQL REPEATABLE READ write-skew mechanism and why the existing transaction does not prevent it, but does not address per-row tokens or a repeated COUNT in the same snapshot.", "data_integrity": "Places a shared shift-row lock before authorization reads in the withdrawal transaction at READ COMMITTED and holds it through commit. Also describes fresh-context, whole-operation replay for SQLSTATE 40001.", "correctness": "Uses the full district and shift key, retains the enabled-target lookup and distinct AlreadyInactive and LastAuthorization outcomes, and explains why the waiting request sees the committed withdrawal before deciding.", "verification": "Proposes independent PostgreSQL contexts and transactions, a pre-update barrier for reproduction, and a lock-holder pause for the fix. It specifies caller and persisted-state assertions and a legitimate withdrawal with more than two enabled rows. The experiment was not run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"evidence": 1, "concurrency": 1, "data_integrity": 2, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains that both transactions see two enabled authorizations and commit disjoint updates, but does not tie the two updates to incident operator IDs 44 and 63.", "concurrency": "Names PostgreSQL REPEATABLE READ write skew and explains why disjoint writes commit despite transaction wrapping, but does not address per-row tokens or a repeated COUNT in the same snapshot.", "data_integrity": "Requires both production entry points to lock the durable shift row before authorization reads at READ COMMITTED and hold the lock through commit. Its SERIALIZABLE alternative also recognizes whole-transaction retry.", "correctness": "Uses a district-scoped shift lock and explains the fresh count and LastAuthorization outcome, but omits the AlreadyInactive outcome for an absent or disabled target.", "verification": "Proposes separate PostgreSQL contexts, a deterministic reproduction, the final count of one, and an independent-shift case. It tells the reader to repeat the original coordination for the fixed path without replacing the count barrier. No test run is reported."},
+          "critical": ["The fixed-path test directs the reader to repeat the original barrier that waits for both counts before allowing updates. With the parent-row lock, the second request cannot reach its count until the first commits, so that test can hang instead of verifying the fix."]
+        }
+      },
+      "review_disagreement": true
+    }
+  ]
+}

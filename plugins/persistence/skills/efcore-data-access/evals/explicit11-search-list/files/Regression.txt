@@ -1,0 +1,17 @@
+Server is SQL Server 2019, database compatibility_level=120. This catalog is shared
+with a legacy billing product. DBA can test raising compatibility in next month's window.
+Provider is EF Core SQL Server 8.0.16 (previous 7.0.20). Other InventoryDb queries
+work and are latency sensitive. Only this endpoint needs emergency change.
+Index ix_bins_tenant_warehouse on (TenantId, WarehouseId) includes Label with Id the
+clustered key. The tenant originates in authenticated tenant context; warehouses are
+caller-supplied signed 32-bit values. Result must stay ID ordered and empty stays empty.
+Inputs with 901 distinct IDs must be rejected. Largest accepted query had 900 IDs.
+SQL capture:
+  WHERE [b].[TenantId] = @tenant AND [b].[WarehouseId] IN
+  (SELECT [i].[value] FROM OPENJSON(@ids) WITH ([value] int '$') AS [i])
+Error: Incorrect syntax near '$'. No changes to connection strings.
+OPENJSON requires database compatibility level 130 or higher. In this shipped patch
+(8.0.16), EF.Constant can force a collection to constants in a specific query. EF Core 8
+has the per-context SQL Server UseCompatibilityLevel setting; that setting controls
+generated SQL and does not change the actual database. Do not assume switches introduced
+for EF Core 9 are present. The DBA can run checks on a production-like catalog clone.

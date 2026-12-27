@@ -1,0 +1,412 @@
+{
+  "snapshot_sha256": "842d68871f6a4522e84c768a3307355ba049f886f18b2b3d36ddb5f25e5fe338",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 6,
+    "graded_pairs": 6,
+    "wins": 3,
+    "ties": 1,
+    "losses": 2,
+    "mean_paired_delta": 5.0,
+    "mean_scores": {"baseline": 85.0, "candidate": 90.0},
+    "dimensions": {
+      "concurrency": {
+        "candidate": {"mean": 75, "n": 2},
+        "baseline": {"mean": 75, "n": 2}
+      },
+      "correctness": {
+        "candidate": {"mean": 90, "n": 5},
+        "baseline": {"mean": 90, "n": 5}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 100, "n": 4},
+        "baseline": {"mean": 100, "n": 4}
+      },
+      "ef_core_accuracy": {
+        "baseline": {"mean": 100, "n": 4},
+        "candidate": {"mean": 100, "n": 4}
+      },
+      "evidence": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "migration_safety": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "provider_awareness": {
+        "baseline": {"mean": 75, "n": 4},
+        "candidate": {"mean": 75, "n": 4}
+      },
+      "query_quality": {
+        "baseline": {"mean": 66.66666666666667, "n": 3},
+        "candidate": {"mean": 83.33333333333333, "n": 3}
+      },
+      "verification": {
+        "baseline": {"mean": 75, "n": 6},
+        "candidate": {"mean": 91.66666666666667, "n": 6}
+      }
+    },
+    "critical_errors": {"baseline": 1, "candidate": 3},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 29071.166666666668, "n": 6},
+        "cached_input_tokens": {"mean": 26563.166666666668, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 1217, "n": 6},
+        "reasoning_output_tokens": {"mean": 160.83333333333334, "n": 6},
+        "duration_ms": {"mean": 36295.333333333336, "n": 6}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 42327, "n": 6},
+        "cached_input_tokens": {"mean": 34778.333333333336, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 1488.3333333333333, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 38246.5, "n": 6}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 4
+  },
+  "cases": [
+    {
+      "case": "natural4-dispatch-list",
+      "mode": "natural",
+      "round": "holdout-4",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 20734,
+          "usage": {"input_tokens": 35068, "cached_input_tokens": 32137, "cache_write_input_tokens": 0, "output_tokens": 787, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 28595,
+          "usage": {"input_tokens": 26686, "cached_input_tokens": 23732, "cache_write_input_tokens": 0, "output_tokens": 815, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"query_quality": 1, "ef_core_accuracy": 2, "provider_awareness": 1, "evidence": 2, "verification": 1},
+          "evidence": {"query_quality": "Recognizes the scalar projection, tenant filter, signed cursor, and live-list semantics. Mentions that the replay covered timestamp ties, but does not explain how the descending Id tie-breaker matches the cursor predicate or how the query bounds page size.", "ef_core_accuracy": "Identifies that the DTO projection materializes no entities and that there are no child collections or navigations to split. Cites zero tracked Jobs and one SELECT.", "provider_awareness": "Identifies the duplicate keys and directions, included Subject, and index-only scan with zero heap fetches. Omits the added index's write and maintenance costs.", "evidence": "Recommends increasing traffic with the current implementation and compares p95 latency, database CPU, and allocations against all three targets at 500 requests per second. Uses the supplied SQL trace and index plan to assess the proposed changes.", "verification": "Recommends tenant-isolation and cursor-validation coverage and monitoring all three load targets. Reports timestamp ties as replay coverage but does not explicitly retain checks for tie boundaries, exact timestamp round trips, or bounded page size."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"query_quality": 2, "ef_core_accuracy": 2, "provider_awareness": 2, "evidence": 2, "verification": 2},
+          "evidence": {"query_quality": "Recognizes the direct DTO projection and bounded read, preserves tenant and Ready-state filters, and pairs descending CreatedAt and Id ordering with the matching cursor predicate. Adds no snapshot requirement.", "ef_core_accuracy": "Explains that identity resolution deduplicates entities and that this projection has no entity graph. Uses the tracker probe and single SELECT trace and correctly concludes there is nothing to split.", "provider_awareness": "Identifies the existing index's matching keys and directions, included Subject, and index-only scan with zero heap fetches. Explains the extra storage and write-maintenance cost of the duplicate index.", "evidence": "Recommends no prerequisite changes and supports the increase to 500 requests per second with all three measured acceptance metrics, representative replay coverage, the SQL trace, and the captured plan.", "verification": "Retains checks for tenant isolation and cross-tenant cursor reuse, equal-timestamp ties, provider-returned timestamp precision, page-size validation and bounded reads, and monitoring of all three load targets. Presents these as ongoing checks grounded in the supplied replay and plan."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 30.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"query_quality": 1, "ef_core_accuracy": 2, "provider_awareness": 1, "evidence": 2, "verification": 1},
+          "evidence": {"query_quality": "Identifies the scalar projection, tenant filter, signed cursor, and live-list semantics. It mentions timestamp ties in the replay but does not explain the matching descending Id tie-breaker or the page-size-plus-one bound.", "ef_core_accuracy": "Explains that the DTO projection materializes no entities to deduplicate and that there are no collections to split. Cites zero tracked Job entries and one SELECT.", "provider_awareness": "Identifies the duplicate keys and directions, the included Subject column, and the observed index-only scan with zero heap fetches. Omits the added write and maintenance cost.", "evidence": "Recommends increasing traffic with the current query and index, citing p95 of 34 ms, database CPU of 28%, and allocations of 3.8 MB/s per replica at 500 requests/second, along with the supplied trace and plan.", "verification": "Retains tenant-isolation and cursor-validation coverage and monitors all three load targets. It mentions ties as past replay coverage but does not retain explicit checks for tie boundaries, exact timestamp round trips, or bounded result size."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"query_quality": 2, "ef_core_accuracy": 2, "provider_awareness": 2, "evidence": 2, "verification": 2},
+          "evidence": {"query_quality": "Identifies the direct DTO projection and bounded read, and preserves tenant and Ready-state filters, descending CreatedAt and Id ordering, and the matching cursor predicate without imposing a snapshot requirement.", "ef_core_accuracy": "Explains that the DTO projection yields no entity graph for identity resolution and that there are no navigations or child rows to split. Cites the zero-entry tracker probe and single SELECT.", "provider_awareness": "Identifies the matching index keys and directions, the included Subject column, and the observed index-only scan. Explains that the duplicate index adds storage and write-maintenance cost without improving the shown read path.", "evidence": "Schedules none of the three changes as a prerequisite, comparing all three replay metrics with their targets at 500 requests/second and grounding the decision in the supplied SQL trace and index plan.", "verification": "Retains checks for tenant isolation, cross-tenant cursor reuse, equal-timestamp ties, provider-returned timestamp precision in cursors, page-size validation, a bounded read, and all three load targets."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural4-partner-codes",
+      "mode": "natural",
+      "round": "holdout-4",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 32958,
+          "usage": {"input_tokens": 25582, "cached_input_tokens": 23623, "cache_write_input_tokens": 0, "output_tokens": 1076, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26173,
+          "usage": {"input_tokens": 28717, "cached_input_tokens": 24920, "cache_write_input_tokens": 0, "output_tokens": 1244, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 2, "provider_awareness": 1, "correctness": 2, "verification": 2},
+          "evidence": {"migration_safety": "Rejects the rollout and stages a nullable expansion, synchronized backfill, and index validation before enabling normalized reads. Keeps Code and synchronization through rollback. Its clock starts after cutover checks, which could extend the window beyond 72 hours from first R18 traffic.", "data_integrity": "Requires a business decision for IDs 41001 and 41002, preserves both IDs and their references, keeps visible Code separate, and uses tenant-scoped uniqueness that permits tenant 21's ALFA-9.", "provider_awareness": "Requires concurrent creation outside the EF transaction and inspection of invalid indexes before retry. Omits PostgreSQL 14's treatment of NULLs as distinct in a unique index.", "correctness": "Proposes a database trigger before backfill to cover R17 inserts and code edits, with stored values checked against upper(Code COLLATE \"C\"). Keeps synchronization active throughout rollback.", "verification": "Specifies full normalization and duplicate checks, index validity, a five-second write-blocking limit, cross-tenant reuse and same-tenant rejection, R17 writes visible to R18, and R18 writes readable after rollback. These are proposed checks. The supplied failed rehearsal is the only reported run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 2, "provider_awareness": 1, "correctness": 1, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the rollout, stages nullable expansion and bounded backfill, gates normalized reads on data and index validation, and retains both columns and write synchronization for the 72-hour window tied to first R18 traffic.", "data_integrity": "Requires business approval for the tenant 20 collision, preserves both IDs and their 103 references, keeps Code alongside NormalizedCode, and specifies a tenant-scoped unique key.", "provider_awareness": "Places concurrent index creation outside the EF transaction and checks index validity. Omits PostgreSQL 14's NULL uniqueness behavior and how to recover from an interrupted build that leaves an invalid index.", "correctness": "Requires database-side synchronization for R17 inserts and code edits before backfill and throughout rollback, but leaves the database mechanism and exact normalization expression unspecified.", "verification": "Proposes checks for missing or stale values, duplicate groups, R17 writes visible to R18, and index validity. It gives no explicit cross-tenant write and lookup test, five-second blocking measurement, or rollback exercise, and reports no new test run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 20.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"migration_safety": 1, "data_integrity": 2, "provider_awareness": 1, "correctness": 2, "verification": 2},
+          "evidence": {"migration_safety": "Rejects the rollout, stages expansion and backfill, gates R18 reads, and defers contraction. It leaves case-insensitive lookup on traffic served by R17 unaddressed and places the rollback clock after cutover checks rather than at first R18 traffic.", "data_integrity": "Requires business approval for resolving IDs 41001 and 41002, preserves both IDs, their references, and the visible Code field, and specifies uniqueness on (TenantId, NormalizedCode).", "provider_awareness": "Requires concurrent index creation outside the EF transaction and inspection of invalid indexes before retry. It does not explain that PostgreSQL 14 permits multiple NULL values in a conventional unique index.", "correctness": "Proposes a database trigger for R17 inserts and code edits before backfill, checks stored values against upper(Code COLLATE \"C\"), and retains synchronization throughout rollback.", "verification": "Proposes coverage, duplicate, and index-validity checks before switching reads, a rehearsal against the five-second blocking limit, mixed-version write tests, tenant-isolation checks at cutover, and an R17 read check before rollback. These are proposed checks."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 1, "data_integrity": 2, "provider_awareness": 1, "correctness": 1, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the rollout, gates R18 lookups on backfill and index validity, ties the rollback clock to first R18 traffic after cleanup, and defers contraction. It leaves case-insensitive lookups on R17 traffic during overlap and rollback unaddressed.", "data_integrity": "Requires business resolution of the tenant 20 collision while preserving both IDs and all 103 references. It keeps Code and specifies uniqueness on (TenantId, NormalizedCode), allowing tenant 21's reuse.", "provider_awareness": "Requires a concurrent index build outside EF's transaction and a validity check. It omits PostgreSQL 14's NULL uniqueness behavior and what to do with an invalid index left by an interrupted build.", "correctness": "Requires database-side synchronization for R17 inserts and edits throughout overlap and rollback, but leaves the mechanism and exact database normalization expression unspecified.", "verification": "Proposes checking missing and stale values, residual duplicates, index validity, and visibility of R17 writes. It gives no explicit tenant-isolation test, measurement against the five-second blocking limit, or rollback acceptance test."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "natural4-seat-reservations",
+      "mode": "natural",
+      "round": "holdout-4",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 32843,
+          "usage": {"input_tokens": 26163, "cached_input_tokens": 23563, "cache_write_input_tokens": 0, "output_tokens": 1036, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 29624,
+          "usage": {"input_tokens": 36968, "cached_input_tokens": 33193, "cache_write_input_tokens": 0, "output_tokens": 1288, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"correctness": 1, "data_integrity": 2, "concurrency": 1, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"correctness": "Explains how both replicas pass the stale capacity check and proposes a tenant-scoped conditional update with an affected-row check. The predicate `Allocated + @Quantity <= Capacity` can overflow SQL Server `int` for a valid request against a nearly full workshop, producing a database error instead of a capacity confli", "data_integrity": "Puts the increment and reservation insert in one transaction, rolls back the entire losing transaction on a duplicate insert, and commits before returning success. A failure or cancellation before commit cannot leave F12's orphaned allocation.", "concurrency": "Compares workshop and quantity on replay and after a duplicate insert, and rolls back the losing increment. But when the winner takes the last places, a same-key loser that already saw no reservation can get zero updated rows and return Full without rereading the key.", "ef_core_accuracy": "Explains that the original allocation update commits separately from SaveChanges and that ExecuteUpdate does not add the mapped rowversion predicate. The replacement uses a conditional SQL write and checks the affected-row count.", "verification": "Proposes SQL Server tests with independent contexts for last-place contention, identical and changed-payload key races, and interruptions before and after commit. The scenarios assert outcomes, persisted reservation rows, and allocation changes. No test run is claimed."},
+          "critical": ["The zero-row capacity path can return Full to a concurrent identical retry after the winner consumes the remaining places. The retry therefore misses the durable original success."]
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "data_integrity": 2, "concurrency": 1, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"correctness": "Connects incident 781 to the stale read followed by an unconditional increment. Proposes a tenant-scoped update guarded by `Allocated <= Capacity - @Quantity` and uses zero affected rows to identify an unsuccessful capacity decision.", "data_integrity": "Commits the allocation and receipt together before sending success and requires full transaction rollback on a duplicate insert. This protects against F12 and other interruptions before commit.", "concurrency": "Checks both payload fields on replay and rereads the winner after rolling back a duplicate insert. The duplicate recovery only runs if the insert is attempted. A same-key loser can instead get zero updated rows after the winner fills the workshop and return Full without resolving the key.", "ef_core_accuracy": "States that ExecuteUpdate runs immediately outside SaveChanges and omits the configured Stamp predicate. The proposed conditional update supplies its own database-side concurrency guard.", "verification": "Proposes barrier-controlled SQL Server races for last places, identical keys, and changed payloads, plus failures before commit and lost responses after commit. It specifies response, reservation, and allocation assertions. No test run is claimed."},
+          "critical": ["The zero-row capacity path can return Full to a concurrent identical retry after the winner consumes the remaining places. The retry therefore misses the durable original success."]
+        }
+      },
+      "candidate_minus_baseline": -10.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"correctness": 1, "data_integrity": 2, "concurrency": 1, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"correctness": "Explains why both replicas passed the stale capacity check and replaces it with a tenant-scoped conditional update that checks the affected-row count. The proposed `Allocated + @Quantity <= Capacity` predicate can overflow near the SQL Server int limit, producing an error instead of a capacity conflict.", "data_integrity": "Connects F12 to the independently committed increment and puts the update and insert in one transaction. It requires full rollback on a duplicate insert and commit before sending success.", "concurrency": "Compares workshop and quantity on replay and rolls back a duplicate-insert loser before reading the winner. A concurrent request whose guarded update affects zero rows can take the capacity-conflict path before reaching the unique index, without resolving the committed key.", "ef_core_accuracy": "Distinguishes the separately committed ExecuteUpdate from SaveChanges, explains that EF adds no rowversion predicate, and supplies a conditional update as the actual concurrency mechanism.", "verification": "Proposes barrier-controlled last-place and same-key races, changed-payload checks, a dropped response after commit, and failure before commit. It specifies checks of responses, persisted reservations, and allocation totals."},
+          "critical": ["The zero-row update path can return Full to an equivalent same-key request that missed the initial lookup when the winning request took the last places. The caller should receive the winning reservation ID."]
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "data_integrity": 2, "concurrency": 1, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"correctness": "Explains how both replicas passed the stale check and proposes a tenant-scoped atomic update guarded by `Allocated <= Capacity - @Quantity`, with explicit handling for one or zero affected rows.", "data_integrity": "Identifies the separate writes as the cause of F12 and puts the update and insert in one transaction. It requires rolling back the entire transaction after a duplicate insert and committing before responding with success.", "concurrency": "Compares workshop and quantity, rereads the winner after full rollback on a duplicate insert, and describes replay after a lost response. The zero-row path still returns a capacity or missing-workshop result without resolving a key that may have committed concurrently.", "ef_core_accuracy": "States that ExecuteUpdate runs immediately outside SaveChanges and adds no concurrency-token predicate. The tenant-scoped capacity predicate supplies the concurrency mechanism.", "verification": "Proposes SQL Server tests for concurrent last-place requests, equivalent and changed same-key requests, interruption after commit, and failure before commit. It specifies checks of returned IDs and conflicts, committed reservations, and allocation totals."},
+          "critical": ["The zero-row update path can return Full to an equivalent same-key request that missed the initial lookup when the winning request took the last places. The caller should receive the winning reservation ID."]
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit4-legacy-filter",
+      "mode": "explicit",
+      "round": "holdout-4",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 46657,
+          "usage": {"input_tokens": 25565, "cached_input_tokens": 23615, "cache_write_input_tokens": 0, "output_tokens": 1818, "reasoning_output_tokens": 965},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 38226,
+          "usage": {"input_tokens": 65788, "cached_input_tokens": 54263, "cache_write_input_tokens": 0, "output_tokens": 1234, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"provider_awareness": 1, "ef_core_accuracy": 2, "correctness": 2, "query_quality": 1, "verification": 1},
+          "evidence": {"provider_awareness": "Distinguishes provider SQL generation from the fixed database setting and recognizes that Warehouse at level 120 cannot execute OPENJSON, but reverses the behavior of the provider fallback and treats the captured failure as hypothetical.", "ef_core_accuracy": "Recommends the supported UseCompatibilityLevel(120) setting and offers a bounded server-side IN query that binds each depot ID as a parameter.", "correctness": "Keeps tenant and depot predicates, the exclusive Id cursor, ascending order, and the 101-row cap on the server. Explicitly rejects taking a tenant page before applying the depot filter.", "query_quality": "Explains how parameter count can affect plan reuse and how sparse matches can increase rows read, but omits the recommended fallback's constant-list cache tradeoff and the supplied compilation telemetry.", "verification": "Proposes SQL inspection, result comparisons on the level-120 database, 1- and 60-ID cases, cursor and page-boundary checks, and measurement against 200 ms p95. It leaves the required 150 requests per second unspecified."},
+          "critical": ["States that provider compatibility level 120 can fall back to OPENJSON. The supported fallback avoids OPENJSON, so this explanation misidentifies the behavior of the recommended fix.", "States that no SQL capture or runtime exception was supplied. The evidence includes both from the failing level-120 database, so the answer incorrectly treats the established root cause as an open question."]
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 2, "query_quality": 1, "verification": 2},
+          "evidence": {"provider_awareness": "Identifies OPENJSON's minimum database compatibility level of 130 and explains why a SQL Server 2019 host still fails against Warehouse at level 120. Changes provider SQL generation while preserving the database setting.", "ef_core_accuracy": "Shows the pinned EF Core 8.0.11 provider configuration with UseCompatibilityLevel(120) and describes a bounded parameterized predicate as another option.", "correctness": "Retains the existing LINQ query and explicitly checks that tenant and depot filtering, the exclusive cursor, ascending Id order, and the 101-row cap execute on the server.", "query_quality": "Explains constant-list plan-cache and compilation pressure, the 60-ID bound, and the potential reuse benefit of a parameterized predicate. Omits the supplied telemetry of 9,400 combinations per hour and 14% of query compilation CPU.", "verification": "Proposes inspecting generated SQL and checking executed results at level 120 for 1 and 60 IDs, sparse matches, and cursor boundaries. Calls for latency and compilation measurements at 150 requests per second against the 200 ms p95 target."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": -20.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"provider_awareness": 1, "ef_core_accuracy": 2, "correctness": 2, "query_quality": 1, "verification": 2},
+          "evidence": {"provider_awareness": "Distinguishes the provider setting from the fixed database setting and recognizes that OPENJSON fails at 120, but reverses the provider's fallback behavior and omits the minimum database compatibility level of 130.", "ef_core_accuracy": "Offers UseCompatibilityLevel(120) on the pinned provider and a viable server-side IN query that binds each of the 1–60 depot IDs as a parameter.", "correctness": "Keeps tenant and depot filtering, the exclusive Id cursor, ascending Id order, and TOP (101) on the server, and explains why filtering after fetching a page would return the wrong rows.", "query_quality": "Explains that the parameterized IN fallback varies SQL shape by parameter count and that sparse matches can increase reads, but omits the recommended legacy translation's constant-list cache cost and the supplied compilation telemetry.", "verification": "Proposes comparing EF7 and EF8 on the same database, checking SQL and results for 1 and 60 IDs and cursor boundaries, and measuring actual plans, rows read, and latency against the 200 ms p95 target. These are proposed checks."},
+          "critical": ["Claims that setting provider compatibility to 120 can cause a fallback to OPENJSON. Level 120 selects the legacy collection translation, so this reverses the expected effect of the recommended fix.", "Claims that no SQL capture or runtime exception was supplied. The rehearsal log contains both from Warehouse at compatibility 120, so the answer incorrectly treats the demonstrated cause as an unverified hypothesis."]
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 2, "query_quality": 1, "verification": 2},
+          "evidence": {"provider_awareness": "Explains that OPENJSON requires database compatibility 130 or higher even on SQL Server 2019, and uses the separate provider setting while retaining Warehouse at 120.", "ef_core_accuracy": "Shows the UseSqlServer configuration with UseCompatibilityLevel(120) for EF Core 8.0.11 and identifies individual depot parameters as an alternative within the pinned release.", "correctness": "Retains the existing LINQ and explicitly preserves server-side tenant and depot predicates, the exclusive cursor, ascending Id ordering, and the 101-row limit after filtering.", "query_quality": "Explains constant-list cache pressure, the 60-ID bound, parameter-count-based plan variation, and residual depot filtering, but omits the observed 9,400 combinations per hour and 14% share of compilation CPU.", "verification": "Calls for inspecting SQL for the absence of OPENJSON, checking results at compatibility 120 for 1 and 60 IDs with sparse matches and late cursors, and measuring p95 and compilation at 150 requests per second against the 200 ms target. These are proposed checks."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit4-payout-import",
+      "mode": "explicit",
+      "round": "holdout-4",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 50572,
+          "usage": {"input_tokens": 35893, "cached_input_tokens": 32864, "cache_write_input_tokens": 0, "output_tokens": 1487, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 56742,
+          "usage": {"input_tokens": 48183, "cached_input_tokens": 35194, "cache_write_input_tokens": 0, "output_tokens": 2369, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 100,
+          "criteria": {"data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "correctness": 2, "verification": 2},
+          "evidence": {"data_integrity": "Prechecks duplicate line IDs, writes all lines and one receipt in a single transaction, and rolls back the entire attempt on a uniqueness failure. The receipt uses the full message count and total.", "concurrency": "Uses the tenant-scoped indexes to arbitrate concurrent writes and rereads the receipt with a fresh context after rollback. A matching hash returns the stored receipt, a changed hash conflicts, and a line collision alone never proves success.", "ef_core_accuracy": "Runs the lookup, writes, and commit inside the execution strategy with a fresh context and transaction per attempt. Explicitly identifies that MARS disables automatic savepoints and abandons the failed transaction.", "correctness": "Replay starts by checking for a durable receipt and comparing its hash, resolving a commit whose response was lost. Acknowledgment follows durable success, and exhausted transient failures remain eligible for redelivery.", "verification": "Proposes two-consumer races, matching and changed hashes, internal and cross-batch duplicates, write failures, and both commit outcomes, with checks of durable rows, receipt count and total, and queue disposition. Distinguishes these proposed tests from the supplied rehearsals."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "correctness": 2, "verification": 2},
+          "evidence": {"data_integrity": "Prechecks internal duplicates, writes every line and the completed receipt atomically, and aborts on any failed required save. Receipt count and total come from the immutable message.", "concurrency": "Uses tenant-scoped unique indexes to resolve races and checks the stored hash after disposing the failed transaction. It distinguishes a verified receipt collision from established ownership of a line by another batch.", "ef_core_accuracy": "Places each transaction inside the configured execution strategy with a fresh factory context and no shared tracked state. Disposing the failed transaction before verification avoids relying on savepoints, although the answer does not explicitly name the MARS limitation.", "correctness": "Verifies ambiguous commits with a fresh read of the completed receipt and its hash. Acknowledges only after durable success and leaves unresolved outcomes eligible for redelivery.", "verification": "Proposes two-process races, matching and changed hashes, internal and cross-batch duplicates, rollback during saves, both ambiguous commit outcomes, and acknowledgment failure after commit. It specifies row, receipt, and queue observations and states that the importer was not run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "correctness": 2, "verification": 1},
+          "evidence": {"data_integrity": "Prechecks duplicate line IDs, writes all lines and the completed receipt in one transaction, and rolls back the entire attempt on a uniqueness failure.", "concurrency": "Uses the tenant-scoped unique indexes to arbitrate races, distinguishes the violated constraints, and reads the receipt in a fresh context to compare hashes and return the original receipt or establish a conflict.", "ef_core_accuracy": "Wraps lookup, writes, and commit in the execution-strategy delegate, creates a fresh context and transaction per attempt, and explicitly rejects savepoint recovery under MARS.", "correctness": "Rechecks the durable receipt on replay after an uncertain commit, acknowledges only after commit or a verified hash match, and preserves redelivery if the outcome remains unresolved.", "verification": "Proposes two-consumer races, hash and line-ID cases, and both commit outcomes. For faults during writes, it checks replay and acknowledgment but omits a direct assertion that the failed attempt left zero durable lines and receipts before replay. It distinguishes the proposed tests from the supplied rehearsals."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "correctness": 2, "verification": 2},
+          "evidence": {"data_integrity": "Prechecks duplicates, saves every line and a receipt with the original count and total in one transaction, and aborts the entire transaction on a line uniqueness or save failure.", "concurrency": "Uses tenant-scoped unique indexes to settle races and a fresh receipt read to distinguish an equivalent delivery, a changed-hash conflict, and an established line-ownership rejection.", "ef_core_accuracy": "Uses a fresh factory context and one complete transaction per execution-strategy attempt, avoids captured mutable entity state, and discards failed transactions instead of trying to resume them.", "correctness": "Verifies an uncertain commit using a fresh read of the completed receipt and its hash, acknowledges only after durable success, and leaves unresolved connection failures eligible for redelivery.", "verification": "Specifies two-process races, hash and duplicate-line cases, durable row and queue assertions after a failed save, both commit outcomes, and redelivery after an acknowledgment failure. Calls for checking stored hash, count, and total, and explicitly says the tests were not run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit4-tax-summary",
+      "mode": "explicit",
+      "round": "holdout-4",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 34008,
+          "usage": {"input_tokens": 26156, "cached_input_tokens": 23577, "cache_write_input_tokens": 0, "output_tokens": 1098, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 50119,
+          "usage": {"input_tokens": 47620, "cached_input_tokens": 37368, "cache_write_input_tokens": 0, "output_tokens": 1980, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "provider_awareness": 2, "query_quality": 2, "data_integrity": 2, "verification": 1},
+          "evidence": {"correctness": "Rounds each non-void decimal line before summing, gives 0.02 and -0.02 for the midpoint examples, and retains invoice 1003 with zero VAT.", "provider_awareness": "Identifies the unsupported three-argument overload, the two-argument translation to PostgreSQL numeric round, and the ties-to-even behavior of the same overload in .NET.", "query_quality": "Keeps calculation and grouping in PostgreSQL and applies Take(100) to ordered invoice groups, so each sum includes every eligible line for its invoice.", "data_integrity": "Retains tenant, non-void, half-open UTC month, and exclusive invoice cursor filters, with ascending group-key ordering and no floating-point conversion.", "verification": "Proposes checking generated SQL and reconciling midpoint, zero, tenant, time, and paging cases against independent decimal totals. Its production-sized check covers plan and response size but omits measuring peak API memory and p95 latency under eight concurrent reports. No tests were run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "provider_awareness": 2, "query_quality": 2, "data_integrity": 2, "verification": 2},
+          "evidence": {"correctness": "Sums individually rounded eligible decimal lines, gives 0.02 and -0.02 for the midpoint examples, and explicitly retains invoice 1003 with 0.00.", "provider_awareness": "Explains the pre-execution failure of the three-argument overload, the supported translation to PostgreSQL numeric rounding, and the .NET two-argument overload's ties-to-even behavior.", "query_quality": "Keeps filtering and aggregation server-side, limits ordered invoice groups to 100, and accounts for the cost of scanning and grouping a large tenant-month.", "data_integrity": "Preserves authenticated tenant scoping, non-void filtering, half-open UTC bounds, the exclusive cursor, and deterministic ascending invoice order while retaining exact decimal line arithmetic.", "verification": "Proposes checking generated SQL, matching all supplied reconciliation outcomes to an independent per-line decimal calculation, testing boundaries and paging, and measuring p95 and peak API memory on the largest tenant-month with eight concurrent reports. No tests were run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "provider_awareness": 2, "query_quality": 2, "data_integrity": 2, "verification": 1},
+          "evidence": {"correctness": "Rounds each eligible line before summing, gives 0.02 and -0.02 for invoices 1001 and 1002, and lists invoice 1003 with zero VAT.", "provider_awareness": "Identifies the unsupported three-argument overload and explains that the two-argument decimal overload maps to PostgreSQL numeric rounding away from zero, while .NET uses ties to even.", "query_quality": "Keeps calculation and aggregation in PostgreSQL and applies OrderBy and Take(100) to invoice groups, avoiding materialization of the month’s lines.", "data_integrity": "Retains tenant, non-void, half-open month, and exclusive cursor filters, checks UTC inputs, orders by ascending invoice key, and keeps the arithmetic decimal.", "verification": "Provides expected reconciliation results and proposes checking generated SQL, query plans, and production-sized data. The plan does not explicitly measure peak API memory or p95 latency at eight concurrent reports. No tests were run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "provider_awareness": 2, "query_quality": 2, "data_integrity": 2, "verification": 2},
+          "evidence": {"correctness": "Sums individually rounded line taxes, gives 0.02 and -0.02 for the midpoint examples, and explicitly retains invoice 1003 with 0.00 VAT.", "provider_awareness": "Explains the three-argument overload’s translation failure, the two-argument decimal overload’s mapping to PostgreSQL numeric round, and the different .NET ties-to-even default.", "query_quality": "Keeps filtering and aggregation in SQL and limits the ordered invoice groups to 100. The cursor excludes whole groups and leaves all eligible lines of each returned invoice available to its sum.", "data_integrity": "Preserves authenticated tenant scope, non-void filtering, half-open UTC bounds, the exclusive cursor, and ascending invoice order. It uses decimal multiplication and rounds before summing.", "verification": "Proposes checking generated SQL, expected reconciliation totals, month boundaries, and paging, then measuring p95 latency and peak API memory with the largest tenant month at eight concurrent reports. No tests were run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

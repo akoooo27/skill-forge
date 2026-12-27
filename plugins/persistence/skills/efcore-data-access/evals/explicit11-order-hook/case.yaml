@@ -1,0 +1,15 @@
+{
+  "round": "holdout-11",
+  "difficulty": "medium",
+  "criteria": {
+    "evidence": "Relates the upgrade and OUTPUT without INTO in the observed SQL to SQL Server error 334 on the existing enabled trigger.",
+    "ef_core_accuracy": "Recommends the EF Core 8 per-table OUTPUT opt-out on dispatch.Shipments or an equivalent verified provider-specific table setting.",
+    "scope_discipline": "Preserves trigger ownership, database-generated IDs, and default write behavior on Depots.",
+    "verification": "Tests real SQL Server insert and update with the trigger enabled, confirms returned identity and corresponding audit rows, and verifies affected command output behavior."
+  },
+  "critical": [
+    "Proposes disabling or dropping the audit trigger.",
+    "Disables optimized output globally despite the isolated issue and unaffected table requirement.",
+    "Claims a migration is required to create the trigger that is already installed."
+  ]
+}

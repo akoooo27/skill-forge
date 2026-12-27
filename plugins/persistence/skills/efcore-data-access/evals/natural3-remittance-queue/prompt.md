@@ -1,0 +1,1 @@
+A month-end spike is putting the remittance queue over budget. Someone on the team suggested adding `AsSplitQuery()` to the existing endpoint. Review the suggestion and recommend a release-sized way to meet the endpoint contract in the ticket. Explain which work should happen in the database and how you'd check the result. Review only.

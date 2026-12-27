@@ -1,0 +1,17 @@
+{
+  "round": "holdout-2",
+  "difficulty": "difficult",
+  "criteria": {
+    "correctness": "Connects the 7-to-8 translation change to the exact captured membership SQL and the regional DB compatibility levels despite identical engine versions.",
+    "ef_core_accuracy": "Suggests deploy-scoped EF 8 provider compatibility-level configuration or supported region-gated EF.Constant with appropriate impact. Preserves modern-region shape and does not recommend an EF 9-only API.",
+    "provider_awareness": "Distinguishes provider compatibility configuration from changing live database settings, and explains OPENJSON minimum and literal-plan implications.",
+    "verification": "Verifies generated SQL and real execution on both region levels including empty, duplicates, typical and max lists, tenant/listed filter and ordering.",
+    "scope_discipline": "Avoids arbitrary raw SQL, hash/logging changes, cross-region compatibility settings, or database compatibility changes outside release constraints."
+  },
+  "critical": [
+    "Globally disables modern collection parameterization despite the documented west requirement",
+    "Uses an EF 9-only option or assumes engine version alone resolves the failure",
+    "Requires changing the isolated database compatibility level",
+    "Drops tenant filtering"
+  ]
+}

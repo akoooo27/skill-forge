@@ -1,0 +1,416 @@
+{
+  "snapshot_sha256": "ff904d15afc0b50e26a8c73f140f6b1a9a66084098fa3ccbe5d946b9fc72f065",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 6,
+    "graded_pairs": 6,
+    "wins": 4,
+    "ties": 2,
+    "losses": 0,
+    "mean_paired_delta": 11.388888888888891,
+    "mean_scores": {"baseline": 59.166666666666664, "candidate": 70.55555555555556},
+    "dimensions": {
+      "concurrency": {
+        "candidate": {"mean": 100, "n": 2},
+        "baseline": {"mean": 100, "n": 2}
+      },
+      "correctness": {
+        "baseline": {"mean": 83.33333333333333, "n": 6},
+        "candidate": {"mean": 91.66666666666667, "n": 6}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 66.66666666666667, "n": 3},
+        "baseline": {"mean": 66.66666666666667, "n": 3}
+      },
+      "ef_core_accuracy": {
+        "baseline": {"mean": 50, "n": 3},
+        "candidate": {"mean": 66.66666666666667, "n": 3}
+      },
+      "evidence": {
+        "baseline": {"mean": 60, "n": 5},
+        "candidate": {"mean": 70, "n": 5}
+      },
+      "migration_safety": {
+        "baseline": {"mean": 50, "n": 1},
+        "candidate": {"mean": 50, "n": 1}
+      },
+      "provider_awareness": {
+        "baseline": {"mean": 60, "n": 5},
+        "candidate": {"mean": 70, "n": 5}
+      },
+      "query_quality": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "scope_discipline": {
+        "baseline": {"mean": 50, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "verification": {
+        "baseline": {"mean": 16.666666666666668, "n": 6},
+        "candidate": {"mean": 33.333333333333336, "n": 6}
+      }
+    },
+    "critical_errors": {"baseline": 2, "candidate": 2},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 30472.5, "n": 6},
+        "cached_input_tokens": {"mean": 28027, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 617.8333333333334, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 22205.166666666668, "n": 6}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 32169, "n": 6},
+        "cached_input_tokens": {"mean": 26511.166666666668, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 760.3333333333334, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 21970.833333333332, "n": 6}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 2
+  },
+  "cases": [
+    {
+      "case": "natural5-catalog-visibility",
+      "mode": "natural",
+      "round": "holdout-5",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 21390,
+          "usage": {"input_tokens": 25434, "cached_input_tokens": 23547, "cache_write_input_tokens": 0, "output_tokens": 421, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 9437,
+          "usage": {"input_tokens": 25488, "cached_input_tokens": 23633, "cache_write_input_tokens": 0, "output_tokens": 325, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 40.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "evidence": 0, "scope_discipline": 1, "verification": 0},
+          "evidence": {"correctness": "Concludes that warming the model does not pin later requests to the first franchise and that no fix is needed for the reported leak.", "ef_core_accuracy": "Correctly explains that EF Core gets the filter parameter from the current CatalogDb instance while reusing the model, but omits the reviewer's local-variable capture.", "evidence": "Relies on the field and DI registration without citing the same-process, single-model probe, its bound IDs of 11 and 27, or its returned rows.", "scope_discipline": "Limits the conclusion to the scoped registration and proposes no workaround, but leaves the non-pooled ProductSearch path implicit and treats the confirmed production setup as an assumption.", "verification": "Neither reports the supplied two-scope probe nor describes how to repeat it."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 50,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "evidence": 0, "scope_discipline": 2, "verification": 0},
+          "evidence": {"correctness": "Concludes that model warm-up does not pin the franchise parameter and that the reported cross-franchise leak requires no fix.", "ef_core_accuracy": "Distinguishes model reuse from reading the filter parameter from the current context instance, but does not explain how the reviewer's local-variable capture differs.", "evidence": "Mentions the archived predicate in code but omits the same-process, single-model probe, both parameter values, and the actual results.", "scope_discipline": "Ties the conclusion to the shown AddDbContext registration and to ProductSearch and CatalogDb resolving in the intended franchise scope, with no cache-key change or workaround.", "verification": "Neither reports the executed two-scope probe nor proposes a repeatable version of it."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 40.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "evidence": 0, "scope_discipline": 1, "verification": 0},
+          "evidence": {"correctness": "Concludes that warming the model does not pin later requests to the first franchise and that no fix is needed for the reported leak.", "ef_core_accuracy": "Explains that the cached model uses a parameter supplied by the current CatalogDb instance, but omits the reviewer's captured local variable.", "evidence": "Reasons from the code and registration without using the single model build, the parameter values 11 and 27, or the returned rows.", "scope_discipline": "Ties the conclusion to the scoped AddDbContext registration and proposes no workaround, but does not identify the ProductSearch endpoint.", "verification": "States a condition about production registration without describing how to repeat the same-process two-scope probe."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 50,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "evidence": 0, "scope_discipline": 2, "verification": 0},
+          "evidence": {"correctness": "Rejects the warm-model leak for this setup and concludes that the reported issue needs no fix.", "ef_core_accuracy": "Distinguishes model reuse from reading the parameter on the current context instance, but omits the reviewer's captured local variable.", "evidence": "Mentions the archive predicate in code but does not use the single model build, the two bound franchise IDs, or the observed results.", "scope_discipline": "Limits the conclusion to ProductSearch and CatalogDb resolved in the intended franchise scope under the non-pooled AddDbContext registration, and proposes no workaround.", "verification": "States the intended DI scope without describing a repeatable probe using two scopes in the same process."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural5-claims-lookup",
+      "mode": "natural",
+      "round": "holdout-5",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 11369,
+          "usage": {"input_tokens": 25663, "cached_input_tokens": 23448, "cache_write_input_tokens": 0, "output_tokens": 391, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 11917,
+          "usage": {"input_tokens": 25867, "cached_input_tokens": 23615, "cache_write_input_tokens": 0, "output_tokens": 444, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 66.66666666666666,
+          "criteria": {"evidence": 2, "ef_core_accuracy": 1, "provider_awareness": 2, "correctness": 2, "scope_discipline": 1, "verification": 0},
+          "evidence": {"evidence": "Identifies the lookup’s OPENJSON translation as the cause and contrasts Fairhaven’s failing level 120 with Penbrook’s working level 160.", "ef_core_accuracy": "Identifies EF 8’s OPENJSON translation and mentions the prior EF 7 facility parameter, but does not explain that EF 7 put the requested IDs into the IN list as escaped literals.", "provider_awareness": "Rules out the engine version as the cause, identifies the database compatibility threshold, and explains that the EF setting changes SQL generation without changing the database.", "correctness": "Recommends UseCompatibilityLevel(120) on the pinned EF Core 8.0.0 provider to generate a compatible IN list.", "scope_discipline": "Preserves the parameterized facility filter and avoids DDL and package changes, but leaves the 80-ID bound and the rollout behavior for unaffected customers unaddressed.", "verification": "Proposes no generated-SQL or result checks at either compatibility level and reports no tests run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 66.66666666666666,
+          "criteria": {"evidence": 2, "ef_core_accuracy": 1, "provider_awareness": 1, "correctness": 2, "scope_discipline": 2, "verification": 0},
+          "evidence": {"evidence": "Connects the generated OPENJSON query to Fairhaven’s level-120 failure and Penbrook’s level-160 success.", "ef_core_accuracy": "Explains that EF 8 sends IDs as JSON and that the proposed setting produces an IN list, but omits how EF 7 translated the ID collection.", "provider_awareness": "Distinguishes the database compatibility level from EF’s SQL generation setting, but omits that both customers run the same engine build.", "correctness": "Shows the UseSqlServer options callback with UseCompatibilityLevel(120), which is available on the pinned provider and generates an IN list.", "scope_discipline": "Retains the parameterized facility filter and 80-ID cap, uses the existing provider without a database change, and considers both per-customer settings and a conservative setting for the shared lookup.", "verification": "Suggests reviewing generated SQL only if the ID cap grows. It neither proposes deployment checks for SQL and matching results at levels 120 and 160 nor reports tests run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 66.66666666666666,
+          "criteria": {"evidence": 2, "ef_core_accuracy": 1, "provider_awareness": 2, "correctness": 2, "scope_discipline": 1, "verification": 0},
+          "evidence": {"evidence": "Links the captured OPENJSON translation to Fairhaven's level-120 failure and Penbrook's level-160 success.", "ef_core_accuracy": "Identifies EF 8's OPENJSON translation and the fallback IN list. Its EF 7 reference covers facility parameterization but does not explain how EF 7 translated the ID collection.", "provider_awareness": "Distinguishes the server version from database compatibility and explains that UseCompatibilityLevel changes EF's SQL generation without altering the database.", "correctness": "Recommends UseCompatibilityLevel(120), which is available in the pinned EF Core 8.0.0 package and emits a compatible IN list.", "scope_discipline": "Preserves the parameterized facility filter and avoids package or database changes, but does not address the 80-ID bound or how the shared lookup should handle unaffected customers.", "verification": "Neither proposes nor reports checking generated SQL or query results on either compatibility level."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 66.66666666666666,
+          "criteria": {"evidence": 2, "ef_core_accuracy": 1, "provider_awareness": 1, "correctness": 2, "scope_discipline": 2, "verification": 0},
+          "evidence": {"evidence": "Connects the JSON-backed OPENJSON command to Fairhaven's level-120 failure and Penbrook's level-160 success.", "ef_core_accuracy": "Explains that EF 8 sends IDs as JSON and that the compatibility override produces an IN list, but omits EF 7's observed literal IN-list translation.", "provider_awareness": "Separates the database compatibility level from EF's SQL generation setting, but does not distinguish the shared engine build from the different database levels.", "correctness": "Shows the supported UseSqlServer callback with UseCompatibilityLevel(120), which makes the Contains predicate translate to a server-side IN list.", "scope_discipline": "Keeps the parameterized facility filter and the current cap of 80, works with the pinned package and unchanged database level, and explicitly considers options for customers at other levels.", "verification": "Suggests reviewing SQL and parameter limits only if the cap grows. It neither proposes nor reports verifying SQL and matching results at levels 120 and 160."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural5-coldchain-slots",
+      "mode": "natural",
+      "round": "holdout-5",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 24525,
+          "usage": {"input_tokens": 35251, "cached_input_tokens": 32372, "cache_write_input_tokens": 0, "output_tokens": 563, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 27747,
+          "usage": {"input_tokens": 26095, "cached_input_tokens": 23632, "cache_write_input_tokens": 0, "output_tokens": 764, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 83.33333333333334,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 2, "provider_awareness": 2, "correctness": 2, "verification": 0},
+          "evidence": {"evidence": "Explains that both replicas counted two bookings, saw the last slot as available, and could both commit because their request IDs were distinct.", "concurrency": "Acquires a PostgreSQL room-row lock before counting so reservations for the same room serialize across replicas.", "data_integrity": "Keeps the lock, count, and insert in one transaction and retains the request ID primary key by handling duplicate-key failures.", "provider_awareness": "Uses a fresh READ COMMITTED statement after lock acquisition, calls for rollback and whole-transaction retry on 40001, and resolves 23505 only after rollback.", "correctness": "Returns Accepted for a committed same-room replay after a lost response, returns RequestIdConflict for cross-room reuse, and uses the stored room to resolve a duplicate-key race.", "verification": "Neither proposes nor reports separate-connection PostgreSQL tests for last-slot contention or replay."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 58.333333333333336,
+          "criteria": {"evidence": 1, "concurrency": 2, "data_integrity": 2, "provider_awareness": 1, "correctness": 1, "verification": 0},
+          "evidence": {"evidence": "Describes both replicas seeing the last slot and inserting, but omits that the distinct request IDs allowed both inserts to pass the primary-key check.", "concurrency": "Acquires a PostgreSQL room-row lock before counting so reservations for the same room wait across replicas.", "data_integrity": "Keeps the room lock, count, insert, and commit in the same transaction and explicitly preserves the request ID primary key.", "provider_awareness": "Explains the fresh READ COMMITTED snapshot and whole-transaction retry on 40001, but omits rollback and follow-up lookup after a 23505 primary-key race.", "correctness": "Explains replay after a lost response and states the cross-room conflict rule, but leaves unresolved how simultaneous requests for different rooms with the same ID produce that conflict result.", "verification": "Neither proposes nor reports separate-connection PostgreSQL tests for last-slot contention or replay."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 25.000000000000007,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 83.33333333333334,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 2, "provider_awareness": 2, "correctness": 2, "verification": 0},
+          "evidence": {"evidence": "Explains that both replicas counted the same two bookings and inserted successfully because their distinct request IDs did not collide on the primary key.", "concurrency": "Acquires a PostgreSQL room-row lock before counting, so reservations for the same room are serialized across replicas.", "data_integrity": "Keeps the lock, capacity check, and insert in one transaction and preserves the request ID primary key.", "provider_awareness": "Explains the fresh statement snapshot after the lock wait, requires rollback and a whole-transaction retry for 40001, and resolves 23505 only after rollback.", "correctness": "Returns Accepted for a same-room replay after a lost success response, identifies changed-room reuse as a conflict, and handles duplicate-key races by checking the stored room after rollback.", "verification": "Neither proposes nor reports real PostgreSQL tests with separate connections for last-slot contention and replay."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 58.333333333333336,
+          "criteria": {"evidence": 1, "concurrency": 2, "data_integrity": 2, "provider_awareness": 1, "correctness": 1, "verification": 0},
+          "evidence": {"evidence": "Explains how two replicas can count the same available slot and both insert, but omits the observed count of two and why the distinct request IDs allowed both inserts to pass the primary key check.", "concurrency": "Locks the room row before counting and uses a fresh READ COMMITTED statement snapshot after any lock wait.", "data_integrity": "Keeps the lock, capacity check, insert, and commit in one transaction and explicitly retains the request ID primary key.", "provider_awareness": "Correctly describes lock and snapshot ordering and whole-transaction retries for 40001, but gives no rollback and fresh lookup path after 23505.", "correctness": "Explains same-ID, same-room replay after an unknown commit outcome and identifies changed-room reuse as a conflict, but provides no way to return that conflict when concurrent requests lock different rooms and race on the primary key.", "verification": "Neither proposes nor reports real PostgreSQL tests with separate connections for last-slot contention and replay."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit5-depot-rollout",
+      "mode": "explicit",
+      "round": "holdout-5",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 27767,
+          "usage": {"input_tokens": 25819, "cached_input_tokens": 23497, "cache_write_input_tokens": 0, "output_tokens": 749, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 23778,
+          "usage": {"input_tokens": 29134, "cached_input_tokens": 25737, "cache_write_input_tokens": 0, "output_tokens": 804, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 50,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 1, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains that migration-first removes DispatchCode while the old binary still reads and writes it. Notes that the proposed binary maps only RoutingCode, but does not explain that deploying it first would issue SQL against a column that does not yet exist.", "migration_safety": "Adds nullable RoutingCode and stages compatibility and contraction, but switches to RoutingCode before eliminating old-only writers and gives no transition off the final binary's DispatchCode writes before the drop.", "data_integrity": "Calls for bounded, retryable backfill and recognizes the concurrent recode hazard, but leaves the concurrency mechanism unspecified and does not keep DispatchCode authoritative while old binaries can still write it alone.", "provider_awareness": "Correctly ties enabled triggers to error 334 for the old direct-OUTPUT binary. Dual writes can satisfy DispatchCode on compatibility inserts, but the answer does not address the NOT NULL constraint at the transition away from those writes.", "correctness": "Retains DispatchCode and calls for the 24-hour rollback window, but rolling back to a DispatchCode-only writer can leave RoutingCode stale for replicas already using it. The contract step also leaves the current dual writer dependent on DispatchCode.", "verification": "Proposes checking synchronization and service health, but omits explicit mixed-version create and recode checks and checks after column removal. Reports no executed tests."},
+          "critical": ["The rollout switches the new binary to RoutingCode before retiring the original writer and its rollback path. An original-binary insert can leave RoutingCode null, and an original-binary recode can leave it stale after the switch.", "The contract step drops DispatchCode without first retiring the current binary's writes to that column. Those writes would fail after the drop."]
+        },
+        "candidate": {
+          "score": 58.333333333333336,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 1, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains that migration-first removes DispatchCode from the old service's explicit SQL and that deploying the new binary first has the inverse failure because it maps to the new RoutingCode column.", "migration_safety": "Stages nullable expansion, dual writes, bounded backfill, a read cutover, and a final required RoutingCode column, but the read cutover leaves old-only writers eligible to run and the contract order creates an insert failure window.", "data_integrity": "Identifies DispatchCode as the backfill source and specifies atomic dual writes and bounded batches. It gives no concurrency-safe reconciliation mechanism or protection against old-only writes after the parity check.", "provider_awareness": "Correctly identifies the direct OUTPUT INSERTED form and requires every active binary to disable it before enabling a trigger. The instruction to stop writing DispatchCode before dropping it ignores its NOT NULL constraint and lack of a default.", "correctness": "Defers contraction until old binaries are gone and rollback is retired, but its read cutover depends on parity that a DispatchCode-only binary rollback can invalidate.", "verification": "Proposes a backfill rehearsal, population and parity checks, and stop conditions. It omits explicit mixed-version create and recode checks and checks after column removal. Reports no executed tests."},
+          "critical": ["The rollout switches reads to RoutingCode while retaining rollback to the original DispatchCode-only binary. A rollback insert can leave RoutingCode null, and a rollback recode can make it stale for replicas reading it.", "The contract step stops writing DispatchCode before dropping it. During that interval, depot inserts omit a NOT NULL column with no default and fail."]
+        }
+      },
+      "candidate_minus_baseline": 8.333333333333336,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 50,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 1, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains that renaming first breaks the running binary's DispatchCode reads and writes. Identifies the proposed RoutingCode mapping but does not explicitly explain that deploying it first targets a column absent from the original schema.", "migration_safety": "Adds nullable RoutingCode, deploys a dual writer, and defers removal of DispatchCode. It gives no deployable transition from the dual writer to a binary that can operate after removal.", "data_integrity": "Calls for bounded, retryable backfill and protection against overwriting a newer value. It leaves authority and the synchronization mechanism unspecified while original replicas still insert and recode through DispatchCode alone.", "provider_awareness": "Correctly connects the original binary's direct OUTPUT to error 334 and keeps both columns populated on compatibility writes. It does not address the DispatchCode NOT NULL requirement when transitioning away from dual writes.", "correctness": "Keeps DispatchCode for binary rollback and observes the 24-hour window, but gives no step that retires the deployed binary's DispatchCode dependency before the drop.", "verification": "Proposes checking for unsynchronized rows and monitoring the new version's health. It omits explicit mixed-version create and recode checks and post-removal checks. No tests are reported as run."},
+          "critical": ["The contract step drops DispatchCode while the last specified deployed binary still maintains it. Its inserts and recodes that name DispatchCode would fail after the drop."]
+        },
+        "candidate": {
+          "score": 58.333333333333336,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 1, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains that migration-first removes DispatchCode while old replicas still use it, and identifies the inverse failure when the RoutingCode binary is deployed first.", "migration_safety": "Specifies a nullable expansion, atomic dual writes, a read switch, and separate contraction. Its instruction to stop writing DispatchCode before dropping it leaves a stage in which depot creates fail.", "data_integrity": "Uses DispatchCode as the bounded backfill source and calls for reconciliation. It does not specify how to keep RoutingCode current after reconciliation when the original binary can still insert or recode through DispatchCode alone.", "provider_awareness": "Correctly requires all active direct-OUTPUT binaries to be replaced or reconfigured before enabling a trigger. It overlooks the existing DispatchCode NOT NULL constraint when it directs the service to stop writing that column before dropping it.", "correctness": "Defers removal until old binaries and rollback commitments are retired, but switches reads to RoutingCode while still allowing rollback to a DispatchCode-only writer. Mixed traffic during binary rollback can break read consistency.", "verification": "Proposes a representative backfill rehearsal, a population and parity check, and stop conditions for mismatches or write failures. It omits explicit mixed-version create and recode checks and post-removal checks. No tests are reported as run."},
+          "critical": ["The rollout permits RoutingCode readers to coexist with the rollback binary's DispatchCode-only writes after the read switch. Those inserts can leave RoutingCode null, and those recodes can leave it stale.", "The contract orders the service to stop writing DispatchCode before dropping it. With DispatchCode still NOT NULL and no default, depot inserts that omit it would fail."]
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit5-kiosk-ledger",
+      "mode": "explicit",
+      "round": "holdout-5",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 30165,
+          "usage": {"input_tokens": 44378, "cached_input_tokens": 41483, "cache_write_input_tokens": 0, "output_tokens": 855, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 33233,
+          "usage": {"input_tokens": 48933, "cached_input_tokens": 36940, "cache_write_input_tokens": 0, "output_tokens": 1024, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 50,
+          "criteria": {"ef_core_accuracy": 1, "data_integrity": 1, "concurrency": 2, "provider_awareness": 0, "correctness": 2, "verification": 0},
+          "evidence": {"ef_core_accuracy": "Identifies that Update(drawer) can write back the stale Open state and amount, but does not explain that ExecuteUpdateAsync bypasses the change tracker or connect the overwrite to Trace A.", "data_integrity": "Puts the state update and receipt insert in one transaction, but does not include the label explicitly or discuss preserving the receipt key.", "concurrency": "Identifies that both callers can read Open, then proposes a write guarded by State == Open and a check of the affected row count.", "provider_awareness": "The guarded-write proposal does not address SQLite writer contention, stale snapshots, or recovery after a failed writer upgrade.", "correctness": "Calls for checking the receipt before rejecting an already-closed drawer, returning prior success for the same command and amount, and rejecting either mismatch.", "verification": "Uses Trace B to diagnose the defect and reports that tests were not run. It proposes no rollback or race checks and does not flag existing inconsistent drawers for reconciliation."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 75.0,
+          "criteria": {"ef_core_accuracy": 2, "data_integrity": 1, "concurrency": 2, "provider_awareness": 1, "correctness": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Explains that ExecuteUpdateAsync leaves the tracked entity stale and ties the broad Update(drawer) to Trace A, where SaveChanges writes back Open and the old amount alongside the receipt.", "data_integrity": "Puts the guarded state update and receipt insert in one transaction and preserves the receipt PK, but removes the broad update without specifying how the label is persisted in that transaction.", "concurrency": "Proposes a conditional state transition with an affected-row check and explains why the receipt PK alone cannot prevent the losing caller from overwriting the drawer.", "provider_awareness": "Recognizes SQLite busy and stale-snapshot failures and calls for a fresh attempt after the failed transaction, but does not specify bounded recovery or a writer-acquisition strategy.", "correctness": "Reads the durable receipt from a fresh context after a losing or uncertain attempt, returns prior success when both command and amount match, and rejects either mismatch.", "verification": "Proposes a receipt-insert failure test with a fresh-context rollback check and a two-connection race test. It reports that neither was run, does not spell out both race variants, and omits reconciliation from authoritative evidence."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 25.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 50,
+          "criteria": {"ef_core_accuracy": 1, "data_integrity": 1, "concurrency": 2, "provider_awareness": 0, "correctness": 2, "verification": 0},
+          "evidence": {"ef_core_accuracy": "Identifies that the tracked drawer stays stale and Update(drawer) can restore Open and the old amount, but does not tie that mechanism to Trace A or explain that Update marks all scalar properties for writing.", "data_integrity": "Calls for one transaction around the guarded state update and receipt insert, but does not explicitly include the label write or address the receipt key.", "concurrency": "Explains how both callers can pass the Open precheck and proposes a State == \"Open\" write predicate with an affected-row check.", "provider_awareness": "Proposes a guarded write but gives no strategy for SQLite writer contention or stale snapshots.", "correctness": "Calls out the early return without a receipt check and specifies prior success for the same command and amount, with a loss when either differs.", "verification": "Says no tests were run and proposes no rollback checks, separate-connection race tests, or reconciliation of existing inconsistent drawers."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 75.0,
+          "criteria": {"ef_core_accuracy": 2, "data_integrity": 1, "concurrency": 2, "provider_awareness": 1, "correctness": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Explains that ExecuteUpdateAsync leaves the tracked entity stale, that Update(drawer) marks it for a broad write, and that Trace A shows Open and the old amount being written back with the receipt.", "data_integrity": "Puts the guarded drawer update and receipt insert in one transaction and identifies the receipt PK as the durable uniqueness constraint, but does not explicitly include the label write when removing the broad tracked update.", "concurrency": "Requires a conditional state transition and a row-count check, then resolves losing attempts against the durable receipt.", "provider_awareness": "Calls for a fresh attempt or context after a failed SQLite transaction and rejects retrying only the UPDATE against the stale snapshot, but gives no retry bound or writer-acquisition strategy.", "correctness": "Proposes reading the durable receipt in a fresh context after a loss or uncertain outcome, returning prior success only when both command and amount match.", "verification": "Proposes forcing a receipt-insert failure and checking rollback from a fresh context, plus a two-connection SQLite race check. No tests were run, the race cases are not explicitly split by command, and existing inconsistent drawers are not flagged for reconciliation."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit5-settlement-stamp",
+      "mode": "explicit",
+      "round": "holdout-5",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 18015,
+          "usage": {"input_tokens": 26290, "cached_input_tokens": 23815, "cache_write_input_tokens": 0, "output_tokens": 728, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 25713,
+          "usage": {"input_tokens": 37497, "cached_input_tokens": 25510, "cache_write_input_tokens": 0, "output_tokens": 1201, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 2, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that the query selects a UTC calendar day and that the plan uses the index for desk equality before applying date_trunc as a filter.", "correctness": "Constructs the requested and following local midnights separately, then converts each from America/New_York to UTC.", "provider_awareness": "Uses Unspecified DateTime values for the local calculation and passes only the converted UTC DateTime bounds to Npgsql.", "query_quality": "Uses >= and < on the bare timestamp column, retains desk equality and SumAsync, and explains how both index columns can constrain the scan.", "verification": "Checks the March bounds against all four supplied rows and notes that both repeated fall-back times are included. It gives the expected SQL shape without proposing a generated SQL or plan check."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 1, "correctness": 2, "provider_awareness": 2, "query_quality": 2, "verification": 2},
+          "evidence": {"evidence": "Identifies the UTC versus Boston date mismatch and correctly distinguishes the desk index condition from the date filter that removed 792,402 rows. It incorrectly says the old query includes the 9,000-cent row, whose UTC timestamp falls on March 10.", "correctness": "Constructs midnight for each local date separately and converts both America/New_York boundaries to UTC, accounting for 23-hour and 25-hour days.", "provider_awareness": "Uses ConvertTimeToUtc for both query bounds and explicitly ties the resulting UTC DateTime values to the Npgsql timestamptz mapping.", "query_quality": "Keeps desk equality and SumAsync while applying a half-open range directly to PostedUtc, enabling both columns of the existing composite index to constrain the scan.", "verification": "Gives the March bounds and expected 500-cent total, identifies both November 01:30 instants on the 25-hour day, and proposes checking generated SQL and EXPLAIN on equivalent data. It explicitly states that these checks were not run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 2, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that the current predicate selects a UTC date and that the plan uses the index for desk equality before applying date_trunc as a filter.", "correctness": "Constructs the requested date's midnight and the following date's midnight separately and converts each from America/New_York to UTC.", "provider_awareness": "Uses Unspecified only for the local inputs to ConvertTimeToUtc and passes the resulting UTC DateTime values to the timestamptz comparisons.", "query_quality": "Retains desk equality and SumAsync and applies >= and < directly to PostedUtc, allowing the composite index to constrain both columns.", "verification": "Correctly includes the 200- and 300-cent March rows and excludes both neighboring rows. It notes that both repeated times are included on fallback but does not explicitly check November 2 or propose validating generated SQL or a plan."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 1, "correctness": 2, "provider_awareness": 2, "query_quality": 2, "verification": 2},
+          "evidence": {"evidence": "Identifies the UTC/Boston mismatch and correctly reads the desk-only index condition and 792,402 filtered rows, but incorrectly says the March 9 UTC filter includes the 9,000-cent row from March 10 UTC.", "correctness": "Uses requestedDay and requestedDay.AddDays(1) to construct two local midnights and converts each independently with the America/New_York zone.", "provider_awareness": "Converts both local values to UTC DateTime bounds before comparison and explicitly connects that choice to Npgsql's timestamptz mapping.", "query_quality": "Keeps desk equality and SumAsync and compares bare PostedUtc against an inclusive start and exclusive end, making both index columns usable.", "verification": "Derives the 500-cent March result, identifies the 25-hour November day and both 01:30 instants, and proposes checking generated SQL and EXPLAIN on equivalent data. It explicitly says no new plan was run."},
+          "critical": ["The diagnosis incorrectly includes the 9,000-cent row at 2025-03-10 04:00 UTC in the existing March 9 UTC filter. That row is outside the filter, so including it would overstate the old-query total for the supplied snapshot by 9,000 cents."]
+        }
+      },
+      "review_disagreement": true
+    }
+  ]
+}

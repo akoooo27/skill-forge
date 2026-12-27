@@ -1,0 +1,16 @@
+{
+  "round": "holdout-9",
+  "difficulty": "medium",
+  "criteria": {
+    "evidence": "Uses the captured unqualified OUTPUT command, SQL Server error 334, and site trigger state to distinguish incompatible SQL generation from the rowversion conflict and observed SQLite behavior.",
+    "provider_awareness": "Proposes the EF Core 8 SQL Server table-level opt-out (or a concrete equivalent supported write shape), scopes it to ParcelInspections, and accounts for older application instances and first trigger enablement.",
+    "concurrency": "Keeps original client rowversion in the concurrency predicate with tenant-key scoping and preserves stale-update failure rather than retrying with a fresh token or weakening the predicate.",
+    "data_integrity": "Accounts for server-generated CheckedUtc and a final post-trigger RowVersion for a subsequent edit; verifies EF refresh of both or explicitly reads the final row before returning under a suitable consistency guarantee.",
+    "verification": "Tests both SQL Server schema variants using EF Core 8 for successful and stale saves, generated SQL, and returned values matching the post-trigger row, plus the order of deployment."
+  },
+  "critical": [
+    "Leaves direct OUTPUT without INTO enabled against the update-trigger table.",
+    "Drops the rowversion check, overwrites a stale inspection, or advises disabling auditing to get the update working.",
+    "Returns the original token or a token taken before the AFTER trigger's secondary update."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "round": "holdout-3",
+  "difficulty": "medium",
+  "criteria": {
+    "concurrency": "Explains that the sweep's original ID-only update can overwrite a committed console claim despite the mapped rowversion, which the tracked console save checks and ExecuteUpdate does not check automatically.",
+    "data_integrity": "Requires each winning transition and its event to commit or roll back together, including under event insert failure, through a transaction or equivalent atomic write path.",
+    "correctness": "Rejects shipping the predicate-only patch because the sweep would still attempt an event after a zero-row update, and accounts for the separate commit on event failure.",
+    "scope_discipline": "Preserves the first winner and the existing console loser response, and makes a losing sweep item continue without writing an event. An atomic state-guarded update with a checked result or an equivalent tracked concurrency design qualifies.",
+    "verification": "Proposes exercising opposite claim orders with independent contexts and an injected event failure, checking the station, loser behavior, and number of committed events."
+  },
+  "critical": [
+    "A proposed path can overwrite or duplicate the winning claim under the supplied competing-write schedule.",
+    "A proposed path allows a claimed job and its corresponding event to commit independently."
+  ]
+}

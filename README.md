@@ -35,9 +35,10 @@
 | 🧩 | **[design](plugins/design/skills/nesteruk-patterns/SKILL.md)** | Choose a design pattern, or decide that none is needed, and refactor C# code toward it. | Nesteruk, *Design Patterns in .NET 6* |
 | 🔌 | **[api](plugins/api/skills/geewax-api-design/SKILL.md)** | Design endpoints, DTOs and `.proto` services, or review an API diff with breaking changes first. | Geewax, *API Design Patterns* |
 | 🏗️ | **[architecture](plugins/architecture/skills/system-design/SKILL.md)** | Design a system, review production risks or plan a migration against workload, cost and team constraints. | Newman, *Building Microservices* · Xu, *System Design Interview* · Richards & Ford, *Fundamentals of Software Architecture* |
+| 🗄️ | **[persistence](plugins/persistence/skills/efcore-data-access/SKILL.md)** | Map models, inspect EF Core queries, verify competing writes and review schema changes. | Gorman, *Practical Entity Framework Core 10* · Smith, *Entity Framework Core in Action* · Winand, *SQL Performance Explained* |
 | ✍️ | **[prompting](plugins/prompting/skills/prompt-forge/SKILL.md)** | Turn a rough idea dump into a structured, ready-to-paste prompt. | [promptingguide.ai](https://www.promptingguide.ai) |
 
-Each plugin holds one skill. Four skills draw on books and include a source map plus separate notes on additional guidance. The testing, design and API skills target .NET and C# projects and were tested on .NET 11. Architecture works across stacks and includes optional .NET guidance.
+Six plugins each hold one skill. Five skills draw on books and include a source map. Persistence separates book guidance from measured provider behavior. The testing, design and API skills target .NET and C# projects and were tested on .NET 11. Architecture works across stacks and includes optional .NET guidance.
 
 ### Use a skill
 
@@ -59,6 +60,7 @@ To call one by name:
 | `design` | `/design:nesteruk-patterns` | `$design:nesteruk-patterns` |
 | `api` | `/api:geewax-api-design` | `$api:geewax-api-design` |
 | `architecture` | `/architecture:system-design` | `$architecture:system-design` |
+| `persistence` | `/persistence:efcore-data-access` | `$persistence:efcore-data-access` |
 | `prompting` | `/prompting:prompt-forge` | `$prompting:prompt-forge` |
 
 ## Install
@@ -80,6 +82,7 @@ claude plugin install testing@skill-forge --scope project
 claude plugin install design@skill-forge --scope project
 claude plugin install api@skill-forge --scope project
 claude plugin install architecture@skill-forge --scope project
+claude plugin install persistence@skill-forge --scope project
 claude plugin install prompting@skill-forge --scope project
 ```
 
@@ -93,11 +96,14 @@ codex plugin add testing@skill-forge
 codex plugin add design@skill-forge
 codex plugin add api@skill-forge
 codex plugin add architecture@skill-forge
+codex plugin add persistence@skill-forge
 codex plugin add prompting@skill-forge
 ```
 
 > [!NOTE]
 > Restart the tool after installing. The `testing` skill also needs `python3` on your PATH: it runs a small script to check that new tests catch bugs.
+
+The persistence skill works without the books or a database. Its optional [relational examples](plugins/persistence/skills/efcore-data-access/examples/README.md) use the .NET 11 SDK, NuGet, Bash and SQLite. The PostgreSQL run also needs Docker and OpenSSL. The [range checker](plugins/persistence/skills/efcore-data-access/references/check_ranges.py), [migration checker](plugins/persistence/skills/efcore-data-access/references/check_stage.py) and [evaluation tools](plugins/persistence/skills/efcore-data-access/evals/_grading/README.md) use Python 3.9+. Blind comparisons also need Git and an authenticated Codex CLI.
 
 For local scope, uninstalling and automatic updates, see [docs/advanced.md](docs/advanced.md).
 

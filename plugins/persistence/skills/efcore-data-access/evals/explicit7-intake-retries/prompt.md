@@ -1,0 +1,1 @@
+Can you review our EF Core retry and transaction handling for specimen intake? A clinic saw a timeout on one submission, retried it, and got two intake IDs. Please use the attached service and database evidence to explain the failure and propose how the endpoint should behave for retries, competing requests and reused submission keys. We only need a read-only review.

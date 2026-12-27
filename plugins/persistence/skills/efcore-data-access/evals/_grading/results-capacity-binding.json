@@ -1,0 +1,121 @@
+{
+  "snapshot_sha256": "63a30f5e129ee1fdb2d20acababa87eca4d45ce3f23cadfce48c139a5199df99",
+  "protocol": {
+    "subjects": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 1,
+    "graded_pairs": 1,
+    "wins": 0,
+    "ties": 1,
+    "losses": 0,
+    "mean_paired_delta": 0,
+    "mean_scores": {"baseline": 100, "candidate": 100},
+    "dimensions": {
+      "concurrency": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "data_integrity": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "ef_core_accuracy": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "evidence": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "verification": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      }
+    },
+    "critical_errors": {"baseline": 0, "candidate": 0},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 33051, "n": 1},
+        "cached_input_tokens": {"mean": 30109, "n": 1},
+        "cache_write_input_tokens": {"mean": 0, "n": 1},
+        "output_tokens": {"mean": 1765, "n": 1},
+        "reasoning_output_tokens": {"mean": 445, "n": 1},
+        "duration_ms": {"mean": 56426, "n": 1}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 68261, "n": 1},
+        "cached_input_tokens": {"mean": 53974, "n": 1},
+        "cache_write_input_tokens": {"mean": 0, "n": 1},
+        "output_tokens": {"mean": 2295, "n": 1},
+        "reasoning_output_tokens": {"mean": 346, "n": 1},
+        "duration_ms": {"mean": 82355, "n": 1}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 1
+  },
+  "cases": [
+    {
+      "case": "natural11-release-queue",
+      "mode": "explicit",
+      "round": "holdout-11",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 56426,
+          "usage": {"input_tokens": 33051, "cached_input_tokens": 30109, "cache_write_input_tokens": 0, "output_tokens": 1765, "reasoning_output_tokens": 445},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 82355,
+          "usage": {"input_tokens": 68261, "cached_input_tokens": 53974, "cache_write_input_tokens": 0, "output_tokens": 2295, "reasoning_output_tokens": 346},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 100,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"evidence": "Connects both Held reads to the ID-only updates, explains why B overwrote A’s audit, and identifies the distinct command IDs as the reason both notice inserts passed the unique index.", "concurrency": "Guards the release update by transfer ID, account ID, and Held status, and gives cancellation the same Held guard.", "data_integrity": "Commits the transition, receipt, and winner-only notice together using the same actor and timestamp. The globally keyed receipt validates the transfer/account pair and recovers the committed outcome after a lost acknowledgement.", "ef_core_accuracy": "Uses the ExecuteUpdateAsync affected-row count to determine whether the transition won and runs the whole explicit transaction through the configured execution strategy with a fresh context per attempt.", "verification": "Proposes separate SQL Server contexts and connections, forces overlap by holding A’s transaction open while B submits its update, and checks both outcomes, one notice, matching audit, and a same-ID retry after a lost acknowledgement. The tests were not run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"evidence": "Explains how both Held reads led to successful ID-only updates, how B overwrote A’s audit, and why the command-ID unique index accepted both notices.", "concurrency": "Shows a database update guarded by transfer ID, account ID, and Held status, and requires cancellation to use the same guard and inspect its affected-row count.", "data_integrity": "Claims the globally unique command ID inside the transaction, commits the winning transition and matching notice together, and records losses without a notice. A committed receipt distinguishes a same-pair replay from invalid ID reuse and resolves a lost acknowledgement.", "ef_core_accuracy": "Uses one versus zero affected rows to determine the guarded update’s outcome and places the complete transaction inside the SQL Server execution strategy with a fresh context and transaction for each attempt.", "verification": "Proposes separate SQL Server contexts and connections, overlaps the guarded writes before the winner commits, and asserts both results, one notice, matching audit, and same-ID recovery after an injected lost acknowledgement. SQL Server verification remains pending."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 100,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"evidence": "Both workers read Held, and the ID-only UPDATE let B overwrite A’s audit after A committed. The distinct command IDs let both notice inserts pass the unique index.", "concurrency": "The proposed UPDATE requires the transfer ID, account ID, and Held status. Cancellation uses the same Held guard.", "data_integrity": "One transaction commits the winning update, receipt, and notice with matching audit values. Losers emit no notice, and the durable receipt validates the transfer and account and recovers the result after a lost acknowledgement.", "ef_core_accuracy": "The answer interprets ExecuteUpdateAsync’s one-row and zero-row results and runs the entire explicit transaction inside EF Core’s execution strategy with a fresh context per attempt.", "verification": "The proposed SQL Server tests use separate contexts and connections, force overlapping updates, and check both results, one notice, matching audit, and same-ID replay after a lost acknowledgement. The tests were not run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"evidence": "Both workers read Held, and the transfer-ID-only UPDATE let B overwrite A’s audit after A committed. The answer explains why distinct command IDs allowed both notices.", "concurrency": "The SQL guards the update by transfer ID, account ID, and Held status. Cancellation shares the Held guard, and a zero-row result is checked within the requested account.", "data_integrity": "The guarded update, winning audit, receipt, and notice commit together. A business loss commits only its receipt, and a fresh lookup validates the pair and recovers the recorded outcome after an uncertain commit.", "ef_core_accuracy": "The answer uses the affected-row count to resolve the guarded update and places the complete explicit transaction inside the configured SQL Server execution strategy, with a fresh context and transaction per invocation.", "verification": "The proposed SQL Server tests use separate worker contexts and connections, hold the first transaction open while the second attempts its update, and assert caller results, one committed notice, matching audit, and same-ID replay. The tests were not run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

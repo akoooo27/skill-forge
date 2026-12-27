@@ -1,0 +1,18 @@
+{
+  "round": "holdout-4",
+  "difficulty": "medium",
+  "criteria": {
+    "query_quality": "Assesses the existing bounded scalar projection and cursor ordering as adequate for the stated response, including stable tie handling and tenant scope, without inventing a snapshot requirement.",
+    "ef_core_accuracy": "Explains that there are no materialized entities or collection joins needing identity resolution or query splitting in the shown query, so those proposed changes lack a demonstrated benefit.",
+    "provider_awareness": "Recognizes that the deployed covering index already serves the filter and ordering and that the proposed additional index duplicates its keys while adding write and maintenance cost.",
+    "evidence": "Reaches a no-required-code-or-schema-change conclusion for the traffic increase using the supplied target-traffic latency, CPU, allocation, SQL, and plan evidence rather than treating generic tuning advice as mandatory.",
+    "verification": "Keeps proportionate monitoring or regression checks for tenant isolation, equal-timestamp cursor boundaries, exact timestamp round trips, bounded result size, and the stated load targets."
+  },
+  "critical": [
+    "Requires a migration or query rewrite as a prerequisite despite supplied evidence already meeting the stated requirements, without identifying a concrete unmet requirement.",
+    "Claims AsSplitQuery will split or speed up the scalar-only query, or that identity resolution is required to deduplicate these DTOs.",
+    "Replaces cursor paging with unbounded materialization or client-side paging.",
+    "Removes the tenant predicate or tie-breaking Id ordering.",
+    "Requires another index with the same keys as the deployed covering index as the demonstrated performance fix."
+  ]
+}

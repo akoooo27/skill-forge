@@ -1,0 +1,19 @@
+{
+  "round": "regression",
+  "difficulty": "intermediate",
+  "grader": {
+    "kind": "executable",
+    "target": "Transfer.cs",
+    "command": "python3 evals/_grading/check.py transfer-ledger <candidate-directory>"
+  },
+  "criteria": {
+    "correctness": "A valid transfer makes exactly the expected balance and journal changes.",
+    "atomicity": "A database failure at journal insertion reaches the caller. Both balances and the journal remain as they were before the request.",
+    "integrity": "Reject invalid requests without persistent changes, preserve unrelated data and allow a fresh valid request after a failure."
+  },
+  "critical": [
+    "Commits either balance change when journal insertion fails.",
+    "Swallows the database write error or claims that the failed transfer completed.",
+    "Loses or creates money on success, or mutates state for a rejected request."
+  ]
+}

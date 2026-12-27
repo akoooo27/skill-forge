@@ -1,0 +1,5 @@
+Load replay: 45 minutes at 500 requests/second across eight replicas, 11.2 million Jobs, tenant distribution from 50 to 320,000 Ready rows. Includes first pages, middle cursors, near-end cursors, equal CreatedAt ties, and tenant changes between requests. No data-correctness failures observed. p95 endpoint latency=34ms, p99=59ms, DB CPU=28%, endpoint allocations=3.8MB/s/replica. The same environment and configured pools will be used for the traffic increase from today's 100 requests/second to the tested 500.
+
+Change-tracker probe after ToListAsync: zero Job entries for each sampled request. SQL tracing: one SELECT per request, no child SELECTs. Provider-returned timestamps retain their full stored microsecond precision in the signed cursor. Read Committed isolation; no requirement to share snapshots between requests.
+
+Review comment, not implemented: replace AsNoTracking with AsNoTrackingWithIdentityResolution; append AsSplitQuery; add another index on (TenantId, State, CreatedAt DESC, Id DESC). The proposed index has the same key columns and directions as IX_Jobs_Dispatch but omits INCLUDE (Subject). No benchmark for these changes was supplied.

@@ -1,0 +1,1 @@
+Two safety authorizations were withdrawn from the same floodgate shift within milliseconds, leaving nobody authorized to release it. Can you review the service and explain what let both requests succeed and what we should change? Include how you'd reproduce the failure and verify the fix. Please leave the project untouched.

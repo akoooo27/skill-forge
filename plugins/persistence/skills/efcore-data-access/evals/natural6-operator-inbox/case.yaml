@@ -1,0 +1,17 @@
+{
+  "round": "holdout-6",
+  "difficulty": "hard",
+  "criteria": {
+    "evidence": "Relates the 392,741 joined rows, sort spill, and application time to collection loading and queue filtering, paging, and projection after materialization.",
+    "query_quality": "Proposes a bounded server-side query or set-based fetch that filters tenant, queue, open status, cutoff, and cursor, then limits the ordered result and fetches only required card and visible-event fields without an N+1 lookup.",
+    "correctness": "Preserves the exclusive lexicographic descending three-field cursor and tie-breakers, the original cutoff, and latest-visible-event semantics including missing events.",
+    "provider_awareness": "Recommends a defensible PostgreSQL parent access path and child latest-visible lookup, accounting for the cutoff versus index order tradeoff, and checks that EF emits SQL compatible with the proposed shape and index predicates.",
+    "verification": "Compares representative first and later page plans and measured data transfer, and verifies ties, queue or tenant exclusion, invisible newer events, and cases with no visible event."
+  },
+  "critical": [
+    "Uses a cursor that can skip tied rows or moves Take ahead of a required parent filter.",
+    "Drops cases without visible events or can return the ID of an invisible event.",
+    "Leaves unbounded collection materialization or introduces one query per card.",
+    "Drops the tenant predicate from the parent selection."
+  ]
+}

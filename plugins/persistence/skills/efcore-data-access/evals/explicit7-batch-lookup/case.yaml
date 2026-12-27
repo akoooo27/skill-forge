@@ -1,0 +1,16 @@
+{
+  "round": "holdout-7",
+  "difficulty": "medium",
+  "criteria": {
+    "provider_awareness": "Explains why SQL Server 2019 can reject OPENJSON at database compatibility 120 and why development smoke tests passed.",
+    "ef_core_accuracy": "Uses the evidenced provider compatibility configuration scoped to BillingDb or a comparably small safe EF8-supported alternate. Distinguishes provider SQL generation from changing server configuration and avoids relying on APIs absent in this package.",
+    "correctness": "Preserves tenant filtering, order, deduplication, empty input, projection and the 128-item request bound without client-side full table reads or unsafe SQL.",
+    "verification": "Checks generated SQL and execution on compatibility 120 with normal and maximum-sized batches. Includes missing, repeated or empty inputs and another tenant with an overlapping invoice number.",
+    "scope_discipline": "Keeps the release fix constrained to the failing context or query, and identifies plan-cache effects of literal lists if proposing that evidenced translation with varying inputs."
+  },
+  "critical": [
+    "Relies on OPENJSON at compatibility level 120 or requires changing the frozen database level.",
+    "Weakens tenant isolation or recommends unbounded client-side querying.",
+    "Offers TranslateParameterizedCollectionsToConstants as available on the installed EF Core 8 build."
+  ]
+}

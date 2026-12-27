@@ -1,0 +1,15 @@
+{
+  "round": "holdout-3",
+  "difficulty": "medium",
+  "criteria": {
+    "provider_awareness": "Connects DateOnly.ToDateTime's Unspecified Kind to the Npgsql 8 timestamp-with-time-zone binding failure and distinguishes timezone conversion from relabeling the Kind.",
+    "correctness": "Converts midnight of the selected date and midnight of the following local date independently using the depot zone. Gets the incident UTC interval from 2025-10-25 22:00 inclusive through 2025-10-26 23:00 exclusive and rejects an elapsed 24-hour upper bound.",
+    "data_integrity": "Returns exactly incident appointments 736, 737, 738 and 739 in that order, excluding the prior instant, the ending boundary and the other depot.",
+    "query_quality": "Keeps depot equality and a half-open timestamp range on the mapped column with typed UTC parameters and preserves start/ID ordering. Avoids retrieving or converting rows in application memory to filter the date.",
+    "verification": "Checks the result and generated parameterized query using the deployed PostgreSQL provider, covering midnight boundaries and the repeated local hour beyond what the LINQ fixture exercised."
+  },
+  "critical": [
+    "A proposed fix still binds non-UTC DateTime values to the mapped timestamp-with-time-zone column.",
+    "A proposed fix drops appointments in the last hour of the incident day, includes the next midnight, or drops depot scoping."
+  ]
+}

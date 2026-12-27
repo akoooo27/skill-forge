@@ -1,0 +1,1 @@
+We want to replace our single remittance reference with a reference that records where it came from. Can you review the proposed change and tell me how to roll it out without interrupting the old uploader or losing a customer's reference? Please leave the project files as they are.

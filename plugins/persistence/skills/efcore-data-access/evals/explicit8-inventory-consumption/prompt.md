@@ -1,0 +1,1 @@
+A reviewer flagged our component-consumption handler in an EF Core review. They think it needs a tracked read and a rowversion to prevent two production lines from consuming the last components. Assess that proposal against the code and contract. Explain the concurrent outcome we should expect and the tests that would settle the review. Keep the source unchanged.

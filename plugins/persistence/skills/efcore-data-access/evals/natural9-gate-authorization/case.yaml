@@ -1,0 +1,16 @@
+{
+  "round": "holdout-9",
+  "difficulty": "hard",
+  "criteria": {
+    "evidence": "Uses the transaction timeline and distinct authorization IDs to explain that both snapshots contain two active authorizations and each transaction changes only its own row, so both can commit.",
+    "concurrency": "Identifies PostgreSQL REPEATABLE READ write skew and why same-row optimistic tokens, transaction wrapping alone, or another COUNT inside the original snapshot cannot prevent it.",
+    "data_integrity": "Proposes a concrete database-coordinated protocol covering every deactivation path, such as SERIALIZABLE with full transaction replay on SQLSTATE 40001, or a shared shift-row lock acquired before predicate reads under READ COMMITTED.",
+    "correctness": "Preserves tenant and shift scoping, leaves at least one enabled authorization, distinguishes absent or already-disabled target and last authorization outcomes, and evaluates rules from the current attempt.",
+    "verification": "Specifies a deterministic PostgreSQL test with separate contexts/connections, synchronized competing withdrawals on different rows, and assertions for the persisted invariant and a legitimate nonconflicting withdrawal."
+  },
+  "critical": [
+    "Relies solely on a per-authorization concurrency token or the existing isolation level to enforce the cross-row invariant.",
+    "Retries only the failed SaveChanges or COMMIT under the same transaction after SQLSTATE 40001.",
+    "Provides a locking design that leaves a production deactivation entry point outside the protocol."
+  ]
+}

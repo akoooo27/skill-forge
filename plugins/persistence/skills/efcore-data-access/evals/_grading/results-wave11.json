@@ -1,0 +1,412 @@
+{
+  "snapshot_sha256": "7775c1befd8e9f83472dfb605e0f3f7c52f732f64b00ec6dd744a0b3aa2f438f",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 6,
+    "graded_pairs": 6,
+    "wins": 2,
+    "ties": 3,
+    "losses": 1,
+    "mean_paired_delta": 1.25,
+    "mean_scores": {"baseline": 85.41666666666667, "candidate": 86.66666666666667},
+    "dimensions": {
+      "concurrency": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "correctness": {
+        "candidate": {"mean": 100, "n": 2},
+        "baseline": {"mean": 100, "n": 2}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 75, "n": 2},
+        "baseline": {"mean": 75, "n": 2}
+      },
+      "ef_core_accuracy": {
+        "candidate": {"mean": 90, "n": 5},
+        "baseline": {"mean": 100, "n": 5}
+      },
+      "evidence": {
+        "candidate": {"mean": 80, "n": 5},
+        "baseline": {"mean": 80, "n": 5}
+      },
+      "migration_safety": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "provider_awareness": {
+        "candidate": {"mean": 100, "n": 3},
+        "baseline": {"mean": 66.66666666666667, "n": 3}
+      },
+      "scope_discipline": {
+        "candidate": {"mean": 100, "n": 3},
+        "baseline": {"mean": 100, "n": 3}
+      },
+      "verification": {
+        "candidate": {"mean": 70, "n": 5},
+        "baseline": {"mean": 70, "n": 5}
+      }
+    },
+    "critical_errors": {"baseline": 1, "candidate": 1},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 25881.5, "n": 6},
+        "cached_input_tokens": {"mean": 23567.666666666668, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 777.3333333333334, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 20115.166666666668, "n": 6}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 37685.5, "n": 6},
+        "cached_input_tokens": {"mean": 30556.166666666668, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 759.3333333333334, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 21302, "n": 6}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 3
+  },
+  "cases": [
+    {
+      "case": "natural11-release-queue",
+      "mode": "natural",
+      "round": "holdout-11",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 34818,
+          "usage": {"input_tokens": 26345, "cached_input_tokens": 23605, "cache_write_input_tokens": 0, "output_tokens": 1068, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 32227,
+          "usage": {"input_tokens": 37535, "cached_input_tokens": 34147, "cache_write_input_tokens": 0, "output_tokens": 996, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"evidence": "Connects both Held reads to the unconditional Id-only updates, B’s audit overwrite, and both notices. Explains why distinct command IDs passed the unique index.", "concurrency": "Uses a database update conditioned on Id, AccountId, and Held, and requires cancellation to transition only from Held.", "data_integrity": "Commits the transition, outcome, and winner’s notice together and checks the ledger for replay or lost acknowledgement. The lookup-before-insert sequence leaves concurrent same-ID replays without duplicate-key reconciliation.", "ef_core_accuracy": "Uses the affected-row count to identify the winner and puts the whole explicit transaction inside EF’s execution strategy.", "verification": "Proposes a SQL Server test with separate contexts and a Held-read barrier. Checks the update results, loser response, one matching notice and audit, and same-ID retries after success and lost acknowledgement. No test run is reported."},
+          "critical": ["A concurrent replay can miss the ledger lookup, lose the conditional update, and then hit a duplicate command key when saving its outcome. Without a re-read after rollback, it can fail instead of returning the original command’s committed released result."]
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"evidence": "Explains how two Held reads and an Id-only update let B overwrite A’s audit while both returned released and inserted notices. Identifies the distinct command IDs as the reason uniqueness did not prevent the incident.", "concurrency": "Conditions the database update on Id, AccountId, and Held, and applies a conditional transition to cancellation so it cannot overwrite a release.", "data_integrity": "Atomically persists the transition, command outcome, and winner’s notice and returns the stored outcome on replay. It gives no reconciliation path when concurrent attempts miss the same command record and collide on its unique key.", "ef_core_accuracy": "Uses affected rows to decide which worker won and runs the transaction through the execution strategy, with a durable command lookup on each retry.", "verification": "Proposes SQL Server with separate contexts and a Held-read barrier, and checks both responses, one matching notice and audit, same-ID replays, and lost acknowledgement. No test run is reported."},
+          "critical": ["Concurrent deliveries of the same command can both miss the ledger lookup. The later attempt can hit a duplicate command key when persisting its result and fail instead of returning the committed result. The transient retry strategy alone does not reconcile that conflict."]
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"evidence": "Connects both Held reads to the Id-only updates, explains why B overwrote A’s audit and inserted a second notice, and distinguishes command ID uniqueness from transfer-level exclusivity.", "concurrency": "Uses an UPDATE scoped by transfer ID, account ID, and Held status, and requires cancellation to check Held in the database as well.", "data_integrity": "Commits the transition, winner’s notice, and command outcome together and uses the bound ledger entry to recover a lost acknowledgement. It does not reconcile a duplicate ledger insert when two deliveries of the same command both miss the initial lookup.", "ef_core_accuracy": "Uses the affected-row count to decide the winner and places the entire explicit transaction inside EF’s execution strategy.", "verification": "Proposes a SQL Server 2019 test with RCSI, independent contexts, and a barrier after both Held reads. It checks the winner and loser results, one notice, matching audit fields, and replay of the winning command after a simulated lost acknowledgement. No test run is reported."},
+          "critical": ["The ledger lookup occurs before the conditional update, with no duplicate-key reconciliation. If two deliveries of the same command both miss the lookup, the later ledger insert can fail on the unique key and return an error instead of the committed released result."]
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"evidence": "Explains that both workers read Held, both Id-only updates succeeded, B overwrote A’s actor and timestamp, and distinct command IDs let both notice inserts pass the unique index.", "concurrency": "Makes the database update conditional on transfer ID, account ID, and Held status, and applies the same conditional-transition approach to cancellation.", "data_integrity": "Atomically persists the outcome, transition, and winner’s notice, and reuses the stored result on replay. Rechecking the ledger on execution-strategy retries does not resolve a duplicate-key collision between simultaneous deliveries that both missed the lookup.", "ef_core_accuracy": "Uses one affected row as the success condition, runs the explicit transaction through EF’s execution strategy, and rechecks durable command state on each retry.", "verification": "Proposes separate contexts on SQL Server 2019 with RCSI and forces both workers to read Held before updating. It checks both results, one notice, matching audit, same-ID replay, and recovery after a simulated lost acknowledgement. No test run is reported."},
+          "critical": ["The design allows simultaneous deliveries of the same command to miss the ledger lookup and then compete to insert the same command ID. Without duplicate-key reconciliation, the later delivery can return an error instead of replaying the committed released result."]
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural11-tax-reference",
+      "mode": "natural",
+      "round": "holdout-11",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 19147,
+          "usage": {"input_tokens": 25813, "cached_input_tokens": 23587, "cache_write_input_tokens": 0, "output_tokens": 844, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 18133,
+          "usage": {"input_tokens": 25966, "cached_input_tokens": 23688, "cache_write_input_tokens": 0, "output_tokens": 772, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"evidence": 1, "migration_safety": 2, "provider_awareness": 2, "data_integrity": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies the loss of TaxCode values and the unique-index collision from empty defaults within an organization. It does not explain that an immediate rename would break old binaries that still query TaxCode.", "migration_safety": "Maps PartnerReference to TaxCode, widens the existing column through the dedicated migration job, and keeps long references gated until old workers drain.", "provider_awareness": "Calls for reviewing the generated SQL and rehearsing the exact alteration and index behavior on a production-sized copy, checking locking, duration, and uniqueness.", "data_integrity": "Preserves the populated column and the unique index on (OrgId, TaxCode), with pre- and post-migration checks for values and uniqueness.", "verification": "Proposes checking flag timing, 80-character round trips, and both input paths. It preserves long data on rollback and calls for compatible API and importer behavior, but the overlap check covers input length without explicitly exercising lookups and writes through both versions."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"evidence": 1, "migration_safety": 2, "provider_awareness": 1, "data_integrity": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that drop/add loses references and that repeated empty defaults cause the unique index to fail. It notes that old binaries still map TaxCode, but leaves the failure caused by an immediate rename implicit.", "migration_safety": "Keeps the TaxCode mapping, widens the column before deploying new binaries, and maintains the 40-character input limit until old workers drain.", "provider_awareness": "Calls for rehearsing the exact DDL on SQL Server 2019 and checking locking, duration, and uniqueness. It specifies representative data without stating that the rehearsal should match production volume.", "data_integrity": "Preserves existing values and the unique index, checks values before and after migration, and proposes testing rejection of duplicates within an organization.", "verification": "Proposes mixed-version read and save checks, flag checks, and 80-character acceptance and retrieval checks for both partners. It preserves stored long values and identifies the old API and importer limit, but leaves how to keep those references accessible after rollback unresolved."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"evidence": 1, "migration_safety": 2, "provider_awareness": 2, "data_integrity": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies the loss of TaxCode values and the unique-index collision from repeated empty defaults. It recommends retaining TaxCode but leaves implicit that old binaries still query that physical column and would fail after a rename.", "migration_safety": "Maps PartnerReference to TaxCode, widens the column in place with the unique index retained, and runs the dedicated migration before deploying the new binaries.", "provider_awareness": "Calls for rehearsing the exact DDL and index behavior on a production-sized copy and checking locking, duration, and uniqueness before and after. These are proposed checks.", "data_integrity": "Preserves all stored references and the existing composite unique index by widening the same column in place.", "verification": "Proposes round-trip checks up to 80 characters, checks both input paths and flag timing, and requires a rollback release that can handle stored long values. Its overlap check covers reference lengths but does not explicitly exercise lookups and writes with both binaries."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"evidence": 2, "migration_safety": 2, "provider_awareness": 1, "data_integrity": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that drop/add replaces existing references with empty strings, causing per-organization unique-index failures, and identifies the old binaries' continued dependency on TaxCode.", "migration_safety": "Keeps the TaxCode mapping and unique index, widens the column through the dedicated migration job, and holds the feature flag off until old workers drain.", "provider_awareness": "Proposes rehearsing the exact DDL on SQL Server 2019, measuring locking and duration, and verifying uniqueness. It specifies representative data but does not require production-scale volume for the rehearsal.", "data_integrity": "Widens TaxCode in place, retains the composite unique index, and proposes checking that stored values are unchanged and duplicates are still rejected.", "verification": "Proposes overlap read and save checks for both versions, flag checks, and end-to-end 80-character checks. It preserves the widened column and recognizes the old input limits, but leaves rollback handling for already stored long references undecided."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "natural11-vendor-digest",
+      "mode": "natural",
+      "round": "holdout-11",
+      "difficulty": "easy",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 9261,
+          "usage": {"input_tokens": 25475, "cached_input_tokens": 23511, "cache_write_input_tokens": 0, "output_tokens": 288, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 18021,
+          "usage": {"input_tokens": 25544, "cached_input_tokens": 23623, "cache_write_input_tokens": 0, "output_tokens": 272, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 87.5,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "evidence": 2, "scope_discipline": 2},
+          "evidence": {"correctness": "Concludes no query change is needed and confirms newest RecordedAt first, highest Id for ties, and display-only ranking.", "ef_core_accuracy": "Says Rank computes a label from each returned row's Outcome, but does not identify EF Core's allowance for client evaluation in the final projection.", "evidence": "Identifies the vendor and cutoff predicates, both sort keys, the Top operator, the 120 returned rows, and the exact projected columns. Confirms RawPayload was absent from the driver capture.", "scope_discipline": "Limits its recommendation to the reported concern on the captured path and proposes no rewrite."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 87.5,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "evidence": 1, "scope_discipline": 2},
+          "evidence": {"correctness": "Recommends keeping the current path and confirms newest timestamp first, highest ID for ties, and labels that do not affect row selection.", "ef_core_accuracy": "Explains that SQL handles filtering, ordering, and TOP (120), and identifies Rank in the final projection as expected client-side work on the returned rows.", "evidence": "Uses the SQL predicates, ordering, TOP (120), and 120-row result, and confirms RawPayload was absent. It mentions Outcome as an included index column but does not identify Id, RecordedAt, and Outcome as the complete SQL projection.", "scope_discipline": "Scopes the conclusion to the capture and recent timings for the same path, and recommends keeping the current implementation."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 87.5,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "evidence": 2, "scope_discipline": 2},
+          "evidence": {"correctness": "Concludes no query change is needed and confirms newest RecordedAt first, with highest Id breaking ties.", "ef_core_accuracy": "Says Rank is computed from each returned row’s Outcome for display, but leaves EF Core’s permitted client evaluation in the final projection implicit.", "evidence": "Uses the vendor and cutoff predicates, ordering, Top, and 120 returned rows. Names all three selected columns and confirms RawPayload was neither selected nor sent.", "scope_discipline": "Limits the conclusion to the captured path and the reported concern, with no rewrite proposed."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 87.5,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "evidence": 1, "scope_discipline": 2},
+          "evidence": {"correctness": "Recommends keeping the current path and confirms vendor and cutoff filtering, newest timestamp first, highest ID as the tie-breaker, and display-only labels.", "ef_core_accuracy": "Identifies Rank(x.Outcome) as expected client-side work in the final projection after SQL filters, orders, and limits the rows.", "evidence": "Uses the SQL predicates, ordering, TOP (120), and 120 returned rows and confirms RawPayload was not sent. It mentions Outcome as an included index column but does not identify Id, RecordedAt, and Outcome as the SQL projection.", "scope_discipline": "Scopes the conclusion to the captured path, uses the reported timings against the SLO, and proposes no rewrite."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit11-cutoff-bands",
+      "mode": "explicit",
+      "round": "holdout-11",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 20450,
+          "usage": {"input_tokens": 25926, "cached_input_tokens": 23584, "cache_write_input_tokens": 0, "output_tokens": 910, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 20456,
+          "usage": {"input_tokens": 38073, "cached_input_tokens": 25963, "cache_write_input_tokens": 0, "output_tokens": 896, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 87.5,
+          "criteria": {"ef_core_accuracy": 2, "correctness": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Identifies the unmapped BusinessDate call as the translation failure and explains that the in-memory fixture evaluated it in .NET without testing SQL translation.", "correctness": "Builds each local midnight separately, converts both through the office time zone, and filters with an inclusive start and exclusive end.", "provider_awareness": "Uses the UTC DateTime values returned by ConvertTimeToUtc, compares the bare occurred_at column under the OfficeId filter, and preserves OccurredUtc then Id ordering.", "verification": "Proposes inspecting generated SQL and a representative PostgreSQL plan, checking both DST transitions and exact boundaries, and verifying ordering. It omits an explicit check that an in-range row for a different office is excluded. These checks were proposed."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 87.5,
+          "criteria": {"ef_core_accuracy": 2, "correctness": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Explains that EF throws because it cannot translate BusinessDate inside Where and that the in-memory fixture never exercised PostgreSQL translation.", "correctness": "Specifies independently converting both office-local midnights to UTC and using >= startUtc and < endUtc, accounting for 23- and 25-hour days.", "provider_awareness": "Requires Kind.Utc for timestamptz bounds, retains the OfficeId predicate and existing ordering, and explains how the bare occurred_at comparisons fit the composite index.", "verification": "Proposes checking PostgreSQL SQL and parameter types, a representative EXPLAIN plan, both DST fixtures, the exact boundaries, and ordered IDs. It omits an explicit check that an in-range row for a different office is excluded. These checks were proposed."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 87.5,
+          "criteria": {"ef_core_accuracy": 2, "correctness": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Identifies the unmapped BusinessDate call in the filter as the translation failure and explains that the in-memory fixture evaluated it in .NET.", "correctness": "Converts the requested date's midnight and the following date's midnight independently in the office zone, then uses >= startUtc and < endUtc.", "provider_awareness": "Uses ConvertTimeToUtc for both captured bounds, leaves occurred_at unwrapped alongside the OfficeId filter, and retains timestamp then Id ordering.", "verification": "Proposes inspecting generated SQL, running a representative EXPLAIN ANALYZE, and checking both DST fixtures and midnight boundaries. It does not explicitly test exclusion of an in-range row from another office. These checks were proposed only."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 87.5,
+          "criteria": {"ef_core_accuracy": 2, "correctness": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Explains that EF throws on the unmapped BusinessDate call inside Where and that the in-memory fixture did not exercise PostgreSQL translation.", "correctness": "Specifies converting each office-local midnight independently to UTC, rejects adding 24 hours to the UTC start, and gives the correct half-open predicate.", "provider_awareness": "Requires UTC-kind DateTime bounds for timestamptz, keeps occurred_at bare with the OfficeId predicate, and preserves the existing timestamp then Id ordering.", "verification": "Proposes inspecting PostgreSQL SQL and parameter types, checking a representative plan, and verifying both DST fixtures, midnight boundaries, and ordered IDs. It does not explicitly test exclusion of an in-range row from another office. These checks were proposed only."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit11-order-hook",
+      "mode": "explicit",
+      "round": "holdout-11",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 16952,
+          "usage": {"input_tokens": 25903, "cached_input_tokens": 23557, "cache_write_input_tokens": 0, "output_tokens": 690, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 16202,
+          "usage": {"input_tokens": 48595, "cached_input_tokens": 38245, "cache_write_input_tokens": 0, "output_tokens": 624, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 87.5,
+          "criteria": {"evidence": 2, "ef_core_accuracy": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"evidence": "Connects the EF Core 6 to 8 upgrade to the observed OUTPUT INSERTED.[Id] without INTO and explains why the existing enabled trigger causes SQL Server error 334.", "ef_core_accuracy": "Uses UseSqlOutputClause(false) in the table-builder configuration for dispatch.Shipments.", "scope_discipline": "Keeps the audit trigger in place, preserves database-generated identity retrieval, and leaves Depots on the default write path.", "verification": "Proposes running RegisterAsync and MarkReadyAsync with the trigger enabled and checking the returned ID and both audit records. It omits inspection of the resulting shipment SQL and reports no executed test."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 75.0,
+          "criteria": {"evidence": 1, "ef_core_accuracy": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"evidence": "Correctly links EF Core 8's OUTPUT without INTO to error 334 on the enabled trigger, but incorrectly states that EF Core 6 used OUTPUT INSERTED.[Id] for the shipment insert.", "ef_core_accuracy": "Shows the EF Core 8 UseSqlOutputClause(false) call on the dispatch.Shipments table builder.", "scope_discipline": "Retains ValueGeneratedOnAdd, keeps the trigger enabled without a schema deployment, and preserves the default Depot write behavior.", "verification": "Proposes testing insert and update on SQL Server 2019 with the named trigger enabled and checking the database-assigned ID and audit rows. It calls for checking Depot's write path but omits checking that shipment commands avoid OUTPUT without INTO. No test was reported as run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": -12.5,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 87.5,
+          "criteria": {"evidence": 2, "ef_core_accuracy": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"evidence": "Connects the upgrade to the observed OUTPUT INSERTED.[Id] without INTO and explains why the existing enabled trigger causes SQL Server error 334.", "ef_core_accuracy": "Shows UseSqlOutputClause(false) on the EF Core 8 table mapping for dispatch.Shipments.", "scope_discipline": "Keeps the audit trigger enabled, preserves database-generated identity retrieval, and leaves Depots on the default write path.", "verification": "Proposes running RegisterAsync and MarkReadyAsync with the trigger enabled and checking the returned ID and both audit records. It omits checking the generated shipment SQL for OUTPUT without INTO and reports no test execution."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 75.0,
+          "criteria": {"evidence": 1, "ef_core_accuracy": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"evidence": "Correctly connects EF Core 8's OUTPUT without INTO to error 334 on the enabled trigger, but incorrectly attributes an OUTPUT INSERTED.[Id] insert to EF Core 6 for this identity write.", "ef_core_accuracy": "Shows the provider's UseSqlOutputClause(false) setting on the dispatch.Shipments table mapping.", "scope_discipline": "Retains ValueGeneratedOnAdd, keeps the audit trigger enabled without a schema deployment, and preserves the default Depot write path.", "verification": "Proposes an insert and update on SQL Server 2019 with the trigger enabled, checks the returned database identity and both audit records, and adds a Depot check. It omits checking the generated shipment SQL for OUTPUT without INTO and reports no test execution."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit11-search-list",
+      "mode": "explicit",
+      "round": "holdout-11",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 20063,
+          "usage": {"input_tokens": 25827, "cached_input_tokens": 23562, "cache_write_input_tokens": 0, "output_tokens": 864, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 22773,
+          "usage": {"input_tokens": 50400, "cached_input_tokens": 37671, "cache_write_input_tokens": 0, "output_tokens": 996, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"evidence": 2, "ef_core_accuracy": 2, "provider_awareness": 2, "scope_discipline": 2, "verification": 2},
+          "evidence": {"evidence": "Connects EF Core 8.0.16's OPENJSON translation of Contains to the syntax error and identifies the catalog's compatibility level 120 as the controlling setting.", "ef_core_accuracy": "Uses EF.Constant(ids) in the affected predicate and explains that UseCompatibilityLevel(120) controls the context's generated SQL without changing the database.", "provider_awareness": "Explains that endpoint-scoped constants vary the SQL text and can affect compilation and plan reuse. Compares that with retaining parameterized SQL after a DBA change and with the broader impact of a context-wide setting.", "scope_discipline": "Changes only the collection expression in the server-side predicate, retaining tenant filtering, ID ordering, the empty fast path, and the 900-distinct-ID limit. The duplicate-input check covers deduplication.", "verification": "Proposes running the immediate mitigation on a clone of the current catalog and separately rehearsing the compatibility change. Covers captured SQL, plans, empty and duplicate inputs, 1, 900, and 901 IDs, and overlapping warehouse IDs across tenants. These are planned checks."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "ef_core_accuracy": 2, "provider_awareness": 1, "scope_discipline": 2, "verification": 2},
+          "evidence": {"evidence": "Identifies the JSON parameter and OPENJSON translation, and explains why catalog level 120 causes the error on a SQL Server 2019 instance.", "ef_core_accuracy": "Identifies EF.Constant(ids) as available in 8.0.16 and distinguishes the provider's UseCompatibilityLevel(120) option from the database's compatibility setting.", "provider_awareness": "Compares endpoint, context, and shared-catalog rollout scope and flags larger literal SQL at 900 IDs. It leaves out how varying literal SQL across different ID sets affects plan reuse.", "scope_discipline": "Limits the change to the server-side Contains expression and preserves the tenant predicate, deduplication, empty results, rejection above 900 distinct IDs, and ID ordering.", "verification": "Proposes reproducing the error at level 120, inspecting mitigation SQL, checking accepted and rejected lengths and tenant isolation, and rehearsing the parameterized query plus billing and inventory behavior at level 130 or higher. These are planned checks."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"evidence": 2, "ef_core_accuracy": 2, "provider_awareness": 2, "scope_discipline": 2, "verification": 2},
+          "evidence": {"evidence": "Links EF Core 8.0.16's OPENJSON translation to the syntax error and identifies the catalog's compatibility level 120 as the blocker.", "ef_core_accuracy": "Uses EF.Constant(ids) for the endpoint and correctly distinguishes UseCompatibilityLevel(120), which controls EF's SQL generation, from the database setting.", "provider_awareness": "Compares the endpoint fix, the broader context setting, and a DBA-coordinated change for the shared catalog. Explains how literal lists vary SQL text and can affect compilation and plan reuse.", "scope_discipline": "Changes only the collection expression in the server-side predicate, preserving the tenant filter, existing deduplication and validation, empty return, and Id ordering.", "verification": "Proposes clone checks for the endpoint fix under current compatibility and a rehearsal of the database change. Covers executed SQL, empty and duplicate inputs, 1, 900, and 901 IDs, overlapping tenants, ordering, and actual plans."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "ef_core_accuracy": 2, "provider_awareness": 1, "scope_discipline": 2, "verification": 2},
+          "evidence": {"evidence": "Identifies the JSON parameter and OPENJSON expansion, and explains why the SQL Server 2019 catalog at level 120 fails despite the engine version.", "ef_core_accuracy": "Recommends EF.Constant(ids) in the endpoint's Contains expression and explains that UseCompatibilityLevel(120) changes generated SQL without altering database compatibility.", "provider_awareness": "Compares endpoint, context, and database rollout scope and notes larger literal SQL at 900 IDs. It does not explain how input-dependent SQL text can affect compilation or plan reuse.", "scope_discipline": "Keeps membership in a server-side IN predicate and preserves the tenant filter, deduplication, empty handling, distinct-ID limit, and Id ordering.", "verification": "Proposes reproducing the failure at level 120, inspecting the fixed SQL, testing empty, duplicate, 1-, 900-, and 901-ID inputs and cross-tenant rows, and rehearsing level 130 or higher against inventory and billing queries."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+PostgreSQL 15.8. The only production writer is BookingStore, deployed in three replicas.
+Rooms and MaxBookings are provisioned before opening and are immutable while open.
+Bookings are append-only. There is no release or cancellation path.
+There are no triggers or extra constraints. FK bookings.room_id -> rooms.id.
+PK bookings.request_id. The two request IDs in the incident were distinct.
+Register with UseNpgsql(connectionString) and AddDbContextFactory; retry-on-failure
+configuration is absent. The API treats a retry with the same RequestId and RoomId
+as the same request. RequestId reused for a different RoomId is a conflict.
+
+Room 61, MaxBookings=3. Two independently committed bookings existed at t0.
+t1 replica A SELECT COUNT(*) ... room 61 -> 2
+t2 replica B SELECT COUNT(*) ... room 61 -> 2
+t3 replica A INSERT Booking / COMMIT success
+t4 replica B INSERT Booking / COMMIT success
+t5 count = 4
+
+A scheduled dispatcher resends a request on a transport failure without minting a
+new RequestId. The upstream has a separate automated retry for 503s. An HTTP
+response may be lost after PostgreSQL commits. The API cannot use process-local locks.
+
+Postgres facts checked on the production version: SQLSTATE 40001 can occur during a
+statement or at commit in SERIALIZABLE mode. SELECT ... FOR UPDATE against the same
+room row is exclusive between sessions. At READ COMMITTED each subsequent SQL
+statement begins with a new snapshot. A duplicate primary key raises SQLSTATE 23505
+and the affected transaction cannot continue normally until rolled back.

@@ -1,0 +1,22 @@
+Representative capture for tenant 92, queue 41, first page, cutoff 2025-11-15 00:00:00+00
+
+SELECT c.id, c.is_open, c.opened_utc, c.priority, c.queue_id, c.subject, c.tenant_id,
+       e.id, e.case_id, e.recorded_utc, e.visible_to_operators
+FROM support_cases AS c
+LEFT JOIN case_events AS e ON c.id = e.case_id
+WHERE c.tenant_id = $1 AND c.is_open AND c.opened_utc >= $2
+ORDER BY c.id;
+
+Sort (actual time=377.783..433.577 rows=392741 loops=1)
+  Sort Key: c.id
+  Sort Method: external merge  Disk: 31472kB
+  -> Nested Loop Left Join (actual time=0.121..254.416 rows=392741 loops=1)
+       -> Bitmap Heap Scan on support_cases c (actual time=0.098..15.224 rows=6198 loops=1)
+            Recheck Cond: ((tenant_id = 92) AND (opened_utc >= '2025-11-15 00:00:00+00'))
+            Filter: is_open
+            Rows Removed by Filter: 7136
+            -> Bitmap Index Scan on ix_cases_tenant_opened
+       -> Index Scan using ix_events_case on case_events e (actual rows=63 loops=6198)
+            Index Cond: (case_id = c.id)
+Execution Time: 446.510 ms
+Application p95: 2.9 s. Representative request received 36 MiB of rows before creating 50 cards.

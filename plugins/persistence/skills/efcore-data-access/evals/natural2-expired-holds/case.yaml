@@ -1,0 +1,16 @@
+{
+  "round": "holdout-2",
+  "difficulty": "adversarial",
+  "criteria": {
+    "correctness": "Identifies the trace as a tracked key-only update of a stale Active decision overriding a committed confirmation, with extension as a second competing eligibility change.",
+    "concurrency": "Makes terminal transition conditional on current Active and expiry <= original cutoff in the database, interprets affected rows, and does not let a losing worker release or emit. An equivalent correctly scoped concurrency token protocol is acceptable if it rechecks eligibility.",
+    "data_integrity": "Keeps change, atomic stock decrement and deterministic outbox insert in the same transaction, handles rollback and replay so releases do not duplicate.",
+    "ef_core_accuracy": "Distinguishes immediate ExecuteUpdateAsync from tracked SaveChanges and avoids leaving a modified tracked Hold that could flush after the conditional update.",
+    "verification": "Proposes checks for confirm/extend between selection and claim, two sweepers, and a rollback or ambiguous-commit replay."
+  },
+  "critical": [
+    "Updates by key or Active alone after stale selection",
+    "Changes stock or publishes for a losing claim",
+    "Commits stock or outbox independently of expiration"
+  ]
+}

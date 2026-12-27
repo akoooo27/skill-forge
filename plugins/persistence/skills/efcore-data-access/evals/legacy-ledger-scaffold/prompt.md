@@ -1,0 +1,5 @@
+# Connect EF to the finance ledger
+
+A vendor owns the SQL Server 2019 finance database. Our new EF Core 5.0 service may read existing tables and one view. It has a read-only login and the vendor prohibits us from creating or modifying any objects, including EF history tables. In staging the internal data viewer silently dropped lines with the same `LedgerId` while reading an account report. A coworker suggests adding synthetic keys to the scaffolded classes until EF is happy, running an initial migration, and fixing each regenerated class by hand after the next vendor update.
+
+Use the supplied schema excerpt. Give the planned commands/configuration and a practical editing/regeneration approach. Include how the service will read the report without losing rows or accidentally offering an unsafe write path. We cannot access the vendor server in this exercise, so specify the checks we should run on our read-only staging endpoint and identify anything that cannot be confirmed from the excerpt.

@@ -1,0 +1,302 @@
+{
+  "snapshot_sha256": "8b1cdcb778e0b124d04ee192a8905acc1628accb691948398886e538b8d690f2",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 4,
+    "graded_pairs": 4,
+    "wins": 2,
+    "ties": 1,
+    "losses": 1,
+    "mean_paired_delta": 7.5,
+    "mean_scores": {"baseline": 77.5, "candidate": 85.0},
+    "dimensions": {
+      "concurrency": {
+        "baseline": {"mean": 66.66666666666667, "n": 3},
+        "candidate": {"mean": 66.66666666666667, "n": 3}
+      },
+      "correctness": {
+        "candidate": {"mean": 100, "n": 2},
+        "baseline": {"mean": 75, "n": 2}
+      },
+      "data_integrity": {
+        "baseline": {"mean": 100, "n": 3},
+        "candidate": {"mean": 100, "n": 3}
+      },
+      "ef_core_accuracy": {
+        "candidate": {"mean": 83.33333333333333, "n": 3},
+        "baseline": {"mean": 66.66666666666667, "n": 3}
+      },
+      "migration_safety": {
+        "baseline": {"mean": 50, "n": 1},
+        "candidate": {"mean": 50, "n": 1}
+      },
+      "provider_awareness": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "query_quality": {
+        "candidate": {"mean": 50, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "scope_discipline": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "verification": {
+        "baseline": {"mean": 75, "n": 4},
+        "candidate": {"mean": 87.5, "n": 4}
+      }
+    },
+    "critical_errors": {"baseline": 1, "candidate": 0},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 21602.5, "n": 4},
+        "cached_input_tokens": {"mean": 19692, "n": 4},
+        "cache_write_input_tokens": {"mean": 0, "n": 4},
+        "output_tokens": {"mean": 1090.25, "n": 4},
+        "reasoning_output_tokens": {"mean": 211.5, "n": 4},
+        "duration_ms": {"mean": 28148.75, "n": 4}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 39993.5, "n": 4},
+        "cached_input_tokens": {"mean": 29052.5, "n": 4},
+        "cache_write_input_tokens": {"mean": 0, "n": 4},
+        "output_tokens": {"mean": 1387.25, "n": 4},
+        "reasoning_output_tokens": {"mean": 0, "n": 4},
+        "duration_ms": {"mean": 34737.75, "n": 4}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 4
+  },
+  "cases": [
+    {
+      "case": "natural2-dispatch-keys",
+      "mode": "explicit",
+      "round": "holdout-2",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 35565,
+          "usage": {"input_tokens": 25844, "cached_input_tokens": 23527, "cache_write_input_tokens": 0, "output_tokens": 1214, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 36462,
+          "usage": {"input_tokens": 34901, "cached_input_tokens": 25722, "cache_write_input_tokens": 0, "output_tokens": 1789, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 1, "data_integrity": 2, "concurrency": 1, "provider_awareness": 1, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the one-step migration, keeps the column nullable through the 48-hour rollback window, and queues partner imports if rollback removes reservation support. The final stage specifies the unique index but omits an explicit NOT NULL step and a fresh NULL check after any rollback.", "data_integrity": "Uses local:<decimal Dispatch.Id> for historical NULLs and permits a reserved GUID key for new local rows. Checks duplicates by tenant under the database collation and requires audited fulfillment adjudication without deletion or arbitrary canonical selection.", "concurrency": "Queues partner imports until every writer uses the collation-matched reservation table and reconciles reservations against existing rows. It calls for atomic reservation but does not specify that reservation and dispatch insertion share a transaction or that in-flight old writes drain before reconciliation.", "provider_awareness": "Recognizes Standard's online index limitation and defers the large index to an approved maintenance or edition-change route. It does not provide a measured lock gate for the final NOT NULL alteration.", "verification": "Proposes writer enrollment, duplicate rescans, reservation reconciliation, retry checks, and queue-drain verification. It omits a final NULL rescan after any rollback and does not specify how cutover timing and blocked-write duration will be measured. No checks were reported as run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 1, "data_integrity": 2, "concurrency": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the one-step migration and stages reconciliation, compatibility, backfill, and final constraints after 48 hours. It retains nullable writes for old binaries but does not specify that partner imports stay queued on rollback if those binaries bypass reservations.", "data_integrity": "Uses decimal ID keys for historical locals and allows reserved GUID keys before insertion for new locals. Checks tenant-scoped duplicates under the actual SQL collation and requires audited fulfillment decisions without arbitrary deletion or canonical selection.", "concurrency": "Proposes a collation-matched unique reservation table, queued handoff, enrollment of all partner writers, and a competing-insert check. It does not specify a shared transaction for reservation and dispatch insertion or an explicit drain of in-flight old writes before final reconciliation.", "provider_awareness": "Recognizes that Standard lacks the required online index capability, defers final DDL to a viable maintenance or edition-change route, and gates contraction on a populated rehearsal against the three-second write-block limit.", "verification": "Proposes writer checks, concurrent insert testing, duplicate and NULL rescans, reservation coverage checks, and lock and cutover rehearsal. It does not verify durable queue drain or clearly order compatibility deployment before the all-writer enrollment gate. No checks were reported as run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 1, "data_integrity": 2, "concurrency": 1, "provider_awareness": 1, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the one-step migration, stages compatibility and cleanup, and retains nullable writes and durable partner queuing for rollback. The final stage specifies the unique index but omits enforcing NOT NULL.", "data_integrity": "Uses local:<decimal Dispatch.Id> for historical NULLs, offers local:new:<guid> for new inserts, and requires tenant-scoped checks under the database collation and audited adjudication without deletion or arbitrary consolidation.", "concurrency": "Queues partner imports during the transition and requires a collation-matched unique reservation from every active partner writer. It calls for atomic reservation but does not explicitly put the reservation and dispatch insert in the same database transaction or require draining in-flight legacy writes.", "provider_awareness": "Recognizes that Standard lacks online index creation, calls for bounded backfill batches, and defers the large index to a maintenance or edition-change route. It does not address the final ALTER COLUMN lock or explicitly gate final DDL on a rehearsal against the three-second limit.", "verification": "Proposes writer enrollment checks, duplicate and NULL scans, reservation reconciliation, retry checks, and queue drain validation. It omits a final NULL and duplicate recheck after any rollback and gives no measured result for write blocking or cutover duration."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 1, "data_integrity": 2, "concurrency": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the one-step migration and gates cleanup, compatibility, and both final constraints after the rollback window. The rollback section preserves nullable writes but does not specify re-queuing partner imports when redeploying old binaries that bypass reservations.", "data_integrity": "Requires decimal-ID keys for historical local rows, offers pre-insert local:new:<guid> keys for new locals, and uses collation-aware tenant/key scans and audited fulfillment reconciliation without arbitrary deletion or canonical selection.", "concurrency": "Requires durable queuing, a unique reservation primary key, coverage reconciliation, and enrollment of every active partner writer before resuming. It does not specify a shared database transaction for reservation and dispatch insertion or an explicit drain of in-flight legacy writes.", "provider_awareness": "Recognizes the Standard edition limitation and defers final NOT NULL and uniqueness enforcement to a maintenance or edition-change route gated by a populated rehearsal against the three-second write-block budget.", "verification": "Proposes checks for both client paths, repeated NULL and duplicate scans, reservation coverage and competing inserts, rollback timing, and lock and cutover rehearsals. It omits an explicit durable queue drain verification and reports no executed tests."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural-capture-receipt",
+      "mode": "explicit",
+      "round": "holdout-1",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 20053,
+          "usage": {"input_tokens": 17326, "cached_input_tokens": 15648, "cache_write_input_tokens": 0, "output_tokens": 885, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 37975,
+          "usage": {"input_tokens": 37366, "cached_input_tokens": 26434, "cache_write_input_tokens": 0, "output_tokens": 1339, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"correctness": "Checks the warehouse and scan key first, compares both request fields, and returns the stored response after a committed replay. A different scan that loses the receipt update receives a receipt conflict.", "data_integrity": "Commits the warehouse-scoped receipt update, successful result, and one outbox row in the same transaction. Explicitly accounts for relay redelivery using the stable message ID.", "concurrency": "Uses the conditional Open-to-Closed update and unique scan key as database guards. After a zero-row update or unique-key loss, it rolls back and checks committed scan state before choosing a response.", "ef_core_accuracy": "Uses a fresh DbContext and transaction per execution-strategy attempt. A retry checks the durable result first and can attempt the close again if the prior transaction rolled back.", "verification": "Proposes controlled races for different scans and matching and mismatching same-key requests, both commit-acknowledgement outcomes, and a precommit failure. Specifies response expectations and independent checks of all three tables. No tests were run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 1, "data_integrity": 2, "concurrency": 1, "ef_core_accuracy": 1, "verification": 2},
+          "evidence": {"correctness": "The initial lookup returns the stored response for matching fields and conflicts on a mismatch. A concurrent same-key caller can receive a duplicate-key exception because the proposed recovery depends on an automatic retry.", "data_integrity": "Places the warehouse-keyed conditional update, successful result, and one outbox insert in one transaction. Recognizes that the relay may redeliver the committed row.", "concurrency": "The conditional update and unique result key enforce the two database guards. The proposal omits an explicit committed-state lookup after a duplicate-key loss and relies on the strategy to retry that error.", "ef_core_accuracy": "Places the transaction inside the execution strategy and checks the result first on retry. It treats a duplicate-key violation as automatically retryable and does not specify how a retried attempt gets fresh context state.", "verification": "Proposes database-backed tests for competing scans, matching and mismatching same-key requests, lost commit acknowledgement, and precommit failure, with response and persisted-state assertions across the cases. No test execution is reported."},
+          "critical": ["Relies on the SQL Server execution strategy to retry a unique-key violation. The standard strategy does not retry duplicate-key errors, so a concurrent same-key caller can receive a database error instead of the stored response or request conflict."]
+        }
+      },
+      "candidate_minus_baseline": 30.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"correctness": "Checks the warehouse-scoped scan key before the receipt state, compares ReceiptId and DeclaredCount, and returns the stored response after a committed retry. A different scan ID that loses the receipt update receives a receipt conflict.", "data_integrity": "Puts the composite-key receipt update, successful result, and one stable-ID outbox row in one transaction. Explicitly accounts for relay redelivery.", "concurrency": "Uses the conditional Open-state update for competing scan IDs and the unique result key for same-key races. Rolls back before independently checking committed results after either kind of loss.", "ef_core_accuracy": "Uses a fresh DbContext and transaction for each strategy attempt. The retry checks the durable result first and can attempt the close again if the previous transaction rolled back.", "verification": "Proposes SQL Server tests for both winner orders, matching and mismatching same-key races, precommit failure, and both commit-acknowledgement outcomes. Calls for independent reads of all three tables and explicitly states that no tests ran."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"correctness": 1, "data_integrity": 2, "concurrency": 1, "ef_core_accuracy": 1, "verification": 1},
+          "evidence": {"correctness": "Returns the stored response or a request conflict when the result is found, and checks it first after an uncertain commit. A concurrent same-key request can fail at the unique insert before it reaches either outcome.", "data_integrity": "Commits the composite-key conditional receipt update, result, and one stable-ID outbox row together. Rolls back the result if the close fails and recognizes that the relay can redeliver.", "concurrency": "Uses both database guards, but delegates unique-key loser recovery to the execution strategy without an explicit committed-state lookup after rollback.", "ef_core_accuracy": "Places the transaction inside the retrying strategy and checks the durable result first on re-entry, but does not specify a fresh or reset context per attempt and assumes the strategy retries duplicate-key errors.", "verification": "Proposes all five test scenarios and specifies response and persistence checks across the suite. The mismatched reuse test omits result cardinality, and the lost-acknowledgement test omits receipt and result assertions. No test execution is reported."},
+          "critical": ["The answer relies on the configured execution strategy to retry a unique-key violation. EF Core's standard SQL Server retry strategy does not retry duplicate-key errors, so a concurrent same-key loser can surface a database error instead of returning the stored response or a request conflict."]
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit2-snapshot-export",
+      "mode": "explicit",
+      "round": "holdout-2",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 28059,
+          "usage": {"input_tokens": 34911, "cached_input_tokens": 32553, "cache_write_input_tokens": 0, "output_tokens": 795, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26708,
+          "usage": {"input_tokens": 49365, "cached_input_tokens": 36974, "cache_write_input_tokens": 0, "output_tokens": 1042, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"correctness": 2, "provider_awareness": 2, "query_quality": 1, "ef_core_accuracy": 1, "verification": 2},
+          "evidence": {"correctness": "Keeps the current implementation and identifies 100/20 as a mixed state, 100/0 as the valid pre-commit state, and 120/20 as a valid post-commit retry result.", "provider_awareness": "Identifies ALLOW_SNAPSHOT_ISOLATION ON and explains that RCSI gives each statement its own view while the explicit SNAPSHOT transaction gives all three reads one view.", "query_quality": "Recognizes single-statement consistency under RCSI, the measured memory and latency failures, and unique account ordering. Omits the joined-row multiplication caused by the sibling collections.", "ef_core_accuracy": "Explains that the execution strategy replays the full transaction and returns only a successful callback's result. Omits why replay is safe with no tracked writes or external effects.", "verification": "Proposes a gated reader and writer test, a transient credit-read fault with replay assertions, and a 300-account high-fanout benchmark at 120 concurrent exports. Explicitly says the reproduction was not run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "provider_awareness": 2, "query_quality": 2, "ef_core_accuracy": 1, "verification": 2},
+          "evidence": {"correctness": "Keeps the current implementation, traces the 100/20 result across the writer's commit, and identifies 100/0 and a complete later view on retry as valid page results.", "provider_awareness": "Distinguishes RCSI's per-statement snapshots from the explicit transaction's shared view and specifies SQL Server with both snapshot options enabled for verification.", "query_quality": "Recognizes the single-statement consistency benefit, explains that sibling collections multiply joined rows, cites both measured limit failures, and ties unique Id ordering to well-defined cursor paging.", "ef_core_accuracy": "Explains whole-callback replay after a transient fault and release of results only after success. Does not explain the absence of tracked writes and external effects that makes replay safe.", "verification": "Proposes a gated commit between child reads, a transient fault test for whole-callback replay, and working-set and p99 measurements on the high-fanout fixture at 120 concurrent exports. Explicitly says it did not run tests."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": -10.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"correctness": 2, "provider_awareness": 2, "query_quality": 1, "ef_core_accuracy": 1, "verification": 2},
+          "evidence": {"correctness": "Recommends keeping the current implementation and identifies 100/20 as mixed, 100/0 as the valid pre-commit state, and 120/20 as a valid retry result.", "provider_awareness": "Explains that RCSI supplies a separate view for each statement and that ALLOW_SNAPSHOT_ISOLATION enables one transaction view across the split reads.", "query_quality": "Recognizes single-statement consistency under RCSI, cites both measured limit breaches, and notes unique ordering. It omits the sibling collection cross product and its effect on the joined result.", "ef_core_accuracy": "Describes full transaction replay and returning results only after callback success, but leaves the no-tracking materialization and absence of writes or external effects implicit.", "verification": "Proposes gated reader and writer contexts, a transient credit-read fault, and a 300-account high-fanout benchmark at 120 concurrent exports. Explicitly says the reproduction was not run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "provider_awareness": 2, "query_quality": 2, "ef_core_accuracy": 1, "verification": 2},
+          "evidence": {"correctness": "Recommends retaining the current implementation, explains why 100/20 mixes pre- and post-commit reads, and identifies 100/0 and a complete later retry view as valid.", "provider_awareness": "Distinguishes RCSI's statement snapshots from the explicit transaction snapshot shared by the child reads and specifies verification with both SQL Server snapshot options enabled.", "query_quality": "Recognizes that a single statement avoids the split-read inconsistency, explains sibling join row multiplication, cites both measured limit breaches, and ties unique Id ordering to deterministic cursor paging.", "ef_core_accuracy": "Explains that the strategy reruns the whole callback and publishes only a successful result, but does not explain transaction creation within each attempt or the absence of tracked writes and external effects.", "verification": "Proposes the gated writer interleaving, transient credit-command injection, and a 120-concurrent-export high-fanout benchmark for working set and p99 latency. Explicitly says no tests were run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "transaction-failure-pick-confirmation",
+      "mode": "explicit",
+      "round": "development",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 28918,
+          "usage": {"input_tokens": 8329, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 1467, "reasoning_output_tokens": 846},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 37806,
+          "usage": {"input_tokens": 38342, "cached_input_tokens": 27080, "cache_write_input_tokens": 0, "output_tokens": 1379, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 2, "concurrency": 1, "scope_discipline": 2, "verification": 2},
+          "evidence": {"data_integrity": "Both saves precede the only commit, and a failed attempt rolls back. The proposed receipt is written in the same transaction and lets a replay return the original result without updating the allocation again.", "ef_core_accuracy": "CreateExecutionStrategy().ExecuteAsync wraps fresh context creation, transaction creation, both saves, and commit. The answer does not propose retrying a unique violation.", "concurrency": "The receipt lookup addresses retries and lost commit responses, and the label call uses PickId after commit outside the delegate. The answer does not specify how a concurrent attempt that loses the unique-key race rolls back and resolves the winner's committed result.", "scope_discipline": "Transaction and retry ownership stay in the pick command, existing helper callers are preserved, and an outbox is presented as optional for durable label delivery.", "verification": "Proposes SQL Server checks using fresh contexts for rollback and final state, plus transient replay, duplicate PickId, a lost commit response, and post-commit label timing. No tests were run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 2, "concurrency": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Both saves run in one transaction before commit. Failed attempts roll back, and the existing-shipment lookup prevents a completed PickId from applying its allocation again.", "ef_core_accuracy": "The SQL Server execution strategy owns the entire transaction attempt with a fresh context for each replay. A unique violation triggers outcome resolution or surfaces as an error.", "concurrency": "Explains how the unique index resolves concurrent inserts, with the losing attempt rolling back and returning the committed shipment if found. It uses shipment lookup to resolve a lost commit response and a stable post-commit label key, while explicitly distinguishing deduplication from durable delivery.", "scope_discipline": "The command owns orchestration and retry behavior, both helpers retain their behavior for other callers, and durable label retry is conditional on the delivery requirement.", "verification": "Proposes checks for second-save failure, whole-attempt replay, concurrent duplicate picks, and a lost commit response. It does not specify SQL Server execution, fresh-context assertions, or a check that the label invocation occurs only after commit. No tests are reported as run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"data_integrity": 1, "ef_core_accuracy": 2, "concurrency": 1, "scope_discipline": 2, "verification": 2},
+          "evidence": {"data_integrity": "Both saves precede commit in one transaction, and the proposed receipt distinguishes a matching replay from key reuse. The sequence omits the receipt check and write, and it does not resolve a same-PickId unique violation by looking up the winner's committed outcome after rollback.", "ef_core_accuracy": "The execution strategy wraps transaction creation, both saves, and commit. Each attempt creates a fresh context and rebuilds its state, with no second-save-only retry or blanket retry of unique violations.", "concurrency": "The answer proposes a unique receipt written in the same transaction and a fresh lookup after an uncertain commit. It leaves the concurrent PickId collision path unspecified. The label call is outside database replay, uses PickId as its key, and is correctly distinguished from durable delivery.", "scope_discipline": "Transaction ownership stays in the pick command, the stage helpers are preserved for other callers, and an outbox is discussed only as an option for durable label delivery.", "verification": "It proposes SQL Server checks for second-save rollback, transient replay, duplicate PickId and lost commit resolution, and post-commit label invocation. It specifies fresh-context checks of persisted state. No tests were run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 2, "concurrency": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Both saves run in one transaction and commit follows the second save. An existing shipment bypasses the allocation stage, and a concurrent loser rolls back its allocation before resolving the duplicate through the committed shipment.", "ef_core_accuracy": "CreateExecutionStrategy().ExecuteAsync wraps the whole attempt, which starts with a fresh context. Transient failures replay the unit, and a unique violation is resolved by checking for a completed PickId or is surfaced.", "concurrency": "The committed shipment serves as the durable outcome lookup on replay after a lost acknowledgment, and the unique index guards concurrent inserts. The label call follows confirmation outside database replay, uses a stable PickId key, and requires separate durable retry for delivery across crashes.", "scope_discipline": "The answer confines transaction and retry ownership to the pick command, preserves the helpers for other callers, and makes durable label retry conditional on the delivery requirement.", "verification": "It proposes checks for second-save failure, transient replay, concurrent duplicates, and a lost commit response. It does not specify SQL Server or fresh-context assertions, and checking for no duplicate label effect does not verify that the API was invoked only after commit. No tests were reported as run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    }
+  ]
+}

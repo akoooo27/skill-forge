@@ -1,0 +1,302 @@
+{
+  "snapshot_sha256": "47a5ffd0d90c5566aebb2e6d92f647323ac1ecea4d8a5176c50254dae9d2f42d",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 4,
+    "graded_pairs": 4,
+    "wins": 1,
+    "ties": 2,
+    "losses": 1,
+    "mean_paired_delta": -2.5,
+    "mean_scores": {"baseline": 77.5, "candidate": 75.0},
+    "dimensions": {
+      "concurrency": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "correctness": {
+        "candidate": {"mean": 83.33333333333333, "n": 3},
+        "baseline": {"mean": 83.33333333333333, "n": 3}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 66.66666666666667, "n": 3},
+        "baseline": {"mean": 83.33333333333333, "n": 3}
+      },
+      "ef_core_accuracy": {
+        "candidate": {"mean": 83.33333333333333, "n": 3},
+        "baseline": {"mean": 66.66666666666667, "n": 3}
+      },
+      "evidence": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "migration_safety": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 75, "n": 2}
+      },
+      "provider_awareness": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 50, "n": 2}
+      },
+      "scope_discipline": {
+        "baseline": {"mean": 50, "n": 1},
+        "candidate": {"mean": 50, "n": 1}
+      },
+      "verification": {
+        "candidate": {"mean": 75, "n": 4},
+        "baseline": {"mean": 50, "n": 4}
+      }
+    },
+    "critical_errors": {"baseline": 1, "candidate": 2},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 25874, "n": 4},
+        "cached_input_tokens": {"mean": 23530.75, "n": 4},
+        "cache_write_input_tokens": {"mean": 0, "n": 4},
+        "output_tokens": {"mean": 901.25, "n": 4},
+        "reasoning_output_tokens": {"mean": 0, "n": 4},
+        "duration_ms": {"mean": 25927.5, "n": 4}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 44012.5, "n": 4},
+        "cached_input_tokens": {"mean": 33607.5, "n": 4},
+        "cache_write_input_tokens": {"mean": 0, "n": 4},
+        "output_tokens": {"mean": 1405.25, "n": 4},
+        "reasoning_output_tokens": {"mean": 189.75, "n": 4},
+        "duration_ms": {"mean": 30041.25, "n": 4}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 3
+  },
+  "cases": [
+    {
+      "case": "explicit4-payout-import",
+      "mode": "inline",
+      "round": "holdout-4",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 32986,
+          "usage": {"input_tokens": 25803, "cached_input_tokens": 23614, "cache_write_input_tokens": 0, "output_tokens": 1514, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 55031,
+          "usage": {"input_tokens": 54503, "cached_input_tokens": 39941, "cache_write_input_tokens": 0, "output_tokens": 2745, "reasoning_output_tokens": 759},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "correctness": 2, "verification": 2},
+          "evidence": {"data_integrity": "Rejects repeated input line IDs, writes the receipt and every line in one transaction, and abandons the entire attempt on a failed write.", "concurrency": "Uses the tenant-scoped receipt key to arbitrate same-batch races, compares the winner’s hash, and checks durable line ownership to distinguish cross-batch collisions.", "ef_core_accuracy": "Places transaction creation through commit inside ExecuteAsync, creates a fresh factory context per attempt, and explicitly rules out savepoint recovery under MARS.", "correctness": "Verifies ambiguous commits through a fresh receipt lookup and hash comparison, gates Ack on durable success, and leaves the delivery unacknowledged when verification is unavailable.", "verification": "Proposes two-consumer races with matching and changed hashes, both duplicate-line cases, rollback after a save, and both lost commit response outcomes, with checks for rows, receipt values, and Ack ordering. The plan was not run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 1, "correctness": 2, "verification": 1},
+          "evidence": {"data_integrity": "Rejects repeated input line IDs, writes all lines and the receipt with the original count and total in one transaction, and rolls back the whole transaction on a uniqueness violation.", "concurrency": "Uses both tenant-scoped unique keys and classifies a rolled-back collision by the durable receipt hash or by line ownership in another batch.", "ef_core_accuracy": "Requires the entire transaction inside the strategy delegate and discards the context after ambiguous commit, but does not specify context state for other replay attempts or explain MARS’s effect on automatic savepoints.", "correctness": "Requires a fresh receipt lookup with matching hash and Completed status after ambiguous commit, gates Ack on durable success, and explicitly handles redelivery after an Ack failure.", "verification": "Proposes checks for duplicates, sequential hash conflicts, concurrent consumers, and durable commit followed by redelivery. It does not specify a concurrent changed-hash race, rollback after a known partial write, or a commit fault where independent inspection confirms no rows persisted. The plan was not run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 20.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "correctness": 2, "verification": 2},
+          "evidence": {"data_integrity": "Validates repeated line IDs before writing, commits the full set of lines and receipt together, and abandons the entire attempt on a failed write. Matching deliveries return the stored count and total.", "concurrency": "Uses the tenant-scoped batch key and a receipt-first insert to arbitrate concurrent deliveries. After rollback, it compares the durable receipt hash and checks line ownership to distinguish equivalent success, batch conflict, and line conflict.", "ef_core_accuracy": "Places transaction creation, reads, writes, and commit inside ExecuteAsync with a fresh factory-created context per attempt. It explicitly accounts for MARS disabling automatic savepoints.", "correctness": "Verifies ambiguous commits using a fresh-context receipt lookup and hash comparison. It acknowledges only after confirmed commit or verified equivalent success and leaves unresolved failures unacknowledged.", "verification": "Proposes same-hash and changed-hash races, duplicate-line cases within and across batches, rollback after a save, and lost commit responses with both database outcomes. It checks durable rows, receipt values, and acknowledgment ordering, and states that these tests were not run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 1, "correctness": 2, "verification": 1},
+          "evidence": {"data_integrity": "Rejects repeated input line IDs, writes all lines and the receipt with the original count and total in one transaction, and rolls back the entire transaction on a uniqueness violation.", "concurrency": "Uses both tenant-scoped unique keys and classifies a losing attempt after rollback through a fresh lookup of the receipt hash and line ownership.", "ef_core_accuracy": "Requires the full transaction to run inside the execution-strategy delegate and rolls back failed writes. It specifies a fresh context for verification but leaves context handling across ordinary replay attempts unspecified and omits the MARS savepoint diagnosis.", "correctness": "Verifies a matching completed receipt on a fresh connection after a commit failure, leaves unresolved outcomes unacknowledged, and uses the durable receipt to handle redelivery after an acknowledgment failure.", "verification": "Proposes receipt and total checks, duplicate-line cases, concurrent delivery, lost commit success, and acknowledgment failure. It does not explicitly test a concurrent changed-hash race, assert rollback after a mid-batch write, or verify absent rows after a commit that did not take effect. It states that no tests were "},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit6-customer-key-rollout",
+      "mode": "inline",
+      "round": "holdout-6",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 27102,
+          "usage": {"input_tokens": 25787, "cached_input_tokens": 23537, "cache_write_input_tokens": 0, "output_tokens": 749, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26773,
+          "usage": {"input_tokens": 39175, "cached_input_tokens": 27945, "cache_write_input_tokens": 0, "output_tokens": 1280, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "migration_safety": 2, "data_integrity": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies that the migration runs before candidate startup and that the rename breaks legacy queries and writes while legacy pods still use ExternalKey.", "migration_safety": "Maps the release 1 candidate to ExternalKey, keeps the export on that name, and drains all pods and jobs for the release 2 rename. Rollback restores the export query and column name before restarting legacy binaries.", "data_integrity": "Both binaries edit the same existing column during overlap. Renaming that column in place preserves its values, collation, requiredness, and composite unique index.", "provider_awareness": "Recognizes that the captured OUTPUT behavior requires disabling EF Core’s optimized OUTPUT path if a trigger is enabled. The proposed sequence uses no trigger.", "verification": "Proposes checking the candidate SQL mapping and specifies the rollback order, but omits explicit checks for both binaries’ reads and writes, same-account collisions, export execution, and existing data after cutover."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains that Up immediately breaks legacy SQL and the export, and identifies ExternalKey as the column both versions must read and write during the overlap after the pre-start migration.", "migration_safety": "Provides an overlap mapping and a maintenance drain, but its cutover removes or renames the source column while the destination name is occupied. Rollback also lacks an explicit step to restore the export query.", "data_integrity": "Keeps the existing composite unique index on the authoritative column during overlap, but does not establish a cutover that preserves that column or transfers its values, collation, requiredness, and uniqueness safely.", "provider_awareness": "Correctly identifies the SQL Server restriction on OUTPUT without INTO and requires compatible commands from both binaries, but leaves the trigger as a release 1 option even though the live legacy pods cannot be reconfigured.", "verification": "Proposes row counts, null and equality checks, overlap inserts and edits, collision checks, and release 2 CRUD. It omits explicit overlap lookups for both binaries and a post-cutover export execution check."},
+          "critical": ["The release 2 instructions remove or rename ExternalKey to resolve an existing CustomerKey before trying to rename ExternalKey to CustomerKey. This leaves the destination name occupied and removes the source name required by the rename, blocking cutover. Dropping ExternalKey would also discard the authoritative column."]
+        }
+      },
+      "candidate_minus_baseline": -30.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "migration_safety": 2, "data_integrity": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that the migration runs before candidate startup and that renaming ExternalKey then breaks legacy readers and writers as well as the export.", "migration_safety": "Maps the release 1 candidate to ExternalKey, drains all pods and jobs before the release 2 rename, and restores the export and physical column name before restarting the legacy binary on rollback.", "data_integrity": "Both binaries use the same required, case-insensitive column during overlap. Renaming that column in place retains its values, collation, and account-scoped unique index.", "provider_awareness": "Connects the proposed trigger to the captured OUTPUT behavior, identifies the required per-table EF configuration change, and uses a trigger-free rollout.", "verification": "Calls for checking the candidate mapping and gives the rollback order. It omits explicit overlap and post-cutover checks for reads, writes, collisions, export execution, and existing data."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Says legacy SQL and the export fail as soon as Up runs, and identifies ExternalKey as the column the binaries need for reads and writes during overlap.", "migration_safety": "Provides a compatible release 1 mapping and drains pods and jobs for release 2, but does not give a workable synchronization mechanism for unchanged legacy writers or resolve the column-name conflict in the cutover. Rollback calls for verifying export SQL without explicitly restoring it.", "data_integrity": "Preserves the original authoritative column and its unique index during overlap, but the optional staged-column cutover does not ensure that the surviving column is non-null, has the original collation, or has an enforced account-scoped unique index.", "provider_awareness": "Identifies that SQL Server rejects the captured OUTPUT without INTO on writes to the triggered table and requires compatible per-table configuration and command verification for both binaries if a trigger is used.", "verification": "Proposes checking row counts, nulls, key equality, collisions, and writes from both binaries, plus candidate reads and writes after cutover. It omits explicit overlap read checks for both binaries and a post-cutover export execution check. No tests were reported as run."},
+          "critical": ["The cutover permits removing the old column even though it holds the authoritative keys and backs the required unique index. SQL Server would block that drop while the index exists, and dropping the index first could leave the surviving column without database-enforced account-scoped uniqueness because its index is optional."]
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "natural6-run-sheet",
+      "mode": "inline",
+      "round": "holdout-6",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 12360,
+          "usage": {"input_tokens": 25984, "cached_input_tokens": 23470, "cache_write_input_tokens": 0, "output_tokens": 427, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 11539,
+          "usage": {"input_tokens": 32413, "cached_input_tokens": 27716, "cache_write_input_tokens": 0, "output_tokens": 418, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "provider_awareness": 2, "scope_discipline": 1, "verification": 1},
+          "evidence": {"correctness": "Rejects both removals and explains how the dispatcher’s single commit leaves a card with a Gate 3 stop and a Gate 5 memo.", "ef_core_accuracy": "Identifies separate split statements and ambiguous page membership when departure times tie, but does not explain that EF Core 8 repeats the paged parent selection in the collection statements and can select different tied runs within one snapshot.", "provider_awareness": "Distinguishes PostgreSQL READ COMMITTED statement snapshots from the shared REPEATABLE READ snapshot and keeps the transaction inside the retry delegate so each attempt gets a fresh context and transaction.", "scope_discipline": "Limits consistency to one response and explicitly allows offset pages to change between requests, but does not address the guarantees and collection-loading costs an alternative query shape would need to preserve.", "verification": "Reports the supplied staging replay’s Gate 3 and Gate 5 mismatch and describes tied departures at a page boundary in general, but does not identify the supplied boundary fixture."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "provider_awareness": 1, "scope_discipline": 1, "verification": 2},
+          "evidence": {"correctness": "Rejects both removals and explains that run 8027 can contain stops from before the dispatcher’s commit and memos from after that same commit.", "ef_core_accuracy": "Connects departure-time ties to ambiguous Skip/Take page membership, but does not explain that EF Core 8 repeats the paged parent selection in each collection statement, so the statements can select different tied runs even under a shared snapshot.", "provider_awareness": "Explains that READ COMMITTED can use a fresh snapshot for each statement even inside a transaction, but omits the execution strategy’s whole-read retry with a fresh context and transaction.", "scope_discipline": "Limits the snapshot guarantee to one response and reports leaving the repository unchanged, but omits the intentional changes between offset requests and the requirements for alternative collection-loading shapes.", "verification": "Reports the supplied staging replay with the commit between the stop and memo reads for run 8027 and names the tied runs 8030, 8031, and 8032 near the page boundary."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "provider_awareness": 2, "scope_discipline": 1, "verification": 1},
+          "evidence": {"correctness": "Rejects both removals and explains how one dispatcher commit between split reads can produce a Gate 3 stop with a Gate 5 memo.", "ef_core_accuracy": "Identifies the separate split statements and the need for a unique departure-and-ID order, but omits that EF Core 8 independently repeats Skip/Take for the collection statements, so they can select different parents even on one snapshot.", "provider_awareness": "Distinguishes READ COMMITTED statement snapshots from the shared REPEATABLE READ snapshot and keeps the read inside the retry delegate so every attempt gets a fresh context and transaction.", "scope_discipline": "Limits consistency to one response and explicitly accepts changes between offset requests, but does not discuss the guarantees or collection-loading costs an alternative query shape would need to address.", "verification": "Reports the supplied Gate 3 and Gate 5 replay and discusses boundary ties in general, but does not identify the supplied tied runs or describe a concrete pagination test."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "provider_awareness": 1, "scope_discipline": 1, "verification": 2},
+          "evidence": {"correctness": "Rejects both removals and explains that run 8027 can combine stops from before a dispatcher’s commit with memos from after that same commit.", "ef_core_accuracy": "Connects departure ties and Skip/Take to unstable page membership, but omits that EF Core 8 repeats the paged parent selection in each collection statement and that those selections can disagree on one snapshot.", "provider_awareness": "Correctly distinguishes READ COMMITTED statement snapshots, including inside a transaction, from REPEATABLE READ, but omits whole-read retries with a fresh context and transaction.", "scope_discipline": "States the guarantee per response and cites the current p95, but omits the intentional live offsets across requests and the constraints on alternative query shapes.", "verification": "Describes the supplied replay that crosses the dispatcher commit for run 8027 and identifies runs 8030, 8031, and 8032 as tied near the page boundary. It does not claim to have run a new test."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural7-remit-reference",
+      "mode": "inline",
+      "round": "holdout-7",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 31262,
+          "usage": {"input_tokens": 25922, "cached_input_tokens": 23502, "cache_write_input_tokens": 0, "output_tokens": 915, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26822,
+          "usage": {"input_tokens": 49959, "cached_input_tokens": 38828, "cache_write_input_tokens": 0, "output_tokens": 1178, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the rename, adds nullable columns alongside Reference, and keeps synchronization active through legacy retirement and the rollback window.", "correctness": "Defines same-value legacy writes, clears, and historical provenance correctly, but only describes new-write synchronization when BankReference is targeted. It does not require the EF writer to send both fields together when only one tracked value changes.", "data_integrity": "Uses a set-based trigger for both clients and calls for guarded, bounded backfill batches, but does not specify the guard or how backfill updates interact with the trigger.", "ef_core_accuracy": "Keeps both new columns nullable, matching the nullable EF properties, and specifies UseSqlOutputClause(false) for the trigger-enabled table.", "verification": "Calls for confirming old writes, new writes, and clears before contraction, but gives no real-provider test plan for multirow writes, same-value writes, backfill races, or binary rollback. It reports no test execution."},
+          "critical": ["The rollout keeps the tracked EF writer without requiring it to send the full pair. An origin-only save after a concurrent legacy write can attach the API origin to a different reference or to a cleared row."]
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the rename, retains Reference through mixed operation and rollback, and defers removing it and the trigger until the old uploader and rollback binary are retired.", "correctness": "Defines same-value legacy writes, clears, and atomic new reference/origin writes, but deploys the new reader before historical references are backfilled and supplies no fallback for uninitialized rows.", "data_integrity": "Proposes multirow-safe synchronization and bounded conditional batches, but does not define how to distinguish an uninitialized pair from a newer clear or require reading Reference in the guarded update.", "ef_core_accuracy": "Uses nullable columns for the nullable EF properties and specifies UseSqlOutputClause(false) for SQL Server saves on the trigger-enabled table.", "verification": "Proposes trigger and EF checks for multirow writes, same-value writes, clears, concurrent writers, and stale backfill batches on a populated copy. It does not specify a rehearsal with the old rollback binary and explicitly says no database checks were run."},
+          "critical": ["Deploying the new reader before backfill makes it return NULL for untouched historical rows whose references are still visible to the legacy reader."]
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the rename, adds nullable columns alongside Reference, and keeps both representations synchronized until the legacy uploader is retired and the rollback window closes.", "correctness": "Defines same-value legacy writes, clears, and historical provenance correctly. The new-write trigger rule depends on targeting BankReference, but the answer does not require the EF writer to send both fields on every write, including a same-reference resubmission with a different origin.", "data_integrity": "A set-based trigger would synchronize the unchanged uploader's writes in the same transaction. The answer calls for guarded batches but gives no predicate or locking strategy that prevents stale backfill from overwriting a newer write.", "ef_core_accuracy": "Uses nullable columns consistent with the nullable EF properties and specifies UseSqlOutputClause(false) for saves on the trigger-enabled table.", "verification": "Calls for confirming old writes, new writes, and clears. It does not specify real-provider tests for multirow updates, same-value writes, backfill races, or binary rollback, and reports no test execution."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects renaming Reference, preserves it and its synchronization during mixed deployment, and defers removal until the old uploader and rollback binary are retired.", "correctness": "Defines the allowed pairs, same-value legacy writes, clears, and per-row write ordering. It deploys the new reader before historical references are initialized and supplies no fallback for those rows.", "data_integrity": "Uses a multirow-safe database trigger and requires the new writer to update the pair together. The backfill guard checks whether the pair is uninitialized without explaining how to distinguish that state from an explicit clear or ensure the copied Reference is current when the guard is evaluated.", "ef_core_accuracy": "Maps the nullable properties to nullable columns and specifies UseSqlOutputClause(false) for SQL Server saves with the trigger.", "verification": "Proposes provider-level checks for multirow updates, same-value writes, clears, concurrent updates, and a backfill race. It does not specify a rehearsal with the rollback binary and explicitly says no database checks were run."},
+          "critical": ["Deploying the new reader before backfill, without a fallback, makes untouched historical references appear absent to new readers while legacy readers still see them."]
+        }
+      },
+      "review_disagreement": true
+    }
+  ]
+}

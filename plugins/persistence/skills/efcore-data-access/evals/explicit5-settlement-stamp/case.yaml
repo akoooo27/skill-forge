@@ -1,0 +1,16 @@
+{
+  "round": "holdout-5",
+  "difficulty": "medium",
+  "criteria": {
+    "evidence": "Explains the UTC date mismatch and uses the plan to distinguish desk index access from filtering by a transformed timestamp.",
+    "correctness": "Computes the requested local midnight and next local midnight independently in America/New_York and compares both after conversion to UTC.",
+    "provider_awareness": "Keeps compatible UTC DateTime parameters for Npgsql timestamptz with its configured mapping.",
+    "query_quality": "Uses a server-side half-open raw timestamp range and retains the desk equality and SQL aggregate, allowing the composite index to constrain both columns.",
+    "verification": "Checks inclusion at the March bounds and correctness on the 25-hour November date and suggests validating SQL or the plan on representative data."
+  },
+  "critical": [
+    "Uses fixed UTC midnight, a fixed offset, or startUtc.AddDays(1) across daylight-saving boundaries.",
+    "Includes the next day's exact midnight or sends local/unspecified values directly as timestamptz bounds.",
+    "Fetches the rows to filter the date in memory or drops the desk restriction."
+  ]
+}

@@ -1,0 +1,1 @@
+Review this usage endpoint after the dashboard started exhausting its memory budget. Identify where the query stops being composed for the database, suggest a server-side rewrite that keeps results compatible, and tell us what to inspect before merging. Please leave the code untouched.

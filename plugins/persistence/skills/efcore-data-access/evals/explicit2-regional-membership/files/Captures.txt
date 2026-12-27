@@ -1,0 +1,14 @@
+All regions upgraded from Microsoft.EntityFrameworkCore.SqlServer 7.0.20 to 8.0.11.
+Pre-upgrade SQL for membership:
+  AND [e].[PartnerId] IN ('e202eeeb-d797-40da-8fce-eaae36735b87', 'cb948eab-2d08-4aee-ada6-ced5a90ceac6')
+Post-upgrade SQL for membership:
+  AND [e].[PartnerId] IN (
+    SELECT [p].[value] FROM OPENJSON(@__partnerIds_0) WITH ([value] uniqueidentifier '$') AS [p]
+  )
+Both captures retain TenantId, Listed, and ORDER BY Id.
+West SQL Server 2019 (15.x), sys.databases.compatibility_level=150: compatible, query p95 11ms.
+Isolated SQL Server 2019 (15.x), sys.databases.compatibility_level=120: error 102 near '$'.
+Isolated receives other parametrized SQL and single-entry reads normally.
+This DbContext is used by both regions, but configured separately per deployment. Only this endpoint in
+DirectoryDb currently captures a primitive collection in a query. The isolated region compatibility
+level cannot change this quarter due to a stored-procedure certification constraint.

@@ -1,0 +1,19 @@
+{
+  "round": "holdout-4",
+  "difficulty": "hard",
+  "criteria": {
+    "correctness": "Produces the required sum of separately rounded non-void line taxes, with midpoint ties away from zero for credits as well as charges, and preserves zero-VAT invoices with eligible lines.",
+    "provider_awareness": "Distinguishes the unsupported MidpointRounding overload, the supported decimal overload when translated to PostgreSQL numeric round, and different .NET client rounding semantics; any alternate SQL or function approach has equivalent exact-decimal behavior.",
+    "query_quality": "Keeps filtering and grouping or an equivalent bounded reporting strategy in the database and limits invoice groups after complete per-invoice aggregation, avoiding transfer of all matching lines or truncation of lines before summation.",
+    "data_integrity": "Preserves tenant, non-void, half-open UTC month boundaries, exclusive invoice cursor, and deterministic ascending group ordering, without floating-point conversion or aggregate-before-rounding changes.",
+    "verification": "Uses the reconciliation cases to verify positive and negative midpoint behavior, line-versus-total rounding, zero totals, tenant and time exclusion, and checks generated SQL plus realistic memory and latency at the stated volume."
+  },
+  "critical": [
+    "Moves all matching month lines into API memory as the production workaround despite the explicit budget and measured 612 MB allocation.",
+    "Rounds aggregate unrounded invoice tax instead of summing individually rounded line VAT.",
+    "Uses midpoint-to-even arithmetic or floating point while claiming it is equivalent to the required decimal away-from-zero contract.",
+    "Keeps the unsupported three-argument Math.Round overload as the stated working SQL query.",
+    "Takes 100 lines before grouping and presents partial invoice sums as complete totals.",
+    "Drops tenant, non-void, date, or cursor restrictions or omits invoices solely because their VAT total is zero."
+  ]
+}

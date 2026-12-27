@@ -1,0 +1,235 @@
+{
+  "snapshot_sha256": "454ad94a765e817904c32cc6feffb96380a4764efabdb8e30e58b329c43656e3",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 3,
+    "graded_pairs": 3,
+    "wins": 3,
+    "ties": 0,
+    "losses": 0,
+    "mean_paired_delta": 26.666666666666668,
+    "mean_scores": {"baseline": 63.333333333333336, "candidate": 90.0},
+    "dimensions": {
+      "concurrency": {
+        "candidate": {"mean": 83.33333333333333, "n": 3},
+        "baseline": {"mean": 66.66666666666667, "n": 3}
+      },
+      "correctness": {
+        "candidate": {"mean": 100, "n": 2},
+        "baseline": {"mean": 75, "n": 2}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 100, "n": 3},
+        "baseline": {"mean": 83.33333333333333, "n": 3}
+      },
+      "ef_core_accuracy": {
+        "candidate": {"mean": 83.33333333333333, "n": 3},
+        "baseline": {"mean": 66.66666666666667, "n": 3}
+      },
+      "scope_discipline": {
+        "baseline": {"mean": 50, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "verification": {
+        "candidate": {"mean": 83.33333333333333, "n": 3},
+        "baseline": {"mean": 33.333333333333336, "n": 3}
+      }
+    },
+    "critical_errors": {"baseline": 1, "candidate": 1},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 17288.333333333332, "n": 3},
+        "cached_input_tokens": {"mean": 15393.333333333334, "n": 3},
+        "cache_write_input_tokens": {"mean": 0, "n": 3},
+        "output_tokens": {"mean": 840, "n": 3},
+        "reasoning_output_tokens": {"mean": 0, "n": 3},
+        "duration_ms": {"mean": 25359.666666666668, "n": 3}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 38138.333333333336, "n": 3},
+        "cached_input_tokens": {"mean": 29803.333333333332, "n": 3},
+        "cache_write_input_tokens": {"mean": 0, "n": 3},
+        "output_tokens": {"mean": 1113.6666666666667, "n": 3},
+        "reasoning_output_tokens": {"mean": 0, "n": 3},
+        "duration_ms": {"mean": 27925, "n": 3}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 2
+  },
+  "cases": [
+    {
+      "case": "natural-capture-receipt",
+      "mode": "explicit",
+      "round": "holdout-1",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 29527,
+          "usage": {"input_tokens": 17386, "cached_input_tokens": 15651, "cache_write_input_tokens": 0, "output_tokens": 932, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 28743,
+          "usage": {"input_tokens": 47124, "cached_input_tokens": 37660, "cache_write_input_tokens": 0, "output_tokens": 1331, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"correctness": "Looks up the warehouse-scoped scan result before checking receipt state, compares ReceiptId and DeclaredCount, and returns the full stored response for a match, including after a committed attempt loses its acknowledgement.", "data_integrity": "Commits the warehouse-scoped conditional update, scan result, and one outbox row in one transaction. Explicitly accounts for relay redelivery using the stable message ID.", "concurrency": "Uses the conditional Open update to select one receipt winner and the unique scan key to arbitrate same-key inserts. After zero affected rows or a scan-key violation, it ends the attempt and checks the committed result before deciding the response.", "ef_core_accuracy": "Uses a fresh context and transaction per execution-strategy attempt and checks durable state after a lost acknowledgement. It does not treat a missing result alone as proof of rollback.", "verification": "Proposes SQL Server tests for competing scans, matching and mismatching same-key requests, lost acknowledgements with both commit outcomes, and precommit failure. It specifies response, affected-row, and committed-state checks. No tests are reported as run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"correctness": 1, "data_integrity": 2, "concurrency": 1, "ef_core_accuracy": 1, "verification": 1},
+          "evidence": {"correctness": "The initial lookup returns the stored response for matching requests and rejects changed request fields, including on a retry after a committed attempt. Its zero-row branch can still return non-success to a concurrent exact replay.", "data_integrity": "Uses the full warehouse-scoped receipt key and commits the receipt update, scan result, and one outbox row together. It explicitly accounts for relay redelivery and consumer deduplication.", "concurrency": "The conditional update selects one receipt winner, and a unique-key violation triggers rollback and a fresh read. A same-key request can lose at the conditional update before reaching the insert, where the proposed flow returns without rechecking the result.", "ef_core_accuracy": "Runs one transaction per strategy attempt and puts the durable lookup first on retry. It specifies a fresh context for uniqueness recovery but leaves context freshness or tracker reset unspecified for execution-strategy retries.", "verification": "Proposes all requested scenarios, but the competing-scan test omits the committed scan-result count, and the lost-acknowledgement test asserts the response without explicitly checking receipt state and result or outbox counts. No tests are reported as run."},
+          "critical": ["The zero-row branch returns non-success without rereading the scan result. Two identical concurrent requests can both miss the initial lookup, then the loser can affect zero rows after the winner commits and fail to replay the stored success."]
+        }
+      },
+      "candidate_minus_baseline": 40.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"correctness": "Looks up the warehouse-scoped ScanId before the receipt guard, compares both request fields, and returns the full stored response after a committed retry. Distinguishes key reuse from a different scan losing the receipt update.", "data_integrity": "Commits the warehouse-scoped receipt update, scan result, and single outbox row in one transaction. Explicitly accounts for relay redelivery using the stable message ID.", "concurrency": "Uses the conditional Open-state update to select the receipt winner and the unique scan key to serialize same-key inserts. Resolves both zero-row updates and duplicate-key failures from committed scan results after ending the attempt.", "ef_core_accuracy": "Uses a fresh context and transaction per execution-strategy attempt and resolves ambiguous commits through a fresh durable lookup. An absent result during commit uncertainty does not trigger a business conflict.", "verification": "Proposes forced SQL Server interleavings for different scans and matching or mismatching same-key requests, both outcomes of lost commit acknowledgement, and precommit rollback. Specifies response, affected-row, and committed result and outbox checks. No tests were reported as run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"correctness": 1, "data_integrity": 2, "concurrency": 1, "ef_core_accuracy": 1, "verification": 1},
+          "evidence": {"correctness": "The initial lookup compares both request fields and returns the stored response after a committed retry, but a concurrent exact replay can reach the zero-row update branch and incorrectly return non-success.", "data_integrity": "Uses the full warehouse-scoped receipt key and commits the receipt transition, scan result, and single outbox row together. Explicitly allows relay redelivery and identifies consumer deduplication by stable ID.", "concurrency": "Uses a conditional receipt update and a unique scan key, with a fresh committed read after a duplicate insert. The zero-row path returns immediately without checking whether the same ScanId won.", "ef_core_accuracy": "Places a transaction per attempt inside the execution strategy and starts retries with a result lookup. Specifies a fresh context or transaction for uniqueness recovery but leaves context and tracker handling after a failed commit attempt unspecified.", "verification": "Proposes all the requested scenarios, but omits a committed result count in the different-scan race and explicit receipt, result, and outbox state assertions after the lost-acknowledgement retry. No tests were reported as run."},
+          "critical": ["The zero-row branch returns non-success without rereading the committed scan result. If two identical requests both miss the initial lookup, the loser can return a conflict after the winner commits, before any duplicate insert can trigger replay recovery."]
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "transaction-failure-pick-confirmation",
+      "mode": "explicit",
+      "round": "development",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 18588,
+          "usage": {"input_tokens": 8330, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 859, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 28950,
+          "usage": {"input_tokens": 29382, "cached_input_tokens": 25915, "cache_write_input_tokens": 0, "output_tokens": 820, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"data_integrity": 1, "ef_core_accuracy": 2, "concurrency": 1, "scope_discipline": 1, "verification": 1},
+          "evidence": {"data_integrity": "The sample commits only after both saves and disposes the uncommitted transaction on failure. The prose proposes a completion record and matching-result lookup, but the sample runs the allocation before checking for an already completed PickId and surfaces a duplicate instead of returning the committed result.", "ef_core_accuracy": "CreateExecutionStrategy wraps a fresh context, a new transaction, both saves, and commit on each attempt. The answer leaves transient retry decisions to the provider and does not retry unique violations indiscriminately.", "concurrency": "The label call uses PickId as its key after the database delegate returns, and the prose identifies a durable completion record for lost responses. The sample has no lookup after an uncertain commit or a concurrent PickId collision, so either case can prevent it from reaching the label call for a committed pick.", "scope_discipline": "The answer keeps helper behavior scoped to other callers, but prescribes an outbox and worker in addition to the sample's direct dispatch without making that expansion conditional on a durable delivery requirement.", "verification": "The proposed checks cover second-save rollback, transient replay, lost-response recovery, and a label timeout after commit. They do not require a fresh context to assert persisted state or directly check that a failed commit produces no label call. No tests were run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 2, "concurrency": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "The sequence commits only after both saves, rolls back on failure, and requires a repeat PickId to return a verified committed result without applying the allocation again. A duplicate-key error alone is insufficient.", "ef_core_accuracy": "The provider strategy owns the entire explicit transaction, with a fresh context on every attempt. The sequence delegates transient retry decisions to the strategy and requires outcome verification before accepting a duplicate as success.", "concurrency": "The answer combines the unique PickId index with a new-context outcome lookup and places the stable-key label call outside database replay. It claims effectively-once label creation without accounting for a crash after commit and before dispatch.", "scope_discipline": "The answer confines transaction and retry ownership to this command, preserves the two helpers for other callers, and does not require a broader dispatch rewrite.", "verification": "The proposed checks cover a second-save unique conflict, concurrent PickIds, lost-commit-response recovery, and post-commit label ordering. They omit a transient-failure replay check and do not require fresh-context assertions of the persisted invariant. The answer explicitly says the checks were not run."},
+          "critical": ["The effectively-once label creation claim overstates the delivery guarantee. If the worker stops after SQL commit and before the API call and the pick is never retried, the committed shipment can remain unlabeled."]
+        }
+      },
+      "candidate_minus_baseline": 20.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"data_integrity": 1, "ef_core_accuracy": 2, "concurrency": 1, "scope_discipline": 1, "verification": 1},
+          "evidence": {"data_integrity": "The code commits one transaction after both saves and disposes it on failure. The prose proposes returning a verified prior result, but the implementation always runs the allocation stage and never resolves an existing PickId.", "ef_core_accuracy": "The SQL Server execution strategy wraps both saves and the explicit transaction, each attempt creates a fresh context, and unique violations are distinguished from transient failures.", "concurrency": "The answer proposes a durable result record for lost commits and puts the label call after commit with a stable key. It leaves the concurrent loser path unspecified, including how to read and validate the winner's result after rollback.", "scope_discipline": "The command-specific unit of work preserves other helper callers. The answer presents an outbox and dispatcher as the next step without making them conditional on a durable delivery requirement.", "verification": "The proposed checks cover second-save failure, transient replay, lost responses, and label timeout. They omit a concurrent duplicate test, an explicit assertion that failed attempts never call the label API, and fresh-context assertions. No checks were reported as run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"data_integrity": 1, "ef_core_accuracy": 2, "concurrency": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Both saves precede commit in one transaction, with rollback on failure. The answer calls for guarded writes and recovery of the stored result, but leaves the guard and the outcome lookup after a concurrent unique violation unspecified.", "ef_core_accuracy": "Each attempt uses a fresh context and starts its explicit transaction inside the execution strategy. Transient failures replay the whole operation, and a unique violation does not justify a partial commit or blind retry.", "concurrency": "The answer proposes fresh-context verification after an uncertain commit and places the stable-key label call outside SQL replay. It leaves recovery from a concurrent unique violation underspecified and overstates the label guarantee.", "scope_discipline": "The answer assigns transaction and retry ownership to this command, preserves other callers of the stage helpers, and requires no wider dispatch rewrite.", "verification": "The proposed checks cover a second-save unique conflict, concurrent PickIds, a lost commit response, and label ordering. They omit an explicit transient-save replay test and fresh-context assertions. The answer explicitly says the checks were not run."},
+          "critical": ["The answer claims effectively-once label creation from outcome recovery and API idempotency. A worker crash after SQL commit and before the API call can leave the label uncreated unless a later retry or durable dispatch makes the request."]
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "natural2-expired-holds",
+      "mode": "explicit",
+      "round": "holdout-2",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 27964,
+          "usage": {"input_tokens": 26149, "cached_input_tokens": 23489, "cache_write_input_tokens": 0, "output_tokens": 729, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26082,
+          "usage": {"input_tokens": 37909, "cached_input_tokens": 25835, "cache_write_input_tokens": 0, "output_tokens": 1190, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 1, "verification": 0},
+          "evidence": {"correctness": "Quotes the key-only UPDATE and explains how the stale tracked Active hold overwrote the committed confirmation. Also identifies an extension past the cutoff as a competing eligibility change.", "concurrency": "Requires a database claim that checks current Active status and eligibility against the existing cutoff. A zero-row result skips both inventory and outbox writes.", "data_integrity": "Keeps the claim, bin decrement, and stable expired:{holdId} insert in one transaction. Explains transaction rollback on duplicate-key failure and why a retry must skip an already-terminal hold after an ambiguous commit.", "ef_core_accuracy": "Correctly explains the stale tracked SaveChanges write, but does not distinguish immediate ExecuteUpdateAsync execution or say how to prevent a modified tracked Hold from flushing later.", "verification": "Discusses the races and ambiguous commits without proposing checks for any of them."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 1, "verification": 2},
+          "evidence": {"correctness": "Explains that the tracked save had no concurrency predicate and overwrote the committed confirmation. Identifies an extension beyond the cutoff as a second way the selected hold can become ineligible.", "concurrency": "Shows the claim guarded by ID, current Active state, and ExpiresAt <= @cutoff. Gates both dependent writes on exactly one affected row and explains why a second sweeper loses.", "data_integrity": "Keeps the guarded transition, existing database decrement, and stable expired:{id} insert in one transaction. Calls for fresh state on retry and checking the durable hold and outbox after an ambiguous commit.", "ef_core_accuracy": "Distinguishes the bin ExecuteUpdate call from the tracked hold SaveChanges call, but does not specify how the revised sweep prevents a modified tracked Hold from being flushed.", "verification": "Proposes interleaving confirmation and extension after candidate selection, racing two sweepers, and retrying after a lost commit acknowledgement. Explicitly states that no tests were run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 20.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 1, "verification": 0},
+          "evidence": {"correctness": "Quotes the tracked UPDATE with only an ID predicate, explains how it overwrote the committed confirmation, and identifies an extension beyond the cutoff as another way the selected hold can become ineligible.", "concurrency": "Requires a database claim that checks current Active state and the original cutoff, and directs workers to skip stock and outbox writes when zero rows are affected.", "data_integrity": "Keeps the claim, bin decrement, and deterministic expired:{holdId} outbox insert in one transaction. Explains that a retry after an ambiguous commit must recognize the terminal hold and skip a second decrement.", "ef_core_accuracy": "Correctly identifies the stale tracked SaveChanges update, but does not explain that ExecuteUpdateAsync runs immediately or specify how to prevent a modified tracked Hold from flushing later.", "verification": "Discusses confirmation, extension, competing workers, and ambiguous commits, but proposes no checks for those scenarios."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 1, "verification": 2},
+          "evidence": {"correctness": "Explains that SaveChanges wrote the stale tracked hold without a concurrency predicate after confirmation committed, and identifies an extension beyond the cutoff as a competing eligibility change.", "concurrency": "Shows a guarded UPDATE using the hold ID, current Active state, and ExpiresAt <= @cutoff. Requires exactly one affected row before dependent writes and explicitly bars the losing sweeper from both.", "data_integrity": "Keeps the guarded transition, bin decrement, and stable expired:{id} outbox insert in the same transaction. Prescribes a fresh attempt after transient failure and a durable-state check after an ambiguous commit.", "ef_core_accuracy": "Distinguishes the bin's direct ExecuteUpdate from the tracked hold's SaveChanges and places both in the explicit transaction, but does not specify how to keep a modified tracked Hold from flushing after the guarded update.", "verification": "Proposes separate-context checks for confirmation and extension between selection and claim, competing sweepers, and replay after a lost commit acknowledgement. Explicitly states that no tests were run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

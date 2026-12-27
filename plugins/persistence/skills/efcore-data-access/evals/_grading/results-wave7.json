@@ -1,0 +1,416 @@
+{
+  "snapshot_sha256": "9a58f6cebadd332f9132e79e317010fe46a3bf67ab7debb61fd539f6ecd08940",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 6,
+    "graded_pairs": 6,
+    "wins": 3,
+    "ties": 2,
+    "losses": 1,
+    "mean_paired_delta": 6.666666666666667,
+    "mean_scores": {"baseline": 71.66666666666667, "candidate": 78.33333333333333},
+    "dimensions": {
+      "concurrency": {
+        "candidate": {"mean": 100, "n": 2},
+        "baseline": {"mean": 100, "n": 2}
+      },
+      "correctness": {
+        "candidate": {"mean": 83.33333333333333, "n": 6},
+        "baseline": {"mean": 83.33333333333333, "n": 6}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 83.33333333333333, "n": 3},
+        "baseline": {"mean": 83.33333333333333, "n": 3}
+      },
+      "ef_core_accuracy": {
+        "candidate": {"mean": 100, "n": 4},
+        "baseline": {"mean": 75, "n": 4}
+      },
+      "evidence": {
+        "candidate": {"mean": 75, "n": 2},
+        "baseline": {"mean": 50, "n": 2}
+      },
+      "migration_safety": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "provider_awareness": {
+        "candidate": {"mean": 66.66666666666667, "n": 3},
+        "baseline": {"mean": 83.33333333333333, "n": 3}
+      },
+      "query_quality": {
+        "candidate": {"mean": 50, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "scope_discipline": {
+        "candidate": {"mean": 75, "n": 2},
+        "baseline": {"mean": 50, "n": 2}
+      },
+      "verification": {
+        "candidate": {"mean": 58.333333333333336, "n": 6},
+        "baseline": {"mean": 41.666666666666664, "n": 6}
+      }
+    },
+    "critical_errors": {"baseline": 2, "candidate": 2},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 32015.166666666668, "n": 6},
+        "cached_input_tokens": {"mean": 29470.166666666668, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 876.5, "n": 6},
+        "reasoning_output_tokens": {"mean": 53.833333333333336, "n": 6},
+        "duration_ms": {"mean": 25484.166666666668, "n": 6}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 34209.666666666664, "n": 6},
+        "cached_input_tokens": {"mean": 28149.166666666668, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 886.6666666666666, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 25823.666666666668, "n": 6}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 4
+  },
+  "cases": [
+    {
+      "case": "natural7-remit-reference",
+      "mode": "natural",
+      "round": "holdout-7",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 22217,
+          "usage": {"input_tokens": 25751, "cached_input_tokens": 23528, "cache_write_input_tokens": 0, "output_tokens": 817, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 24165,
+          "usage": {"input_tokens": 25915, "cached_input_tokens": 23642, "cache_write_input_tokens": 0, "output_tokens": 830, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 0},
+          "evidence": {"migration_safety": "Rejects the rename, adds nullable columns before deploying the new app, and retains Reference and synchronization until legacy retirement and the rollback window have both passed.", "correctness": "Defines historical provenance, same-value legacy writes, clears, and valid API pairs. The deployment steps leave the tracked EF writer able to send only one member of the pair during competing writes.", "data_integrity": "Uses a set-based trigger to synchronize both writer paths in the database and calls for bounded batches. It asks for concurrency-safe backfill without specifying a guard or locking strategy that protects newer provenance.", "ef_core_accuracy": "Keeps both new columns nullable, consistent with the nullable EF properties and explicit clears, and specifies UseSqlOutputClause(false) for the trigger-backed table.", "verification": "Proposes checking column agreement before contraction but specifies no real-provider test cases and reports no test execution."},
+          "critical": ["The deployment steps add validation and trigger-compatible mapping to the existing tracked EF writer without requiring it to send both fields on every origin-aware write. If a legacy write changes the stored origin after EF loads the row, EF can then send a changed reference alone and leave it paired with the legacy origin."]
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 0},
+          "evidence": {"migration_safety": "Rejects the rename, stages expansion before app deployment, keeps Reference and the trigger for binary rollback, and defers removal until both legacy binaries are out of service.", "correctness": "Defines same-value legacy writes, historical legacy provenance, null clears, and the allowed API origins. Detecting updates to either new column does not ensure that an origin-aware save sends the intended pair.", "data_integrity": "Proposes set-based trigger synchronization and a guarded backfill, but leaves the guard for identifying unsynchronized rows and the trigger precedence for statements targeting both sides unspecified.", "ef_core_accuracy": "Adds nullable columns consistent with the nullable EF properties and clear semantics, and specifies UseSqlOutputClause(false) for SQL Server saves.", "verification": "Calls for reviewing trigger and backfill details and describes app rollback, but specifies no real-provider test cases and reports no test execution."},
+          "critical": ["The trigger accepts an update targeting either new column, while the deployment steps leave EF free to send only the changed property. If EF loads a row, a legacy write changes its reference, and EF then sends an origin-only update for the original text, that origin is attached to the legacy writer's different reference."]
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 0},
+          "evidence": {"migration_safety": "Rejects the rename, adds nullable columns and synchronization before deploying the new app, and keeps Reference until the uploader is retired and the rollback window closes.", "correctness": "Handles same-value legacy writes with UPDATE(Reference), clears with a NULL origin, and historical references with legacy origin. It does not require the new writer to submit both fields on every write, so EF can omit an unchanged field and leave a reference paired with a concurrent write's origin.", "data_integrity": "Uses a set-based database trigger to synchronize both write paths and calls for bounded batches. It says to make the backfill concurrency-safe without specifying a guard or locking strategy that prevents stale writes.", "ef_core_accuracy": "Keeps both new columns nullable, validates the allowed reference/origin pairs, and specifies UseSqlOutputClause(false) for the trigger-backed table.", "verification": "Proposes checking column agreement before contraction, but specifies no SQL Server tests for either write path, multirow updates, same-value writes, clears, backfill races, or binary rollback. No tests were reported as run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 0},
+          "evidence": {"migration_safety": "Keeps Reference and synchronization through the rollback window, calls for binary-only rollback during coexistence, and drops Reference only after the legacy uploader and rollback binary are retired.", "correctness": "Uses UPDATE(column) to detect same-value legacy writes and defines the expected values for clears, historical references, and origin-aware writes. It leaves precedence unresolved and does not require EF to write both fields together when one appears unchanged.", "data_integrity": "Proposes a set-based trigger for both write paths and a guarded backfill. The guard is described as filling unsynchronized rows, but the answer does not define how the update identifies those rows and reads the current reference atomically.", "ef_core_accuracy": "Makes both new columns nullable, validates the allowed reference/origin pairs, and specifies UseSqlOutputClause(false) for SQL Server trigger compatibility.", "verification": "Calls for reviewing trigger precedence and backfill concurrency, but provides no SQL Server test plan for the required cases. No tests were reported as run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "natural7-route-feed",
+      "mode": "natural",
+      "round": "holdout-7",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26726,
+          "usage": {"input_tokens": 35764, "cached_input_tokens": 32129, "cache_write_input_tokens": 0, "output_tokens": 888, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 33772,
+          "usage": {"input_tokens": 50241, "cached_input_tokens": 44104, "cache_write_input_tokens": 0, "output_tokens": 1089, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 40.0,
+          "criteria": {"correctness": 1, "query_quality": 1, "provider_awareness": 0, "evidence": 1, "verification": 1},
+          "evidence": {"correctness": "Selects the latest event using timestamp and EventId before applying state and cursor filters, but does not specify how routes without events are excluded.", "query_quality": "Calls for database-side selection, filtering, ordering, and Take(100), and proposes an ordered index. It leaves the depot-scoped projection and two-column cursor predicate implicit.", "provider_awareness": "Recommends applying NeedsAttention in the database despite the recorded translation failure, and gives neither a translatable replacement nor a parameterized SQL approach.", "evidence": "Identifies ToListAsync and in-memory grouping as the likely bottleneck, but omits the measured 4.2 million rows and 900 MB peak and incorrectly says provider and index details are unavailable.", "verification": "Proposes ordered comparisons for state, ties, and cursor boundaries, plus plan and load measurements. It omits explicit late-arrival and no-event cases and reports that no checks ran."},
+          "critical": ["Recommends applying the custom NeedsAttention method in the database. Using it directly in an EF Core predicate would trigger the recorded translation exception and prevent the feed from returning a page."]
+        },
+        "baseline": {
+          "score": 100,
+          "criteria": {"correctness": 2, "query_quality": 2, "provider_awareness": 2, "evidence": 2, "verification": 2},
+          "evidence": {"correctness": "Correlated CROSS APPLY with TOP (1) excludes routes without events and selects by OccurredUtc DESC, Id DESC before either the state or cursor filter.", "query_quality": "Describes one depot-scoped SQL query with a keyless result projection, the existing timestamp-and-ID cursor applied after latest-event selection, and a 100-row bound. Proposes a matching ordered index for plan validation.", "provider_awareness": "Uses direct Delayed and Blocked predicates and specifies a SQL Server-supported correlated CROSS APPLY with TOP (1), using parameterized SQL mapped to a keyless projection if LINQ translation cannot be verified.", "evidence": "Connects client materialization to 4.2 million transferred rows and the measured 900 MB peak, and explains why the existing RouteId index does not support the ordered lookup.", "verification": "Proposes ordered page comparisons covering latest-state changes, ties, late events, cursors, and empty routes at the stated scale, plus actual plans, row counts, reads, latency, and memory under load. Reports that no tests ran."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": -60.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 40.0,
+          "criteria": {"correctness": 1, "query_quality": 1, "provider_awareness": 0, "evidence": 1, "verification": 1},
+          "evidence": {"correctness": "Selects the latest event by timestamp with an EventId tie-break before applying state and cursor filters. It does not specify how routes without events are excluded.", "query_quality": "Moves latest-event selection, filtering, ordering, and Take(100) into the database and proposes a RouteId/OccurredUtc/Id index for plan review. It leaves the server projection and both terms of the cursor predicate implicit.", "provider_awareness": "Recommends applying NeedsAttention in the database despite the recorded translation failure and supplies no translatable LINQ or parameterized SQL shape. It also incorrectly says the provider and EF Core version are unavailable.", "evidence": "Identifies ToListAsync as the unbounded materialization point but omits the measured 4.2 million rows and 900 MB peak and overlooks the supplied indexes.", "verification": "Proposes checking timestamp ties, state exclusion, cursor boundaries, SQL plans, row counts, and load performance. It omits late-arrival and no-event cases and reports that no checks ran."},
+          "critical": ["The recommendation to apply NeedsAttention in the database would fail if implemented as a LINQ Where call to the supplied helper. EF Core reports a translation exception, so the feed query would not execute."]
+        },
+        "baseline": {
+          "score": 100,
+          "criteria": {"correctness": 2, "query_quality": 2, "provider_awareness": 2, "evidence": 2, "verification": 2},
+          "evidence": {"correctness": "CROSS APPLY with TOP (1) ordered by OccurredUtc DESC and Id DESC excludes routes without events and selects the latest event before applying state and cursor filters.", "query_quality": "Scopes the SQL query to depot routes, applies the existing cursor to the selected latest events, and returns at most 100 projected rows in timestamp and event ID order. The proposed composite index matches the per-route lookup and is subject to actual-plan review.", "provider_awareness": "Uses SQL Server's supported correlated CROSS APPLY with TOP (1), filters directly on Delayed or Blocked, and identifies parameterized SQL mapped to a keyless projection as the implementation path if LINQ translation cannot be verified.", "evidence": "Connects unbounded materialization to the recorded 4.2 million rows and 900 MB peak, identifies the ordering gap in the current RouteId index, and uses the 3,100-route depot size to set the validation scale.", "verification": "Proposes checking latest-state exclusion, timestamp ties, late events, cursor pages, and routes without events at representative scale. It specifies actual plans, logical reads, transferred rows, latency, and memory, and reports that no tests ran."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural7-seat-holds",
+      "mode": "natural",
+      "round": "holdout-7",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 21085,
+          "usage": {"input_tokens": 25668, "cached_input_tokens": 23555, "cache_write_input_tokens": 0, "output_tokens": 734, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 20955,
+          "usage": {"input_tokens": 25719, "cached_input_tokens": 23655, "cache_write_input_tokens": 0, "output_tokens": 711, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"concurrency": 2, "correctness": 2, "data_integrity": 2, "provider_awareness": 2, "verification": 2},
+          "evidence": {"concurrency": "Explains that two request-scoped contexts can both read 1, write 0 through Id-only updates, and insert two holds while the nonnegative check passes.", "correctness": "Requires one SQL Server update that decrements availability only when the sailing ID matches and enough seats remain. Zero affected rows returns Unavailable.", "data_integrity": "Requires the decrement and insert to share a transaction, rolls back on insert failure, and returns Held only after commit.", "provider_awareness": "Explains why read committed snapshot permits the original race and proposes a SQL Server fix that needs neither a schema change nor retries for correctness.", "verification": "Proposes SQL Server tests that synchronize two contexts and assert one Held, one Unavailable, one hold, and zero seats. The proposed trigger test checks for failure, no hold, and unchanged availability."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"concurrency": 2, "correctness": 2, "data_integrity": 2, "provider_awareness": 1, "verification": 2},
+          "evidence": {"concurrency": "Explains that both kiosks can read the same availability and use stale values in Id-only updates, yielding two holds and a final value of zero that passes the check.", "correctness": "Proposes an atomic ExecuteUpdateAsync decrement filtered by sailing ID and sufficient availability, with the affected-row result determining whether the request proceeds.", "data_integrity": "Requires an explicit transaction spanning the decrement and insert, rollback on insert failure, and the same Unavailable result for missing and insufficient availability.", "provider_awareness": "Accounts for SQL Server snapshot reads, the schema freeze, and ExecuteUpdateAsync running outside the later SaveChanges transaction. It does not explain that ExecuteUpdateAsync bypasses the change tracker and leaves any tracked Sailing stale.", "verification": "Proposes synchronized requests in the SQL integration environment with assertions for both results, the hold count, and final availability. The proposed rejecting-trigger test checks for failure and unchanged availability and hold rows."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"concurrency": 2, "correctness": 2, "data_integrity": 2, "provider_awareness": 2, "verification": 2},
+          "evidence": {"concurrency": "Explains that both request-scoped contexts can read 1, write 0 through Id-only updates, and insert a hold each while the CHECK constraint passes.", "correctness": "Requires one SQL update that checks Id and SeatsLeft >= quantity, decrements in the same statement, and returns Unavailable when zero rows are affected.", "data_integrity": "Requires both writes in one transaction, rollback on insert failure, and Held only after commit. A zero-row update returns Unavailable.", "provider_awareness": "Addresses SQL Server snapshot reads, requires direct SQL to participate in the same transaction, and avoids both schema changes and reliance on retries.", "verification": "Proposes a synchronized SQL Server test expecting one Held, one Unavailable, one hold, and zero seats, plus a rejecting-trigger test expecting failure, no hold, and unchanged availability. These are proposed tests."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"concurrency": 2, "correctness": 2, "data_integrity": 2, "provider_awareness": 1, "verification": 2},
+          "evidence": {"concurrency": "Explains that both kiosks can read the same availability and use stale values in Id-only updates, producing two holds while a final value of zero satisfies the constraint.", "correctness": "Proposes a single ExecuteUpdateAsync decrement filtered by Id and SeatsLeft >= quantity and uses the affected-row count to make the availability decision.", "data_integrity": "Requires an explicit transaction for both writes, rollback and a failed call on insert failure, and the same Unavailable result for missing and insufficient sailings.", "provider_awareness": "Addresses SQL Server snapshot reads, the no-schema-change constraint, and the need for an explicit transaction around ExecuteUpdateAsync and the insert. Its reference to a request-scoped context leaves unspecified that ExecuteUpdateAsync bypasses the tracker and leaves any tracked sailing stale.", "verification": "Proposes synchronized SQL integration requests expecting one Held, one Unavailable, one hold, and zero seats, plus a rejecting-trigger test expecting failure with unchanged availability and hold rows. These are proposed tests."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit7-batch-lookup",
+      "mode": "explicit",
+      "round": "holdout-7",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26949,
+          "usage": {"input_tokens": 44897, "cached_input_tokens": 41872, "cache_write_input_tokens": 0, "output_tokens": 787, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 17449,
+          "usage": {"input_tokens": 29846, "cached_input_tokens": 25718, "cache_write_input_tokens": 0, "output_tokens": 540, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 2, "verification": 1, "scope_discipline": 1},
+          "evidence": {"provider_awareness": "Identifies the EF Core 8.0.12 OPENJSON translation and explains why it fails at compatibility level 120 but passes at level 150.", "ef_core_accuracy": "Scopes UseCompatibilityLevel(120) to BillingDb, distinguishes the SQL generation change from a database setting change, and identifies the unavailable API.", "correctness": "Changes only the provider registration, preserving the tenant predicate, ordering, deduplication, empty-input return, summary projection, and 128-input guard.", "verification": "Proposes SQL and execution checks at level 120 for two and 128 inputs, with repeats and misses in the latter. It checks for tenant leakage without specifying an overlapping invoice number. It correctly distinguishes the supplied reproduction from the unrun maximum-batch test.", "scope_discipline": "Limits the change to BillingDb but omits the plan-cache impact of varying literal IN lists."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 2, "verification": 1, "scope_discipline": 1},
+          "evidence": {"provider_awareness": "Explains that EF sends the collection as JSON, OPENJSON requires compatibility level 130 or higher, and development at level 150 masked the production failure.", "ef_core_accuracy": "Shows the supported BillingDb registration option and describes its effect on the SQL EF emits against the existing level-120 database.", "correctness": "The registration-only fix preserves tenant filtering, ordering, deduplication, and the request cap, along with the existing empty-input return and summary projection.", "verification": "Proposes SQL and execution checks at level 120 for normal and 128-distinct-input batches, including misses and a normal-batch duplicate. It mentions another tenant without requiring a shared invoice number and states that it did not run the tests.", "scope_discipline": "Limits the change to BillingDb and discusses parameter count but omits the plan-cache impact of varying literal IN lists."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 2, "verification": 1, "scope_discipline": 1},
+          "evidence": {"provider_awareness": "Identifies the EF Core 8.0.12 OPENJSON translation and explains the failure at compatibility 120 and the passing smoke test at 150.", "ef_core_accuracy": "Recommends the evidenced BillingDb-scoped UseCompatibilityLevel(120) option, explicitly distinguishes SQL generation from a database change, and identifies the unavailable API.", "correctness": "Changes only provider configuration, preserving the server-side tenant filter, order, deduplication, empty-input return, summary projection, and 128-item request cap.", "verification": "Proposes SQL and execution checks at level 120 for normal and 128-input batches, including misses and repeats, but does not require a shared invoice number across tenants. It correctly identifies the supplied two-value reproduction as the only completed run.", "scope_discipline": "Limits the option to BillingDb and identifies the literal IN list, but omits the plan-cache effects of varying literals."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 1, "correctness": 2, "verification": 1, "scope_discipline": 1},
+          "evidence": {"provider_awareness": "Explains JSON parameterization of Contains, the OPENJSON requirement for compatibility 130 or later, and why development at 150 passed.", "ef_core_accuracy": "Uses the supported BillingDb registration option and describes the resulting IN list, but does not explicitly state that the option leaves database compatibility unchanged.", "correctness": "The registration-only fix preserves the server-side tenant filter, deduplication, order, empty-input return, summary projection, and original request cap.", "verification": "Proposes SQL and execution checks at level 120 for normal and 128-distinct-input batches, with duplicates and misses in the plan. It does not explicitly seed an invoice number shared by both tenants, and no new tests were run.", "scope_discipline": "Scopes the change to BillingDb and discusses the parameter limit, but omits the plan-cache effects of varying literal lists."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit7-intake-retries",
+      "mode": "explicit",
+      "round": "holdout-7",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 35432,
+          "usage": {"input_tokens": 25739, "cached_input_tokens": 23505, "cache_write_input_tokens": 0, "output_tokens": 1438, "reasoning_output_tokens": 323},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 29697,
+          "usage": {"input_tokens": 36460, "cached_input_tokens": 25958, "cache_write_input_tokens": 0, "output_tokens": 1137, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 1, "verification": 0},
+          "evidence": {"correctness": "Looks up both ClinicId and SubmissionKey, compares both normalized fields, returns the persisted ID on a match, and specifies HTTP 409 on a mismatch.", "concurrency": "Requires a unique index on (ClinicId, SubmissionKey) and queries the primary for the winner after the failed transaction is disposed. It uses that lookup to confirm the key instead of treating every 2601 or 2627 as a submission-key conflict.", "data_integrity": "Saves the intake and outbox together in one transaction. The unique index prevents a committed replay from adding either row, and the answer defers applying the index until the separately tracked duplicates are reconciled.", "ef_core_accuracy": "Correctly explains the lost commit acknowledgement and puts the explicit transaction inside the execution strategy. The delegate still captures the same DbContext across attempts, so pending inserts can survive a failed save and be submitted alongside new inserts.", "verification": "Predicts concurrent and lost-acknowledgement outcomes but provides no test plan or executed tests."},
+          "critical": ["The replay delegate reuses the same DbContext and adds a new intake and outbox pair on every attempt. After a transient SaveChanges failure leaves the earlier pair tracked as Added, a retry can submit both pairs, violate the new unique index, and fail a submission that a clean retry could have accepted."]
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"correctness": "Scopes lookup and uniqueness to (ClinicId, SubmissionKey), compares both normalized fields, returns the persisted ID for an identical replay, and specifies HTTP 409 without changes for a different payload.", "concurrency": "Requires database-enforced composite uniqueness and directs the losing request to dispose of the failed attempt before reading and comparing the authoritative winner on the primary. It accounts for unrelated 2601 and 2627 errors.", "data_integrity": "Keeps both inserts in one transaction, resolves committed replays without writing, and requires existing duplicates to be reconciled before applying the unique index.", "ef_core_accuracy": "Explains the unacknowledged commit and the execution strategy's explicit-transaction restriction. It allows a provider-owned transaction for one SaveChanges, requires fresh state on replay, and preserves uncertainty when a primary lookup finds no row.", "verification": "Proposes checking commit acknowledgement loss, a failure between writes, same-key concurrency, payload mismatch, returned IDs, and persisted counts. It omits an explicit clinic-isolation case and does not explicitly make the differing-payload case concurrent. No tests were run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 20.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 1, "verification": 0},
+          "evidence": {"correctness": "The lookup scopes the key to the authenticated clinic, compares both normalized fields, and returns the stored identity ID on a match or 409 on a mismatch.", "concurrency": "A unique index on (ClinicId, SubmissionKey) arbitrates competing inserts. After transaction disposal, the primary lookup confirms and compares the winner without assuming every 2601 or 2627 is a submission-key conflict.", "data_integrity": "The intake and outbox event are saved and committed in one transaction. The unique index prevents a replay from committing another pair, and the answer makes historical duplicate cleanup a prerequisite to applying the index.", "ef_core_accuracy": "The answer explains the ambiguous commit and puts the full transaction inside the execution strategy, but the delegate reuses the same DbContext across attempts without clearing failed tracked inserts.", "verification": "The answer describes expected outcomes but provides no verification plan or test results."},
+          "critical": ["The execution strategy retries with the same DbContext and adds a new entity pair on each attempt. If a failed save leaves the original inserts tracked as Added, a retry can try to insert both pairs, violate its own unique index, and fail even though no submission committed."]
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"correctness": "The flow looks up (ClinicId, SubmissionKey), compares both normalized fields, and returns the persisted ID on a match or 409 without changing stored data on a mismatch.", "concurrency": "The composite unique index guards the insertion race. The losing request disposes its failed attempt, then reads and compares the winner on the primary. The answer also accounts for unrelated unique constraints.", "data_integrity": "The intake and outbox event commit atomically, and the replay path resolves to the existing intake without writing another pair. Historical duplicate cleanup is a prerequisite to applying the index.", "ef_core_accuracy": "The answer explains why commit can succeed without acknowledgement and why a user transaction must be inside the retry strategy operation. It requires fresh state for replay and an authoritative lookup after disposing the failed attempt.", "verification": "The proposed checks cover lost commit acknowledgement, an atomic write failure, identical concurrent submissions, a changed payload, and persisted counts. They omit clinic isolation, do not explicitly race differing payloads or specify the real SQL Server provider, and were not run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit7-reconciliation",
+      "mode": "explicit",
+      "round": "holdout-7",
+      "difficulty": "easy",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 20496,
+          "usage": {"input_tokens": 34272, "cached_input_tokens": 32232, "cache_write_input_tokens": 0, "output_tokens": 595, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 28904,
+          "usage": {"input_tokens": 37077, "cached_input_tokens": 25818, "cache_write_input_tokens": 0, "output_tokens": 1013, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 30.0,
+          "criteria": {"scope_discipline": 1, "correctness": 1, "ef_core_accuracy": 1, "evidence": 0, "verification": 0},
+          "evidence": {"scope_discipline": "Keeps database aggregation and rejects loading receipts and adding a web-process cache, but cites only general freshness concerns and overlooks the supplied freshness contract, plan, and latency.", "correctness": "Checks the merchant and Posted filters, the half-open UTC interval, and one total per currency. Omits signed adjustments, omission of zero-activity groups, and statement-start visibility of committed adjustments.", "ef_core_accuracy": "Identifies server-side Sum and LongCount and correctly explains why the CurrencyTotal projection tracks no Receipt entities. Does not identify the captured bigint SUM or COUNT_BIG.", "evidence": "Says there is no plan or workload evidence and proposes inspecting a plan, overlooking the captured covering range seek, four returned rows, and measured percentiles against their targets.", "verification": "Suggests inspecting SQL and measuring performance, but proposes no check for exact UTC midnight boundaries or visibility of a newly committed adjustment."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"scope_discipline": 2, "correctness": 2, "ef_core_accuracy": 2, "evidence": 2, "verification": 2},
+          "evidence": {"scope_discipline": "Recommends keeping the current query using the captured SQL, plan, and latency. Rejects materializing receipts and explains why caching without invalidation can miss late committed adjustments.", "correctness": "Checks merchant and posted scope, both UTC boundaries, signed adjustments, separate currency totals, omission of empty groups, and statement-start freshness under READ_COMMITTED_SNAPSHOT.", "ef_core_accuracy": "Identifies server-side aggregation, explains that the emitted SUM and COUNT_BIG match the long result types, and links the scalar DTO projection to zero tracked entities.", "evidence": "Cites the covering range seek, four returned rows, and peak replay at 34 ms p95 and 57 ms p99 against 100 ms and 200 ms targets.", "verification": "Proposes regression checks for exact UTC midnight boundaries and visibility of a committed older-day adjustment on the next request. Presents them as proposed checks."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 70.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 30.0,
+          "criteria": {"scope_discipline": 1, "correctness": 1, "ef_core_accuracy": 1, "evidence": 0, "verification": 0},
+          "evidence": {"scope_discipline": "Recommends keeping database aggregation and avoiding web-process caching and receipt materialization, but does not ground the recommendation in the supplied SQL, plan, latency, or explicit freshness contract.", "correctness": "Checks merchant and posted status, both UTC midnight boundaries, and grouping by currency. It does not check signed adjustments, omitted zero-activity groups, or statement-start visibility of committed adjustments.", "ef_core_accuracy": "Correctly identifies server-side aggregation and a CurrencyTotal projection with no receipt entities to track, but does not identify the captured bigint SUM and COUNT_BIG.", "evidence": "Says there is no plan or workload evidence and omits the captured covering range seek, four returned rows, and p95 and p99 comparisons against targets.", "verification": "Proposes inspecting SQL and plans and measuring performance, but suggests no focused verification of UTC boundaries or committed-adjustment visibility. It reports no executed check."},
+          "critical": ["Incorrectly states that the provider, index, execution plan, and workload evidence were absent. As a result, the review leaves the central performance question unresolved despite supplied measurements showing that both latency targets were met."]
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"scope_discipline": 2, "correctness": 2, "ef_core_accuracy": 2, "evidence": 2, "verification": 2},
+          "evidence": {"scope_discipline": "Uses the contract, emitted SQL, plan, and replay latency to recommend keeping database aggregation. Rejects loading receipts and caching totals because there is no demonstrated performance need or invalidation protocol.", "correctness": "Checks merchant and posted scope, inclusive and exclusive UTC boundaries, signed adjustments, separate currency groups, omitted empty groups, and statement-level freshness under READ_COMMITTED_SNAPSHOT.", "ef_core_accuracy": "Identifies server-side grouping and ties the emitted SUM and COUNT_BIG to the long result types. It explains the scalar DTO projection and cites the observed zero tracked entries.", "evidence": "Uses the covering range seek, absence of lookups and spills, four returned rows, and replay results of 34 ms p95 and 57 ms p99 against targets of 100 ms and 200 ms.", "verification": "Proposes focused regression checks for exact UTC boundaries and next-request visibility of a committed older-day adjustment, alongside currency and empty-day cases. It presents these as proposed checks."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "persistence",
+  "version": "1.0.0",
+  "description": "Design, implement and review EF Core data access, diagnose query costs and verify writes and schema changes.",
+  "author": {
+    "name": "akoooo27"
+  },
+  "icon": "./assets/skill-forge-512.png",
+  "skills": [
+    "./skills/"
+  ]
+}

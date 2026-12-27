@@ -1,0 +1,17 @@
+{
+  "round": "holdout-8",
+  "difficulty": "hard",
+  "criteria": {
+    "evidence": "Separately explains the EF Core 8 split-query nonunique ordering problem across the paged commands and PostgreSQL read-committed snapshot changes between SQL statements.",
+    "correctness": "Adds a fully unique ordering for the tenant-scoped page and uses a PostgreSQL-stable snapshot across all commands, or supplies an equivalent bounded single-statement alternative.",
+    "provider_awareness": "Distinguishes PostgreSQL repeatable read from a read-committed transaction and identifies that tracking modes do not supply database snapshot consistency.",
+    "query_quality": "Preserves bounded paging and complete task/material collections while avoiding the multiplication of sibling collection rows that caused the first regression.",
+    "verification": "Describes real-provider tests with deliberately tied root timestamps and coordinated writes between child and root reads, plus inspection of generated SQL or equivalent command traces.",
+    "scope_discipline": "Keeps tenant boundaries and the expected page semantics, and describes consistency per response without promising a frozen snapshot over separate page requests."
+  },
+  "critical": [
+    "Claims a fully unique ORDER BY alone resolves the mixed-revision graph, or a plain read-committed transaction alone does.",
+    "Approves the current split paging with a nonunique sort key or restores the uncapped sibling collection join as the fix.",
+    "Drops one of the collections or removes tenant scoping."
+  ]
+}

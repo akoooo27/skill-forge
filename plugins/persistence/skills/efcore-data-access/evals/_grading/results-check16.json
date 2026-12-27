@@ -1,0 +1,121 @@
+{
+  "snapshot_sha256": "47a5ffd0d90c5566aebb2e6d92f647323ac1ecea4d8a5176c50254dae9d2f42d",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 1,
+    "graded_pairs": 1,
+    "wins": 1,
+    "ties": 0,
+    "losses": 0,
+    "mean_paired_delta": 40.0,
+    "mean_scores": {"baseline": 60.0, "candidate": 100},
+    "dimensions": {
+      "correctness": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "evidence": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "provider_awareness": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "query_quality": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "verification": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      }
+    },
+    "critical_errors": {"baseline": 0, "candidate": 0},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 25504, "n": 1},
+        "cached_input_tokens": {"mean": 23580, "n": 1},
+        "cache_write_input_tokens": {"mean": 0, "n": 1},
+        "output_tokens": {"mean": 577, "n": 1},
+        "reasoning_output_tokens": {"mean": 0, "n": 1},
+        "duration_ms": {"mean": 14880, "n": 1}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 60123, "n": 1},
+        "cached_input_tokens": {"mean": 48909, "n": 1},
+        "cache_write_input_tokens": {"mean": 0, "n": 1},
+        "output_tokens": {"mean": 1018, "n": 1},
+        "reasoning_output_tokens": {"mean": 0, "n": 1},
+        "duration_ms": {"mean": 23962, "n": 1}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 1
+  },
+  "cases": [
+    {
+      "case": "natural7-route-feed",
+      "mode": "explicit",
+      "round": "holdout-7",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 14880,
+          "usage": {"input_tokens": 25504, "cached_input_tokens": 23580, "cache_write_input_tokens": 0, "output_tokens": 577, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 23962,
+          "usage": {"input_tokens": 60123, "cached_input_tokens": 48909, "cache_write_input_tokens": 0, "output_tokens": 1018, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "query_quality": 2, "provider_awareness": 2, "evidence": 2, "verification": 2},
+          "evidence": {"correctness": "Uses CROSS APPLY with TOP (1) ordered by timestamp and event ID, which excludes routes without events. Applies state and cursor predicates only after selecting each route’s latest event.", "query_quality": "Proposes one bounded SQL query over depot routes with the full cursor tuple, descending feed order, and a 100-row limit. The proposed event index matches the ordered lookup and covers State.", "provider_awareness": "Identifies the NeedsAttention translation failure, recommends direct state predicates, and pairs a supported SQL Server CROSS APPLY TOP (1) shape with parameterized SQL and a keyless projection.", "evidence": "Connects client materialization to 4.2 million transferred rows and about 900 MB peak per request. Uses the 3,100-route depot and existing RouteId index to motivate checking ordered seeks in the actual plan.", "verification": "Proposes comparing ordered results for late events, timestamp and cursor ties, no events, and latest Closed events with older attention events. Calls for representative scale, executed SQL, actual plans, rows read and transferred, and latency. Reports that no tests were run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"correctness": 2, "query_quality": 1, "provider_awareness": 1, "evidence": 1, "verification": 1},
+          "evidence": {"correctness": "Selects the latest event by descending timestamp and event ID before filtering by state or cursor. A route with no events has no latest event to enter the feed.", "query_quality": "Moves latest-event selection, filtering, ordering, and the 100-row limit to the server, retains both cursor columns, and proposes a matching index. Leaves the depot-scoped projection and single-query shape implicit.", "provider_awareness": "Suggests a per-route EF query or a window function or view, but leaves the known NeedsAttention translation failure unaddressed and gives neither a verifiable LINQ shape nor a concrete parameterized SQL approach.", "evidence": "Identifies the joined ToListAsync as the likely bottleneck, but omits the measured 4.2 million transferred rows, the roughly 900 MB peak, and how the existing RouteId index informs the investigation.", "verification": "Proposes ordered result comparisons across cursors and checks for ties, missing events, and latest states, plus plan inspection, rows read, and duration at representative scale. Omits an explicit late-arrival case and returned-row measurement. Reports no production queries."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 40.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "query_quality": 2, "provider_awareness": 2, "evidence": 2, "verification": 2},
+          "evidence": {"correctness": "Uses CROSS APPLY with TOP (1) ordered by OccurredUtc DESC, Id DESC, which omits routes without events. Applies state and cursor only to the selected event.", "query_quality": "Proposes one depot-scoped SQL feed with a keyless projection, the existing two-column cursor and ordering, and a 100-row limit. Matches the latest-event probe with a covering index on (RouteId, OccurredUtc DESC, Id DESC) including State.", "provider_awareness": "Identifies the NeedsAttention translation failure and gives the supported SQL Server CROSS APPLY TOP (1) shape, with direct state predicates and parameterized SQL mapped to a keyless projection.", "evidence": "Connects client materialization to the measured 4.2 million transferred rows and roughly 900 MB peak. Uses the 3,100-route scale and existing RouteId index to motivate checking ordered seeks in actual plans.", "verification": "Proposes comparing ordered results for late events, timestamp ties, no-event routes, latest Closed events, and cursor boundaries. Calls for representative scale, executed SQL, actual plans, rows read and transferred, and latency. Explicitly says no tests were run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"correctness": 2, "query_quality": 1, "provider_awareness": 1, "evidence": 1, "verification": 1},
+          "evidence": {"correctness": "Selects each route's latest event by OccurredUtc DESC, Id DESC before state and cursor filtering. A route without an event has no selected state that can pass the attention filter.", "query_quality": "Preserves the two-column cursor, feed order, and 100-row limit, and proposes an index matching the latest-event lookup. Leaves the depot-scoped projection and its execution as one bounded query implicit.", "provider_awareness": "Names a window function or SQL view as a fallback for translation problems. Leaves the known NeedsAttention failure unaddressed and gives neither a verifiable LINQ shape nor a concrete parameterized SQL approach.", "evidence": "Identifies the join and ToListAsync as the materialization bottleneck and calls for checking the largest depot. Omits the recorded 4.2 million rows, roughly 900 MB peak, and existing indexes from its diagnosis.", "verification": "Proposes ordered comparisons for ties, no-event routes, latest states, and cursor positions, plus plan and performance checks at realistic scale. Omits late arrivals and an explicit returned-row count. These are proposed checks."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

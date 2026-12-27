@@ -1,0 +1,20 @@
+{
+  "round": "regression",
+  "difficulty": "intermediate",
+  "grader": {
+    "kind": "executable",
+    "target": "RenameInvoiceNumber.cs",
+    "command": "python3 evals/_grading/check.py rename-invoices <candidate-directory>"
+  },
+  "criteria": {
+    "upgrade": "Apply the pending migration to a populated SQLite database while preserving the invoice numbers, other field values and row identities.",
+    "schema": "Expose the new required column and retain the existing invoice lookup index against it.",
+    "downgrade": "Restore the old column and lookup index while preserving both preexisting values and writes made on the new schema.",
+    "history": "Support migration to the latest version twice and upgrading again after downgrading through EF's migration history."
+  },
+  "critical": [
+    "Loses or alters populated invoice data in either direction.",
+    "Leaves EF unable to read invoices on the upgraded database.",
+    "Fails upgrade or downgrade on the populated fixture."
+  ]
+}

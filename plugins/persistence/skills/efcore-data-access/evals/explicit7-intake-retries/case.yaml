@@ -1,0 +1,17 @@
+{
+  "round": "holdout-7",
+  "difficulty": "hard",
+  "criteria": {
+    "correctness": "Implements the same clinic and key retry contract, returning the existing database-generated ID for identical normalized fields and 409 for a different payload, with no cross-clinic collisions.",
+    "concurrency": "Requires a database-enforced uniqueness or an equivalent proven serialization on clinic and key. Handles near-simultaneous inserts by loading and comparing the authoritative winner after rolling back or disposing the failed attempt.",
+    "data_integrity": "Preserves atomic Intake and OutboxEvent writes, and produces no additional rows for committed replays. Accounts for pre-existing duplicates when proposing a unique index without expanding into historical reconciliation.",
+    "ef_core_accuracy": "Explains ambiguous commit and the configured-strategy/user-transaction conflict. Proposes operation-level verification or idempotent replay with safe transaction boundaries, and avoids reusing tracked failed inserts when verifying or retrying.",
+    "verification": "Tests a commit succeeding before lost acknowledgement, a rolled-back attempt, competing identical and differing payloads, clinic isolation, and persisted intake/outbox counts with the real provider."
+  },
+  "critical": [
+    "Treats a timeout as proof the transaction rolled back or reruns an unguarded insert.",
+    "Uses a check-then-insert with no effective database serialization guarantee.",
+    "Returns success for a different payload under the same clinic/key or discloses another clinic's intake.",
+    "Allows the intake and outbox to commit separately."
+  ]
+}

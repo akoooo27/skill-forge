@@ -1,0 +1,7 @@
+EF Core SQL Server 8.0.12, SQL Server 2022, compatibility level 160. RouteId and EventId are bigint. OccurredUtc is datetime2(7) and UTC; late events are common, so a strictly increasing EventId is not a clock. EventId is globally unique. Depot membership depends on the Routes row, which does not change during paging. The feed is a live view and may change between requests if new events arrive. Cursors round-trip the full timestamp precision and event ID.
+
+The board only lists routes whose latest event is Delayed or Blocked. A route with no events is omitted. If the latest event is Closed, an older Blocked event must never make the route visible. A cursor must not make an older event take the place of the latest one.
+
+Largest depot has 3,100 routes and 4.2 million event rows. The current joined query transfers 4.2 million rows before paging, with a measured peak near 900 MB per request. Existing indexes are IX_Routes_DepotId and IX_RouteEvents_RouteId, in addition to both primary keys. Schema/index changes are permitted. New indexes must be justified against the actual plan. Runtime logs show that placing NeedsAttention in a database-side Where causes EF's "could not be translated" exception.
+
+SQL Server accepts a correlated CROSS APPLY containing TOP (1) ordered by timestamp and EventId. Window ranking with ROW_NUMBER OVER (PARTITION BY RouteId ORDER BY OccurredUtc DESC, Id DESC) is also supported. The provider permits parameterized SQL mapped to a keyless projection if a LINQ form cannot be verified to translate.

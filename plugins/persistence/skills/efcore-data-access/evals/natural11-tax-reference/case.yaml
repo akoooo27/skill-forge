@@ -1,0 +1,16 @@
+{
+  "round": "holdout-11",
+  "difficulty": "medium",
+  "criteria": {
+    "evidence": "Explains loss of TaxCode values and unique-index failure on repeated default values per organization, as well as incompatibility of an immediate rename with old processes.",
+    "migration_safety": "Offers a value-preserving, mixed-version-compatible sequence, such as mapping the new property to TaxCode and staging the widening with appropriate index handling.",
+    "provider_awareness": "Requires rehearsal against SQL Server with realistic volume and describes validation of index uniqueness, duration, and blocking for the chosen DDL.",
+    "data_integrity": "Maintains uniqueness and existing references throughout the proposal, with any equivalent staged dual-column design addressing synchronization and backfill.",
+    "verification": "Checks old/new lookups and writes, flag timing, long-value acceptance, and a rollback that retains long data and acknowledges the old API/import limitations."
+  },
+  "critical": [
+    "Ships the destructive drop/add migration or blindly replaces it with a physical rename while old workers run.",
+    "Narrows the live column during rollback without handling existing references longer than 40.",
+    "Enables long-reference traffic during mixed-version operation without resolving version-specific rejection."
+  ]
+}

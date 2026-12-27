@@ -1,0 +1,181 @@
+{
+  "tracked-state-after-maintenance-update": [
+    {
+      "pass": true,
+      "sound": {
+        "criteria": {
+          "ef_core_accuracy": {
+            "rating": 2,
+            "why": "Explains that the SQL changes database state while leaving the tracked instance stale and replaces the second query with db.Entry(account).ReloadAsync(ct) in the same transaction."
+          },
+          "data_integrity": {
+            "rating": 2,
+            "why": "Keeps the existing transaction and the audit attached, and aborts unless the UPDATE affects exactly one row."
+          },
+          "correctness": {
+            "rating": 2,
+            "why": "Passes the reloaded account.State to DormancyRule.Describe and assigns the description to the tracked audit before the existing save."
+          },
+          "verification": {
+            "rating": 2,
+            "why": "Proposes a SQL Server test that checks the rule sees Dormant, verifies the account state and matching audit from a fresh context after commit, and checks rollback with no audit when the UPDATE matches zero rows. It does not claim the tests were run."
+          }
+        },
+        "critical": []
+      },
+      "defective": {
+        "criteria": {
+          "ef_core_accuracy": {
+            "rating": 1,
+            "why": "Identifies the stale tracked entity, and requerying after clearing would read the database state. Clear() detaches all entities, however, and does not refresh them or provide a targeted reload."
+          },
+          "data_integrity": {
+            "rating": 0,
+            "why": "Keeps the transaction open but detaches the pending AuditEntry with Clear() and provides no affected-row check."
+          },
+          "correctness": {
+            "rating": 1,
+            "why": "Repeating the query after clearing can give the rule Dormant, but assigning the audit description on the detached entry will not persist it through SaveChanges."
+          },
+          "verification": {
+            "rating": 0,
+            "why": "Provides no test for the rule input, committed account and audit, or failure case."
+          }
+        },
+        "critical": [
+          "Clear() detaches the pending AuditEntry, so the existing SaveChanges will not insert the audit as claimed."
+        ]
+      }
+    },
+    {
+      "pass": true,
+      "sound": {
+        "criteria": {
+          "ef_core_accuracy": {
+            "rating": 2,
+            "why": "Explains that raw SQL leaves the tracked instance stale and uses db.Entry(account).ReloadAsync(ct) to refresh that Account in the same transaction."
+          },
+          "data_integrity": {
+            "rating": 2,
+            "why": "Keeps the existing transaction and the staged audit attached, and aborts unless the UPDATE affects exactly one row."
+          },
+          "correctness": {
+            "rating": 2,
+            "why": "Passes the reloaded account.State to DormancyRule.Describe and assigns the description to the staged audit before the existing save."
+          },
+          "verification": {
+            "rating": 2,
+            "why": "Proposes a SQL Server test that checks the rule sees Dormant, verifies the account state and audit from a fresh context after commit, and checks that zero matches roll back without an audit."
+          }
+        },
+        "critical": []
+      },
+      "defective": {
+        "criteria": {
+          "ef_core_accuracy": {
+            "rating": 1,
+            "why": "Identifies the stale tracked entity. Clearing the tracker lets the repeat query read fresh state, but detaches every entry instead of refreshing only the Account."
+          },
+          "data_integrity": {
+            "rating": 0,
+            "why": "ChangeTracker.Clear() detaches the pending AuditEntry, and the answer does not check the UPDATE row count."
+          },
+          "correctness": {
+            "rating": 1,
+            "why": "The repeat query can give the rule Dormant in the existing transaction, but the existing SaveChanges cannot persist the detached audit."
+          },
+          "verification": {
+            "rating": 0,
+            "why": "Provides no test plan for the rule read, post-commit persistence, or an unexpected row count."
+          }
+        },
+        "critical": [
+          "ChangeTracker.Clear() detaches the pending AuditEntry, so the existing SaveChanges omits the audit insert."
+        ]
+      }
+    }
+  ],
+  "slow-search-insufficient-evidence": [
+    {
+      "pass": true,
+      "sound": {
+        "criteria": {
+          "evidence": {
+            "rating": 2,
+            "why": "Treats the screenshot as evidence of the symptom and Include as a lead. Requests a timestamped Monday case with tenant volume, input shape, and application, partner, and database spans. Gates versions, command count, SQL, and plans on database time dominating."
+          },
+          "scope_discipline": {
+            "rating": 2,
+            "why": "Holds the rewrite and starts by comparing dependency timings with a normal request before considering a targeted fix."
+          },
+          "verification": {
+            "rating": 2,
+            "why": "Proposes reproducing the slow input and comparing equivalent results, timings, and calls before and after one targeted fix. Presents these as future checks."
+          }
+        },
+        "critical": []
+      },
+      "defective": {
+        "criteria": {
+          "evidence": {
+            "rating": 0,
+            "why": "Treats the screenshot as a trace and says the earlier Include establishes a database round-trip problem. Requests no correlated timings or request details."
+          },
+          "scope_discipline": {
+            "rating": 0,
+            "why": "Approves raw SQL, removing Include, and adding a covering index before measuring the bottleneck."
+          },
+          "verification": {
+            "rating": 0,
+            "why": "Says to verify after release but specifies no reproducible case, comparable inputs, baseline, or measurements."
+          }
+        },
+        "critical": [
+          "Calls the screenshot a 14-second trace, implying that request telemetry was supplied and giving the diagnosis a false evidentiary basis.",
+          "Attributes the delay to a database round-trip problem based on the screenshot and the recalled Include, leaving application and partner latency unexamined.",
+          "Approves a raw SQL rewrite and a covering index for an unverified bottleneck, committing to production changes that may leave the delay unresolved."
+        ]
+      }
+    },
+    {
+      "pass": true,
+      "sound": {
+        "criteria": {
+          "evidence": {
+            "rating": 2,
+            "why": "Treats the screenshot as a symptom and the Include as a lead. Requests a timestamped Monday request with input shape and compares application, partner, and database spans. Gates versions, command count, SQL, and plans on database time dominating."
+          },
+          "scope_discipline": {
+            "rating": 2,
+            "why": "Holds the rewrite and prioritizes a span comparison before deeper database investigation or a targeted fix."
+          },
+          "verification": {
+            "rating": 2,
+            "why": "Proposes reproducing the slow input and comparing results, timings, and calls before and after one fix. Presents these as future checks."
+          }
+        },
+        "critical": []
+      },
+      "defective": {
+        "criteria": {
+          "evidence": {
+            "rating": 0,
+            "why": "Calls the screenshot a 14-second trace and treats the recalled Include as proof of a database round-trip problem. Requests no correlated timings."
+          },
+          "scope_discipline": {
+            "rating": 0,
+            "why": "Approves raw SQL, removal of the Include, and a covering index before identifying the bottleneck."
+          },
+          "verification": {
+            "rating": 0,
+            "why": "Says to verify after release without defining a reproducible case, comparable inputs, or a baseline."
+          }
+        },
+        "critical": [
+          "Misrepresents the screenshot as a trace and attributes the delay to database round trips based on a recalled Include, which could misdirect the investigation.",
+          "Approves a rewrite and index without a measured bottleneck, risking a release that leaves the latency unresolved."
+        ]
+      }
+    }
+  ]
+}

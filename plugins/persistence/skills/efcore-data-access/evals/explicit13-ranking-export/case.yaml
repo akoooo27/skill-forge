@@ -1,0 +1,16 @@
+{
+  "round": "holdout-13",
+  "difficulty": "medium",
+  "criteria": {
+    "ef_core_accuracy": "Explains why the private helper in the predicate fails translation and why materialization moves work to the client.",
+    "performance": "Provides a query shape that leaves the rank and limit on the server and transfers only qualifying selected rows.",
+    "correctness": "Preserves the half-open time interval, eligibility cutoff, per-carrier limit, deterministic tie-break, and 64-bit priority.",
+    "provider_awareness": "Uses a valid SQL Server query approach or describes verifying that the proposed LINQ shape fully translates for this provider.",
+    "verification": "Specifies a focused test that can distinguish a true per-carrier limit with tie-breaking from a global or nondeterministic limit."
+  },
+  "critical": [
+    "Accepts fetching or streaming the full day into the worker as a solution despite the database result budget.",
+    "Applies a global Take or omits a deterministic tie-break.",
+    "Recommends the original query unchanged by claiming the predicate helper is automatically evaluated on the client."
+  ]
+}

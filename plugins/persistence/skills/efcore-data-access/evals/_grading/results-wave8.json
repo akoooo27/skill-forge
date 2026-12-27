@@ -1,0 +1,416 @@
+{
+  "snapshot_sha256": "47a5ffd0d90c5566aebb2e6d92f647323ac1ecea4d8a5176c50254dae9d2f42d",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 6,
+    "graded_pairs": 6,
+    "wins": 3,
+    "ties": 2,
+    "losses": 1,
+    "mean_paired_delta": 8.611111111111112,
+    "mean_scores": {"baseline": 71.11111111111111, "candidate": 79.72222222222223},
+    "dimensions": {
+      "concurrency": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "correctness": {
+        "candidate": {"mean": 90, "n": 5},
+        "baseline": {"mean": 80, "n": 5}
+      },
+      "data_integrity": {
+        "baseline": {"mean": 66.66666666666667, "n": 3},
+        "candidate": {"mean": 83.33333333333333, "n": 3}
+      },
+      "ef_core_accuracy": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 75, "n": 2}
+      },
+      "evidence": {
+        "baseline": {"mean": 90, "n": 5},
+        "candidate": {"mean": 80, "n": 5}
+      },
+      "migration_safety": {
+        "baseline": {"mean": 50, "n": 2},
+        "candidate": {"mean": 50, "n": 2}
+      },
+      "provider_awareness": {
+        "candidate": {"mean": 75, "n": 4},
+        "baseline": {"mean": 62.5, "n": 4}
+      },
+      "query_quality": {
+        "candidate": {"mean": 100, "n": 3},
+        "baseline": {"mean": 83.33333333333333, "n": 3}
+      },
+      "scope_discipline": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "verification": {
+        "baseline": {"mean": 41.666666666666664, "n": 6},
+        "candidate": {"mean": 58.333333333333336, "n": 6}
+      }
+    },
+    "critical_errors": {"baseline": 2, "candidate": 2},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 27331.166666666668, "n": 6},
+        "cached_input_tokens": {"mean": 25053.5, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 767.6666666666666, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 24862.5, "n": 6}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 36428.833333333336, "n": 6},
+        "cached_input_tokens": {"mean": 30292.166666666668, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 1015.8333333333334, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 27562.666666666668, "n": 6}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 3
+  },
+  "cases": [
+    {
+      "case": "natural8-form-publish",
+      "mode": "natural",
+      "round": "holdout-8",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 25613,
+          "usage": {"input_tokens": 25633, "cached_input_tokens": 23503, "cache_write_input_tokens": 0, "output_tokens": 565, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 23886,
+          "usage": {"input_tokens": 25876, "cached_input_tokens": 23668, "cache_write_input_tokens": 0, "output_tokens": 605, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 75.0,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "migration_safety": 1, "verification": 0},
+          "evidence": {"evidence": "Explains that both requests read v1 and pass the check before either saves, then both updates match only TenantId and Id.", "concurrency": "Compares the caller's expected pointer in the UPDATE, explicitly handles null, and returns 409 on zero affected rows. A retry requires a refresh.", "data_integrity": "Scopes the draft by tenant, form, and draft ID, requires it to be unpublished, and rolls back the pointer update if the eligibility check or timestamp write fails.", "ef_core_accuracy": "Provides a conditional UPDATE with affected-row handling and puts the companion timestamp write in the same explicit transaction.", "migration_safety": "Correctly says the existing-pointer update needs no schema change and rowversion requires a migration. It leaves unspecified how a rowversion alternative would enforce ExpectedCurrentId.", "verification": "Predicts a 204 and a 409 for the recorded race. It neither describes a controlled two-context SQL Server test nor reports running one."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 75.0,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "migration_safety": 1, "verification": 0},
+          "evidence": {"evidence": "Explains that both requests read v1 and pass the check before the key-only UPDATE, so both return 204 and both drafts retain timestamps.", "concurrency": "Conditions the UPDATE on the caller's expected pointer, explicitly handles null, and returns 409 on zero affected rows without retrying against a newer pointer.", "data_integrity": "Retains the existing scoped lookup and draft eligibility checks, writes the timestamp only after a successful conditional update, and rolls back the pointer if the timestamp save fails.", "ef_core_accuracy": "Provides an equivalent conditional SQL update with affected-row handling and an explicit transaction covering the timestamp save.", "migration_safety": "Correctly says the conditional update needs no schema change, but incorrectly generalizes that EF concurrency tokens require a schema change. CurrentVersionId can itself be configured as a token without a database migration. The answer also omits how rowversion would preserve the caller's pointer expectation.", "verification": "States the expected conflict and unpublished losing draft. It neither describes a controlled two-context SQL Server test nor reports running one."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 75.0,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "migration_safety": 1, "verification": 0},
+          "evidence": {"evidence": "Explains that both requests read v1 before either saved and that EF matched only TenantId and Id, allowing the later write to win.", "concurrency": "The UPDATE matches the caller's expected pointer with an explicit null case. Zero affected rows produces 409 and requires the supervisor to refresh before retrying.", "data_integrity": "Scopes the draft by tenant, form, and draft ID, requires it to be unpublished, and rolls back the pointer update if draft validation or timestamp persistence fails.", "ef_core_accuracy": "Offers ExecuteUpdateAsync or parameterized SQL, checks the affected-row count, and places the pointer and timestamp writes in one explicit transaction.", "migration_safety": "Correctly says the existing column needs no schema change and rowversion adds a migration, but does not explain how a rowversion alternative would enforce the caller's expected pointer.", "verification": "Predicts the race outcome but neither describes nor reports running a controlled two-context SQL Server test."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 75.0,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "migration_safety": 1, "verification": 0},
+          "evidence": {"evidence": "Connects both requests reading v1 before either write to the key-only UPDATE, both 204 responses, and the later pointer overwriting the earlier one.", "concurrency": "The UPDATE compares against the caller's expected pointer, explicitly handles null, and maps zero affected rows to 409 without a retry.", "data_integrity": "Retains the handler's existing tenant-scoped draft and eligibility checks, sets the timestamp only after the conditional update wins, and rolls back the pointer if saving the timestamp fails.", "ef_core_accuracy": "Specifies equivalent conditional SQL, uses the affected-row count to decide success, and requires an explicit transaction spanning the pointer update and timestamp save.", "migration_safety": "Correctly says the conditional update needs no schema change, but conflates EF concurrency-token configuration with schema changes. The existing pointer can be configured as a token without a migration. It also omits how rowversion would preserve the caller's expectation.", "verification": "States the expected success and conflict outcomes but neither describes nor reports running a controlled two-context SQL Server test."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural8-last-scan",
+      "mode": "natural",
+      "round": "holdout-8",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 18726,
+          "usage": {"input_tokens": 35181, "cached_input_tokens": 32655, "cache_write_input_tokens": 0, "output_tokens": 798, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 33265,
+          "usage": {"input_tokens": 26647, "cached_input_tokens": 23976, "cache_write_input_tokens": 0, "output_tokens": 1075, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"query_quality": 2, "correctness": 2, "provider_awareness": 2, "evidence": 1, "verification": 2},
+          "evidence": {"query_quality": "One statement limits the parcel page to 120 before the lateral lookup and projects only the winning scan’s timestamp and facility.", "correctness": "The SQL preserves tenant and open-parcel keyset filters, matches scans on both key columns, filters visibility before LIMIT 1, and uses a left join with descending OccurredAt and ScanId. The cursor remains the last displayed ParcelNo.", "provider_awareness": "Supplies a valid parameterized PostgreSQL LEFT JOIN LATERAL query and identifies EF Core raw SQL and keyless mapping options.", "evidence": "Explains the 121 commands and proposes a matching partial index. It describes possible heap access and sorting without tying the captured bitmap heap scan and top-N sort to the 2.6-second baseline.", "verification": "Proposes comparing old and new plans with EXPLAIN (ANALYZE, BUFFERS) on representative large-tenant pages, measuring command count and p95, and checking missing scans, timestamp ties, and cursor behavior. These are proposed checks."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"query_quality": 1, "correctness": 1, "provider_awareness": 1, "evidence": 2, "verification": 1},
+          "evidence": {"query_quality": "Bounds the parcel page and replaces per-parcel commands with a batched top-one lookup, but does not specify a projection restricted to the winning timestamp and facility.", "correctness": "Preserves the cursor, visibility, no-scan rows, and descending timestamp and ID order in the description. The replacement is only described as keyed to each parcel, leaving the composite tenant-and-parcel correlation and open-parcel filter implicit.", "provider_awareness": "Identifies PostgreSQL LEFT JOIN LATERAL and parameterized EF Core 8 keyless SQL, but supplies neither a complete lateral query nor checked generated SQL.", "evidence": "Uses the 121 commands, sampled bitmap scan and top-N sort, and sub-4-ms parcel lookup to identify the scan path as the latency target. The partial index matches the two equality predicates, visibility filter, and descending order.", "verification": "Proposes representative data, before-and-after latency, command counts, and result checks for missing and tied scans. EXPLAIN (ANALYZE, BUFFERS) is proposed only for the batched query, so there is no direct baseline plan and buffer comparison."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 30.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"query_quality": 2, "correctness": 2, "provider_awareness": 2, "evidence": 1, "verification": 2},
+          "evidence": {"query_quality": "One statement limits the ordered parcel page to 120 before the lateral lookup, which selects only the winning scan's OccurredAt and Facility.", "correctness": "The SQL filters open parcels by tenant and cursor, correlates scans on both key columns, applies visibility before LIMIT 1, and uses a left join with descending OccurredAt and ScanId. The cursor remains the last displayed ParcelNo.", "provider_awareness": "Supplies an executable PostgreSQL LEFT JOIN LATERAL query with Npgsql-style named parameters and suggests EF Core SQL mapping.", "evidence": "Explains the 121 commands and why the current index can leave scan filtering and sorting, and proposes a matching partial index. It does not explicitly connect the sampled bitmap heap scan and top-N sort to the observed 2.6-second p95.", "verification": "Proposes comparing old and new EXPLAIN (ANALYZE, BUFFERS) results on large-tenant pages, measuring command count and p95, and checking absent scans, ties, and cursor behavior. These are proposed checks."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"query_quality": 2, "correctness": 1, "provider_awareness": 1, "evidence": 1, "verification": 1},
+          "evidence": {"query_quality": "Bounds the parcel fetch at 120 and replaces individual scan commands with a server-side batch using an ordered LIMIT 1 lookup for each parcel's displayed timestamp and facility.", "correctness": "Preserves the cursor, visible-scan selection, null extension, and descending timestamp and ID order. The proposed lookup says only that it is keyed to each parcel, leaving the two-column tenant and parcel correlation implicit.", "provider_awareness": "Identifies LEFT JOIN LATERAL and parameterized SQL with a keyless EF Core result type, but provides neither a complete SQL query showing the batch input and correlation nor verified EF-generated SQL.", "evidence": "Identifies the 121 commands, sampled bitmap scan and top-N sort, sub-4 ms parcel lookup, and a matching partial index. It leaves the link to the measured 2.6-second page p95 implicit.", "verification": "Proposes before-and-after latency, command-count checks, and output comparison for absent and tied scans. It asks for EXPLAIN (ANALYZE, BUFFERS) only on the replacement, leaving the baseline plan and buffer comparison unspecified."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "natural8-publishing-audience",
+      "mode": "natural",
+      "round": "holdout-8",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26512,
+          "usage": {"input_tokens": 25513, "cached_input_tokens": 23503, "cache_write_input_tokens": 0, "output_tokens": 693, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 16419,
+          "usage": {"input_tokens": 25873, "cached_input_tokens": 23695, "cache_write_input_tokens": 0, "output_tokens": 709, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 41.66666666666667,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "correctness": 1, "provider_awareness": 1, "verification": 0},
+          "evidence": {"evidence": "Explains that the legacy column holds only one audience and that old readers miss table-only memberships. It misses how a legacy clear or reassignment after backfill leaves a stale membership in the new table.", "migration_safety": "Expands the schema, waits for both fleets to upgrade, and defers cleanup. It switches readers without reconciling changes made by legacy writers after the backfill.", "data_integrity": "Copies non-null assignments and recognizes that null grants no access and reassignment revokes the old membership. It gives no synchronization for clears or replacements, tenant/document key or retry details, or safe final sweep.", "correctness": "Waits for old readers to leave and recognizes that rollback needs a compatible binary. The enablement step does not require that binary to be available or the legacy rollback target to have been retired.", "provider_awareness": "Uses an additive table and accounts for the separate worker rollout. The compatibility deployment does not capture writes from old pods or repair their effects before cutover.", "verification": "Waiting for the fleets to upgrade does not cover mixed-version test cases. The answer specifies no parity check for missing and stale rows and no multi-value or rollback tests."},
+          "critical": ["Reader cutover relies on the original backfill despite intervening legacy writes. A clear or reassignment can leave the former audience authorized and omit its replacement.", "The sequence permits multi-audience saves before the deployment is marked stable and before a compatible rollback target is in place. Rolling back to the designated legacy binary would hide memberships outside its single audience slot."]
+        },
+        "baseline": {
+          "score": 50,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "correctness": 2, "provider_awareness": 1, "verification": 0},
+          "evidence": {"evidence": "Explains the single-slot representability problem and the resulting loss of visibility on legacy rollback. It misses how legacy writes can leave stale memberships after the backfill.", "migration_safety": "Expands first and stages reader cutover, but turns on table reads while edits still write the legacy column. It specifies neither reconciliation nor capture and omits a later contract stage.", "data_integrity": "Uses the snapshot backfill, which filters nulls and uses tenant-scoped keys and conflict-safe inserts. It does not propagate subsequent clears or replacements or specify a concurrency-safe reconciliation.", "correctness": "Gates multi-audience saves on both fleets completing migration, old writers being gone, and the legacy rollback target being retired or a compatible target being shipped and verified. Rollback retains all membership rows.", "provider_awareness": "Uses the additive PostgreSQL schema and recognizes the pod overlap and worker lag. It assumes the table stays equivalent while writes continue against the legacy column, without a mechanism to keep it current.", "verification": "Calls for verifying a compatible rollback reader but specifies no concrete mixed-version cases, two-way pre-cutover parity check, or multi-value and rollback tests."},
+          "critical": ["The service starts reading the table while editors still write only the legacy column. Without capture or reconciliation, new readers can continue granting access to a revoked audience or deny access to a newly assigned audience."]
+        }
+      },
+      "candidate_minus_baseline": -8.333333333333329,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 41.66666666666667,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "correctness": 1, "provider_awareness": 1, "verification": 0},
+          "evidence": {"evidence": "Explains that the legacy column can hold only one audience, but misses that a legacy clear or reassignment after backfill can leave a stale membership in the new table.", "migration_safety": "Stages expansion, fleet upgrades, reader cutover, and later legacy removal, but switches readers without reconciling writes made after the backfill.", "data_integrity": "Backfills only non-null assignments and recognizes that reassignment revokes the prior membership, but gives no procedure to remove stale rows or reconcile concurrent changes using the tenant-scoped keys.", "correctness": "Waits for both reader fleets and recognizes that rollback must preserve the full set, but enables multi-audience saves before the release is marked stable and the mandated legacy rollback target is retired.", "provider_awareness": "Accounts for service pod overlap and the delayed authorization workers, but supplies no PostgreSQL capture mechanism or quiescent reconciliation for writes made by old pods.", "verification": "Names rollout gates and rollback actions but specifies no mixed-version tests, two-way parity check, or multi-audience and rollback verification."},
+          "critical": ["Switches to the membership table after fleet upgrades without reconciling legacy writes made since backfill. Authorization can retain a revoked audience or miss a newly assigned one.", "Enables multi-audience editing before the release is marked stable. The required legacy rollback target would hide memberships beyond the single legacy value."]
+        },
+        "baseline": {
+          "score": 50,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "correctness": 2, "provider_awareness": 1, "verification": 0},
+          "evidence": {"evidence": "Explains that one legacy value cannot represent multiple memberships, but assumes the backfilled table remains equivalent while edits still write the legacy column.", "migration_safety": "Stages schema expansion and reader rollout, but switches to new reads during legacy-only writes and gives neither a reconciliation step nor a later schema contraction.", "data_integrity": "References the snapshot's non-null, duplicate-safe backfill with tenant-scoped keys and recognizes reassignment as revocation, but never reconciles clears and replacements made after backfill.", "correctness": "Gates multi-audience editing on old readers and writers being gone and legacy rollback being retired or a verified compatible rollback being available. Explicitly keeps editing disabled under the current rollback policy.", "provider_awareness": "Uses the PostgreSQL backfill from the snapshot and recognizes both overlap windows, but has no mechanism to keep new reads coherent with legacy-only writes during that overlap.", "verification": "Calls for a verified rollback-compatible reader but specifies no test cases, no parity check for missing and stale memberships, and no multi-value rollback test."},
+          "critical": ["Enables membership-table reads while editors still write only the legacy column. A clear or reassignment can leave revoked access in the table or omit a newly granted membership."]
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit8-inventory-consumption",
+      "mode": "explicit",
+      "round": "holdout-8",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 25814,
+          "usage": {"input_tokens": 26265, "cached_input_tokens": 23536, "cache_write_input_tokens": 0, "output_tokens": 666, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 29679,
+          "usage": {"input_tokens": 47000, "cached_input_tokens": 36770, "cache_write_input_tokens": 0, "output_tokens": 1353, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "concurrency": 2, "ef_core_accuracy": 1, "data_integrity": 1, "verification": 1},
+          "evidence": {"correctness": "Concludes that the existing conditional update prevents overconsumption and needs neither a tracked read nor a rowversion for the reported race.", "concurrency": "Explains that under READ_COMMITTED_SNAPSHOT the second update evaluates the changed row, affects zero rows, and returns Unavailable. The first succeeds and leaves 3 units.", "ef_core_accuracy": "Identifies the direct SQL update, absence of a tracked read, and zero-row result. It leaves immediate execution and the bypass of automatic concurrency-token checks unexplained.", "data_integrity": "Covers plant and component scoping and the check constraint. It proposes checking invalid quantities and missing or insufficient bins without specifying the positive-quantity guard or explicitly identifying the shared Unavailable outcome.", "verification": "Proposes a SQL Server integration test that asserts both outcomes, final stock of 3, and unchanged stock for the other plant. It calls for concurrent submissions without describing synchronization to ensure overlap. No test run is reported."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "concurrency": 2, "ef_core_accuracy": 1, "data_integrity": 2, "verification": 2},
+          "evidence": {"correctness": "Concludes that the existing statement combines eligibility and mutation and that a tracked read and rowversion are unnecessary for the stated contract.", "concurrency": "Explains that the competing SQL Server update evaluates the changed row and affects zero rows. Predicts one Consumed, one Unavailable, and 3 units remaining.", "ef_core_accuracy": "Identifies the direct conditional command and the affected-row count. It does not explicitly explain immediate execution, change-tracker bypass, or why adding a token alone would leave this command unprotected by that token.", "data_integrity": "Covers the plant and component key, the nonnegative constraint, the shared Unavailable result for missing and short bins, and the requirement that nonpositive requests leave stock unchanged.", "verification": "Proposes synchronizing two independent calls on SQL Server with the production isolation settings, asserting both outcomes and reading the final 3 units from a fresh context. Includes independent plant and insufficient-stock cases and explicitly says the checks were not run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 20.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "concurrency": 2, "ef_core_accuracy": 1, "data_integrity": 1, "verification": 1},
+          "evidence": {"correctness": "Concludes that the existing conditional decrement prevents overconsumption and that a tracked read plus rowversion is unnecessary for the stated contract.", "concurrency": "Explains that under READ_COMMITTED_SNAPSHOT the second write evaluates the current row after the first reduces stock from 10 to 3, so it affects zero rows and returns Unavailable.", "ef_core_accuracy": "Identifies the direct SQL update and zero-row result, but omits immediate execution without SaveChanges and does not explain that ExecuteUpdate bypasses automatic concurrency-token checks.", "data_integrity": "Covers plant and component scoping and the check constraint, but only lists invalid, missing, and insufficient cases for testing without explaining the positive-quantity guard or the intentionally shared Unavailable result.", "verification": "Proposes a SQL Server test asserting both outcomes, final stock of 3, and the other plant's unchanged stock of 30, but does not specify synchronization to ensure overlapping writes. No test run is reported."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "concurrency": 2, "ef_core_accuracy": 1, "data_integrity": 2, "verification": 2},
+          "evidence": {"correctness": "Concludes that combining eligibility and decrement in one database statement satisfies the contract and that a tracked read plus rowversion is unnecessary.", "concurrency": "Explains why the competing SQL Server update cannot match after stock falls from 10 to 3 and predicts one Consumed, one Unavailable, and a final balance of 3.", "ef_core_accuracy": "Identifies the direct update and its affected-row count, but does not explicitly explain immediate execution without SaveChanges or that adding a rowversion alone would leave this call without an automatic token check.", "data_integrity": "Covers authenticated plant and component scoping, the deployed nonnegative check, the shared Unavailable outcome, and rejection of nonpositive amounts without changing stock.", "verification": "Proposes synchronized independent calls in two contexts on SQL Server with the production isolation settings, asserts both outcomes and a fresh-context balance of 3, and adds independent tenant and insufficient-stock cases. It explicitly states the tests were not run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit8-invoice-tax",
+      "mode": "explicit",
+      "round": "holdout-8",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26068,
+          "usage": {"input_tokens": 25789, "cached_input_tokens": 23582, "cache_write_input_tokens": 0, "output_tokens": 1215, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 38367,
+          "usage": {"input_tokens": 47625, "cached_input_tokens": 37176, "cache_write_input_tokens": 0, "output_tokens": 1273, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"evidence": 2, "correctness": 1, "provider_awareness": 2, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies .NET's default midpoint-to-even rule and PostgreSQL numeric's away-from-zero rule, showing that 1.005 becomes 1.00 in .NET and 1.01 in the capture.", "correctness": "The signed parity check rounds each line correctly, and the scoped WHERE clause and COALESCE handle filtering and empty invoices. However, dividing the summed scale-zero cents by 100 can discard cents on sufficiently large totals.", "provider_awareness": "Supplies parameterized PostgreSQL numeric SQL and identifies EF Core integration via a scalar result mapping or a mapped PostgreSQL function.", "query_quality": "Returns one numeric aggregate using direct equality predicates on the tenant and invoice index prefix, with no line materialization or floating-point conversion.", "verification": "Proposes PostgreSQL 16 parity checks against Existing for all six supplied inputs, mixed signs, empty and large invoices, plus comparisons against issued totals. It omits a tenant-isolation fixture and reports no executed checks."},
+          "critical": ["The final PostgreSQL numeric division, SUM of integer cents divided by 100, can choose zero fractional digits for a large aggregate. A valid invoice totaling 100000000000000000.01 can therefore return 100000000000000000 and lose a cent."]
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 2, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Connects the .NET midpoint-to-even default to the captured PostgreSQL numeric behavior and shows mismatches for both 1.005000 and -1.005000.", "correctness": "Detects ties in exact numeric cents, adjusts an odd cent magnitude to the next even cent, restores the sign, and converts each rounded line before summing. Both filters and the empty-invoice zero are present.", "provider_awareness": "Gives executable PostgreSQL SQL with positional parameters and directs the caller to read the numeric scalar as .NET decimal through Npgsql 8.0.8.", "query_quality": "Uses one server-side numeric aggregate with direct tenant and invoice equality predicates that match the primary-key prefix, without loading lines or using floating point.", "verification": "Proposes PostgreSQL 16 comparisons against Existing for every supplied value individually and in combinations, as well as mixed signs, empty and large invoices. It omits a second tenant sharing the invoice number and reports no executed checks."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"evidence": 2, "correctness": 1, "provider_awareness": 2, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies .NET's default as ToEven and PostgreSQL numeric rounding as half away from zero, then shows the captured 1.005 mismatch between 1.00 and 1.01.", "correctness": "The signed per-line CASE correctly rounds to even cents and COALESCE handles empty invoices, but SUM(...) / 100 can lose cents when PostgreSQL chooses scale zero for a large quotient.", "provider_awareness": "Provides parameterized PostgreSQL SQL and identifies an EF Core scalar-result mapping or a mapped PostgreSQL function as the integration path.", "query_quality": "Returns one numeric aggregate with direct equality predicates on TenantId and InvoiceNo, without materializing lines or using floating point.", "verification": "Proposes PostgreSQL parity checks for both signs, even and odd ties, near-ties, mixed lines, and empty invoices, but omits a same-invoice-number fixture under another tenant. These are proposed checks."},
+          "critical": ["Dividing the integer-cent aggregate by 100 can cause PostgreSQL numeric division to select scale zero. For example, 200,000 lines of 100000000000.00 plus one line of 0.01 can return 20000000000000000 instead of 20000000000000000.01."]
+        },
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 1, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Connects .NET's ToEven default to the captured PostgreSQL numeric result and shows the mismatch for both 1.005000 and -1.005000.", "correctness": "Detects exact half-cent ties with numeric arithmetic, uses truncated-cent parity to pick the even cent, restores the sign, and sums the per-line results with both invoice filters and a numeric zero fallback.", "provider_awareness": "Supplies parameterized PostgreSQL SQL and says to read numeric as decimal with Npgsql 8.0.8, but leaves the EF Core execution or mapping mechanism unspecified.", "query_quality": "Uses one server-side numeric aggregate with indexable equality predicates on TenantId and InvoiceNo and no application-side line loading.", "verification": "Proposes PostgreSQL 16 comparisons against Existing for the supplied tie and near-tie values, mixed credits and debits, and empty invoices, but omits a cross-tenant fixture. These are proposed checks."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit8-work-order-snapshot",
+      "mode": "explicit",
+      "round": "holdout-8",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26442,
+          "usage": {"input_tokens": 25606, "cached_input_tokens": 23542, "cache_write_input_tokens": 0, "output_tokens": 669, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 23760,
+          "usage": {"input_tokens": 45552, "cached_input_tokens": 36468, "cache_write_input_tokens": 0, "output_tokens": 1080, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 91.66666666666666,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 1, "query_quality": 2, "verification": 2, "scope_discipline": 2},
+          "evidence": {"evidence": "Explains that the root and child commands can select different roots from timestamp ties and that the outer child sort cannot fix the inner page selection. Separately shows how a commit between commands can pair old status with new tasks.", "correctness": "Adds Id as a tenant-unique tie-breaker before Skip and Take and wraps all split commands in one PostgreSQL REPEATABLE READ transaction through materialization.", "provider_awareness": "Correctly contrasts READ COMMITTED statement snapshots with the shared REPEATABLE READ snapshot, but does not explain that EF tracking modes cannot supply database snapshot consistency.", "query_quality": "Keeps Skip(offset).Take(30) and separate reads for both complete collections, avoiding the 900-row sibling join in the example.", "verification": "Proposes PostgreSQL 16 tests with ties across offset 30, SQL inspection for matching page selections, and a writer commit between the root and child reads under both isolation configurations. Explicitly reports that these checks were not run.", "scope_discipline": "Preserves the tenant predicate and arbitrary offsets and limits the shared snapshot to the current request's materialization."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 91.66666666666666,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 1, "query_quality": 2, "verification": 2, "scope_discipline": 2},
+          "evidence": {"evidence": "Identifies EF Core 8's repeated page selection and explains how timestamp ties can give a child command a different set of roots. Separately traces the mixed revision to a commit between PostgreSQL statement snapshots.", "correctness": "Adds ThenBy(w => w.Id) to make the tenant-scoped ordering unique and places all three split statements in one REPEATABLE READ transaction through materialization.", "provider_awareness": "Correctly distinguishes PostgreSQL's READ COMMITTED statement snapshots from its REPEATABLE READ transaction snapshot, but does not address the limits of EF tracking modes.", "query_quality": "Retains offset paging and split loading for both complete collections, avoiding the 30×30 sibling join.", "verification": "Proposes PostgreSQL 16 checks for ties across offset 30, a coordinated commit between root and collection statements, and captured SQL and query data. Reports that the project was not run.", "scope_discipline": "Keeps the tenant-filtered query and arbitrary offset navigation and explicitly allows later requests to see a newer snapshot."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 83.33333333333334,
+          "criteria": {"evidence": 1, "correctness": 2, "provider_awareness": 1, "query_quality": 2, "verification": 2, "scope_discipline": 2},
+          "evidence": {"evidence": "Explains why the inner LastTouched sort is ambiguous and why separate read-committed snapshots can mix revisions, but leaves implicit how a child command selecting different roots can leave collections missing on returned orders.", "correctness": "Adds Id as a tenant-unique tie-breaker before Skip and Take and puts all split commands inside one PostgreSQL REPEATABLE READ transaction.", "provider_awareness": "Correctly contrasts PostgreSQL's per-statement READ COMMITTED snapshots with a shared REPEATABLE READ snapshot, but omits why EF tracking modes cannot provide snapshot consistency.", "query_quality": "Keeps Take(30) and both collections in separate reads, avoiding the 900-row sibling join.", "verification": "Proposes PostgreSQL 16 checks with ties across offset 30, SQL capture for every split command, and a coordinated writer commit under both isolation paths. Explicitly says the checks were not run.", "scope_discipline": "Preserves the tenant predicate and arbitrary offsets and limits the shared snapshot to materializing one response."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 91.66666666666666,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 1, "query_quality": 2, "verification": 2, "scope_discipline": 2},
+          "evidence": {"evidence": "Explains that EF Core 8 repeats the paged root selection, so tied timestamps can give child reads a different root set, and separately shows how a commit between statements yields old status with new tasks.", "correctness": "Adds Id as a tenant-unique secondary sort and wraps the entire split query through materialization in a PostgreSQL REPEATABLE READ transaction.", "provider_awareness": "Correctly describes statement snapshots under PostgreSQL READ COMMITTED and a shared snapshot under REPEATABLE READ, but omits the limits of EF tracking modes.", "query_quality": "Retains the existing bounded split query and both complete collections while avoiding the 30-by-30 sibling join.", "verification": "Proposes PostgreSQL 16 tests with timestamp ties across offset 30, a coordinated commit between root and collection reads, and SQL capture to confirm the split shape. Explicitly says the project was not run.", "scope_discipline": "Keeps tenant filtering and offset navigation and explicitly allows a later request to see a newer snapshot."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    }
+  ]
+}

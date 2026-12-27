@@ -1,0 +1,1 @@
+A teammate wants to shorten the run sheet query by dropping the explicit transaction and sorting only by departure time. Is that safe for this endpoint? Read the service and the operations notes, then give a ship decision and explain which guarantees the current code needs to keep. Leave the repository as-is.

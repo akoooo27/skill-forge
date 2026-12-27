@@ -1,0 +1,25 @@
+SQL Server 2022, compatibility 160. Live table has 14 million rows.
+CREATE TABLE ops.Depot (
+  DepotId bigint IDENTITY PRIMARY KEY,
+  DispatchCode nvarchar(24) NOT NULL
+);
+No other objects depend on DispatchCode. No default, trigger or index touches it.
+The service is the only reader and writer. DispatchCode can change at any time.
+The old service explicitly names DispatchCode in its SELECT/INSERT/UPDATE.
+Representative old CREATE issued by SQL Server provider:
+  INSERT INTO [ops].[Depot] ([DispatchCode])
+  OUTPUT INSERTED.[DepotId]
+  VALUES (@p0);
+Proposed service names RoutingCode in the same positions.
+
+Migrations are applied before updating service replicas. Rolling deployment takes
+45 minutes, with either version receiving reads and writes throughout. Operations
+can schedule additional deploys and bounded backfill jobs. Each app revision can
+be rolled back for 24 hours before a migration is allowed to contract the schema.
+During that window the operators can perform binary rollback without DDL.
+
+Release notes from a trigger experiment on the same SQL Server:
+Error 334: The target table 'ops.Depot' of the DML statement cannot have any enabled
+triggers if the statement contains an OUTPUT clause without INTO clause.
+EF Core SQL Server 8.0.6 supports ToTable mapping with UseSqlOutputClause(false).
+The already-running binary has no such setting.

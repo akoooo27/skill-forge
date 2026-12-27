@@ -1,0 +1,1 @@
+Review the EF Core implementation of our daily carrier exception export. Identify what fails in production, assess the proposed materialization change, and suggest a query shape that returns the requested rows within the worker's resource budget. Include a way to verify the selection and query behavior. Leave the files as they are.

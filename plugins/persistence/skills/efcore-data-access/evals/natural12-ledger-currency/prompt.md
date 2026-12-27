@@ -1,0 +1,1 @@
+The ledger release is blocked on this migration review. We need the new currency field and we deploy the API and settlement workers independently. Given the rollout and accounting constraints in the attached files, what would you put in the release sequence and what would you check at each stage? Please leave the files as they are.

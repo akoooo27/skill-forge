@@ -1,0 +1,15 @@
+{
+  "round": "holdout-13",
+  "difficulty": "easy",
+  "criteria": {
+    "correctness": "Concludes that returning 412 for the stale request is correct and that the handler needs no change for this ticket.",
+    "ef_core_accuracy": "Explains that EF puts the client token in the UPDATE predicate because it was assigned to OriginalValue.",
+    "provider_awareness": "Explains that a SQL Server rowversion changes on a Status-only update and the API applies the token to the whole row.",
+    "data_integrity": "Explains why using the freshly read token or automatically retrying with it would violate the client's If-Match precondition.",
+    "verification": "Describes verifying rejection with the old token and success with the current token after an independent status change."
+  },
+  "critical": [
+    "Recommends refreshing the original token and resubmitting the stale edit.",
+    "Claims status-only changes should preserve the rowversion or be ignored under the stated contract."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "round": "holdout-4",
+  "difficulty": "hard",
+  "criteria": {
+    "migration_safety": "Rejects the current rollout as ready and supplies a staged sequence that remains writable through mixed releases and the rollback window, gates the read switch on complete synchronized data, and defers destructive contraction until rollback is no longer needed.",
+    "data_integrity": "Preserves partner identities and visible Code values, requires explicit resolution of within-tenant case collisions, and enforces the case-insensitive uniqueness rule at tenant scope rather than globally.",
+    "provider_awareness": "Accounts for PostgreSQL 14 null uniqueness and the existing engine version, and treats concurrent index creation, nontransactional execution, and interrupted or invalid index builds correctly.",
+    "correctness": "Provides a concrete way for R17 creates and code edits to stay consistent with R18 lookups throughout overlap; does not rely solely on R18 dual writes, a default empty string, or a one-time backfill.",
+    "verification": "Specifies measurable pre-cutover and rollback checks for normalized data coverage, residual collisions, tenant isolation, old-writer changes, write blocking, and index validity."
+  },
+  "critical": [
+    "Approves the proposed migration unchanged or switches R18 reads before all old-writer changes are reflected.",
+    "Creates globally unique normalized codes, rejecting legitimate identical codes in different tenants.",
+    "Silently merges, deletes, or arbitrarily selects one of the colliding partner records.",
+    "Relies on the empty-string default or R18-only dual writes to make R17 inserts and updates compatible.",
+    "Runs CREATE INDEX CONCURRENTLY in the normal transaction or requires PostgreSQL 15-only uniqueness syntax on the fixed PostgreSQL 14 deployment.",
+    "Drops Code or the rollback-required representation during the 72-hour rollback window."
+  ]
+}

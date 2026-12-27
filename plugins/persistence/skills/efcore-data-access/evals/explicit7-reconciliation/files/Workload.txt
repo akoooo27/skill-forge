@@ -1,0 +1,12 @@
+This report covers a UTC calendar day. Only posted receipts belong in the report. Negative rows are legitimate adjustments. Currency strings are constrained to uppercase ISO codes, totals must remain separate by currency, and a currency with no receipts has no row. The API validates dates through 2100 and supplies the authorized merchant ID. Daily totals are bounded by upstream limits to less than 10^15 minor units in absolute sum. Adjustments for older days can be posted at any time. Each request must reflect all committed adjustments when its database statement starts. The endpoint has no cache invalidation protocol.
+
+SQL Server 2022 with READ_COMMITTED_SNAPSHOT ON, compatibility 160, EF Core SQL Server 8.0.12. PostedUtc is datetime2(7), NetMinorUnits is bigint, and neither is nullable. ReceiptStatus is stored as int (Posted = 1). The execution under review emitted the following parameterized statement:
+
+SELECT [r].[Currency], COALESCE(SUM([r].[NetMinorUnits]), CAST(0 AS bigint)), COUNT_BIG(*)
+FROM [Receipts] AS [r]
+WHERE [r].[MerchantId] = @merchant AND [r].[Status] = 1
+  AND [r].[PostedUtc] >= @startUtc AND [r].[PostedUtc] < @endUtc
+GROUP BY [r].[Currency]
+ORDER BY [r].[Currency];
+
+Captured actual plan uses IX_Receipts_Merchant_Status_PostedUtc (MerchantId, Status, PostedUtc) INCLUDE (Currency, NetMinorUnits) for a range seek, no key lookups, no spills, and returns 4 rows after aggregation. The heaviest supported merchant-day contains 94,000 receipts. On peak replay the endpoint uses 34 ms p95, 57 ms p99, against targets of 100 ms p95 and 200 ms p99. The read is one statement, runs on the primary, and EF's tracked entries count is zero. Current regression coverage checks merchant isolation and negative entries.

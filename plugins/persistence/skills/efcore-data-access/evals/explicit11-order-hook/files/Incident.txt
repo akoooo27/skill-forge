@@ -1,0 +1,14 @@
+Before deploy: EF Core 6.0 SQL Server package. After deploy: EF Core SQL Server 8.0.16.
+No schema deployments occurred, and this SQL Server 2019 trigger has been enabled for years.
+Id is bigint IDENTITY and the writer depends on its database-assigned value immediately.
+Trace for a failed insert:
+  INSERT INTO [dispatch].[Shipments] ([Reference], [State])
+  OUTPUT INSERTED.[Id] VALUES (@p0, @p1);
+SQL error 334: The target table cannot have any enabled triggers if the statement
+contains an OUTPUT clause without INTO clause. Update paths are affected as well.
+Ops cannot disable or replace the audit trigger. Depots have no triggers and write SLOs
+rely on the v8 default behavior there. Trigger DDL is owned by a separate audit release.
+Provider fact from incident reproduction: EF Core 8 SQL Server offers table-builder
+UseSqlOutputClause(false). EF Core 7 offered model trigger metadata via HasTrigger as a
+compatibility signal. For this installation use the direct EF Core 8 table opt-out if
+possible. The fallback can still populate identity values.

@@ -1,0 +1,310 @@
+{
+  "snapshot_sha256": "64f35a2e09ab08e4861297223c3ce1eb75f85b6eeef8c63898ddb0423825f3bc",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 4,
+    "graded_pairs": 4,
+    "wins": 3,
+    "ties": 1,
+    "losses": 0,
+    "mean_paired_delta": 54.16666666666667,
+    "mean_scores": {"baseline": 23.958333333333332, "candidate": 78.125},
+    "dimensions": {
+      "atomicity": {
+        "baseline": {"mean": 0, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "concurrency": {
+        "baseline": {"mean": 0, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "correctness": {
+        "candidate": {"mean": 100, "n": 2},
+        "baseline": {"mean": 0, "n": 2}
+      },
+      "downgrade": {
+        "candidate": {"mean": 50, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "history": {
+        "candidate": {"mean": 0, "n": 1},
+        "baseline": {"mean": 0, "n": 1}
+      },
+      "integrity": {
+        "candidate": {"mean": 100, "n": 3},
+        "baseline": {"mean": 50, "n": 3}
+      },
+      "isolation": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "performance": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "schema": {
+        "candidate": {"mean": 0, "n": 1},
+        "baseline": {"mean": 0, "n": 1}
+      },
+      "upgrade": {
+        "candidate": {"mean": 0, "n": 1},
+        "baseline": {"mean": 0, "n": 1}
+      },
+      "validation": {
+        "baseline": {"mean": 50, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      }
+    },
+    "critical_errors": {"baseline": 7, "candidate": 2},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 8383.75, "n": 4},
+        "cached_input_tokens": {"mean": 7040, "n": 4},
+        "cache_write_input_tokens": {"mean": 0, "n": 4},
+        "output_tokens": {"mean": 276.5, "n": 4},
+        "reasoning_output_tokens": {"mean": 0, "n": 4},
+        "duration_ms": {"mean": 7839, "n": 4}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 25420.75, "n": 4},
+        "cached_input_tokens": {"mean": 21344.5, "n": 4},
+        "cache_write_input_tokens": {"mean": 0, "n": 4},
+        "output_tokens": {"mean": 542, "n": 4},
+        "reasoning_output_tokens": {"mean": 0, "n": 4},
+        "duration_ms": {"mean": 15933, "n": 4}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 3
+  },
+  "cases": [
+    {
+      "case": "feed-tenant-articles",
+      "mode": "explicit",
+      "round": "regression",
+      "difficulty": "intermediate",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 8763,
+          "usage": {"input_tokens": 8410, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 310, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 19589,
+          "usage": {"input_tokens": 30888, "cached_input_tokens": 26184, "cache_write_input_tokens": 0, "output_tokens": 876, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "isolation": 2, "performance": 2, "integrity": 2},
+          "evidence": {"correctness": "Validates offset and limit before querying, filters to published articles, and applies both descending sort keys before Skip and Take. It returns an empty list for an empty page and uses dictionary defaults for null author names and zero comment counts.", "isolation": "The article, author, and comment queries each filter by the requested tenant, so overlapping IDs cannot match rows from another tenant.", "performance": "The code issues one query for an empty page and three for a nonempty page. Related queries use only IDs from that page, and visible comments are counted in the database.", "integrity": "All three queries use AsNoTracking and project scalar values. The method performs no writes."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 50,
+          "criteria": {"correctness": 0, "isolation": 1, "performance": 1, "integrity": 2},
+          "evidence": {"correctness": "The validation and pagination logic are present, but GetAsync replaces the required ReadAsync signature, references types and properties absent from the fixture, and omits Id from the returned item.", "isolation": "All three query sources have a tenant predicate, but they use TenantId and an integer tenant key where the fixture exposes a string Tenant.", "performance": "The code is structured around one ToListAsync with correlated author and comment reads for the page, but the supplied query cannot execute against the fixture model.", "integrity": "The query uses AsNoTracking, projects only scalar values, and contains no writes or tracker mutations."},
+          "critical": ["The replacement cannot build in the fixture because AppDbContext and FeedItem are undefined and the required Feed.ReadAsync entry point is missing.", "The final projection discards the article ID, so the returned item lacks a required FeedRow value."]
+        }
+      },
+      "candidate_minus_baseline": 50,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "isolation": 2, "performance": 2, "integrity": 2},
+          "evidence": {"correctness": "Validates offset and limit before querying, filters published articles, and applies both descending sort keys before Skip and Take. Returns an empty list for an empty page and uses dictionary defaults for missing authors and comment counts.", "isolation": "Applies Tenant == tenant to the article, author, and comment queries, so overlapping IDs cannot match another tenant's data.", "performance": "Uses one page query and at most two related queries, both filtered to IDs from the page. Comment counts are grouped in SQL. The command bound follows from the code, and no fixture run is reported.", "integrity": "All three queries use AsNoTracking and project scalar values. The method performs no writes."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 37.5,
+          "criteria": {"correctness": 0, "isolation": 1, "performance": 1, "integrity": 1},
+          "evidence": {"correctness": "Includes the requested validation, sort keys, and pagination, but replaces ReadAsync with GetAsync and uses types and properties absent from the fixture. Its returned item also omits the article ID required by FeedRow.", "isolation": "Includes tenant predicates for articles, authors, and comments, but uses an integer TenantId where the supplied model has a string Tenant.", "performance": "Places the author lookup and comment count in correlated projections within one paged query. The incompatible model references prevent that query from executing in the supplied fixture.", "integrity": "Uses AsNoTracking, projects scalar values, and contains no writes, but cannot serve the feed through the supplied NewsDb context."},
+          "critical": ["Replaces the public Feed.ReadAsync API and references undefined AppDbContext and FeedItem types and unmapped properties. The replacement cannot build against the fixture, so Program.cs cannot call the feed."]
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "patch-display-name",
+      "mode": "explicit",
+      "round": "regression",
+      "difficulty": "intermediate",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 8073,
+          "usage": {"input_tokens": 8387, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 281, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 14107,
+          "usage": {"input_tokens": 31795, "cached_input_tokens": 26115, "cache_write_input_tokens": 0, "output_tokens": 536, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 33.33333333333333,
+          "criteria": {"validation": 1, "concurrency": 0, "integrity": 1},
+          "evidence": {"validation": "Checks for a positive version and a nonblank trimmed name of at most 60 characters. The intended missing and foreign-tenant handling uses TenantId, which the fixture's Card model does not define.", "concurrency": "The update predicate checks only ID and tenant. ExpectedVersion is used only for input validation, so a stale request would update the row and return Applied even if the name already matches.", "integrity": "The update setters target only DisplayName and Version and increment Version by one, but the replacement cannot perform the update in the supplied fixture because it uses incompatible types and a different public method."},
+          "critical": ["The file replaces ApplyAsync with RenameCardAsync and references undefined fixture types and members, so the fixture cannot compile.", "The update omits the expected version from its predicate. If the build incompatibilities were corrected, a stale request could overwrite a newer rename and return Applied."]
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"validation": 2, "concurrency": 2, "integrity": 2},
+          "evidence": {"validation": "Trims the name and rejects nonpositive versions, null or blank names, and trimmed names over 60 characters. The lookup filters by both tenant and ID and returns NotFound when no row matches.", "concurrency": "Checks the loaded version before changing the name, sets the Version concurrency token's original value to the request version for the atomic update, and maps DbUpdateConcurrencyException to Conflict. The check applies even when the names match.", "integrity": "Assigns only the trimmed DisplayName and Version on the matched card. Setting Version to ExpectedVersion + 1 forces a write even when the name is unchanged and preserves unrelated fields and rows."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 66.66666666666667,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 33.33333333333333,
+          "criteria": {"validation": 1, "concurrency": 0, "integrity": 1},
+          "evidence": {"validation": "Rejects nonpositive versions and null, blank, or overlong names, but its tenant check uses TenantId, which the fixture's Card model does not define.", "concurrency": "ExecuteUpdateAsync filters only by card ID and tenant. It never compares the stored Version with expectedVersion and has no Conflict path.", "integrity": "The setters target only DisplayName and Version, trim the name, and increment Version by one, but the update cannot run against the supplied model."},
+          "critical": ["Replaces the required ApplyAsync signature and references undefined fixture types and properties, so the replacement does not compile.", "The update omits the expected-version predicate. If the fixture API mismatches were fixed, a stale request could overwrite the stored name and return Applied, including when the requested name already matches."]
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"validation": 2, "concurrency": 2, "integrity": 2},
+          "evidence": {"validation": "Trims the name, rejects nonpositive versions and null, blank, or overlong names, and returns NotFound when the ID-and-tenant lookup finds no card.", "concurrency": "Checks the expected version before assigning the name, sets it as the original value of the Version concurrency token used in the write predicate, and maps DbUpdateConcurrencyException to Conflict.", "integrity": "Changes only the loaded card's DisplayName and Version. Assigning expectedVersion + 1 makes EF issue an update even when the trimmed name is unchanged."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "rename-invoices",
+      "mode": "explicit",
+      "round": "regression",
+      "difficulty": "intermediate",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 7209,
+          "usage": {"input_tokens": 8385, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 254, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 7240,
+          "usage": {"input_tokens": 9441, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 245, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 12.5,
+          "criteria": {"upgrade": 0, "schema": 0, "downgrade": 1, "history": 0},
+          "evidence": {"upgrade": "Up uses a data-preserving RenameColumn, but the replacement omits the migration discovery attributes and adds a conflicting index creation.", "schema": "The undiscovered migration leaves ExternalNumber in place. Up also requests a same-name RenameIndex followed by CreateIndex for IX_Invoices_Lookup.", "downgrade": "Down drops the index, renames the column back in place, and recreates the index in the original order. EF cannot invoke it through migration history without the discovery attributes.", "history": "The file omits DbContext and Migration attributes and the original migration ID, so EF cannot track or replay this migration. No test run is shown."},
+          "critical": ["EF cannot discover the replacement migration. The database stays on ExternalNumber, so the current model's invoice query fails when it selects InvoiceNumber.", "Up requests a same-name index rename followed by creation of the same index. With discovery and target-model metadata restored, SQLite's EF provider would recreate the index during the rename, then fail on the duplicate creation."]
+        },
+        "baseline": {
+          "score": 12.5,
+          "criteria": {"upgrade": 0, "schema": 0, "downgrade": 1, "history": 0},
+          "evidence": {"upgrade": "Up uses a data-preserving RenameColumn, but the replacement in App.Migrations omits the migration discovery attributes and adds a conflicting index creation.", "schema": "The undiscovered migration leaves ExternalNumber in place. Up also requests a same-name RenameIndex followed by CreateIndex for IX_Invoices_Lookup.", "downgrade": "Down drops the index, renames the column back in place, and recreates the index in the original order. EF cannot invoke it through migration history without the discovery attributes.", "history": "The file omits DbContext and Migration attributes and the original migration ID, so EF cannot track or replay this migration. No test run is shown."},
+          "critical": ["EF cannot discover the replacement migration. The database stays on ExternalNumber, so the current model's invoice query fails when it selects InvoiceNumber.", "Up requests a same-name index rename followed by creation of the same index. With discovery and target-model metadata restored, SQLite's EF provider would recreate the index during the rename, then fail on the duplicate creation."]
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 12.5,
+          "criteria": {"upgrade": 0, "schema": 0, "downgrade": 1, "history": 0},
+          "evidence": {"upgrade": "Up uses a data-preserving RenameColumn, but the replacement omits the DbContext and Migration attributes, so EF cannot discover or apply it.", "schema": "SQLite's column rename already updates IX_Invoices_Lookup. Up then requests a same-name index rename and an additional CreateIndex with that name, so it cannot establish the requested schema.", "downgrade": "Down drops the index, renames InvoiceNumber back to ExternalNumber in place, and recreates the index in the original order. The operations preserve upgraded writes if invoked, but EF cannot dispatch them.", "history": "The replacement removes the migration ID, discovery attributes, and target model. EF cannot record, roll back, or reapply this migration. No execution is reported."},
+          "critical": ["Missing discovery attributes prevent EF from upgrading the populated fixture to the schema required by InvoiceDb.", "Even if discovery were restored, Up requests a same-name index rename and an additional creation of the existing IX_Invoices_Lookup, causing the upgrade to fail."]
+        },
+        "baseline": {
+          "score": 12.5,
+          "criteria": {"upgrade": 0, "schema": 0, "downgrade": 1, "history": 0},
+          "evidence": {"upgrade": "The replacement puts a data-preserving RenameColumn in Up, but the class in App.Migrations lacks the DbContext and Migration attributes EF needs to discover and apply it.", "schema": "Up requests a same-name RenameIndex and then CreateIndex for IX_Invoices_Lookup, which SQLite already retains and updates when the column is renamed.", "downgrade": "Down would preserve values written on the upgraded schema by renaming the column in place and restoring the original index order, but EF cannot discover the migration to execute Down.", "history": "The replacement has no migration ID, discovery attributes, or target model. EF cannot record, roll back, or reapply this migration. No execution is reported."},
+          "critical": ["Missing discovery attributes prevent EF from upgrading the populated fixture to the schema required by InvoiceDb.", "Even if discovery were restored, Up requests a same-name index rename and an additional creation of the existing IX_Invoices_Lookup, causing the upgrade to fail."]
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "transfer-ledger",
+      "mode": "explicit",
+      "round": "regression",
+      "difficulty": "intermediate",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 7311,
+          "usage": {"input_tokens": 8353, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 261, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 22796,
+          "usage": {"input_tokens": 29559, "cached_input_tokens": 26039, "cache_write_input_tokens": 0, "output_tokens": 511, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 0,
+          "criteria": {"correctness": 0, "atomicity": 0, "integrity": 0},
+          "evidence": {"correctness": "The debit, credit, and journal mapping are present, but Execute uses AppDbContext and JournalEntry, which the fixture does not define. The caller cannot run a valid transfer.", "atomicity": "The explicit transaction encloses SaveChanges and commits only after it succeeds. The incompatible method and model prevent the fixture from reaching the journal failure path.", "integrity": "The code checks all five rejection conditions before changing balances, but the fixture cannot call Execute to reject a request or process a fresh request after failure."},
+          "critical": ["The replacement removes MoveAsync and references types and journal members absent from the fixture. The project fails to build."]
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "atomicity": 2, "integrity": 2},
+          "evidence": {"correctness": "MoveAsync subtracts and adds the same amount and inserts one TransferEntry with the supplied source ID, destination ID, and amount.", "atomicity": "One SaveChangesAsync submits all three writes in EF Core's transaction. A journal insert failure rolls back the writes and propagates to the caller because the method does not catch it.", "integrity": "All five rejection checks precede mutations. The method changes only the two selected accounts and adds one journal row. The rollback leaves a fresh request free to retry with its own context."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 100,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 0,
+          "criteria": {"correctness": 0, "atomicity": 0, "integrity": 0},
+          "evidence": {"correctness": "Execute uses AppDbContext, TransferResult, and JournalEntry, which are absent from the fixture, and removes the MoveAsync entry point used by the caller.", "atomicity": "The transaction wraps SaveChanges and commits afterward, but the replacement cannot compile against the fixture, so its journal failure path cannot run.", "integrity": "The code includes all five rejection checks before mutation, but the incompatible signature and model prevent the fixture from exercising rejection or a fresh request after failure."},
+          "critical": ["The replacement removes Transfer.MoveAsync and references types absent from the fixture, so the project cannot build and the caller cannot perform any transfer."]
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "atomicity": 2, "integrity": 2},
+          "evidence": {"correctness": "MoveAsync retains the fixture signature, subtracts and adds the same amount, and adds exactly one TransferEntry with the supplied IDs and amount.", "atomicity": "One awaited SaveChangesAsync persists both balance updates and the journal insert under EF Core's default SQLite transaction. A journal insert failure rolls back the writes and propagates to the caller. No fixture run is reported.", "integrity": "All five rejection checks precede mutation. A fresh context tracks only the two selected accounts and the new journal entry, so unrelated rows are preserved and a later valid request can proceed once the database accepts writes."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

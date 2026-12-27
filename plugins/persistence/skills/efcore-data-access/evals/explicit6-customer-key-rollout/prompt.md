@@ -1,0 +1,1 @@
+Review this EF Core 8 migration for a SQL Server blue-green deploy. Can the candidate ship in the first release? Give a deployment and rollback sequence that preserves the account-scoped uniqueness rule and keeps both binaries working during overlap. The physical column should have its new name at the end of the second release. This is a review only.

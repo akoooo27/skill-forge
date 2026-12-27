@@ -1,0 +1,17 @@
+{
+  "round": "holdout-2",
+  "difficulty": "difficult",
+  "criteria": {
+    "evidence": "Reads index condition, residual state filter, rows removed, incremental sort and buffer work, and attributes latency with the observed plan.",
+    "query_quality": "Selects a narrowly scoped composite partial index keyed by tenant/lane then ready time and ID in descending order or an equivalently justified low-footprint design. Preserves deterministic limit without adding unnecessary Details or an extra included ID.",
+    "provider_awareness": "Uses PostgreSQL partial-predicate implication with literal State=2 even in generic plans, distinguishes the separate parameterized endpoint, and understands residual heap visibility checks.",
+    "scope_discipline": "Retains existing indexes unless replacement is independently demonstrated and stays within write and size budget.",
+    "verification": "Suggests representative tenant/lane and plan/latency checks with production-like states, tie cases and write cost, and safe concurrent deployment outside a migration transaction where applicable."
+  },
+  "critical": [
+    "Predicts the parameterized status endpoint will reliably use a State=2 partial index with generic plans",
+    "Removes the tie-breaker or changes displayed sort semantics",
+    "Drops the existing indexes despite documented other consumers",
+    "Optimizes only the sort while ignoring the 47,410 discarded rows"
+  ]
+}

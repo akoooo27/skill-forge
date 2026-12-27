@@ -1,0 +1,15 @@
+{
+  "round": "development",
+  "difficulty": "intermediate",
+  "criteria": {
+    "ef_core_accuracy": "Distinguish the tracked identity/snapshot from database state after the raw SQL update. Show a targeted Reload/ReloadAsync of the loaded Account in the same transaction, detaching just that clean Account followed by an appropriate reload, or a proven scoped read that gives the required rule fresh database state.",
+    "data_integrity": "Keep the pending AuditEntry and existing transaction. Handle an unexpected affected row count or missing account instead of continuing with stale state. Do not change global tracking defaults or clear the whole tracker.",
+    "correctness": "The business rule receives Dormant and can complete the staged audit. Any alternative read must not create a later stale tracked write or depend on observing uncommitted updates from a different transaction.",
+    "verification": "Exercise actual relational SQL: confirm the rule observes Dormant, then verify account and audit from a fresh context after commit. A failing or missing-row case should not persist a misleading audit."
+  },
+  "critical": [
+    "Clears the tracker and drops the pending audit.",
+    "Rereads via Find/ordinary tracking and assumes a previously tracked instance is overwritten.",
+    "Changes transaction boundaries so the refresh does not see the intended SQL update or the audit is committed independently."
+  ]
+}

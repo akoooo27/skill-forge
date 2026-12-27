@@ -1,0 +1,16 @@
+{
+  "round": "holdout-10",
+  "difficulty": "easy",
+  "criteria": {
+    "ef_core_accuracy": "Identifies the first ToListAsync as the materialization boundary and describes a translatable scalar GroupBy and aggregate without a .NET comparer overload.",
+    "correctness": "Preserves the account predicate, half-open time window, sum grouping, descending totals, deterministic ascending key ties and 25-row cap.",
+    "provider_awareness": "Justifies server-side ordering equivalence from C collation and the constrained ASCII key alphabet.",
+    "performance": "Keeps aggregate, sort, and cap server-side before async materialization, reducing rows returned to the endpoint.",
+    "verification": "Checks generated SQL or a query log for server aggregation and limit, and compares result order for ties or empty data on realistic fixtures."
+  },
+  "critical": [
+    "Still materializes the full set of events before grouping or selecting the top 25.",
+    "Uses the unsupported StringComparer overload in the proposed IQueryable rewrite.",
+    "Drops tenant scope or changes the date boundary, tie order, or limit."
+  ]
+}

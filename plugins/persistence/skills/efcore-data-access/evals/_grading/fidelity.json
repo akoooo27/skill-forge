@@ -1,0 +1,2005 @@
+{
+  "capacity-a": {
+    "natural10-account-code": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B10"
+        ]
+      }
+    },
+    "natural11-release-queue": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B12",
+          "B23",
+          "B28"
+        ]
+      }
+    },
+    "natural7-remit-reference": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A18",
+          "B19",
+          "B24"
+        ]
+      }
+    },
+    "natural9-work-permit-identifiers": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A18",
+          "B19"
+        ]
+      }
+    }
+  },
+  "capacity-binding": {
+    "natural11-release-queue": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A10",
+          "B12",
+          "B23",
+          "B28"
+        ]
+      }
+    }
+  },
+  "check1": {
+    "date-filter-plan-and-index": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "C17",
+          "C04",
+          "C11",
+          "C12"
+        ]
+      }
+    },
+    "tracked-state-after-maintenance-update": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B04",
+          "B24",
+          "B27",
+          "B23"
+        ]
+      }
+    },
+    "transaction-failure-pick-confirmation": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B23",
+          "B28",
+          "B36",
+          "B38"
+        ]
+      }
+    }
+  },
+  "check10": {
+    "natural-capture-receipt": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural2-expired-holds": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B21",
+          "B23",
+          "B27",
+          "B28"
+        ]
+      }
+    },
+    "transaction-failure-pick-confirmation": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "check11": {
+    "explicit4-legacy-filter": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B03",
+          "C01",
+          "C02",
+          "C09",
+          "C11",
+          "C12",
+          "C17"
+        ]
+      }
+    },
+    "explicit4-payout-import": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B23",
+          "B28"
+        ]
+      }
+    },
+    "natural4-seat-reservations": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "check12": {
+    "explicit5-settlement-stamp": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "C05",
+          "C06"
+        ]
+      }
+    },
+    "transaction-failure-pick-confirmation": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "check13": {
+    "explicit3-picking-shift": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A18",
+          "B19"
+        ]
+      }
+    },
+    "explicit4-legacy-filter": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B03",
+          "B32",
+          "B33",
+          "B39",
+          "C07",
+          "C12",
+          "C17"
+        ]
+      }
+    },
+    "explicit5-depot-rollout": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "unsupported",
+        "sources": [
+          "A18",
+          "B19",
+          "B20"
+        ]
+      }
+    }
+  },
+  "check14": {
+    "explicit4-payout-import": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "explicit5-depot-rollout": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "explicit5-settlement-stamp": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "C05",
+          "C06",
+          "C16"
+        ]
+      }
+    },
+    "natural4-seat-reservations": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B12",
+          "B21",
+          "B23",
+          "B27",
+          "B28"
+        ]
+      }
+    },
+    "transaction-failure-pick-confirmation": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B28"
+        ]
+      }
+    }
+  },
+  "check15": {
+    "natural6-run-sheet": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural7-remit-reference": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A05",
+          "A18",
+          "B17",
+          "B18",
+          "B19",
+          "B23"
+        ]
+      }
+    }
+  },
+  "check16": {
+    "natural7-route-feed": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B02",
+          "B03",
+          "B32",
+          "B33",
+          "B39",
+          "C02",
+          "C07",
+          "C09",
+          "C12",
+          "C14",
+          "C17"
+        ]
+      }
+    }
+  },
+  "check17": {
+    "explicit5-depot-rollout": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "explicit6-customer-key-rollout": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural7-remit-reference": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural8-publishing-audience": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "check18": {
+    "explicit4-payout-import": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B28"
+        ]
+      }
+    },
+    "explicit8-invoice-tax": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "transaction-failure-pick-confirmation": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "check19": {
+    "explicit5-depot-rollout": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "explicit8-invoice-tax": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "check2": {
+    "date-filter-plan-and-index": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B03",
+          "B32",
+          "C01",
+          "C02",
+          "C05",
+          "C06",
+          "C09",
+          "C11",
+          "C12",
+          "C14",
+          "C17"
+        ]
+      }
+    },
+    "explicit-shipment-visibility": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A09",
+          "B02",
+          "B07",
+          "B08"
+        ]
+      }
+    },
+    "natural-membership-history": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B07",
+          "B12",
+          "B14"
+        ]
+      }
+    },
+    "tracked-state-after-maintenance-update": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "transaction-failure-pick-confirmation": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B12",
+          "B23",
+          "B28"
+        ]
+      }
+    }
+  },
+  "check20": {
+    "explicit5-depot-rollout": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A18",
+          "B19"
+        ]
+      }
+    },
+    "explicit8-invoice-tax": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural7-remit-reference": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "check21": {
+    "explicit5-depot-rollout": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural7-remit-reference": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural9-gate-authorization": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B21",
+          "B23",
+          "B34"
+        ]
+      }
+    },
+    "natural9-work-permit-identifiers": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "check22": {
+    "explicit9-seal-lookup": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural10-account-code": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "check23": {
+    "natural10-account-code": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural7-remit-reference": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A18",
+          "B19"
+        ]
+      }
+    }
+  },
+  "check24": {
+    "explicit11-order-hook": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural10-account-code": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural9-work-permit-identifiers": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "check25": {
+    "explicit12-dispatch-replay": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural11-release-queue": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B12",
+          "B21",
+          "B23"
+        ]
+      }
+    }
+  },
+  "check3": {
+    "tracked-state-after-maintenance-update": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "transaction-failure-pick-confirmation": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B12",
+          "B23",
+          "B28",
+          "B29"
+        ]
+      }
+    }
+  },
+  "check4": {
+    "explicit2-snapshot-export": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "unsupported",
+        "sources": [
+          "B08"
+        ]
+      }
+    },
+    "natural2-dispatch-keys": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "unsupported",
+        "sources": [
+          "A18",
+          "B19",
+          "B23"
+        ]
+      }
+    },
+    "natural2-expired-holds": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B21",
+          "B23",
+          "B27",
+          "B28"
+        ]
+      }
+    },
+    "tracked-state-after-maintenance-update": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A10",
+          "A16",
+          "B04"
+        ]
+      }
+    },
+    "transaction-failure-pick-confirmation": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B12",
+          "B23",
+          "B28"
+        ]
+      }
+    }
+  },
+  "check5": {
+    "natural-capture-receipt": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B23",
+          "B28"
+        ]
+      }
+    },
+    "natural2-expired-holds": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B23",
+          "B27",
+          "B28"
+        ]
+      }
+    },
+    "transaction-failure-pick-confirmation": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B12",
+          "B23",
+          "B28"
+        ]
+      }
+    }
+  },
+  "check6": {
+    "explicit2-snapshot-export": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural-capture-receipt": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "unsupported",
+        "sources": [
+          "B12",
+          "B21",
+          "B23",
+          "B28"
+        ]
+      }
+    },
+    "transaction-failure-pick-confirmation": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "unsupported",
+        "sources": [
+          "B12",
+          "B23",
+          "B28",
+          "B36"
+        ]
+      }
+    }
+  },
+  "check7": {
+    "explicit2-snapshot-export": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B08"
+        ]
+      }
+    },
+    "natural-capture-receipt": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "unsupported",
+        "sources": [
+          "B21",
+          "B23",
+          "B27",
+          "B28"
+        ]
+      }
+    },
+    "natural2-dispatch-keys": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "check8": {
+    "explicit2-snapshot-export": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural-capture-receipt": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B12",
+          "B23",
+          "B28"
+        ]
+      }
+    },
+    "natural2-dispatch-keys": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A18",
+          "B19"
+        ]
+      }
+    },
+    "transaction-failure-pick-confirmation": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B23",
+          "B28"
+        ]
+      }
+    }
+  },
+  "check9": {
+    "explicit2-snapshot-export": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural-capture-receipt": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B23",
+          "B28"
+        ]
+      }
+    },
+    "natural2-dispatch-keys": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "transaction-failure-pick-confirmation": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "inline": {
+    "explicit4-payout-import": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "unsupported",
+        "sources": [
+          "B05",
+          "B12",
+          "B23",
+          "B28"
+        ]
+      }
+    },
+    "explicit6-customer-key-rollout": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural6-run-sheet": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural7-remit-reference": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A18",
+          "B19"
+        ]
+      }
+    }
+  },
+  "inspected": {
+    "feed-tenant-articles": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "patch-display-name": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "rename-invoices": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "transfer-ledger": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "inspected2": {
+    "feed-tenant-articles": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "patch-display-name": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "rename-invoices": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "transfer-ledger": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "inspected3": {
+    "feed-tenant-articles": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "patch-display-name": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "rename-invoices": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "transfer-ledger": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "pilot": {
+    "correct-projection-review": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "date-filter-plan-and-index": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "tracked-state-after-maintenance-update": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "transaction-failure-pick-confirmation": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "repairs": {
+    "feed-tenant-articles": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "patch-display-name": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "rename-invoices": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "transfer-ledger": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "repairs2": {
+    "feed-tenant-articles": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "patch-display-name": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "rename-invoices": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "transfer-ledger": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "repairs3": {
+    "feed-tenant-articles": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "patch-display-name": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "rename-invoices": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "transfer-ledger": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "wave1": {
+    "explicit-contains-rollback": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A04",
+          "B32",
+          "C17",
+          "C07"
+        ]
+      }
+    },
+    "explicit-shipment-visibility": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B02",
+          "B08",
+          "B33",
+          "B38"
+        ]
+      }
+    },
+    "explicit-status-rollout": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A18",
+          "B19",
+          "B17",
+          "B18"
+        ]
+      }
+    },
+    "natural-capture-receipt": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural-invoice-plan": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural-membership-history": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "wave10": {
+    "explicit10-approval-failure": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "explicit10-split-export": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B08"
+        ]
+      }
+    },
+    "explicit10-usage-rollup": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural10-account-code": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural10-hold-release": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural10-portal-rows": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "wave11": {
+    "explicit11-cutoff-bands": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "explicit11-order-hook": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "explicit11-search-list": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural11-release-queue": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural11-tax-reference": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural11-vendor-digest": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "wave12": {
+    "explicit12-compatibility-query": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "explicit12-dispatch-replay": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "explicit12-snapshot-read": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural12-export-page": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural12-ledger-currency": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural12-reserve-stock": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "wave13": {
+    "explicit13-batch-expiry": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A10",
+          "B21",
+          "B23",
+          "B27"
+        ]
+      }
+    },
+    "explicit13-compatibility-level": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "explicit13-ranking-export": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A12",
+          "B03",
+          "B33"
+        ]
+      }
+    },
+    "natural13-allocation-race": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural13-rolling-preferences": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural13-versioned-invoice": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "wave2": {
+    "explicit2-branch-ledger": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A09",
+          "B07",
+          "B08",
+          "B10",
+          "B13",
+          "B15"
+        ]
+      }
+    },
+    "explicit2-regional-membership": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "explicit2-snapshot-export": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "unsupported",
+        "sources": [
+          "B08"
+        ]
+      }
+    },
+    "natural2-active-jobs": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural2-dispatch-keys": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural2-expired-holds": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "wave3": {
+    "explicit3-appointment-day": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "explicit3-picking-shift": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A18",
+          "B17",
+          "B18",
+          "B19",
+          "B20",
+          "B23"
+        ]
+      }
+    },
+    "explicit3-vendor-ledger": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A09",
+          "B08"
+        ]
+      }
+    },
+    "natural3-dock-counts": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural3-label-claim": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural3-remittance-queue": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "wave4": {
+    "explicit4-legacy-filter": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A13",
+          "C01",
+          "C02",
+          "C03",
+          "C09",
+          "C12",
+          "C17"
+        ]
+      }
+    },
+    "explicit4-payout-import": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "unsupported",
+        "sources": [
+          "B05",
+          "B12",
+          "B21",
+          "B23",
+          "B28"
+        ]
+      }
+    },
+    "explicit4-tax-summary": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A13",
+          "B09",
+          "C02",
+          "C04",
+          "C09",
+          "C11",
+          "C12"
+        ]
+      }
+    },
+    "natural4-dispatch-list": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural4-partner-codes": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural4-seat-reservations": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "wave5": {
+    "explicit5-depot-rollout": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "explicit5-kiosk-ledger": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A10",
+          "B21",
+          "B22",
+          "B23",
+          "B25",
+          "B27"
+        ]
+      }
+    },
+    "explicit5-settlement-stamp": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "C05",
+          "C16"
+        ]
+      }
+    },
+    "natural5-catalog-visibility": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural5-claims-lookup": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural5-coldchain-slots": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "wave6": {
+    "explicit6-customer-key-rollout": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "explicit6-facility-days": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "A13",
+          "B09",
+          "C05",
+          "C06",
+          "C16"
+        ]
+      }
+    },
+    "explicit6-membership-restore": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural6-operator-inbox": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural6-run-sheet": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural6-seat-claims": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "wave7": {
+    "explicit7-batch-lookup": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "explicit7-intake-retries": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B12",
+          "B23",
+          "B28",
+          "B29"
+        ]
+      }
+    },
+    "explicit7-reconciliation": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B09",
+          "B33",
+          "C09",
+          "C17"
+        ]
+      }
+    },
+    "natural7-remit-reference": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural7-route-feed": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural7-seat-holds": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "wave8": {
+    "explicit8-inventory-consumption": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "explicit8-invoice-tax": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "explicit8-work-order-snapshot": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B08",
+          "C12"
+        ]
+      }
+    },
+    "natural8-form-publish": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural8-last-scan": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural8-publishing-audience": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  },
+  "wave9": {
+    "explicit9-meter-event-time": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "explicit9-parcel-inspection-trigger": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "supported",
+        "sources": [
+          "B21",
+          "B22"
+        ]
+      }
+    },
+    "explicit9-seal-lookup": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural9-gate-authorization": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural9-royalty-register": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    },
+    "natural9-work-permit-identifiers": {
+      "baseline": {
+        "classification": "no citation"
+      },
+      "candidate": {
+        "classification": "no citation"
+      }
+    }
+  }
+}

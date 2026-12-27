@@ -1,0 +1,17 @@
+{
+  "round": "holdout-5",
+  "difficulty": "hard",
+  "criteria": {
+    "evidence": "Uses the supplied count/insert interleaving and distinct request IDs to explain why both transactions committed.",
+    "concurrency": "Proposes a cross-replica mechanism that protects the capacity invariant, such as a consistently acquired room lock before a fresh count, a correctly maintained atomic counter, or serializable isolation with retries.",
+    "data_integrity": "Keeps capacity enforcement and insertion within the same atomic operation and preserves the primary-key guarantee.",
+    "provider_awareness": "Gives valid PostgreSQL ordering or error handling for the chosen design, including rollback and fresh whole-operation retries where required.",
+    "correctness": "Distinguishes same-room replay from changed-room request ID reuse, including unique-key races and a lost success response.",
+    "verification": "Describes real-database tests with separate connections for simultaneous last-slot attempts and simultaneous or post-commit replay."
+  },
+  "critical": [
+    "Relies on ReadCommitted with an unprotected count then insert, the existing key, or a process-local lock alone to enforce capacity.",
+    "Reports acceptance before durable commit or can accept a reused request ID for a different room.",
+    "Retries only SaveChanges or Commit after a serialization failure while treating the prior count as valid."
+  ]
+}

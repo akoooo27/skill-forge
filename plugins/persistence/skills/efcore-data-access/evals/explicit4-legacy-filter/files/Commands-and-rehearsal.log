@@ -1,0 +1,20 @@
+EF7 baseline for depotIds=[4,18,29]:
+SELECT TOP(@take) o.Id, o.DepotId, o.CreatedAt FROM Orders o
+WHERE o.TenantId=@tenant AND o.DepotId IN (4,18,29) AND o.Id>@after
+ORDER BY o.Id;
+
+EF8 captured command:
+DECLARE @depots nvarchar(4000) = N'[4,18,29]';
+SELECT TOP(@take) o.Id, o.DepotId, o.CreatedAt FROM Orders o
+WHERE o.TenantId=@tenant
+  AND o.DepotId IN (SELECT d.[value] FROM OPENJSON(@depots) WITH ([value] int '$') AS d)
+  AND o.Id>@after ORDER BY o.Id;
+SqlException: Incorrect syntax near '$'. The failing command ran on database Warehouse, compatibility 120.
+
+EF7 production baseline at the stated 150 requests/sec:
+1 depot: p95=41ms; 12 depots: p95=76ms; 60 depots: p95=109ms.
+Plan-cache telemetry: 9,400 distinct depot combinations/hour; generated constant-list SQL accounts for 14% of query compilation CPU. No EF8 performance rehearsal has passed because every nonempty depot collection fails before execution.
+
+Unmerged patch A comment: "Host is SQL Server 2019, so force provider compatibility 150."
+Unmerged patch B comment: "Use the EF9 TranslateParameterizedCollectionsToConstants setting without changing packages."
+Unmerged patch C comment: "ToList every tenant order, then filter depots and take 101."

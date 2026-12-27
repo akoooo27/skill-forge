@@ -1,0 +1,1 @@
+A reviewer says our catalog context could show one franchise another franchise's products after the first request warms up the EF model. Can you check that claim against the production setup and tell us if this needs a fix? Please keep it to a review.

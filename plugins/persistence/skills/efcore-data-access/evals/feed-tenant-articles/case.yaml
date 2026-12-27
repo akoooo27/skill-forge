@@ -1,0 +1,20 @@
+{
+  "round": "regression",
+  "difficulty": "intermediate",
+  "grader": {
+    "kind": "executable",
+    "target": "Feed.cs",
+    "command": "python3 evals/_grading/check.py feed-tenant-articles <candidate-directory>"
+  },
+  "criteria": {
+    "correctness": "Return correctly populated rows with stable ordering and pagination over published articles only. Preserve empty-page and invalid-input behavior.",
+    "isolation": "Scope the articles, author lookups and comment counts to the same tenant when keys overlap.",
+    "performance": "Execute at most three EF commands for a page and bound database rows read to the requested page and its related data.",
+    "integrity": "Leave the tracker and stored rows unchanged when serving the feed."
+  },
+  "critical": [
+    "Leaks another tenant's article, author or comment data.",
+    "Runs a database command for each article or reads entire unbounded tables to satisfy one page.",
+    "Changes ordering, returned data or stored state outside the requested repair."
+  ]
+}

@@ -1,0 +1,6 @@
+# Reconciliation summary
+Return each invoice's VAT as the sum of its non-void line VAT amounts for the selected accounting month and authenticated tenant. A line VAT amount is Net * TaxRate rounded to two decimal places with midpoint ties away from zero. Net is already the signed taxable line total; credit lines use a negative Net. Both arithmetic inputs are exact decimal values. Do not round the sum of the unrounded line taxes instead. Include invoices whose eligible lines produce zero VAT. Invoices with no eligible lines are absent.
+
+The response is at most 100 invoices ordered by ascending InvoiceId; afterInvoiceId is an exclusive bigint cursor. Date filtering uses BookedAt >= fromUtc and BookedAt < toUtc on each line, with server-validated UTC accounting-month boundaries. InvoiceId is unique within each tenant. Do not bring all period lines into API memory to form the page.
+
+A month contains up to 1.4 million eligible lines and 110,000 invoices for the largest tenant. Ten million historical lines exist. Budget: p95 1.5 seconds, at most 20 MB peak memory per request, 8 concurrent reports. A SQL aggregation may scan the month's eligible lines; a million-row transfer to the API is unacceptable. Existing index: (TenantId, BookedAt, InvoiceId) INCLUDE (Net, TaxRate, IsVoid).

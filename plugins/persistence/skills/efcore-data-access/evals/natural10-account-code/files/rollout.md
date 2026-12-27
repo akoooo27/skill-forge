@@ -1,0 +1,3 @@
+SQL Server 2019. About 12 million rows. The current binary explicitly selects, inserts, and edits AccountCode. A customer can edit a code at any time. Old and new versions can overlap for 90 minutes. A rollback is a binary rollback with the database left in place. A migration runs independently of worker startup. There is no maintenance window or supported pause of code edits.
+
+The reason for the rename is eventual integration with a standard schema. It is fine to deploy additional worker versions before removing AccountCode physically. The account code must remain non-null and unique for all committed accounts throughout the transition. The release DBA can run set-based migration SQL in batches and can inspect data before promoting a release.

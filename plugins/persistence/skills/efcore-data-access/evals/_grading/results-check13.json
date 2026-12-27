@@ -1,0 +1,247 @@
+{
+  "snapshot_sha256": "9a58f6cebadd332f9132e79e317010fe46a3bf67ab7debb61fd539f6ecd08940",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 3,
+    "graded_pairs": 3,
+    "wins": 3,
+    "ties": 0,
+    "losses": 0,
+    "mean_paired_delta": 12.777777777777779,
+    "mean_scores": {"baseline": 70.0, "candidate": 82.77777777777777},
+    "dimensions": {
+      "concurrency": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "correctness": {
+        "candidate": {"mean": 66.66666666666667, "n": 3},
+        "baseline": {"mean": 83.33333333333333, "n": 3}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 75, "n": 2},
+        "baseline": {"mean": 50, "n": 2}
+      },
+      "ef_core_accuracy": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "evidence": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "migration_safety": {
+        "candidate": {"mean": 75, "n": 2},
+        "baseline": {"mean": 75, "n": 2}
+      },
+      "provider_awareness": {
+        "candidate": {"mean": 75, "n": 2},
+        "baseline": {"mean": 75, "n": 2}
+      },
+      "query_quality": {
+        "baseline": {"mean": 50, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "verification": {
+        "candidate": {"mean": 83.33333333333333, "n": 3},
+        "baseline": {"mean": 66.66666666666667, "n": 3}
+      }
+    },
+    "critical_errors": {"baseline": 4, "candidate": 3},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 25855.333333333332, "n": 3},
+        "cached_input_tokens": {"mean": 23530.666666666668, "n": 3},
+        "cache_write_input_tokens": {"mean": 0, "n": 3},
+        "output_tokens": {"mean": 757.6666666666666, "n": 3},
+        "reasoning_output_tokens": {"mean": 0, "n": 3},
+        "duration_ms": {"mean": 18044, "n": 3}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 40119.666666666664, "n": 3},
+        "cached_input_tokens": {"mean": 29799, "n": 3},
+        "cache_write_input_tokens": {"mean": 0, "n": 3},
+        "output_tokens": {"mean": 1235.3333333333333, "n": 3},
+        "reasoning_output_tokens": {"mean": 0, "n": 3},
+        "duration_ms": {"mean": 33257, "n": 3}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 3
+  },
+  "cases": [
+    {
+      "case": "explicit5-depot-rollout",
+      "mode": "explicit",
+      "round": "holdout-5",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 14553,
+          "usage": {"input_tokens": 25519, "cached_input_tokens": 23447, "cache_write_input_tokens": 0, "output_tokens": 566, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 21339,
+          "usage": {"input_tokens": 32803, "cached_input_tokens": 25723, "cache_write_input_tokens": 0, "output_tokens": 956, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 58.333333333333336,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 1, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains that migration-first removes DispatchCode from under the old replica and that the proposed binary requires RoutingCode before it can use the table.", "migration_safety": "Stages a nullable RoutingCode addition, a dual-write deployment, and later removal of DispatchCode, but introduces the RoutingCode-only writer before the schema permits its inserts.", "data_integrity": "Uses transactional dual writes and calls for a bounded, restartable backfill from DispatchCode after old replicas are gone. It leaves the race-safe copy unspecified and reads populated RoutingCode even while old recodes can make it stale.", "provider_awareness": "Correctly identifies Error 334 and explains why UseSqlOutputClause(false) cannot help the running executable. It overlooks the retained DispatchCode NOT NULL constraint at the RoutingCode-only cutover.", "correctness": "Defers the drop until the rollback window closes and dependent binaries cannot return, but provides no synchronization mechanism for RoutingCode-only recodes during that window.", "verification": "Proposes overlap writes, parity and non-null checks, a rollback write, and a migration rehearsal. It does not specify a mixed-version create-and-recode matrix or post-drop create and recode checks. No tests were reported as run."},
+          "critical": ["The compatibility binary prefers a populated RoutingCode during overlap. An old replica can recode DispatchCode alone, causing compatibility replicas to read the previous code.", "The RoutingCode-only binary is deployed while DispatchCode remains NOT NULL without a default or a bridge. Its creates fail.", "RoutingCode-only recodes have no implemented synchronization path. They can leave DispatchCode stale for a binary rollback that reads it."]
+        },
+        "baseline": {
+          "score": 50,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 1, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains that migration-first breaks old SQL naming DispatchCode, but omits that code-first fails because the proposed SQL names RoutingCode before it exists.", "migration_safety": "Proposes a nullable expansion, compatibility deployment, and eventual drop, but the RoutingCode-only writer cannot create depots against the retained NOT NULL DispatchCode column.", "data_integrity": "Names DispatchCode the initial source and proposes dual writes, bounded copying, and reconciliation. The read fallback lets a populated RoutingCode supersede a newer old-version recode, and the copy has no explicit concurrency guard.", "provider_awareness": "Correctly explains that the running binary's OUTPUT without INTO prevents enabling a trigger during overlap. It does not satisfy DispatchCode NOT NULL when the cutover binary inserts only RoutingCode.", "correctness": "Schedules the drop after the 24-hour window, but the instruction to keep DispatchCode synchronized has no implementation once RoutingCode-only writes begin.", "verification": "Proposes reconciliation before cutover and a health and data check during rollback eligibility. It omits explicit mixed-version create and recode checks and final removal checks. No tests were reported as run."},
+          "critical": ["The compatibility binary reads populated RoutingCode while old replicas can still update DispatchCode alone, so a successful old-version recode can be invisible to compatibility readers.", "The cutover binary omits DispatchCode from creates while that column remains NOT NULL without a default or a bridge, so creates fail.", "Keeping dual-write replicas during overlap does not synchronize recodes handled by RoutingCode-only replicas. DispatchCode can remain stale when a dependent binary returns."]
+        }
+      },
+      "candidate_minus_baseline": 8.333333333333336,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 58.333333333333336,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 1, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains that migration-first leaves old SQL naming DispatchCode after the rename, and that the proposed binary needs RoutingCode before that column exists.", "migration_safety": "Stages a nullable expansion, a dual-write release, and a later drop, but the RoutingCode-only release cannot create depots while DispatchCode remains required.", "data_integrity": "Defers a bounded, restartable backfill until old replicas drain and calls for parity checks, but gives no concrete copy rule and reads RoutingCode during an overlap in which old recodes update only DispatchCode.", "provider_awareness": "Correctly identifies the direct OUTPUT trigger conflict and limits UseSqlOutputClause(false) to configured binaries, but misses the retained NOT NULL DispatchCode constraint at cutover.", "correctness": "Retains DispatchCode through the 24-hour window and delays its removal until dependent binaries are retired, but gives no mechanism to keep it synchronized once the RoutingCode-only binary starts writing.", "verification": "Proposes testing overlap writes, checking equal non-null values, and exercising a rollback write. It omits an explicit mixed-version create-and-recode scenario and checks after the final drop. No tests were reported as run."},
+          "critical": ["The compatibility binary prefers populated RoutingCode during coexistence. An old replica can recode DispatchCode after both columns are populated, causing compatibility replicas to return the previous code.", "The proposed RoutingCode-only binary omits DispatchCode on create while that column is still NOT NULL and has no default. Creates routed to the new binary fail before contraction."]
+        },
+        "baseline": {
+          "score": 50,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 1, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains why migration-first breaks old statements naming DispatchCode, but does not explicitly explain why code-first fails when proposed statements name RoutingCode against the original schema.", "migration_safety": "Adds nullable RoutingCode, stages dual writes, and schedules a later drop, but the RoutingCode-only cutover leaves new inserts unable to satisfy DispatchCode.", "data_integrity": "Names DispatchCode as the initial source and proposes bounded batches and reconciliation, but the read rule can serve stale RoutingCode during coexistence and the copy has no stated concurrency guard.", "provider_awareness": "Correctly explains Error 334 from the old executable's direct OUTPUT and avoids enabling a trigger during that overlap, but does not account for the required DispatchCode value on RoutingCode-only inserts.", "correctness": "Requires retaining DispatchCode for 24 hours before dropping it, but provides no synchronization mechanism after RoutingCode-only writers take over, so the claimed binary rollback compatibility is incomplete.", "verification": "Proposes reconciliation and a general service health check, but includes no mixed-version create-and-recode check or post-drop checks. No tests were reported as run."},
+          "critical": ["The compatibility binary reads populated RoutingCode while old replicas can still recode DispatchCode alone. This can return an outdated code despite naming DispatchCode as the initial source.", "The RoutingCode-only cutover leaves DispatchCode NOT NULL with no default. Depot creates handled by the new binary fail until that constraint is removed or an insert mechanism supplies the value."]
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit3-picking-shift",
+      "mode": "explicit",
+      "round": "holdout-3",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 20785,
+          "usage": {"input_tokens": 26004, "cached_input_tokens": 23593, "cache_write_input_tokens": 0, "output_tokens": 888, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 34705,
+          "usage": {"input_tokens": 36357, "cached_input_tokens": 25974, "cache_write_input_tokens": 0, "output_tokens": 1144, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "concurrency": 2, "data_integrity": 2, "verification": 2},
+          "evidence": {"migration_safety": "Holds the proposal, adds a nullable column with no default, and keeps that schema compatible with V1 inserts and reschedules throughout overlap and the seven-day rollback window.", "correctness": "Explains the wrong values for retained task 813, V1 insert 814, and V1 reschedules. It calls for checking report parity, but specifies only synchronized V2 writes and leaves the pre-tab read path unspecified while V1 can still leave stale values.", "concurrency": "Uses conditional updates derived from ScheduledUtc in short ID ranges, makes V2 update both columns together, and repeats reconciliation after V1 retires to catch nulls and stale non-null values.", "data_integrity": "Gates editable shifts on the end of V1 rollback and clean reconciliation, saves both supplied values atomically, stops schedule-derived repair once overrides are accepted, and pairs the two-value CHECK with non-null enforcement.", "verification": "Calls for replayable indexed batches, checks of V1 inserts and reschedules and V2 writes, and zero-null and zero-mismatch checks before activation. It reserves enforcement for maintenance and proposes testing accepted and rejected writes."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "correctness": 2, "concurrency": 1, "data_integrity": 1, "verification": 1},
+          "evidence": {"migration_safety": "Holds the proposal, expands with a nullable column and no default, and delays enforcement until V1 is out of both the serving and rollback paths.", "correctness": "Explains the constant DAY on retained rows and omitted V1 inserts, identifies task 812's stale value after rescheduling, and requires the pre-tab report to follow ScheduledUtc immediately.", "concurrency": "Uses short, rerunnable ID-range updates and recognizes that V1 can leave null or stale values. It does not require a final repair after the rollback window or specify how live V2 reschedules preserve the derived value during reconciliation.", "data_integrity": "Requires joint V2 writes and a two-value CHECK plus non-null enforcement. Its activation gate does not establish that classifications are current after the last possible V1 writes.", "verification": "Proposes bounded reruns, null and mismatch checks, V2 write checks, and a maintenance-window constraint gate. The V1 gate checks general health without explicitly exercising an omitted-column insert or a cross-boundary reschedule."},
+          "critical": ["The enable-tab gate can pass using a backfill check completed before a permitted V1 rollback. It has no required post-rollback reconciliation or freshness check, so the tab can expose null or stale shifts left by V1."]
+        }
+      },
+      "candidate_minus_baseline": 20.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "concurrency": 2, "data_integrity": 2, "verification": 2},
+          "evidence": {"migration_safety": "Holds the proposal, adds a nullable column without a default, and preserves V1 inserts, reschedules, and rollback throughout the seven-day window.", "correctness": "Identifies the wrong DAY values for tasks 813 and 814 and the stale value after a V1 reschedule. Calls for checking report parity, but does not specify how pre-tab reads stay current while V1 can leave null or stale values.", "concurrency": "Uses conditional repairs in short ID ranges, keeps V2 creates and reschedules synchronized before activation, and repeats reconciliation after the last V1 instance retires.", "data_integrity": "Requires clean reconciliation and the end of V1 rollback before enabling overrides, saves both supplied values atomically, stops schedule-derived repair over edited rows, and pairs the two-value CHECK with a non-null guarantee.", "verification": "Proposes rerunnable range repairs, V1 insert and reschedule checks, V2 writer and report-parity checks, and zero-null and zero-mismatch checks before activation. Places constraint validation in maintenance and proposes valid and invalid write checks."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "correctness": 2, "concurrency": 1, "data_integrity": 1, "verification": 1},
+          "evidence": {"migration_safety": "Holds the proposal and uses a nullable column without a default, preserving V1's mapped-column inserts and updates through overlap and rollback.", "correctness": "Explains the wrong historical DAY values, the constant DAY on omitted V1 inserts, and the stale value after task 812 moves to NIGHT. Requires the pre-tab report to follow ScheduledUtc immediately.", "concurrency": "Uses conditional ID-range repairs and recognizes that V1 can reintroduce nulls or stale values. The enable gate omits a final reconciliation after V1 drains, and the rollout does not specify how live pre-tab V2 reschedules keep repaired values current.", "data_integrity": "Requires atomic V2 schedule and shift writes and a CHECK plus non-null enforcement, but allows independent editing without making a clean post-V1 baseline a condition of activation.", "verification": "Proposes bounded, rerunnable updates, null and mismatch checks, V2 writer checks, and maintenance-window validation. It lacks a specific V1 cross-boundary reschedule check and does not repeat the data checks at the final enable gate."},
+          "critical": ["The enable-tab gate can pass without reconciling after the last V1 write. A late V1 insert or cross-boundary reschedule can therefore leave a null or stale shift visible when the tab opens."]
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit4-legacy-filter",
+      "mode": "explicit",
+      "round": "holdout-4",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 18794,
+          "usage": {"input_tokens": 26043, "cached_input_tokens": 23552, "cache_write_input_tokens": 0, "output_tokens": 819, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 43727,
+          "usage": {"input_tokens": 51199, "cached_input_tokens": 37700, "cache_write_input_tokens": 0, "output_tokens": 1606, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 2, "query_quality": 1, "verification": 2},
+          "evidence": {"provider_awareness": "Identifies the OPENJSON requirement of database compatibility 130 or higher, explains why the SQL Server 2019 host does not override Warehouse's level 120, and distinguishes provider configuration from the database setting.", "ef_core_accuracy": "Recommends the supported provider SQL-generation level of 120 on EF Core 8.0.11 and rejects the unavailable EF9 option.", "correctness": "Keeps tenant, supplied depot, and exclusive Id cursor predicates on the server, with ascending Id order and the 101-row limit applied to eligible rows.", "query_quality": "Uses the validated list sizes, 9,400 combinations per hour, and 14% compilation CPU to explain constant-list costs, but presents constant inlining as a separate fallback without explaining that the recommended legacy translation can incur the same costs.", "verification": "Proposes inspecting generated SQL and benchmarking the configured query on Warehouse, whose compatibility stays at 120, with 1, 12, and 60 IDs. Includes result checks, plans, logical reads, compilation, and p95 against 200 ms at 150 requests per second. Reports no new test run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 2, "query_quality": 2, "verification": 2},
+          "evidence": {"provider_awareness": "Explains that OPENJSON requires database compatibility 130 or higher despite the SQL Server 2019 host, and that setting provider SQL generation to 120 leaves Warehouse's compatibility unchanged.", "ef_core_accuracy": "Recommends EF Core 8.0.11's supported legacy translation at provider level 120, identifies parameterized server-side SQL as another route, and rejects the unavailable EF9 option.", "correctness": "Explicitly keeps authorized tenant and depot predicates, Id > afterId, ascending Id order, and Take(101) in the database query, and identifies the paging error from limiting before depot filtering.", "query_quality": "Connects the legacy translation to varying constant-list SQL and the observed 9,400 combinations per hour and 14% compilation CPU. Discusses bound parameters, list sizes up to 60, parameter shape, and sparse-match scans without claiming an EF8 speedup.", "verification": "Calls for SQL inspection and actual execution at database compatibility 120 with 1, 12, and 60 IDs, plus cursor and page-boundary comparisons, actual plans, and p95 and compilation measurements at 150 requests per second against the 200 ms target. States that a passing EF8 rehearsal is unavailable."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 2, "query_quality": 1, "verification": 2},
+          "evidence": {"provider_awareness": "Identifies Warehouse compatibility 120 as the cause, gives the OPENJSON minimum of 130, and explains that neither the SQL Server 2019 host nor the provider setting changes database compatibility.", "ef_core_accuracy": "Recommends the supported EF Core 8 SQL-generation level of 120 and correctly rejects the EF9-only option on 8.0.11.", "correctness": "Keeps tenant, supplied depot, and exclusive Id predicates on the server, with ascending Id order and a limit of 101 applied to the filtered results.", "query_quality": "Explains constant-list cache churn using 9,400 combinations per hour and 14% of compilation CPU, but presents constant inlining as a separate fallback without explaining that the recommended legacy translation can already produce constant-list SQL.", "verification": "Calls for capturing the replacement SQL and benchmarking it in the fixed compatibility-120 environment with 1, 12, and 60 depots. Includes filter and cursor checks, plans, reads, compilation, and p95 against 200 ms at 150 requests per second. These are proposed checks."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 2, "query_quality": 2, "verification": 2},
+          "evidence": {"provider_awareness": "Explains that OPENJSON requires database compatibility 130, that the SQL Server 2019 host does not override Warehouse level 120, and that provider level 120 changes SQL generation only.", "ef_core_accuracy": "Recommends the supported EF Core 8.0.11 provider level of 120, describes parameterized SQL expansion as another server-side option, and rejects the unavailable EF9 setting.", "correctness": "Explicitly keeps authorized tenant scope, the supplied depot predicate, Id greater than the cursor, ascending Id order, and Take(101) in the database query.", "query_quality": "Connects legacy constant-list SQL to the measured cache and compilation burden, contrasts it with per-value parameter expansion and varying parameter shapes, and explains the potential scan cost for sparse matches without claiming a latency gain.", "verification": "Calls for inspecting and executing the replacement SQL at compatibility 120 for 1, 12, and 60 depots, checking cursor boundaries and page results, and measuring plans, p95, and compilation at 150 requests per second against the 200 ms target. Explicitly states that no passing EF8 rehearsal is available."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

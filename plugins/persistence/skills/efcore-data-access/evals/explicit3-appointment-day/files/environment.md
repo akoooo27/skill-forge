@@ -1,0 +1,5 @@
+# Appointment store
+
+.NET 8, Npgsql.EntityFrameworkCore.PostgreSQL 8.0.4 and PostgreSQL 16. Npgsql legacy timestamp behaviour is disabled. `depot_appointments.starts_at_utc` is mapped explicitly as timestamp with time zone. The column stores appointment instants, and this provider writes UTC Kind DateTime parameters for that store type. DateOnly.ToDateTime(TimeOnly) defaults to an Unspecified datetime. The supported TZ data is available to .NET at runtime, and conversion via TimeZoneInfo from a depot local wall-clock time to UTC produces a UTC Kind value. Changing a Kind flag without converting a wall-clock value leaves the clock time unchanged.
+
+The live table has a B-tree index on (depot_id, starts_at_utc, id). The review has confirmed that this EF/provider version translates the method's depot equality, start/end comparisons and ordering over the stored columns when both bounds are UTC Kind parameters. PostgreSQL can use that index for a depot and a timestamp range. The incident team's comparison fixture evaluated LINQ over a list and never exercised Npgsql parameter binding.

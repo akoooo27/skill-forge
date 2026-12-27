@@ -1,0 +1,1 @@
+Review the cancellation path in the attached checkout service. A late checkout must never release another checkout’s hold on the same unit, and finance also needs one release record per successful transition. Explain the reported incident and recommend the smallest safe change. Leave the files as they are.

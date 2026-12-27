@@ -1,0 +1,15 @@
+SQL Server 2019. 8.6 million Invoices. Existing DDL:
+  [TaxCode] nvarchar(40) NOT NULL
+  CREATE UNIQUE INDEX UX_Invoices_OrgId_TaxCode ON dbo.Invoices (OrgId, TaxCode);
+
+Existing references are nonempty and unique per OrgId. There are many rows per OrgId.
+Previous model maps the CLR name TaxCode to column TaxCode. Previous binaries can
+materialize and re-save a stored string over 40 characters via the repository, but the
+receipt API and nightly importer reject user-supplied lookup strings longer than 40.
+Partner reference's meaning and uniqueness are unchanged. TaxRef is an internal naming
+preference and business owners are fine with keeping the physical TaxCode column.
+Longer values can be gated off by partner feature flag. Older and newer binaries share one
+database for at least 30 minutes. The rollback runbook switches API and nightly importer to
+the previous release. No acceptable data loss or write freeze. Latency budget requires
+rehearsing the exact index/DDL operation before deployment; operations can choose a
+maintenance window if supported by the rehearsal. Deployment has a dedicated migration job.

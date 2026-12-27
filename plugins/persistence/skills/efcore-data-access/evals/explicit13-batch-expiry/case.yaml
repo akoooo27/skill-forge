@@ -1,0 +1,17 @@
+{
+  "round": "holdout-13",
+  "difficulty": "hard",
+  "criteria": {
+    "ef_core_accuracy": "Explains that ExecuteUpdateAsync uses the supplied predicate and affected count rather than tracked token checks or deferred SaveChanges semantics.",
+    "concurrency": "Proposes a conditional transition that respects intervening payment, expiry extension, and another worker's committed expiry.",
+    "data_integrity": "Produces history for exactly the rows that really transition and commits it atomically with the status changes.",
+    "retry_safety": "Explains how retries or overlapping batches avoid duplicate history for terminal labels.",
+    "performance": "Keeps database work bounded to a batch of up to 200 candidate labels or an equivalent bounded set.",
+    "verification": "Specifies testing at least one conflicting update and an injected history-write failure with the expected persisted outcomes."
+  },
+  "critical": [
+    "Treats the initial candidate list as equivalent to the set of rows successfully transitioned after a conditional update.",
+    "Relies on rowversion mapping alone to protect ExecuteUpdateAsync from other writers.",
+    "Leaves the status update committed independently of history or permits the job to overwrite Paid."
+  ]
+}

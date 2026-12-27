@@ -1,0 +1,1 @@
+Give me a read-only correctness and performance review of this daily statement query. A reviewer wants to remove AsSplitQuery because they think EF will assemble a page from mismatched parent rows. Decide whether that change is needed under our export contract and identify what evidence would confirm your decision.

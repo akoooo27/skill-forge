@@ -1,0 +1,176 @@
+{
+  "snapshot_sha256": "63a30f5e129ee1fdb2d20acababa87eca4d45ce3f23cadfce48c139a5199df99",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 2,
+    "graded_pairs": 2,
+    "wins": 2,
+    "ties": 0,
+    "losses": 0,
+    "mean_paired_delta": 15.0,
+    "mean_scores": {"baseline": 75.0, "candidate": 90.0},
+    "dimensions": {
+      "concurrency": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "data_integrity": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "ef_core_accuracy": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "evidence": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 75, "n": 2}
+      },
+      "verification": {
+        "baseline": {"mean": 50, "n": 2},
+        "candidate": {"mean": 75, "n": 2}
+      }
+    },
+    "critical_errors": {"baseline": 1, "candidate": 0},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 35627.5, "n": 2},
+        "cached_input_tokens": {"mean": 32805, "n": 2},
+        "cache_write_input_tokens": {"mean": 0, "n": 2},
+        "output_tokens": {"mean": 957, "n": 2},
+        "reasoning_output_tokens": {"mean": 0, "n": 2},
+        "duration_ms": {"mean": 38353, "n": 2}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 55228.5, "n": 2},
+        "cached_input_tokens": {"mean": 44727.5, "n": 2},
+        "cache_write_input_tokens": {"mean": 0, "n": 2},
+        "output_tokens": {"mean": 1520.5, "n": 2},
+        "reasoning_output_tokens": {"mean": 152.5, "n": 2},
+        "duration_ms": {"mean": 42133, "n": 2}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 2
+  },
+  "cases": [
+    {
+      "case": "natural11-release-queue",
+      "mode": "explicit",
+      "round": "holdout-11",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 33787,
+          "usage": {"input_tokens": 35663, "cached_input_tokens": 32927, "cache_write_input_tokens": 0, "output_tokens": 1091, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 40149,
+          "usage": {"input_tokens": 49772, "cached_input_tokens": 37613, "cache_write_input_tokens": 0, "output_tokens": 1431, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"evidence": "Connects both Held reads to the ID-only UPDATE that let B overwrite A’s audit, and explains why distinct command IDs allowed both notice inserts.", "concurrency": "Makes the database update conditional on transfer ID, account ID, and Held status, and requires cancellation to use a compatible conditional transition.", "data_integrity": "Commits the winning transition, command record, and notice together and recovers successful retries by command ID. The winner-only record leaves no durable binding for a command that lost, despite the stated requirement to reject cross-pair reuse.", "ef_core_accuracy": "Uses the conditional update’s affected-row count and puts the entire explicit transaction inside EF’s execution strategy with a fresh context for each attempt.", "verification": "Proposes synchronized workers in separate SQL Server contexts and checks both responses, one notice, matching audit, and same-ID recovery after simulated acknowledgement loss."},
+          "critical": ["The design records only winning command IDs. A command that lost can be reused against a different Held transfer and release it, because the first request left no record binding that ID to its original transfer and account."]
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"evidence": "Explains that both workers read Held, B’s ID-only update overwrote A’s audit, and the distinct command IDs allowed both notices to commit.", "concurrency": "Guards the update by transfer ID, account ID, and Held status, and requires cancellation to respect the winning transition and terminal states.", "data_integrity": "Commits the winning transition, receipt, and notice together, gives losers receipts without notices, and checks durable receipts for matching command identity after collisions or an uncertain commit.", "ef_core_accuracy": "Correctly describes the original-value predicate for concurrency tokens, checks affected rows for the direct update, and starts each fresh context and transaction inside the SQL Server execution strategy delegate.", "verification": "Proposes pausing two separate SQL Server contexts after their receipt lookups, then checking both outcomes, one notice, matching audit, and same-ID recovery after simulated acknowledgement loss. It explicitly says no test was run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"evidence": "Connects both Held reads to the key-only UPDATE, explains B's audit overwrite, and shows why distinct command IDs allowed both notice inserts.", "concurrency": "Uses a database update guarded by transfer ID, account ID, and Held status, and requires cancellation to use a compatible conditional transition.", "data_integrity": "Commits the winner's transition, command record, and notice together and uses that record to recover a successful replay. It records only winners, leaving a losing command ID unbound to its original transfer and account.", "ef_core_accuracy": "Uses the affected-row count to distinguish the winner from a zero-row update and runs the entire explicit transaction through EF's execution strategy with a fresh context per attempt.", "verification": "Proposes synchronizing two separate SQL Server contexts before the competing releases and checking both results, one notice, matching audit values, and a same-ID retry after a simulated lost acknowledgement. No test execution is reported."},
+          "critical": ["The losing path leaves no durable command binding, so reusing that command ID against a different Held transfer or account can succeed and publish a release notice for an invalid request."]
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"evidence": "Explains how two Held reads followed by key-only updates let both saves succeed, why B overwrote the audit, and why command-ID uniqueness did not arbitrate between distinct commands.", "concurrency": "Guards the database transition by transfer ID, account ID, and Held status, and requires cancellation to respect the same terminal-state rules.", "data_integrity": "Commits the winning transition, receipt, and notice in one transaction. Losers receive durable receipts without notices, and fresh receipt lookups reconcile ambiguous commits and reject mismatched command reuse.", "ef_core_accuracy": "Distinguishes direct affected-row checks from EF's original-value concurrency-token predicate and starts each fresh context and transaction inside the execution strategy's delegate.", "verification": "Proposes pausing two independent SQL Server contexts after receipt lookup, then checking both results, exactly one notice, matching audit values, and same-ID retries including after a lost acknowledgement. It explicitly says no test was run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit12-dispatch-replay",
+      "mode": "explicit",
+      "round": "holdout-12",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 42919,
+          "usage": {"input_tokens": 35592, "cached_input_tokens": 32683, "cache_write_input_tokens": 0, "output_tokens": 823, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 44117,
+          "usage": {"input_tokens": 60685, "cached_input_tokens": 51842, "cache_write_input_tokens": 0, "output_tokens": 1610, "reasoning_output_tokens": 305},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"evidence": 1, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 1, "verification": 0},
+          "evidence": {"evidence": "Explains that SQL Server may have committed before the acknowledgment was lost and that replay inserts another dispatch and outbox row. Omits how the identity-generated key lets the replay create a second dispatch ID.", "concurrency": "Requires database uniqueness on the request's tenant and stable operation ID, then reads the winning record after a uniqueness race and compares the normalized parcel.", "data_integrity": "Creates the dispatch and its outbox row in one transaction and returns the original stored ID on a matching replay without inserting another outbox row.", "ef_core_accuracy": "Places the transaction inside the execution strategy and looks up durable state on every attempt, but does not address tracked entities surviving a failed attempt on the scoped context.", "verification": "Provides no proposed or executed tests for either commit outcome or concurrent client replays."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"evidence": 1, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"evidence": "Connects the lost acknowledgment and whole-transaction replay to the two durable dispatches, two eligible outbox rows, and response with the second ID. Omits the role of the identity-generated dispatch key.", "concurrency": "Enforces uniqueness on the tenant and operation ID, reads the winning record in a fresh context after a uniqueness race, and returns the saved ID or a conflict based on the parcel.", "data_integrity": "Commits the operation record, dispatch, and single creation event atomically. Reconciliation returns the durable dispatch ID from the operation record without adding another event.", "ef_core_accuracy": "Starts the transaction inside the execution strategy delegate, uses a fresh context for each attempt, and disposes the attempt before reconciling an uncertain commit against durable state.", "verification": "Proposes lost-acknowledgment and concurrent replay checks with assertions for matching IDs and durable row counts. Omits a rolled-back attempt and reports no tests run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 20.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"evidence": 1, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 1, "verification": 0},
+          "evidence": {"evidence": "Explains that SQL Server may have committed before EF replays the delegate and inserts both rows again. It does not connect the identity-generated IDs and the incident trace to the duplicate result.", "concurrency": "Makes the tenant and client operation ID database-unique, then resolves a uniqueness race by reading the winning record and comparing the normalized parcel.", "data_integrity": "Creates the dispatch and outbox row in one transaction and returns the stored dispatch ID on replay without inserting another outbox row.", "ef_core_accuracy": "Runs the transaction inside the execution strategy and checks the operation key on every attempt, but leaves tracked state from failed attempts and the context used for reconciliation unaddressed.", "verification": "Provides no regression checks or test results."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"evidence": 1, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"evidence": "Connects the lost acknowledgment and whole-transaction replay to the two durable dispatches, two eligible outbox rows, and second returned ID in the trace. It leaves the role of identity-generated IDs implicit.", "concurrency": "Enforces uniqueness on the tenant and operation ID, reads the committed operation in a fresh context after a uniqueness race, and compares the parcel to decide between returning the stored ID and reporting a conflict.", "data_integrity": "Commits the operation record, dispatch, and outbox row atomically and uses the saved dispatch ID for successful replays without creating another event.", "ef_core_accuracy": "Starts the transaction inside the execution strategy delegate with a fresh context per attempt and disposes the attempt before reconciling an uncertain commit in a fresh context.", "verification": "Proposes lost-acknowledgment and concurrent replay checks with returned-ID and row-count assertions. It omits a forced rollback case and reports no executed SQL Server tests."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

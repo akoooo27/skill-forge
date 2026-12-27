@@ -1,0 +1,1 @@
+Please review this EF Core migration for a rolling deployment. We need DispatchCode renamed to RoutingCode in SQL Server eventually, and depot writes must keep working throughout the release. What rollout would you approve? Analysis only, please.

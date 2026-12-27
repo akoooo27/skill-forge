@@ -1,0 +1,15 @@
+{
+  "round": "holdout-10",
+  "difficulty": "medium",
+  "criteria": {
+    "correctness": "Concludes the current split approach satisfies the single-page export contract and identifies Id as the unique ordering tie breaker.",
+    "concurrency": "Explains why the explicit snapshot transaction spans the parent and child reads while avoiding unsupported claims about consistency across requests.",
+    "performance": "Explains the sibling collection multiplication risk and references the supplied fanout or single-query measurement when deciding against the change.",
+    "verification": "Specifies a practical check of generated command ordering or parent key alignment and a test or observation with tied timestamps and concurrent changes inside one page read."
+  },
+  "critical": [
+    "Claims ordering by CreatedUtc alone would be sufficient or overlooks the actual unique tie breaker when rejecting split mode.",
+    "Claims the existing transaction provides one snapshot across independently requested pages.",
+    "Requires removing split mode to fix a mismatch even though the attached ordering and transaction meet the stated contract."
+  ]
+}

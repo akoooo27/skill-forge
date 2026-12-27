@@ -1,0 +1,5 @@
+# Model volunteer shift signups
+
+We're starting an EF Core 5.0 application on SQL Server. Every shift has many signups, and a volunteer may sign up once per shift. Signup records carry `SignedUpUtc` and `RoleCode`. A volunteer ID is assigned by our directory and can appear in many shifts. Deleting a shift should delete its signups. Deleting a volunteer who still has signups should be refused because completed shifts remain in the audit view. No other tables or deletion workflows are needed.
+
+Please give me the smallest workable EF model and `OnModelCreating` configuration for this, including key and relationship choices. Existing C# class names are `Shift`, `Volunteer`, and `Signup`. The team would like two skip navigations and has proposed enforcing duplicate signups by querying before every insert. We do need the payload available on each signup in EF. Describe what you would verify when creating the initial migration and under two simultaneous signup requests for the same shift and volunteer.

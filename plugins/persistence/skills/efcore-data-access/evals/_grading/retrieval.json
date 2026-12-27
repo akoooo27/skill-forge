@@ -1,0 +1,1721 @@
+{
+  "capacity-a": {
+    "natural10-account-code": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "migrations",
+        "source-coverage",
+        "source-map",
+        "verification"
+      ],
+      "mode": "explicit"
+    },
+    "natural11-release-queue": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "architecture",
+        "conflicts",
+        "discovery",
+        "migrations",
+        "modeling",
+        "source-coverage",
+        "source-map",
+        "verification",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "natural7-remit-reference": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "migrations",
+        "modeling",
+        "source-coverage",
+        "source-map",
+        "verification"
+      ],
+      "mode": "explicit"
+    },
+    "natural9-work-permit-identifiers": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "migrations",
+        "source-coverage",
+        "source-map",
+        "verification"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "capacity-binding": {
+    "natural11-release-queue": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "architecture",
+        "conflicts",
+        "discovery",
+        "modeling",
+        "source-coverage",
+        "source-map",
+        "verification",
+        "writes"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check1": {
+    "date-filter-plan-and-index": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "performance",
+        "queries",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "tracked-state-after-maintenance-update": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "transaction-failure-pick-confirmation": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "source-coverage",
+        "source-map",
+        "verification",
+        "writes"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check10": {
+    "natural-capture-receipt": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "source-coverage",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "natural2-expired-holds": {
+      "command_proxy": true,
+      "content_seen": [
+        "conflicts",
+        "discovery",
+        "source-coverage",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "transaction-failure-pick-confirmation": {
+      "command_proxy": false,
+      "content_seen": [
+        "SKILL"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check11": {
+    "explicit4-legacy-filter": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "performance",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "explicit4-payout-import": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "source-coverage",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "natural4-seat-reservations": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "architecture",
+        "conflicts",
+        "writes"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check12": {
+    "explicit5-settlement-stamp": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "performance",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "transaction-failure-pick-confirmation": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "verification"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check13": {
+    "explicit3-picking-shift": {
+      "command_proxy": true,
+      "content_seen": [
+        "migrations",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "explicit4-legacy-filter": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "performance",
+        "queries",
+        "source-coverage",
+        "source-map",
+        "verification"
+      ],
+      "mode": "explicit"
+    },
+    "explicit5-depot-rollout": {
+      "command_proxy": true,
+      "content_seen": [
+        "migrations",
+        "source-map"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check14": {
+    "explicit4-payout-import": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "explicit"
+    },
+    "explicit5-depot-rollout": {
+      "command_proxy": true,
+      "content_seen": [
+        "migrations",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "explicit5-settlement-stamp": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "performance",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "natural4-seat-reservations": {
+      "command_proxy": true,
+      "content_seen": [
+        "conflicts",
+        "source-coverage",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "transaction-failure-pick-confirmation": {
+      "command_proxy": true,
+      "content_seen": [
+        "conflicts",
+        "source-coverage",
+        "source-map",
+        "verification"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check15": {
+    "natural6-run-sheet": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "explicit"
+    },
+    "natural7-remit-reference": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "migrations",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check16": {
+    "natural7-route-feed": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "performance",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check17": {
+    "explicit5-depot-rollout": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "migrations",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "explicit6-customer-key-rollout": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "migrations"
+      ],
+      "mode": "explicit"
+    },
+    "natural7-remit-reference": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "migrations"
+      ],
+      "mode": "explicit"
+    },
+    "natural8-publishing-audience": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "migrations",
+        "source-map"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check18": {
+    "explicit4-payout-import": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "source-coverage",
+        "source-map",
+        "verification",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "explicit8-invoice-tax": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "transaction-failure-pick-confirmation": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "discovery",
+        "verification",
+        "writes"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check19": {
+    "explicit5-depot-rollout": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "migrations"
+      ],
+      "mode": "explicit"
+    },
+    "explicit8-invoice-tax": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "queries"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check2": {
+    "date-filter-plan-and-index": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "performance",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "explicit-shipment-visibility": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "natural-membership-history": {
+      "command_proxy": true,
+      "content_seen": [
+        "modeling",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "tracked-state-after-maintenance-update": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL"
+      ],
+      "mode": "explicit"
+    },
+    "transaction-failure-pick-confirmation": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "architecture",
+        "source-map",
+        "verification",
+        "writes"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check20": {
+    "explicit5-depot-rollout": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "migrations",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "explicit8-invoice-tax": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "queries"
+      ],
+      "mode": "explicit"
+    },
+    "natural7-remit-reference": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "migrations"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check21": {
+    "explicit5-depot-rollout": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "migrations",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "natural7-remit-reference": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "migrations",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "natural9-gate-authorization": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "discovery",
+        "source-coverage",
+        "source-map",
+        "verification"
+      ],
+      "mode": "explicit"
+    },
+    "natural9-work-permit-identifiers": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "migrations",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check22": {
+    "explicit9-seal-lookup": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "queries"
+      ],
+      "mode": "explicit"
+    },
+    "natural10-account-code": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "migrations",
+        "source-map"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check23": {
+    "natural10-account-code": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "explicit"
+    },
+    "natural7-remit-reference": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "migrations",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check24": {
+    "explicit11-order-hook": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "source-coverage",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "natural10-account-code": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "migrations"
+      ],
+      "mode": "explicit"
+    },
+    "natural9-work-permit-identifiers": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check25": {
+    "explicit12-dispatch-replay": {
+      "command_proxy": true,
+      "content_seen": [
+        "conflicts",
+        "discovery",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "natural11-release-queue": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "architecture",
+        "conflicts",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check3": {
+    "tracked-state-after-maintenance-update": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL"
+      ],
+      "mode": "explicit"
+    },
+    "transaction-failure-pick-confirmation": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "source-coverage",
+        "source-map",
+        "verification",
+        "writes"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check4": {
+    "explicit2-snapshot-export": {
+      "command_proxy": true,
+      "content_seen": [
+        "queries",
+        "verification"
+      ],
+      "mode": "explicit"
+    },
+    "natural2-dispatch-keys": {
+      "command_proxy": true,
+      "content_seen": [
+        "migrations",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "natural2-expired-holds": {
+      "command_proxy": true,
+      "content_seen": [
+        "conflicts",
+        "discovery",
+        "source-coverage",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "tracked-state-after-maintenance-update": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "source-coverage",
+        "source-map",
+        "verification",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "transaction-failure-pick-confirmation": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "source-coverage",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check5": {
+    "natural-capture-receipt": {
+      "command_proxy": true,
+      "content_seen": [
+        "conflicts",
+        "source-coverage",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "natural2-expired-holds": {
+      "command_proxy": true,
+      "content_seen": [
+        "conflicts",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "transaction-failure-pick-confirmation": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "source-coverage",
+        "source-map",
+        "verification",
+        "writes"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check6": {
+    "explicit2-snapshot-export": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "migrations",
+        "queries",
+        "source-coverage",
+        "source-map",
+        "verification",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "natural-capture-receipt": {
+      "command_proxy": true,
+      "content_seen": [
+        "conflicts",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "transaction-failure-pick-confirmation": {
+      "command_proxy": true,
+      "content_seen": [
+        "conflicts",
+        "source-coverage",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check7": {
+    "explicit2-snapshot-export": {
+      "command_proxy": true,
+      "content_seen": [
+        "queries",
+        "source-coverage",
+        "source-map",
+        "verification"
+      ],
+      "mode": "explicit"
+    },
+    "natural-capture-receipt": {
+      "command_proxy": true,
+      "content_seen": [
+        "conflicts",
+        "discovery",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "natural2-dispatch-keys": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "explicit"
+    }
+  },
+  "check8": {
+    "explicit2-snapshot-export": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "natural-capture-receipt": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "source-coverage",
+        "source-map",
+        "verification"
+      ],
+      "mode": "explicit"
+    },
+    "natural2-dispatch-keys": {
+      "command_proxy": true,
+      "content_seen": [
+        "migrations",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "transaction-failure-pick-confirmation": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "source-coverage",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "check9": {
+    "explicit2-snapshot-export": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL"
+      ],
+      "mode": "explicit"
+    },
+    "natural-capture-receipt": {
+      "command_proxy": true,
+      "content_seen": [
+        "conflicts",
+        "source-coverage",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "natural2-dispatch-keys": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "migrations",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "transaction-failure-pick-confirmation": {
+      "command_proxy": true,
+      "content_seen": [
+        "conflicts",
+        "source-map",
+        "verification",
+        "writes"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "inline": {
+    "explicit4-payout-import": {
+      "command_proxy": true,
+      "content_seen": [
+        "conflicts",
+        "discovery",
+        "source-coverage",
+        "source-map",
+        "verification",
+        "writes"
+      ],
+      "mode": "inline"
+    },
+    "explicit6-customer-key-rollout": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "migrations",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "inline"
+    },
+    "natural6-run-sheet": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "inline"
+    },
+    "natural7-remit-reference": {
+      "command_proxy": true,
+      "content_seen": [
+        "migrations",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "inline"
+    }
+  },
+  "inspected": {
+    "feed-tenant-articles": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL"
+      ],
+      "mode": "explicit"
+    },
+    "patch-display-name": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL"
+      ],
+      "mode": "explicit"
+    },
+    "rename-invoices": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL"
+      ],
+      "mode": "explicit"
+    },
+    "transfer-ledger": {
+      "command_proxy": true,
+      "content_seen": [],
+      "mode": "explicit"
+    }
+  },
+  "inspected2": {
+    "feed-tenant-articles": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL"
+      ],
+      "mode": "explicit"
+    },
+    "patch-display-name": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL"
+      ],
+      "mode": "explicit"
+    },
+    "rename-invoices": {
+      "command_proxy": true,
+      "content_seen": [],
+      "mode": "explicit"
+    },
+    "transfer-ledger": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "verification",
+        "writes"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "inspected3": {
+    "feed-tenant-articles": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "queries"
+      ],
+      "mode": "explicit"
+    },
+    "patch-display-name": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "rename-invoices": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "migrations"
+      ],
+      "mode": "explicit"
+    },
+    "transfer-ledger": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery"
+      ],
+      "mode": "explicit"
+    }
+  },
+  "pilot": {
+    "correct-projection-review": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "date-filter-plan-and-index": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "tracked-state-after-maintenance-update": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "transaction-failure-pick-confirmation": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "source-map",
+        "verification",
+        "writes"
+      ],
+      "mode": "natural"
+    }
+  },
+  "repairs": {
+    "feed-tenant-articles": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL"
+      ],
+      "mode": "explicit"
+    },
+    "patch-display-name": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "rename-invoices": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "explicit"
+    },
+    "transfer-ledger": {
+      "command_proxy": true,
+      "content_seen": [],
+      "mode": "explicit"
+    }
+  },
+  "repairs2": {
+    "feed-tenant-articles": {
+      "command_proxy": true,
+      "content_seen": [],
+      "mode": "explicit"
+    },
+    "patch-display-name": {
+      "command_proxy": true,
+      "content_seen": [],
+      "mode": "explicit"
+    },
+    "rename-invoices": {
+      "command_proxy": true,
+      "content_seen": [],
+      "mode": "explicit"
+    },
+    "transfer-ledger": {
+      "command_proxy": true,
+      "content_seen": [],
+      "mode": "explicit"
+    }
+  },
+  "repairs3": {
+    "feed-tenant-articles": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "explicit"
+    },
+    "patch-display-name": {
+      "command_proxy": true,
+      "content_seen": [],
+      "mode": "explicit"
+    },
+    "rename-invoices": {
+      "command_proxy": true,
+      "content_seen": [],
+      "mode": "explicit"
+    },
+    "transfer-ledger": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "explicit"
+    }
+  },
+  "wave1": {
+    "explicit-contains-rollback": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "performance",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "explicit-shipment-visibility": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "explicit-status-rollout": {
+      "command_proxy": true,
+      "content_seen": [
+        "migrations",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "natural-capture-receipt": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural-invoice-plan": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural-membership-history": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    }
+  },
+  "wave10": {
+    "explicit10-approval-failure": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "source-coverage",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "explicit10-split-export": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "performance",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "explicit10-usage-rollup": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "performance",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "natural10-account-code": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural10-hold-release": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural10-portal-rows": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    }
+  },
+  "wave11": {
+    "explicit11-cutoff-bands": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "performance",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "explicit11-order-hook": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "source-coverage",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "explicit11-search-list": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "queries",
+        "source-coverage",
+        "source-map",
+        "verification"
+      ],
+      "mode": "explicit"
+    },
+    "natural11-release-queue": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural11-tax-reference": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural11-vendor-digest": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    }
+  },
+  "wave12": {
+    "explicit12-compatibility-query": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "explicit12-dispatch-replay": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "explicit12-snapshot-read": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "queries",
+        "source-coverage",
+        "source-map",
+        "verification"
+      ],
+      "mode": "explicit"
+    },
+    "natural12-export-page": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural12-ledger-currency": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural12-reserve-stock": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "writes"
+      ],
+      "mode": "natural"
+    }
+  },
+  "wave13": {
+    "explicit13-batch-expiry": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "discovery",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "explicit13-compatibility-level": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery"
+      ],
+      "mode": "explicit"
+    },
+    "explicit13-ranking-export": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "performance",
+        "queries",
+        "source-coverage",
+        "source-map",
+        "verification"
+      ],
+      "mode": "explicit"
+    },
+    "natural13-allocation-race": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural13-rolling-preferences": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural13-versioned-invoice": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    }
+  },
+  "wave2": {
+    "explicit2-branch-ledger": {
+      "command_proxy": true,
+      "content_seen": [
+        "modeling",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "explicit2-regional-membership": {
+      "command_proxy": true,
+      "content_seen": [
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "explicit2-snapshot-export": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "queries",
+        "source-coverage",
+        "source-map",
+        "verification"
+      ],
+      "mode": "explicit"
+    },
+    "natural2-active-jobs": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural2-dispatch-keys": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural2-expired-holds": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "writes"
+      ],
+      "mode": "natural"
+    }
+  },
+  "wave3": {
+    "explicit3-appointment-day": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "explicit"
+    },
+    "explicit3-picking-shift": {
+      "command_proxy": true,
+      "content_seen": [
+        "migrations",
+        "source-coverage",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "explicit3-vendor-ledger": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "natural3-dock-counts": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural3-label-claim": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural3-remittance-queue": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    }
+  },
+  "wave4": {
+    "explicit4-legacy-filter": {
+      "command_proxy": true,
+      "content_seen": [
+        "performance",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "explicit4-payout-import": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "discovery",
+        "source-coverage",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "explicit4-tax-summary": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "queries",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "natural4-dispatch-list": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural4-partner-codes": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL"
+      ],
+      "mode": "natural"
+    },
+    "natural4-seat-reservations": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    }
+  },
+  "wave5": {
+    "explicit5-depot-rollout": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "explicit"
+    },
+    "explicit5-kiosk-ledger": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "source-coverage",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "explicit5-settlement-stamp": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "performance",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "natural5-catalog-visibility": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural5-claims-lookup": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural5-coldchain-slots": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    }
+  },
+  "wave6": {
+    "explicit6-customer-key-rollout": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "explicit"
+    },
+    "explicit6-facility-days": {
+      "command_proxy": true,
+      "content_seen": [
+        "performance",
+        "queries",
+        "source-coverage",
+        "source-map",
+        "verification"
+      ],
+      "mode": "explicit"
+    },
+    "explicit6-membership-restore": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "discovery",
+        "migrations",
+        "source-coverage",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "natural6-operator-inbox": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "performance",
+        "queries",
+        "source-map"
+      ],
+      "mode": "natural"
+    },
+    "natural6-run-sheet": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural6-seat-claims": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    }
+  },
+  "wave7": {
+    "explicit7-batch-lookup": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL"
+      ],
+      "mode": "explicit"
+    },
+    "explicit7-intake-retries": {
+      "command_proxy": true,
+      "content_seen": [
+        "conflicts",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "explicit7-reconciliation": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "performance",
+        "queries",
+        "source-coverage",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "natural7-remit-reference": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural7-route-feed": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "performance",
+        "queries"
+      ],
+      "mode": "natural"
+    },
+    "natural7-seat-holds": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    }
+  },
+  "wave8": {
+    "explicit8-inventory-consumption": {
+      "command_proxy": true,
+      "content_seen": [
+        "conflicts",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "explicit8-invoice-tax": {
+      "command_proxy": true,
+      "content_seen": [
+        "queries",
+        "source-coverage",
+        "source-map",
+        "verification"
+      ],
+      "mode": "explicit"
+    },
+    "explicit8-work-order-snapshot": {
+      "command_proxy": true,
+      "content_seen": [
+        "queries",
+        "source-map",
+        "verification"
+      ],
+      "mode": "explicit"
+    },
+    "natural8-form-publish": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural8-last-scan": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    },
+    "natural8-publishing-audience": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    }
+  },
+  "wave9": {
+    "explicit9-meter-event-time": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "migrations",
+        "modeling",
+        "source-map"
+      ],
+      "mode": "explicit"
+    },
+    "explicit9-parcel-inspection-trigger": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "discovery",
+        "source-map",
+        "writes"
+      ],
+      "mode": "explicit"
+    },
+    "explicit9-seal-lookup": {
+      "command_proxy": true,
+      "content_seen": [
+        "discovery",
+        "queries"
+      ],
+      "mode": "explicit"
+    },
+    "natural9-gate-authorization": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "conflicts",
+        "writes"
+      ],
+      "mode": "natural"
+    },
+    "natural9-royalty-register": {
+      "command_proxy": true,
+      "content_seen": [
+        "SKILL",
+        "performance",
+        "queries"
+      ],
+      "mode": "natural"
+    },
+    "natural9-work-permit-identifiers": {
+      "command_proxy": false,
+      "content_seen": [],
+      "mode": "natural"
+    }
+  }
+}

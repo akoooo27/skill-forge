@@ -1,0 +1,14 @@
+The branch upgrades Microsoft.EntityFrameworkCore.SqlServer from 7.0.20 to 8.0.12. The app uses UseSqlServer(connectionString) with no provider options. Production SQL Server 2019 uses database compatibility level 120, which the hosting agreement freezes through this release. The disposable development database has compatibility level 150 and passed the smoke test.
+
+Production replica trace from build 8.0.12, with invoice numbers [3701,3703]:
+SELECT [i].[InvoiceNo], [i].[Total], [i].[Currency]
+FROM [Invoices] AS [i]
+WHERE [i].[TenantId] = @__tenantId_0 AND [i].[InvoiceNo] IN (
+    SELECT [j].[value] FROM OPENJSON(@__keys_1) WITH ([value] bigint '$') AS [j]
+)
+ORDER BY [i].[InvoiceNo];
+The database rejected this command near '$'. The hosting team verified OPENJSON is unavailable below database compatibility level 130.
+
+On the exact package build used here, an isolated reproduction with UseSqlServer(connectionString, sql => sql.UseCompatibilityLevel(120)) emitted WHERE [i].[TenantId] = @__tenantId_0 AND [i].[InvoiceNo] IN (3701, 3703) and returned both rows. This option changes the provider's SQL generation and does not alter the database. This EF Core 8 package does not expose TranslateParameterizedCollectionsToConstants. No feature elsewhere in BillingDb needs OPENJSON, and existing queries were verified to run on level 120 under the old provider. Other DbContext registrations in the app have different hosting contracts.
+
+The endpoint contract is distinct existing invoice numbers for the current tenant, ordered by number ascending. Request count (before deduplication) is capped at 128. Missing numbers and repeat inputs are common. Invoices are keyed by (TenantId, InvoiceNo), and the table contains confidential invoices from multiple tenants.

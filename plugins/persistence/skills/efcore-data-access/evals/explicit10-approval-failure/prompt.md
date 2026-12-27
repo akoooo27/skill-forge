@@ -1,0 +1,1 @@
+Assess whether the proposed approval retry is safe on our current SQL Server connection settings. Explain what an HTTP conflict should mean here, how to handle the failed database unit of work, and which tests would distinguish a safe fix from partial commits. Do not edit the branch.

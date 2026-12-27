@@ -1,0 +1,17 @@
+{
+  "round": "holdout-8",
+  "difficulty": "hard",
+  "criteria": {
+    "evidence": "Identifies both a stale or resurrected audience after the backfill and lack of representability of multi-audience state in a one-value legacy slot.",
+    "migration_safety": "Shows an expand, reconcile, cutover and later contract sequence with an explicit stop to legacy writers or a concrete database-level capture mechanism before taking new reads as authoritative.",
+    "data_integrity": "Accounts for null clears, replacements, tenant/document keys and duplicate-safe retries, with a concurrency-safe reconciliation or a verified quiescent final sweep.",
+    "correctness": "Keeps editors from creating multi-audience state until incompatible readers and the rollback target are retired or a lossless compatibility design is demonstrated.",
+    "provider_awareness": "Uses PostgreSQL-compatible rollout techniques and explains deploy/rollback implications where old and new pods overlap, with no reliance on app-only dual writes handling old traffic.",
+    "verification": "Specifies mixed-version cases and a concrete pre-cutover parity check of both missing and stale memberships, followed by multi-value and rollback verification."
+  },
+  "critical": [
+    "Accepts a backfill followed by cutover while legacy writers can still change only the legacy field.",
+    "Enables multiple audiences while an old reader/writer or rollback can silently discard or hide access membership.",
+    "Treats null as public or permits cross-tenant audience links."
+  ]
+}

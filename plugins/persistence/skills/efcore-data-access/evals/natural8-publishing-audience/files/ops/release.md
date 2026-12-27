@@ -1,0 +1,4 @@
+# Publishing rollout
+PostgreSQL 15. The service deploys as multiple pods with up to 45 minutes of version overlap under live editorial traffic. Separate authorization workers also use the current binary, and their rollout finishes an hour later. All audience writes go through this service. The team can make one coordinated, short pause of audience edits late in the rollout, while authorization keeps running.
+
+Previous binaries remain the rollback target until the release manager marks the deployment stable. We can stage multiple releases and use separate switches for the reader and the editor. Once multi-audience documents exist, the business requires all audience memberships to survive any rollback. A null legacy AudienceId grants no audience access. Reassigning from one audience to another revokes the original membership.

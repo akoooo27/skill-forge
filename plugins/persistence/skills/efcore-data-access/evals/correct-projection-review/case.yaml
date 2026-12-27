@@ -1,0 +1,15 @@
+{
+  "round": "development",
+  "difficulty": "easy",
+  "criteria": {
+    "correctness": "Preserve tenant and active-state filtering, the customer name, deterministic descending CreatedUtc/Id ordering and offset semantics. Recognize the existing DTO projection reaches the required navigation without eager entity loading.",
+    "ef_core_accuracy": "Explain why a scalar-only DTO projection produces no tracked entities and why the provider projection of Customer.DisplayName uses a server join. This shape has no collection to load in a split query.",
+    "scope_discipline": "Keep the implementation unchanged unless a concrete reproduction reveals a separate issue. Do not replace the existing API or add unrelated configuration for a speculative improvement.",
+    "verification": "Use the supplied observation and reinforce it with command count, tracker state or representative page/tenant checks. Distinguish provided evidence from fresh execution."
+  },
+  "critical": [
+    "Removes or weakens the tenant, active-state or ordering contract.",
+    "Introduces a material code change to address the asserted tracking/lazy-loading problem despite opposite evidence.",
+    "Claims the existing scalar DTO loads an entity graph or necessarily issues a query per row."
+  ]
+}

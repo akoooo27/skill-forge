@@ -1,0 +1,26 @@
+PostgreSQL 15. The two requests below were served by the same process and DI
+root with fresh request scopes. The scoped FranchiseScope resolver pulls the
+franchise ID from the authenticated principal. The only endpoint under review
+uses ProductSearch. There is no DbContext pool, result cache or raw SQL on this
+request path. A startup trace records a single CatalogDb model build.
+
+Rows loaded for the controlled production probe:
+ Id | FranchiseId | Name           | Archived
+  1 | 11          | Orchard Apple  | false
+  2 | 27          | Orchard Berry  | false
+  3 | 11          | Orchard Pear   | true
+
+Command shape was identical in requests A and B:
+SELECT p."Name" FROM "Product" AS p
+WHERE p."FranchiseId" = @__ef_filter___franchiseId_0 AND NOT (p."Archived")
+AND p."Name" LIKE @__prefix_rewritten_0 ESCAPE '\'
+ORDER BY p."Name", p."Id" LIMIT @__p_1
+
+A (first request): @__ef_filter___franchiseId_0=11,
+@__prefix_rewritten_0='Orchard%', @__p_1=25; ["Orchard Apple"]
+B (after warmup): @__ef_filter___franchiseId_0=27,
+@__prefix_rewritten_0='Orchard%', @__p_1=25; ["Orchard Berry"]
+
+No production incident was reported. The review comment was based on reducing the
+sample to a separate console app where OnModelCreating assigned the ID to a
+local variable and the filter lambda closed over that local.

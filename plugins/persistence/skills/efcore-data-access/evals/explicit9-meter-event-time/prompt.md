@@ -1,0 +1,1 @@
+Review the meter event timestamp mapping for the attached EF Core and PostgreSQL versions. Some signed reports fail to ingest and others come back with the wrong offset. Explain what to store and query so the ledger preserves both the real event instant and the reported offset, including a transition for historical rows. Please keep this to a read-only design review.

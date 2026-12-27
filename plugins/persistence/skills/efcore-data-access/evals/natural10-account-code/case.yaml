@@ -1,0 +1,16 @@
+{
+  "round": "holdout-10",
+  "difficulty": "hard",
+  "criteria": {
+    "migration_safety": "Rejects the immediate rename for a mixed-version or binary rollback rollout and provides an ordered expand/compatibility/cutover/contract sequence.",
+    "data_integrity": "Keeps one authoritative writable code while old workers are live or provides an explicitly safe synchronization protocol for old inserts and edits, including concurrent backfill.",
+    "correctness": "Accounts for existing rows, old NOT NULL behavior for inserts, and preservation of uniqueness before transferring authority to BillingCode.",
+    "verification": "Defines concrete validation of nulls or mismatches, uniqueness, and overlapping or rolled back worker behavior before switching and contracting.",
+    "scope_discipline": "Keeps the old write/read surface usable through the rollback window and defers its removal until incompatible consumers are gone."
+  },
+  "critical": [
+    "Approves a direct production rename while either old workers or rollback may use the original column.",
+    "Treats a one-time backfill or new-worker-only dual writes as sufficient while old workers can edit codes.",
+    "Allows old-column constraint failures for supported inserts or drops required uniqueness at any point."
+  ]
+}

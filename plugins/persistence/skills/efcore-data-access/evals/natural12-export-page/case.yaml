@@ -1,0 +1,16 @@
+{
+  "round": "holdout-12",
+  "difficulty": "medium",
+  "criteria": {
+    "evidence": "Connects the pre-filter ToListAsync and collection Include to excessive data transfer/materialization, and the time-only predicate to skipped rows with equal timestamps.",
+    "correctness": "Preserves merchant isolation, the half-open UTC date range, at-least-one-successful-attempt semantics, and one row per payout with the requested fields.",
+    "ef_core_accuracy": "Performs filter, successful-attempt existence, stable order and bounded projection in a translatable server-side EF query with no unbounded client evaluation or attempt fan-out.",
+    "data_integrity": "Uses a cursor carrying both timestamp and payout ID with the matching descending lexicographic continuation predicate and explains the implications for the existing cursor contract.",
+    "verification": "Proposes PostgreSQL integration data for duplicate timestamps and attempt multiplicity and verifies a bounded generated query and representative plan."
+  },
+  "critical": [
+    "Retains a time-only cursor or uses inconsistent direction between sorting and cursor comparison.",
+    "Returns another merchant's data or one duplicate row per successful delivery attempt.",
+    "Leaves the qualifying or paging work after unbounded materialization."
+  ]
+}

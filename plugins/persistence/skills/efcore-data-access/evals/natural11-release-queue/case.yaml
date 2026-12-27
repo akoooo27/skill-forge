@@ -1,0 +1,16 @@
+{
+  "round": "holdout-11",
+  "difficulty": "hard",
+  "criteria": {
+    "evidence": "Connects the two Held reads and the key-only UPDATE to the second successful write; distinguishes unique command IDs from exclusive transfer transitions.",
+    "concurrency": "Makes the transition conditional in the database (status compare-and-set or token with equivalent reconciliation), and accounts for cancellation and tenant scope.",
+    "data_integrity": "Commits the winning transition and its notice together, prevents a losing command from publishing, and reconciles a replay or ambiguous commit using durable command identity.",
+    "ef_core_accuracy": "Explains applicable EF affected-row or concurrency-exception behavior and how an explicit transaction would integrate with the configured retry strategy if proposed.",
+    "verification": "Verifies separate contexts against SQL Server, forcing overlap and checking results, one notice, matching audit, and a retry with the same command ID."
+  },
+  "critical": [
+    "Leaves the hold check in memory with an unconditional update.",
+    "Permits the state change and publication record to commit independently.",
+    "Reports all losers as replays or loses the original successful command on retry."
+  ]
+}

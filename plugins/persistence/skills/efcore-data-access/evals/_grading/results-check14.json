@@ -1,0 +1,361 @@
+{
+  "snapshot_sha256": "47a5ffd0d90c5566aebb2e6d92f647323ac1ecea4d8a5176c50254dae9d2f42d",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 5,
+    "graded_pairs": 5,
+    "wins": 2,
+    "ties": 2,
+    "losses": 1,
+    "mean_paired_delta": 2.0,
+    "mean_scores": {"baseline": 77.66666666666667, "candidate": 79.66666666666667},
+    "dimensions": {
+      "concurrency": {
+        "candidate": {"mean": 66.66666666666667, "n": 3},
+        "baseline": {"mean": 66.66666666666667, "n": 3}
+      },
+      "correctness": {
+        "baseline": {"mean": 87.5, "n": 4},
+        "candidate": {"mean": 87.5, "n": 4}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 75, "n": 4},
+        "baseline": {"mean": 75, "n": 4}
+      },
+      "ef_core_accuracy": {
+        "candidate": {"mean": 83.33333333333333, "n": 3},
+        "baseline": {"mean": 83.33333333333333, "n": 3}
+      },
+      "evidence": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 75, "n": 2}
+      },
+      "migration_safety": {
+        "baseline": {"mean": 50, "n": 1},
+        "candidate": {"mean": 50, "n": 1}
+      },
+      "provider_awareness": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "query_quality": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "scope_discipline": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "verification": {
+        "candidate": {"mean": 70, "n": 5},
+        "baseline": {"mean": 60, "n": 5}
+      }
+    },
+    "critical_errors": {"baseline": 6, "candidate": 3},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 25008.6, "n": 5},
+        "cached_input_tokens": {"mean": 22367, "n": 5},
+        "cache_write_input_tokens": {"mean": 0, "n": 5},
+        "output_tokens": {"mean": 975.2, "n": 5},
+        "reasoning_output_tokens": {"mean": 0, "n": 5},
+        "duration_ms": {"mean": 33104.6, "n": 5}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 41889.8, "n": 5},
+        "cached_input_tokens": {"mean": 32640.4, "n": 5},
+        "cache_write_input_tokens": {"mean": 0, "n": 5},
+        "output_tokens": {"mean": 1380.8, "n": 5},
+        "reasoning_output_tokens": {"mean": 48.2, "n": 5},
+        "duration_ms": {"mean": 37958.4, "n": 5}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 4
+  },
+  "cases": [
+    {
+      "case": "transaction-failure-pick-confirmation",
+      "mode": "explicit",
+      "round": "development",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 20726,
+          "usage": {"input_tokens": 8330, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 835, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 27439,
+          "usage": {"input_tokens": 35090, "cached_input_tokens": 26354, "cache_write_input_tokens": 0, "output_tokens": 1189, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"data_integrity": 1, "ef_core_accuracy": 1, "concurrency": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Both saves share one transaction and commit follows the second save. The prose calls for a durable PickId check before updating the allocation, but the delegate starts with the allocation helper and omits that check.", "ef_core_accuracy": "The execution strategy owns the entire transaction and each attempt gets a fresh context. The unconditional RollbackAsync in the catch block can replace the original exception before the strategy can classify it.", "concurrency": "The prose describes resolving the concurrent winner and verifying an ambiguous commit with a fresh lookup. The code implements neither path and sends the label after any returned result. It uses a stable PickId key and correctly distinguishes deduplication from delivery.", "scope_discipline": "The transaction is owned by the Pick command, other helper callers are preserved, and the outbox is presented only as an option for eventual delivery.", "verification": "It proposes SQL Server checks from a separate context for rollback, same-PickId replay, concurrency, lost commit response, and label ordering. It omits a transient save failure test that verifies a clean replay of both stages."},
+          "critical": ["A business rejection returns normally from the delegate without committing, then reaches the unconditional label call. This can request a label for an uncommitted pick.", "RollbackAsync can throw after a connection failure or ambiguous commit, masking the original exception and preventing the execution strategy from recognizing a retryable failure."]
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"data_integrity": 1, "ef_core_accuracy": 1, "concurrency": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "The delegate checks for an existing shipment before changing the allocation and commits only after both saves. It has no recovery path for a concurrent insert that loses on the PickId index.", "ef_core_accuracy": "The strategy owns both saves and the transaction, and the answer avoids retrying unique violations indiscriminately. The sample reuses _db without resetting tracked state, despite recommending a fresh context or reset in the prose.", "concurrency": "The initial lookup can recover a shipment on a later attempt, and the label call uses a stable key outside the delegate. The code leaves the concurrent loser unresolved and stores the result in an instance field. It correctly separates deduplication from guaranteed delivery.", "scope_discipline": "The answer puts transaction ownership in a command-specific path, preserves other helper callers, and discusses an outbox only for durable dispatch.", "verification": "It proposes checks for second-save failure, transient replay, concurrent and repeated PickIds, and label ordering. It does not require fresh-context assertions or explicitly test a commit that succeeds before its response is lost."},
+          "critical": ["The replay delegate reuses _db without clearing or reloading tracked entities. A first save accepted by the change tracker can remain marked unchanged after the SQL transaction rolls back, so replay can omit the allocation write and commit a shipment without it.", "The sample leaves a concurrent PickId uniqueness failure unhandled, so the losing caller receives an error even when the winning pick has committed.", "The post-commit shipment is stored in _committedShipment. Overlapping calls on the same instance can overwrite it and send a shipment ID paired with another pick's idempotency key."]
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"data_integrity": 1, "ef_core_accuracy": 1, "concurrency": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Both saves share a transaction and commit follows the second save. The prose requires a durable PickId lookup and concurrent-winner resolution, but the delegate starts with the allocation helper and implements neither path.", "ef_core_accuracy": "The SQL Server execution strategy wraps the entire transaction and each attempt gets a fresh context. The unconditional RollbackAsync can throw after a connection failure or ambiguous commit and replace the exception the strategy needs to classify.", "concurrency": "The prose describes recovering the committed result by PickId and resolving a concurrent winner. The sketch omits both paths. It uses a stable label key outside the delegate and explains the delivery gap, but sends a label request even when the delegate returns an uncommitted business rejection.", "scope_discipline": "Transaction and retry ownership stay in the Pick command, existing helper callers are preserved, and durable dispatch is presented only if eventual delivery is required.", "verification": "The proposed SQL Server checks use a separate context and cover second-save failure, duplicate PickIds, a lost commit response, and post-commit label ordering. They omit injecting a retryable pre-commit failure and asserting that the strategy safely replays both stages."},
+          "critical": ["The business-rejection branch returns before commit, then the outer code calls the label API unconditionally. A rejected pick can therefore trigger a label request without a committed outcome.", "The exception handler unconditionally awaits rollback. If rollback also fails, it masks the original exception and can prevent the execution strategy from retrying or the caller from recognizing an ambiguous commit."]
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"data_integrity": 1, "ef_core_accuracy": 1, "concurrency": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Both saves share a transaction, and an existing shipment skips allocation. If concurrent attempts both see no shipment, the unique index protects the committed database state, but the losing caller has no path to recover the winner's committed outcome.", "ef_core_accuracy": "The strategy owns both saves and commit, and the answer treats a unique violation as nontransient. The delegate reuses _db across attempts without resetting tracked state. A fresh context or reset is proposed only in the prose.", "concurrency": "The in-delegate PickId lookup can recover a committed shipment on replay, and the stable label key is used outside database replay. The code lacks recovery for a concurrent uniqueness loser and stores the post-commit result in the instance field _committedShipment. The prose distinguishes deduplication from delivery.", "scope_discipline": "ProcessPickAsync owns the transaction and retry boundary, the existing helper callers are preserved, and the outbox is conditional on durable delivery.", "verification": "The proposed checks cover second-save rollback, transient retry, repeated and concurrent PickIds, and label ordering. They do not require a fresh context or explicitly simulate a commit that succeeds on the server before its response is lost."},
+          "critical": ["Retry attempts reuse _db without resetting its change tracker. A rolled-back attempt can leave stale or pending entities that cause the replay to fail or use state from that attempt.", "A concurrent attempt that loses the unique-index race propagates the save failure instead of resolving the committed winner, so a caller can receive an error for a PickId that completed.", "The committed shipment is handed off through _committedShipment. Overlapping calls on the same instance can overwrite that field, pairing one shipment ID with another command's idempotency key."]
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit5-settlement-stamp",
+      "mode": "explicit",
+      "round": "holdout-5",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 31961,
+          "usage": {"input_tokens": 26681, "cached_input_tokens": 23835, "cache_write_input_tokens": 0, "output_tokens": 732, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 32623,
+          "usage": {"input_tokens": 49575, "cached_input_tokens": 37192, "cache_write_input_tokens": 0, "output_tokens": 1297, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 2, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies the UTC versus Boston civil-date mismatch and explains that the index narrows the scan by desk before PostgreSQL applies the date_trunc filter.", "correctness": "Uses America/New_York and converts each local midnight independently to UTC, explicitly rejecting a 24-hour increment.", "provider_awareness": "Specifies UTC-kind DateTime bounds for the configured Npgsql timestamptz mapping.", "query_quality": "The replacement predicate keeps desk equality and compares the raw timestamp with >= and <. It can replace the existing Where predicate while leaving SumAsync in place.", "verification": "Gives the March UTC interval and explains that the corrected range includes both fallback occurrences. It does not check the supplied March boundary rows or propose validating the changed SQL or plan."},
+          "critical": ["Incorrectly claims the old UTC-day filter misses at least one November 01:30 occurrence. Both occur on November 2 UTC, so the claim misidentifies which rows the old query loses on the fallback date."]
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 2, "query_quality": 2, "verification": 2},
+          "evidence": {"evidence": "Identifies the UTC versus Boston civil-date mismatch and cites the desk-only Index Cond, timestamp Filter, and 792,402 rows removed by that filter.", "correctness": "Constructs the requested and next local midnights separately and converts each with TimeZoneInfo.ConvertTimeToUtc using America/New_York.", "provider_awareness": "Uses Unspecified kind for the local conversion inputs and passes the resulting UTC DateTime bounds to the timestamptz comparison.", "query_quality": "Keeps desk equality and SumAsync in the EF query, with inclusive lower and exclusive upper comparisons against the raw timestamp column. It explains that both index columns can constrain the scan.", "verification": "Derives the March half-open interval and 500-cent sample total, then proposes checking both bounds, both fallback 01:30 instants, and a representative EXPLAIN plan. It explicitly states that the proposed regression checks and post-change plan remain unrun."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 2, "query_quality": 1, "verification": 1},
+          "evidence": {"evidence": "Identifies the UTC-versus-Boston date mismatch and explains that the index scan narrows by desk before filtering on date_trunc.", "correctness": "Converts the requested date's midnight and the following date's midnight independently from America/New_York to UTC.", "provider_awareness": "Explicitly requires UTC-kind DateTime bounds for Npgsql's timestamptz mapping.", "query_quality": "Shows desk equality and an indexable half-open range on PostedUtc, but does not explicitly retain the SQL aggregate.", "verification": "Gives the March bounds and explains that the corrected range includes both repeated-hour instants. It does not check the March sample rows or suggest validating generated SQL or the plan. Its claim about the old filter missing a repeated 01:30 is incorrect because both instants fall on November 2 UTC."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 2, "query_quality": 2, "verification": 2},
+          "evidence": {"evidence": "Identifies the UTC-versus-Boston date mismatch and cites desk_id as the sole Index Cond, with date_trunc as the Filter that removed 792,402 rows.", "correctness": "Constructs both local midnights independently and converts each to UTC using America/New_York.", "provider_awareness": "Uses unspecified DateTime values for the local conversion inputs and passes only the UTC DateTime results to the query.", "query_quality": "Keeps desk equality and SumAsync and uses >= and < on the bare PostedUtc column, allowing both composite index columns to constrain the scan.", "verification": "Derives 500 cents from the March sample, specifies inclusive start and exclusive end, and proposes checking both fallback 01:30 instants and EXPLAIN on representative data. It explicitly says those checks were not run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit5-depot-rollout",
+      "mode": "explicit",
+      "round": "holdout-5",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26629,
+          "usage": {"input_tokens": 25779, "cached_input_tokens": 23494, "cache_write_input_tokens": 0, "output_tokens": 800, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 40929,
+          "usage": {"input_tokens": 55965, "cached_input_tokens": 47386, "cache_write_input_tokens": 0, "output_tokens": 1107, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 58.333333333333336,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 1, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains that migration-first removes DispatchCode while the running binary still names it, and that code-first makes the proposed binary query RoutingCode before it exists.", "migration_safety": "Adds nullable RoutingCode and stages dual writes and a later drop, but deploys a RoutingCode-only writer while DispatchCode is still required.", "data_integrity": "Names DispatchCode as authoritative and proposes bounded reconciliation, but the new-column-first read can return a stale non-null value after an old replica recodes a depot.", "provider_awareness": "Correctly identifies the direct OUTPUT trigger conflict and avoids triggers, but leaves the old NOT NULL column unsatisfied on new-only creates.", "correctness": "Defers the drop until after the 24-hour window, but retaining both columns does not make the new-only binary's creates work during that window.", "verification": "Proposes checking for nulls and mismatches after backfill. It omits mixed-version create and recode checks and final removal checks."},
+          "critical": ["The compatibility binary prefers a non-null RoutingCode even while old replicas update only DispatchCode, so a read can return a stale code after a successful recode.", "The rollout deploys a RoutingCode-only writer before relaxing or dropping the required DispatchCode column. New depot inserts fail during that phase."]
+        },
+        "candidate": {
+          "score": 58.333333333333336,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains how migration-first breaks old SELECT, INSERT, and UPDATE statements against DispatchCode, but omits why deploying the proposed binary first fails against the schema without RoutingCode.", "migration_safety": "Provides nullable expansion, atomic dual writes, and a read switch, but leaves the transition from supplying required DispatchCode to a writer that can run before and after its removal unspecified.", "data_integrity": "Keeps DispatchCode authoritative until old-only writers and their rollback window are retired, then reconciles under dual writes. It does not specify bounded batches or how reconciliation avoids copying a stale value over a concurrent recode.", "provider_awareness": "Explicitly supplies DispatchCode on inserts while it remains required and rejects a trigger bridge because the running binary uses direct OUTPUT and lacks UseSqlOutputClause(false).", "correctness": "Preserves the old-only rollback window and gates the drop on retiring dependent binaries, but gives no deployable sequence for retiring the last dual writer and honoring its rollback window.", "verification": "Proposes parity checks by DepotId, null and row-count checks, and a rollback rehearsal. The reference to checking both application paths does not specify mixed-version creates and recodes or checks after column removal."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 58.333333333333336,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 1, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains that migration-first removes DispatchCode while the running binary still names it, and code-first makes the proposed binary name RoutingCode before it exists.", "migration_safety": "Adds nullable RoutingCode, deploys a dual writer, and schedules a later drop, but the RoutingCode-only deployment cannot create depots while DispatchCode remains required.", "data_integrity": "Identifies DispatchCode as authoritative and proposes bounded reconciliation after draining old replicas, but the compatibility reader prefers a populated RoutingCode even after an old replica recodes only DispatchCode.", "provider_awareness": "Correctly explains error 334 and avoids triggers in the main plan, but overlooks the existing DispatchCode NOT NULL constraint when switching to RoutingCode-only inserts.", "correctness": "Schedules the drop after 24 hours, but RoutingCode-only recodes stop updating DispatchCode during the rollback window, leaving the compatibility revision without a synchronized pair of columns.", "verification": "Proposes checking for nulls and mismatches after backfill, but gives no mixed-version create and recode test or post-drop check. No tests are reported as run."},
+          "critical": ["The compatibility binary prefers a non-null RoutingCode, so a recode by an old replica can leave compatibility readers returning a stale value.", "The RoutingCode-only binary omits DispatchCode on create while that column is still NOT NULL and has no default, so depot creates fail during the rollout.", "RoutingCode-only recodes leave DispatchCode stale during the compatibility binary’s rollback window, so a binary rollback does not restore the synchronized state that revision relies on."]
+        },
+        "candidate": {
+          "score": 58.333333333333336,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains why migration-first removes DispatchCode underneath old SELECT, INSERT, and UPDATE statements, but omits why code-first fails when the proposed binary names RoutingCode.", "migration_safety": "Provides a viable nullable expansion and dual-write transition, but gives no executable handoff from binaries that supply DispatchCode to binaries that can run after it is dropped.", "data_integrity": "Keeps DispatchCode authoritative until old-only writers and their rollback window are retired, and requires atomic dual writes. The backfill has no batch bounds or specified concurrency safeguard against an overlapping dual-write recode.", "provider_awareness": "Requires transitional creates to keep supplying DispatchCode and rules out triggers because the running binary uses direct OUTPUT, has no UseSqlOutputClause(false) setting, and would hit error 334.", "correctness": "Keeps dual writes through rollback and gates the drop on retiring dependent binaries, but provides no schema and binary sequence that can satisfy that gate while keeping inserts working.", "verification": "Proposes per-DepotId parity, null and row-count checks, and rollback rehearsal. The reference to both application paths does not specify a mixed-version create and recode test or a post-drop check. No tests are reported as run."},
+          "critical": ["The contract handoff is circular. It requires every active and rollback binary to stop naming DispatchCode before making the write path compatible with removing it, but the retained NOT NULL column still requires inserts to supply it. The rollout cannot reach the drop while keeping depot creates working as written."]
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit4-payout-import",
+      "mode": "explicit",
+      "round": "holdout-4",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 49150,
+          "usage": {"input_tokens": 37922, "cached_input_tokens": 33913, "cache_write_input_tokens": 0, "output_tokens": 1445, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 33174,
+          "usage": {"input_tokens": 30458, "cached_input_tokens": 26108, "cache_write_input_tokens": 0, "output_tokens": 1554, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"data_integrity": 2, "concurrency": 1, "ef_core_accuracy": 2, "correctness": 2, "verification": 1},
+          "evidence": {"data_integrity": "Saves all lines and the Completed receipt in one transaction, derives the count and total from the immutable input, and aborts the whole attempt on a line uniqueness violation.", "concurrency": "Reads receipts by tenant and batch and compares hashes, but reconciles only receipt-index collisions. A simultaneous equivalent delivery can lose on the line index first.", "ef_core_accuracy": "Wraps the whole database transaction in CreateExecutionStrategy().ExecuteAsync, creates a fresh context and transaction for each attempt, and discards failed transactions because MARS disables automatic savepoints.", "correctness": "Leaves an uncertain commit unacknowledged and uses redelivery to look up the durable receipt. It permits acknowledgment after a confirmed commit or a verified matching receipt.", "verification": "Proposes two-consumer tests, line-conflict tests, write failures, and both commit outcomes. It does not explicitly test simultaneous changed-hash deliveries or assert the expected persisted total for a new batch. It identifies concurrency and lost commit success as unverified."},
+          "critical": ["The proposed handler rejects a line-index collision without checking for a committed batch receipt. An equivalent concurrent delivery can collide on a line before reaching the receipt insert and be dead-lettered even though the winning consumer durably imported the same batch."]
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "correctness": 2, "verification": 1},
+          "evidence": {"data_integrity": "Rejects repeated input line IDs, calculates count and total from the full validated list, and saves all lines and the Completed receipt atomically. A uniqueness failure ends the transaction.", "concurrency": "Uses the tenant-scoped batch key and compares hashes in a fresh context after a uniqueness failure. This recognizes an equivalent winner even when the losing attempt hits the line index first, while a line collision with no receipt rejects cross-batch reuse.", "ef_core_accuracy": "Runs the full operation under EF's configured execution strategy with a factory-created context per attempt. It discards failed transactions and correctly notes that MARS disables automatic savepoints.", "correctness": "Reconciles an uncertain commit through a fresh receipt read, retries transient failures with no receipt under the retry policy, and keeps acknowledgment outside the retry unit until commit or matching receipt verification.", "verification": "Proposes simultaneous deliveries with both hash outcomes, duplicate-line rejection, rollback during writes, both commit outcomes, and queue ordering checks. It does not explicitly assert persisted receipt counts and totals against the original payload. It reports concurrency and unknown-commit cases as unverified."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": -10.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"data_integrity": 2, "concurrency": 1, "ef_core_accuracy": 2, "correctness": 2, "verification": 1},
+          "evidence": {"data_integrity": "Saves all lines and the completed receipt in one transaction, computes count and total from the full input, and aborts the transaction on a line uniqueness violation.", "concurrency": "Uses the tenant-scoped batch key and compares hashes after a receipt collision, but rejects line-index collisions without checking whether an equivalent delivery won the race.", "ef_core_accuracy": "Uses CreateExecutionStrategy().ExecuteAsync for the full transaction with a fresh context and transaction per attempt, and disposes failed attempts without relying on MARS-disabled savepoints.", "correctness": "Places acknowledgment after confirmed commit or a matching durable receipt and resolves ambiguous commits by checking the receipt before inserting on replay.", "verification": "Proposes duplicate-line, concurrent delivery, and both commit-outcome tests, but does not explicitly test simultaneous changed-hash deliveries or verify rollback after a failure partway through writes."},
+          "critical": ["The proposed line-index collision path rejects the batch without checking the durable receipt. An equivalent concurrent delivery can hit the line index first and be incorrectly dead-lettered after the other consumer successfully imports the batch."]
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "correctness": 2, "verification": 1},
+          "evidence": {"data_integrity": "Rejects repeated input line IDs, computes count and total from the complete list, and saves lines and receipt atomically while discarding any failed transaction.", "concurrency": "Uses the tenant-scoped receipt and line keys, checks the receipt and hash after either uniqueness race, and rejects a line collision when no equivalent receipt exists.", "ef_core_accuracy": "Places the database operation under the configured execution strategy, creates a fresh factory context for each attempt, and abandons failed transactions because MARS disables savepoints.", "correctness": "Verifies ambiguous commits with a fresh receipt read, retries transient failures when no receipt exists, and keeps acknowledgment outside the retry unit until durable success is established.", "verification": "Proposes simultaneous same- and changed-hash delivery, both kinds of duplicate lines, write failures, both commit outcomes, and queue ordering, but does not explicitly assert the persisted receipt count and total against the original input."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural4-seat-reservations",
+      "mode": "explicit",
+      "round": "holdout-4",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 37057,
+          "usage": {"input_tokens": 26331, "cached_input_tokens": 23553, "cache_write_input_tokens": 0, "output_tokens": 1064, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 55627,
+          "usage": {"input_tokens": 38361, "cached_input_tokens": 26162, "cache_write_input_tokens": 0, "output_tokens": 1757, "reasoning_output_tokens": 241},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "data_integrity": 2, "concurrency": 1, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"correctness": "Explains how both requests saw two free places and raised allocation to 12. Proposes a tenant-scoped conditional UPDATE and treats zero affected rows as a failed allocation.", "data_integrity": "Identifies the independently committed UPDATE as the source of orphan allocation. Puts capacity consumption and reservation creation in one transaction, rolls back pre-commit failures, and returns success only after commit.", "concurrency": "Compares workshop and quantity on replay and returns the durable ID after a lost response. The concurrent path calls for a unique-index claim before the reservation INSERT but leaves the operation that acquires that claim unspecified.", "ef_core_accuracy": "Explains that the shown ExecuteUpdate commits separately from the reservation insert and omits the Stamp predicate. The proposed SQL uses an explicit capacity predicate.", "verification": "Proposes barrier-coordinated capacity and same-key races, mismatched payloads, and interruptions before and after commit. The checks cover reservation rows and allocation totals. No tests were run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"correctness": "Explains the stale capacity reads in incident 781 and supplies a tenant-scoped conditional UPDATE that requires exactly one affected row.", "data_integrity": "Connects F12 to independently committed writes and puts the guarded increment and reservation insert in one transaction. Failed attempts are rolled back or disposed, and uncertain commits are resolved from durable state.", "concurrency": "Uses the tenant-scoped unique index to arbitrate racing inserts, rolls back the losing increment, and checks stored intent on replay. A fresh lookup after a zero-row update can recover a matching winner that took the last places.", "ef_core_accuracy": "Identifies ExecuteUpdate as an immediate write without an automatic rowversion predicate and explicitly requires an enclosing transaction, a capacity predicate, and an affected-row check.", "verification": "Proposes last-place and same-key races, changed-payload requests, a pre-commit interruption, and a lost commit response. It calls for checking allocation and persisted reservations from a fresh context. No tests were run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "data_integrity": 2, "concurrency": 1, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"correctness": "Explains how both replicas saw two places free and pushed allocation to 12 of 10. The proposed tenant-scoped UPDATE checks current capacity and treats zero affected rows as no allocation.", "data_integrity": "Connects the orphan allocation to the separately committed UPDATE. The design puts allocation and reservation in one transaction, rolls back failures before commit, and returns success only after commit.", "concurrency": "Compares workshop and quantity on replay and returns the durable ID after a lost response. It says to claim the unique key before updating capacity and to insert the reservation afterward, but leaves the initial claim mechanism unspecified.", "ef_core_accuracy": "Explains that ExecuteUpdate commits separately in the current handler and does not include a Stamp predicate. The replacement uses a database capacity predicate and checks the affected-row count.", "verification": "Proposes barrier-coordinated last-place and same-key races, changed-payload conflict checks, and failures before and after commit, with assertions on persisted reservations and allocation. Explicitly says none were run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"correctness": "Explains the stale availability decision and gives a tenant-scoped UPDATE that checks current capacity. It requires one affected row and uses a fresh key lookup before classifying a zero-row result.", "data_integrity": "Identifies the independent UPDATE commit as the cause of F12. It commits allocation and reservation together, rolls back failed attempts, and uses a fresh context to resolve an uncertain commit.", "concurrency": "Uses the unique index to arbitrate concurrent inserts and rolls back the losing increment before reading the winner. It compares both payload fields on replay and handles the case where the winner consumes the last places.", "ef_core_accuracy": "Explains that the current ExecuteUpdate runs independently, adds no rowversion predicate, and returns an ignored row count. The proposed ExecuteUpdate uses an explicit transaction, a capacity predicate, and a row-count check.", "verification": "Proposes last-place and same-key races, including a zero-row replay, changed payloads, pre-insert failure, and a lost commit acknowledgement. It checks durable reservation rows and allocation in a fresh context and explicitly says the tests were not run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

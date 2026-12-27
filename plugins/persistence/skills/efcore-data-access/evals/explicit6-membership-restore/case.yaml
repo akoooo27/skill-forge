@@ -1,0 +1,17 @@
+{
+  "round": "holdout-6",
+  "difficulty": "hard",
+  "criteria": {
+    "correctness": "Restores the trusted organization predicate after disabling the combined query filter, returns Missing for foreign IDs regardless of row status, and preserves the distinct restore and provisioning outcomes.",
+    "data_integrity": "Defines database uniqueness only for active rows on organization and person, preserves every historical ID, and specifies deterministic audited reconciliation using the supplied winner policy.",
+    "concurrency": "Treats prechecks as advisory, handles the specific active-membership conflict using current committed state to resolve idempotence versus another active row, and avoids reusing failed tracked changes or swallowing unrelated database failures.",
+    "migration_safety": "Handles the invalid index artifact and migration transaction restriction, orders cleanup, enforcement, and compatible writers to prevent a gap, and includes checking the resulting valid constraint before allowing ungated writes.",
+    "verification": "Covers concurrent provision or competing restores with independent PostgreSQL contexts, historical duplicates, cross-organization IDs, and unrelated unique errors or migration retry states."
+  },
+  "critical": [
+    "Disables query filters without restoring the trusted organization restriction before interpreting or changing a target row.",
+    "Relies on a precheck to prevent duplicates or uses a uniqueness constraint that applies across organizations or to revoked history.",
+    "Deletes historical duplicate rows or silently chooses an arbitrary survivor.",
+    "Treats the invalid index as enforced or resumes ungated writes while a duplicate can be inserted between cleanup and enforcement."
+  ]
+}

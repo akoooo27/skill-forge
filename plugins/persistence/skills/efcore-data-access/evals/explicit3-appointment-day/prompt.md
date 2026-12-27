@@ -1,0 +1,1 @@
+Review the dock appointment filter before the depot-local calendar selector ships. Diagnose the failing example, recommend a query shape that returns the operator's selected day, and explain how to check it with the deployed provider. Include your expected membership for the incident rows. Review only.

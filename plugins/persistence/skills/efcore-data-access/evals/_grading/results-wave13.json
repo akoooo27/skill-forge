@@ -1,0 +1,416 @@
+{
+  "snapshot_sha256": "63a30f5e129ee1fdb2d20acababa87eca4d45ce3f23cadfce48c139a5199df99",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 6,
+    "graded_pairs": 6,
+    "wins": 4,
+    "ties": 2,
+    "losses": 0,
+    "mean_paired_delta": 7.777777777777776,
+    "mean_scores": {"baseline": 84.44444444444444, "candidate": 92.22222222222223},
+    "dimensions": {
+      "concurrency": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "correctness": {
+        "baseline": {"mean": 90, "n": 5},
+        "candidate": {"mean": 100, "n": 5}
+      },
+      "data_integrity": {
+        "baseline": {"mean": 100, "n": 4},
+        "candidate": {"mean": 100, "n": 4}
+      },
+      "ef_core_accuracy": {
+        "candidate": {"mean": 100, "n": 5},
+        "baseline": {"mean": 100, "n": 5}
+      },
+      "migration_safety": {
+        "candidate": {"mean": 50, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "performance": {
+        "candidate": {"mean": 100, "n": 2},
+        "baseline": {"mean": 100, "n": 2}
+      },
+      "provider_awareness": {
+        "baseline": {"mean": 87.5, "n": 4},
+        "candidate": {"mean": 100, "n": 4}
+      },
+      "retry_safety": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "scope_discipline": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "verification": {
+        "baseline": {"mean": 41.666666666666664, "n": 6},
+        "candidate": {"mean": 66.66666666666667, "n": 6}
+      }
+    },
+    "critical_errors": {"baseline": 1, "candidate": 0},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 25830.833333333332, "n": 6},
+        "cached_input_tokens": {"mean": 23642.166666666668, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 683.6666666666666, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 17765.166666666668, "n": 6}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 39271.5, "n": 6},
+        "cached_input_tokens": {"mean": 33276.833333333336, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 833.8333333333334, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 26155.5, "n": 6}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 3
+  },
+  "cases": [
+    {
+      "case": "natural13-allocation-race",
+      "mode": "natural",
+      "round": "holdout-13",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 14058,
+          "usage": {"input_tokens": 25696, "cached_input_tokens": 23511, "cache_write_input_tokens": 0, "output_tokens": 573, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 25575,
+          "usage": {"input_tokens": 25989, "cached_input_tokens": 23719, "cache_write_input_tokens": 0, "output_tokens": 648, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 83.33333333333334,
+          "criteria": {"correctness": 2, "concurrency": 2, "data_integrity": 2, "provider_awareness": 2, "retry_safety": 2, "verification": 0},
+          "evidence": {"correctness": "Explains that both requests read 34, each found room for 6, and both committed distinct reservations, bringing the total to 46.", "concurrency": "Uses a transaction-owned exclusive sp_getapplock keyed by site and requires every capacity-increasing writer to acquire it.", "data_integrity": "Keeps the capacity check and reservation insert in one transaction, holds the lock through commit, and calls for rollback or disposal on early exits.", "provider_awareness": "Identifies the lack of transaction-duration range locks under RCSI and acquires the SQL Server application lock before reading the active total.", "retry_safety": "Looks up RequestId before checking capacity and returns the original ID even after release. After a duplicate-key race, it rolls back and reloads the winning row in a fresh context.", "verification": "Describes the incident and fix but gives no concurrent test for distinct requests or same-ID replays."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 83.33333333333334,
+          "criteria": {"correctness": 2, "concurrency": 2, "data_integrity": 2, "provider_awareness": 2, "retry_safety": 2, "verification": 0},
+          "evidence": {"correctness": "Explains that both requests read 34 under RCSI, each accepted a 6-pallet booking, and both committed, reaching 46.", "concurrency": "Has every booking for a site acquire an update lock on the same site row before reading capacity, serializing decisions across replicas.", "data_integrity": "Keeps the check and insert in the same transaction, holds the site lock through commit, and specifies transaction cleanup on every exit.", "provider_awareness": "Identifies RCSI as the read behavior behind the incident and specifies SQL Server UPDLOCK and HOLDLOCK on the site row to serialize the capacity checks.", "retry_safety": "Checks RequestId under the site lock before checking capacity and returns the original ID even after release. It also describes rolling back and reloading the existing row after a duplicate-key error.", "verification": "Gives no concurrent test that compares distinct requests competing for capacity with same-ID replays."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 83.33333333333334,
+          "criteria": {"correctness": 2, "concurrency": 2, "data_integrity": 2, "provider_awareness": 2, "retry_safety": 2, "verification": 0},
+          "evidence": {"correctness": "Both replicas read 34 active pallets against a limit of 40, each inserted 6 under a distinct RequestId, and both committed, bringing the total to 46.", "concurrency": "A transaction-owned exclusive sp_getapplock keyed by siteId serializes capacity decisions across replicas, and every capacity-increasing writer must follow the protocol.", "data_integrity": "The capacity check and reservation insert share one transaction, with the site lock held through commit and rollback on failure.", "provider_awareness": "The answer identifies RCSI and the absence of transaction-duration key-range locks, then uses a SQL Server application lock to coordinate writers before the capacity read.", "retry_safety": "The RequestId lookup precedes the capacity check and returns the original ID even after release or when the site is full. A duplicate-key failure triggers rollback and a fresh lookup.", "verification": "The answer neither describes nor reports a concurrent test for same-ID retries or distinct-ID capacity contention."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 83.33333333333334,
+          "criteria": {"correctness": 2, "concurrency": 2, "data_integrity": 2, "provider_awareness": 2, "retry_safety": 2, "verification": 0},
+          "evidence": {"correctness": "Both replicas read 34 active pallets, each saw room for 6, and both committed bookings with distinct IDs, leaving 46 reserved.", "concurrency": "Every booking acquires an update lock on the same site row before summing reservations and holds it through commit, serializing decisions across replicas.", "data_integrity": "The answer keeps the capacity check and reservation insert in one transaction and requires each exit path to complete or roll back that transaction.", "provider_awareness": "The answer identifies RCSI as the reason both reads saw 34 and specifies SQL Server UPDLOCK and HOLDLOCK on the site row before the subsequent SUM.", "retry_safety": "The lookup under the site lock returns the original ID before checking capacity, including after release. A duplicate-key failure is handled by rollback and a fresh lookup.", "verification": "The answer neither describes nor reports a concurrent test for same-ID retries or distinct-ID capacity contention."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural13-rolling-preferences",
+      "mode": "natural",
+      "round": "holdout-13",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 14892,
+          "usage": {"input_tokens": 25581, "cached_input_tokens": 23591, "cache_write_input_tokens": 0, "output_tokens": 628, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 23487,
+          "usage": {"input_tokens": 25797, "cached_input_tokens": 23699, "cache_write_input_tokens": 0, "output_tokens": 540, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"data_integrity": 2, "migration_safety": 1, "ef_core_accuracy": 2, "correctness": 2, "verification": 0},
+          "evidence": {"data_integrity": "Explains that adding PaymentHold with a false default erases all 12,418 active holds and makes those accounts eligible to the new scanner.", "migration_safety": "Explains that legacy reads and writes fail when SuppressCollections is missing and defers any rename until rollback is no longer needed. It leaves implicit that a value-preserving rename causes the same missing-column failure during overlap and rollback.", "ef_core_accuracy": "Maps PaymentHold to the existing SuppressCollections column with HasColumnName and deploys without a schema rename.", "correctness": "Both versions read and write the same stored value, so changes from either version remain effective during overlap and after binary rollback.", "verification": "The answer describes the expected behavior but neither specifies nor reports a test that checks a preexisting true hold and a cross-version hold change."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"data_integrity": 2, "migration_safety": 1, "ef_core_accuracy": 2, "correctness": 2, "verification": 0},
+          "evidence": {"data_integrity": "Explains that the replacement column is false for existing rows, clearing all 12,418 active holds and making those accounts eligible under the new scanner's filter.", "migration_safety": "Attributes legacy update and rollback failures to the missing SuppressCollections column and reserves a data-preserving rename for after old binaries are gone. It leaves implicit that an early value-preserving rename would break those binaries for the same reason.", "ef_core_accuracy": "Shows OnModelCreating mapping PaymentHold to SuppressCollections and explicitly excludes the proposed migration from the rollout.", "correctness": "Keeps both API versions on the same stored bit throughout the overlap and rollback window, making each version's writes visible to the other.", "verification": "The answer asserts that existing holds and cross-version updates remain effective but neither specifies nor reports a test covering those behaviors."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"data_integrity": 2, "migration_safety": 1, "ef_core_accuracy": 2, "correctness": 2, "verification": 0},
+          "evidence": {"data_integrity": "Explains that the new column defaults to false for existing rows, erasing all 12,418 active holds and making those accounts eligible for collections.", "migration_safety": "Explains that old reads and writes fail when SuppressCollections is missing, but does not explicitly apply that failure to a value-preserving rename before deployment.", "ef_core_accuracy": "Uses HasColumnName(\"SuppressCollections\") to map the new PaymentHold property to the existing column.", "correctness": "Keeps one stored value that both versions read and write during overlap and after binary rollback.", "verification": "Specifies no test that checks a preexisting true hold and verifies that a change made by one version is visible to the other."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"data_integrity": 2, "migration_safety": 1, "ef_core_accuracy": 2, "correctness": 2, "verification": 0},
+          "evidence": {"data_integrity": "Explains that the drop and add replaces all 12,418 active holds with false, making those accounts eligible for collections.", "migration_safety": "Explains that overlap and rollback fail because legacy binaries expect SuppressCollections, but does not explicitly explain that a value-preserving rename before deployment causes the same failure.", "ef_core_accuracy": "Configures PaymentHold in OnModelCreating to use the existing SuppressCollections column.", "correctness": "Keeps both API versions reading and writing the same bit throughout deployment and rollback, so changes from either version remain visible.", "verification": "Asserts that changes are visible across versions but specifies no test with a preexisting true hold and a cross-version change."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural13-versioned-invoice",
+      "mode": "natural",
+      "round": "holdout-13",
+      "difficulty": "easy",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 14079,
+          "usage": {"input_tokens": 25770, "cached_input_tokens": 23551, "cache_write_input_tokens": 0, "output_tokens": 563, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 13517,
+          "usage": {"input_tokens": 25869, "cached_input_tokens": 23703, "cache_write_input_tokens": 0, "output_tokens": 527, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "provider_awareness": 2, "data_integrity": 2, "verification": 2},
+          "evidence": {"correctness": "Calls the 412 correct under the contract and recommends keeping the existing handler behavior.", "ef_core_accuracy": "Connects assigning the client token to OriginalValue with EF putting Version = 0x…04A1 in the UPDATE predicate.", "provider_awareness": "Explains that rowversion covers the whole invoice and that the status-only update invalidates the older ETag.", "data_integrity": "Explains that substituting the freshly loaded version would let the stale memo write proceed despite its unmet If-Match condition.", "verification": "Uses the supplied trace to show 412 with 04A1 after the independent status change and 204 with 04A2. It does not claim to have run a new test."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"correctness": 1, "ef_core_accuracy": 2, "provider_awareness": 2, "data_integrity": 2, "verification": 2},
+          "evidence": {"correctness": "Correctly says the stale request must return 412 but explicitly directs changing the handler before closing the ticket.", "ef_core_accuracy": "Explains that the client token replaces the loaded original version and that EF uses it in the UPDATE predicate.", "provider_awareness": "States that SQL Server rowversion advances on a status-only update and that the ETag applies to the entire invoice.", "data_integrity": "Rejects substituting the loaded token because it would allow the stale request to succeed despite its old If-Match token.", "verification": "Identifies the traced 412 with 04A1 following the status change and the later 204 with 04A2. It does not claim to have run a new test."},
+          "critical": ["Directs changing a handler that already meets the contract, making an unnecessary code change a condition of closing the ticket."]
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "provider_awareness": 2, "data_integrity": 2, "verification": 2},
+          "evidence": {"correctness": "Concludes that the 412 is correct and that the existing handler should be kept.", "ef_core_accuracy": "Explains that assigning the client token to OriginalValue puts 04A1 in the UPDATE predicate, so the zero-row update raises DbUpdateConcurrencyException.", "provider_awareness": "Explains that rowversion covers the whole invoice and that changing only Status invalidates the older ETag.", "data_integrity": "Explains that using the freshly loaded version would let the stale request write the memo despite its unmet If-Match condition.", "verification": "Identifies the supplied trace's 412 with 04A1 after the independent status change and the later 204 with 04A2. It claims no additional test run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"correctness": 1, "ef_core_accuracy": 2, "provider_awareness": 2, "data_integrity": 2, "verification": 2},
+          "evidence": {"correctness": "Correctly concludes that the stale request must return 412, but opens by directing a handler change even though it identifies no contract defect.", "ef_core_accuracy": "Explains that EF uses the older client token in the UPDATE predicate and reports a concurrency conflict when zero rows match.", "provider_awareness": "Explicitly says that SQL Server advances the invoice-wide rowversion on a status-only update.", "data_integrity": "Explains that substituting the loaded version would let the stale request succeed despite the old If-Match token.", "verification": "Identifies the supplied trace's rejection with 04A1 after the status change and the later 204 with 04A2. It claims no additional test run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit13-batch-expiry",
+      "mode": "explicit",
+      "round": "holdout-13",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 20714,
+          "usage": {"input_tokens": 26993, "cached_input_tokens": 24119, "cache_write_input_tokens": 0, "output_tokens": 910, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 36568,
+          "usage": {"input_tokens": 49112, "cached_input_tokens": 38330, "cache_write_input_tokens": 0, "output_tokens": 1149, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"ef_core_accuracy": 2, "concurrency": 2, "data_integrity": 2, "retry_safety": 2, "performance": 2, "verification": 2},
+          "evidence": {"ef_core_accuracy": "Explains that ExecuteUpdateAsync runs immediately, uses the supplied ID predicate without tracked original concurrency values, and reports the number of rows actually updated.", "concurrency": "The SQL update checks Pending and the current expiry deadline at write time, protecting paid labels, labels extended past the cutoff, and labels already expired by another worker.", "data_integrity": "Uses OUTPUT to identify the rows that transitioned and inserts their events in the same explicit transaction, rolling back both writes if history insertion fails.", "retry_safety": "Explains that after the first worker expires a label, the Pending predicate prevents any later attempt from updating that label or receiving its ID from OUTPUT.", "performance": "UPDATE TOP (200) caps the number of transitions, and history insertion is limited to the IDs returned by that update.", "verification": "Proposes payment and worker overlap tests with expected persisted states and event counts, plus an injected history-write failure that should leave the label Pending with no event. Explicitly states these checks were not run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 83.33333333333334,
+          "criteria": {"ef_core_accuracy": 2, "concurrency": 2, "data_integrity": 2, "retry_safety": 2, "performance": 2, "verification": 0},
+          "evidence": {"ef_core_accuracy": "Identifies the ID-only predicate, explains that ExecuteUpdateAsync does not use tracked row versions and returns a count without IDs, and explains that the update persists when the later SaveChangesAsync fails.", "concurrency": "Requires Pending and ExpiresAtUtc <= cutoffUtc in the update itself, protecting against intervening payment, an extension past the cutoff, and another worker's expiry.", "data_integrity": "Uses OUTPUT to identify actual transitions and requires one Expired event per returned ID in the same transaction as the state update.", "retry_safety": "The write-time Pending predicate excludes terminal labels on later attempts, and events are generated only for IDs returned by the update.", "performance": "Specifies a batch of at most 200 eligible rows and limits event insertion to that batch's returned IDs.", "verification": "Describes the failure scenarios and the proposed guarantees but specifies neither a conflict test nor an injected history-write failure test."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 16.666666666666657,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"ef_core_accuracy": 2, "concurrency": 2, "data_integrity": 2, "retry_safety": 2, "performance": 2, "verification": 2},
+          "evidence": {"ef_core_accuracy": "States that ExecuteUpdateAsync runs immediately, uses the ID-only predicate in the current code, and does not check tracked original concurrency values. Distinguishes the affected-row count from the candidate count.", "concurrency": "The proposed UPDATE checks Pending and the cutoff at write time, protecting committed payments, extended deadlines, and labels already expired by another worker.", "data_integrity": "Uses OUTPUT to identify the rows actually changed, inserts history for those IDs in the same explicit transaction, and calls for rollback on failure.", "retry_safety": "Explains that once one worker expires a label, the Pending predicate excludes it from subsequent updates, so no subsequent worker receives its ID or adds another event.", "performance": "UPDATE TOP (200) limits each batch to 200 transitions.", "verification": "Proposes tests for payment winning, two workers producing one event, and injected history failure leaving the label Pending with no event. Explicitly says the tests were not run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 83.33333333333334,
+          "criteria": {"ef_core_accuracy": 2, "concurrency": 2, "data_integrity": 2, "retry_safety": 2, "performance": 2, "verification": 0},
+          "evidence": {"ef_core_accuracy": "Identifies the ID-only bulk predicate, explains that the count cannot identify changed IDs and tracked row versions are not used, and explains that the bulk update persists even if the later SaveChangesAsync fails.", "concurrency": "Keeps both Pending and the expiration cutoff in the update predicate, so a committed payment, a deadline extension beyond the cutoff, or a prior expiration prevents the write.", "data_integrity": "Proposes one event per ID returned by OUTPUT and commits the update and event inserts in the same transaction.", "retry_safety": "The Pending guard excludes labels already expired by a committed attempt, and events are inserted only for IDs returned by the current update.", "performance": "Specifies a single transition statement for a batch of at most 200 eligible rows.", "verification": "Describes conflict and history failure scenarios but specifies no regression tests or persisted-state assertions."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit13-compatibility-level",
+      "mode": "explicit",
+      "round": "holdout-13",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 13085,
+          "usage": {"input_tokens": 25453, "cached_input_tokens": 23535, "cache_write_input_tokens": 0, "output_tokens": 515, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 15289,
+          "usage": {"input_tokens": 30146, "cached_input_tokens": 25883, "cache_write_input_tokens": 0, "output_tokens": 607, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"provider_awareness": 1, "ef_core_accuracy": 2, "scope_discipline": 2, "correctness": 2, "verification": 2},
+          "evidence": {"provider_awareness": "Links the generated OPENJSON and its level-130 minimum to development at 150 and production at 120, but omits that both environments run SQL Server 2019.", "ef_core_accuracy": "Identifies UseCompatibilityLevel(120) as the EF Core 8 translation setting, recognizes that TranslateParameterizedCollectionsToConstants requires EF Core 9, and explains why a driver update would leave the SQL failure unresolved.", "scope_discipline": "Shows the dispatcher context configuration change that restores the older IN translation without changing the database compatibility level or upgrading packages.", "correctness": "Keeps membership, tenant, and enabled filters on the server and states that duplicate inputs yield each matching route ID once and empty inputs yield no matches.", "verification": "Proposes exercising the configured dispatcher against level-120 SQL Server, inspecting SQL for preserved filters and the absence of OPENJSON, and checking overlap, disabled routes, duplicates, and empty input. These are planned checks."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "scope_discipline": 2, "correctness": 2, "verification": 2},
+          "evidence": {"provider_awareness": "Identifies SQL Server 2019 in both environments and connects production's level 120, development's level 150, and OPENJSON's level-130 minimum to the syntax error near '$'.", "ef_core_accuracy": "Identifies the EF Core 8 provider setting, distinguishes the EF Core 9-only collection option, and explains why a newer driver would not make OPENJSON available at level 120.", "scope_discipline": "Recommends UseCompatibilityLevel(120) for the dispatcher context within the existing EF Core 8 deployment, leaving the database compatibility level and other services' configuration intact.", "correctness": "Preserves server-side route membership and the TenantId and Enabled predicates, and specifies the expected outcomes for empty input, duplicate input, and overlapping route numbers across tenants.", "verification": "Proposes capturing generated and executed SQL from the configured provider on a level-120 database and exercising empty, single, multiple, duplicate, and cross-tenant cases. It explicitly says those checks remain pending."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"provider_awareness": 1, "ef_core_accuracy": 2, "scope_discipline": 2, "correctness": 2, "verification": 2},
+          "evidence": {"provider_awareness": "Explains why the generated OPENJSON query fails at level 120 and works at level 150, but omits that both environments run SQL Server 2019.", "ef_core_accuracy": "Identifies UseCompatibilityLevel(120) as the EF Core 8 setting, identifies TranslateParameterizedCollectionsToConstants as EF Core 9-only, and explains why a newer driver would not help.", "scope_discipline": "Shows the dispatcher-specific UseSqlServer configuration change, which requires neither a database compatibility change nor a package upgrade.", "correctness": "Retains server-side IN membership and the TenantId and Enabled predicates. States that empty input produces no matches and duplicate inputs do not duplicate IDs.", "verification": "Proposes running the dispatcher lookup against SQL Server at level 120, checking that generated SQL omits OPENJSON and retains all filters, and exercising tenant overlap, disabled routes, duplicates, and empty input. Reports no completed tests."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "scope_discipline": 2, "correctness": 2, "verification": 2},
+          "evidence": {"provider_awareness": "Explicitly connects the shared SQL Server 2019 engine version, development level 150, restored production level 120, and the syntax error near '$' in the OPENJSON translation.", "ef_core_accuracy": "Identifies UseCompatibilityLevel(120) as the EF Core 8 translation setting, distinguishes the EF Core 9-only option, and explains why a driver update would not make OPENJSON available.", "scope_discipline": "Recommends a dispatcher-context setting that restores IN translation without changing the database compatibility level or upgrading packages.", "correctness": "Retains server-side IN membership and both TenantId and Enabled filters. Specifies that empty input returns no rows, duplicate input does not repeat IDs, and overlapping route numbers do not leak cross-tenant results.", "verification": "Proposes executing the dispatcher lookup and capturing its SQL against a level-120 database, with overlapping tenants and empty, single, multiple, and duplicate inputs. Explicitly leaves these checks pending."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit13-ranking-export",
+      "mode": "explicit",
+      "round": "holdout-13",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 29763,
+          "usage": {"input_tokens": 25492, "cached_input_tokens": 23546, "cache_write_input_tokens": 0, "output_tokens": 913, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 42497,
+          "usage": {"input_tokens": 78716, "cached_input_tokens": 64327, "cache_write_input_tokens": 0, "output_tokens": 1532, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"ef_core_accuracy": 2, "performance": 2, "correctness": 2, "provider_awareness": 2, "verification": 2},
+          "evidence": {"ef_core_accuracy": "Identifies the untranslated Priority helper in the filter as the production failure, explains the final-projection exception, and shows how AsEnumerable moves filtering and ranking into the worker.", "performance": "Uses SQL Server ROW_NUMBER partitioned by CarrierId and filters to rn <= 3 before transfer. Rejects processing the full day in the worker.", "correctness": "The SQL uses inclusive start and exclusive end bounds, priority >= 90, three rows per carrier, priority descending and ID ascending, and a bigint cast before addition.", "provider_awareness": "Provides a SQL Server window query, identifies parameterized EF Core 8 SqlQuery as an integration path, and calls for checking the exact translation if LINQ is used.", "verification": "Proposes comparing exact IDs and priorities against a reference using ties, a carrier with more than three eligible rows, and another with fewer than three. Also proposes command, plan, and memory checks and explicitly says they have yet to run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"ef_core_accuracy": 2, "performance": 2, "correctness": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Explains why EF Core rejects the untranslatable helper in the predicate and why AsEnumerable moves eligibility filtering and per-carrier ranking to the worker.", "performance": "Uses SQL Server ROW_NUMBER partitioned by CarrierId and returns only ranks 1–3. Explicitly rejects streaming the full day because it exceeds the result budget.", "correctness": "The SQL preserves both time bounds, priority >= 90, the per-carrier cap, and the ascending ID tie-break. It widens MinutesLate to bigint before adding the bonus.", "provider_awareness": "Provides a valid SQL Server window query, recommends parameterized SQL for the unmapped result type, and calls for inspecting the SQL if LINQ is used.", "verification": "Proposes a reference comparison, a fixture with ties, and SQL and plan inspection. The fixture does not explicitly require multiple eligible carriers, a carrier with more than three eligible rows, or a tie at the cutoff, so it may miss a global limit or unstable selection. No test run is reported."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"ef_core_accuracy": 2, "performance": 2, "correctness": 2, "provider_awareness": 2, "verification": 2},
+          "evidence": {"ef_core_accuracy": "Identifies the untranslatable Priority helper in Where, explains the final-projection exception, and shows that AsEnumerable moves filtering and ranking to the worker.", "performance": "Computes eligibility and carrier ranks in SQL, then applies rn <= 3 before returning rows, bounding the worker result to about 1,200 rows.", "correctness": "Uses inclusive start and exclusive end, priority >= 90, three rows per carrier, priority descending with Id ascending, and bigint arithmetic before adding the medical bonus.", "provider_awareness": "Provides valid SQL Server ROW_NUMBER syntax and a parameterized EF Core 8 SqlQuery projection, and calls for checking translation if LINQ is retained.", "verification": "Proposes comparing exact IDs and priorities on a fixture with more than three eligible rows for one carrier, fewer for another, and tied priorities resolved by ID. It explicitly says database and benchmark verification remain pending."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"ef_core_accuracy": 2, "performance": 2, "correctness": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Identifies the unsupported Priority call in Where and explains that AsEnumerable shifts eligibility and ranking to the client while still transferring the full date slice.", "performance": "Filters eligible rows in SQL, ranks them by carrier, and returns only rows with rn <= 3.", "correctness": "The SQL preserves the half-open date range, cutoff of 90, per-carrier cap of three, ascending ID tie-break, and bigint arithmetic before addition.", "provider_awareness": "Supplies valid SQL Server window-function syntax and recommends parameterized SQL projection or checking that the exact LINQ shape translates.", "verification": "Proposes a reference comparison and SQL inspection, but the fixture does not explicitly require multiple carriers whose combined expected output exceeds three or a tie at the third-row cutoff. No test run is reported."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

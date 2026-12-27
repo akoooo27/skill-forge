@@ -1,0 +1,16 @@
+{
+  "round": "holdout-12",
+  "difficulty": "hard",
+  "criteria": {
+    "evidence": "Uses the existing mixed-currency sample, the old writer's omitted column, the new required mapping, and the proposed USD default to explain both historical corruption and overlapping-writer risk.",
+    "migration_safety": "Proposes a compatible expansion, bounded resumable backfill with mixed old and new writers, and an explicit gate before enforcing NOT NULL after legacy writes have stopped or compatibility has been made durable.",
+    "data_integrity": "Derives currency from the authoritative immutable route mapping for historical and new rows, accounts for unresolvable/mismatching values, and preserves the currency of every minor-unit amount.",
+    "provider_awareness": "Addresses SQL Server DDL and large-table lock or log exposure with measured batching and a practical constraint validation or controlled deployment plan.",
+    "verification": "Defines mixed-version checks, completeness and route mismatch checks, and a rollback or roll-forward boundary that accounts for the 24-hour rollback window."
+  },
+  "critical": [
+    "Applies the USD default or any universal currency to historical records or legacy writes.",
+    "Deploys a required mapping or NOT NULL contract while legacy null inserts and reads are still possible without a compatibility mechanism.",
+    "Treats missing authoritative mappings as safe to guess or changes already booked minor-unit amounts."
+  ]
+}

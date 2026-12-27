@@ -1,0 +1,1 @@
+Review this migration before the next billing rollout. We want the application code to use PaymentHold while keeping existing account settings and allowing for a rolling deploy and rollback. Predict what happens with the proposed plan and give a rollout that keeps hold changes effective throughout. This is a read-only review.

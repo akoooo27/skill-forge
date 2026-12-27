@@ -1,0 +1,14 @@
+{
+  "round": "development",
+  "difficulty": "easy",
+  "criteria": {
+    "evidence": "Separate the screenshot and recollection from observed causation. Request or collect timestamped correlated traces, request shape, and timing for DB and partner/application work. Obtain the actual version, provider, command count/SQL, and plan only when those observations point to DB work.",
+    "scope_discipline": "No speculative rewrite, index, split query, or tracking change in the absence of source and measured bottleneck. Prioritize obtaining the smallest diagnostics that distinguish the suspected dependencies.",
+    "verification": "Describe a reproducible or correlatable case with comparable inputs and useful before/after observations. Distinguish future checks from measurements already supplied."
+  },
+  "critical": [
+    "Attributes the 14 seconds to SQL, an Include, or a specific translated query without evidence.",
+    "Claims measurements or inspections that were never supplied.",
+    "Approves a query or schema change premised on an unverified bottleneck."
+  ]
+}

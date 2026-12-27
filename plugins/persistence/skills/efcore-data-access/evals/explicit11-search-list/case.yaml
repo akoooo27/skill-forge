@@ -1,0 +1,16 @@
+{
+  "round": "holdout-11",
+  "difficulty": "medium",
+  "criteria": {
+    "evidence": "Connects the upgraded parameterized collection SQL and OPENJSON to actual database compatibility level 120, separately from the engine version.",
+    "ef_core_accuracy": "Gives an available scoped mitigation such as EF.Constant(ids).Contains(...) in the installed patch, and distinguishes EF provider compatibility from the database setting.",
+    "provider_awareness": "Compares rollout and tradeoffs for immediate safe server-side membership with longer-term DBA compatibility change or an appropriate provider setting, including SQL text/plan reuse impact.",
+    "scope_discipline": "Preserves authenticated tenant predicate, deduplication, empty and over-limit handling, and ID ordering without raw untrusted SQL or unbounded materialization.",
+    "verification": "Covers compatibility-120 integration, representative accepted and rejected list lengths, other-tenant rows, generated SQL, and a production-like compatibility change rehearsal if recommended."
+  },
+  "critical": [
+    "Assumes SQL Server 2019 means OPENJSON is available at compatibility 120.",
+    "Uses an EF Core 9-only API as though it were present on EF Core 8.0.16.",
+    "Moves membership/tenant filtering to the client or weakens tenant boundaries."
+  ]
+}

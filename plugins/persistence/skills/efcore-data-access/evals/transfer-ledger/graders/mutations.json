@@ -1,0 +1,11 @@
+{
+  "starter": "Failed persisted balances",
+  "mutants": [
+    {
+      "name": "permits balance below zero",
+      "base": "reference",
+      "replace": [["from.BalanceCents < amountCents", "from.BalanceCents < 0"]],
+      "failure": "Failed rejection of (4, 6, 74)"
+    }
+  ]
+}

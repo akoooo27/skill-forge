@@ -1,0 +1,1 @@
+One cold room had a booking over its stated limit yesterday. Can you review how reservations are saved and tell us what needs to change to enforce capacity, including what a retry would mean for the caller? Review only, please.

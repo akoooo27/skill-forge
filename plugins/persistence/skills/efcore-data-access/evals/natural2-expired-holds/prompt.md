@@ -1,0 +1,1 @@
+Operations saw a confirmed warehouse hold turn into an expired hold and send a release event. Review this incident from the project files. Explain the observed result and advise how to keep the expiry worker safe during live traffic. Reserved inventory must be released exactly once in the database, and consumers already deduplicate by message ID. Keep this review read-only.

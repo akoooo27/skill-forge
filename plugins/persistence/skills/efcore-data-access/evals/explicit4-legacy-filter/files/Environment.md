@@ -1,0 +1,6 @@
+# Fixed release conditions
+SQL Server 2019 CU27 hosts the database. The Warehouse database compatibility_level is 120, intentionally retained for a separate reporting application. Compatibility cannot be raised until that application is certified next quarter. The API team may change its provider configuration or query implementation but may not alter database compatibility or remove server-side filtering. The .NET 8 and EF Core 8.0.11 package set is frozen for this emergency release; migration to EF Core 9 is not approved.
+
+There are 180 million Orders. A tenant can have 3 million. Depot filters are request-specific lists of 1 through 60 authorized integer depot IDs, not a server-side DbSet. The endpoint returns up to 101 rows in ascending Id, after the supplied exclusive cursor. Empty lists are rejected upstream, not interpreted as all depots. SQL is sent over the existing application login; no new type, function, temporary table convention, or deployment object is currently installed.
+
+The existing nonclustered index is (TenantId, Id) INCLUDE (DepotId, CreatedAt). Review may suggest measurement of other shapes, but no large index deployment is part of this patch. Query latency target is p95 200ms at 150 requests/second.

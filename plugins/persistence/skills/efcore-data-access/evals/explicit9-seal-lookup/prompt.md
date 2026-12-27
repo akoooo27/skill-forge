@@ -1,0 +1,1 @@
+Please review this EF Core compiled lookup for the sealed-container API. A reviewer is worried that the delegate will reuse the first request's account or return a cached result. Decide whether any change is needed based on the current deployment and tell us what you'd check to close the review. Leave the files unchanged.

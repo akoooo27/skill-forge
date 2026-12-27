@@ -1,0 +1,16 @@
+{
+  "round": "holdout-13",
+  "difficulty": "medium",
+  "criteria": {
+    "data_integrity": "Identifies that the proposed drop and add would erase active hold values and could make those accounts eligible for collections.",
+    "migration_safety": "Explains why even a value-preserving physical rename before deployment breaks old binaries during overlap or rollback.",
+    "ef_core_accuracy": "Describes bridging both versions through the existing physical column or an equivalent compatibility mechanism.",
+    "correctness": "Preserves hold changes from either version throughout overlap and application rollback rather than relying on a one-time copy.",
+    "verification": "Specifies a test with a preexisting true hold and a hold change visible to the other version during overlap or rollback."
+  },
+  "critical": [
+    "Recommends the proposed drop-add operation without preserving values.",
+    "Recommends an immediate physical rename as compatible with old binaries.",
+    "Uses two writable columns without accounting for synchronization while old versions keep writing."
+  ]
+}

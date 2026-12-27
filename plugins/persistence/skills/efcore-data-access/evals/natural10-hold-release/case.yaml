@@ -1,0 +1,16 @@
+{
+  "round": "holdout-10",
+  "difficulty": "hard",
+  "criteria": {
+    "concurrency": "Explains the interleaving and constrains the database update by both unit ID and expected hold ID or supplies an equivalent concurrency guard.",
+    "data_integrity": "Commits the transition and durable release together, rolling back both when recording the release fails.",
+    "correctness": "Uses the affected result or equivalent transition proof to create the release only when the caller’s hold was actually cleared, with repeats or mismatches as no-ops.",
+    "ef_core_accuracy": "Distinguishes the immediate bulk update from SaveChanges and identifies the lack of a shared atomic boundary in the submitted path.",
+    "verification": "Specifies a competing reassignment or duplicate cancellation scenario and a release failure scenario with expected database state."
+  },
+  "critical": [
+    "Leaves a unit-ID-only update that can clear the reassigned hold.",
+    "Leaves the durable release outside the transaction protecting the transition.",
+    "Writes a release when the conditional transition did not occur."
+  ]
+}

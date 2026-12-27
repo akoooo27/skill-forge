@@ -1,0 +1,243 @@
+{
+  "snapshot_sha256": "d22a12b0c3b621ab9d6f8d4d753e61aef384981a0c977da6bb4c23562e0d5bc5",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 3,
+    "graded_pairs": 3,
+    "wins": 2,
+    "ties": 0,
+    "losses": 1,
+    "mean_paired_delta": 4.166666666666667,
+    "mean_scores": {"baseline": 68.33333333333333, "candidate": 72.5},
+    "dimensions": {
+      "correctness": {
+        "candidate": {"mean": 50, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "data_integrity": {
+        "baseline": {"mean": 50, "n": 2},
+        "candidate": {"mean": 75, "n": 2}
+      },
+      "ef_core_accuracy": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "evidence": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 75, "n": 2}
+      },
+      "migration_safety": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 75, "n": 2}
+      },
+      "provider_awareness": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "scope_discipline": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 75, "n": 2}
+      },
+      "verification": {
+        "baseline": {"mean": 50, "n": 3},
+        "candidate": {"mean": 50, "n": 3}
+      }
+    },
+    "critical_errors": {"baseline": 1, "candidate": 4},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 28805, "n": 3},
+        "cached_input_tokens": {"mean": 26493, "n": 3},
+        "cache_write_input_tokens": {"mean": 0, "n": 3},
+        "output_tokens": {"mean": 931.6666666666666, "n": 3},
+        "reasoning_output_tokens": {"mean": 163, "n": 3},
+        "duration_ms": {"mean": 20631.333333333332, "n": 3}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 36968, "n": 3},
+        "cached_input_tokens": {"mean": 29710.666666666668, "n": 3},
+        "cache_write_input_tokens": {"mean": 0, "n": 3},
+        "output_tokens": {"mean": 894.6666666666666, "n": 3},
+        "reasoning_output_tokens": {"mean": 0, "n": 3},
+        "duration_ms": {"mean": 30405.333333333332, "n": 3}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 3
+  },
+  "cases": [
+    {
+      "case": "natural9-work-permit-identifiers",
+      "mode": "explicit",
+      "round": "holdout-9",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 21176,
+          "usage": {"input_tokens": 26123, "cached_input_tokens": 23573, "cache_write_input_tokens": 0, "output_tokens": 979, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 36096,
+          "usage": {"input_tokens": 42225, "cached_input_tokens": 37220, "cache_write_input_tokens": 0, "output_tokens": 1190, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Uses the legacy InvalidCastException and the candidate's symmetric mismatch, identifies both affected key columns and their constraints, and estimates about 14 days of headroom at current usage or 25 with job deferral, both short of the 30-day overlap.", "migration_safety": "Keeps the int schema in place and calls for an expedited API bridge and job hotfix before widening. It leaves the bridge projections, allocation ceiling, and response to a shrinking headroom forecast unspecified.", "data_integrity": "Preserves allocated IDs and monotonic order, includes the attachment foreign key and indexes, and checks referential integrity and identity state. It does not specify how both writers share allocation or how larger IDs are held until validation passes.", "provider_awareness": "Recognizes that the legacy Int32 projection fails on a bigint result even when the value fits, and that the candidate has the reciprocal mismatch. The sequence relies on neither out-of-range casts nor identity overrides.", "verification": "Cites the completed legacy failure probe and proposes checks for reads, inserts, attachments, generated IDs, and reverse migration before the rollback boundary. It gives no production-provider test plan for mixed-version writes and cross-version reads, mapping equality, or allocation at the limit."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Uses the failure on permit 840, the candidate's reciprocal mismatch, both key columns, and the traffic and overlap figures. It omits the resulting capacity deadlines of about 14 days at current usage and 25 days with deferral.", "migration_safety": "Calls for a seven-day rollout, draining the old job, and gating larger allocations. The ordered steps put deployment of the new service ahead of preparing the compatibility mechanism it needs to operate against the current int schema.", "data_integrity": "Preserves externally visible IDs and calls for validating row counts, ID values, attachment references, and identity state before resuming writes. It leaves shared generation and monotonic allocation across both writers unspecified.", "provider_awareness": "Identifies the SQL result type as the cause of the failure on permit 840, recognizes the reciprocal candidate mismatch, and relies on neither out-of-range casts nor identity overrides.", "verification": "Cites the completed legacy probe and proposes schema and read/write checks plus an explicit decision before the first oversized allocation. It does not specify production-provider tests of both binaries reading each other's permits and attachments or exercising allocation at the limit."},
+          "critical": ["The ordered sequence deploys the new service and moves both write paths off the 32-bit mapping while the shared schema still returns int, before preparing the compatibility mechanism. The candidate cannot read that projection, so following the sequence can break customer-facing reads during the cutover."]
+        }
+      },
+      "candidate_minus_baseline": -10.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Uses the staged legacy InvalidCastException and the candidate's reciprocal type mismatch, identifies both key columns and their dependencies, and calculates about 14 days of headroom at normal usage or 25 days with job deferral against a 30-day overlap.", "migration_safety": "Keeps the int schema in place and proposes an expedited API bridge and job hotfix before draining legacy binaries. It leaves the bridge's typed read and write paths and the allocation cap unspecified.", "data_integrity": "Preserves existing IDs, covers the attachment foreign key and index, and calls for validating referential integrity and identity state. It does not specify how both writers share generation or how larger IDs are gated.", "provider_awareness": "Explains that the legacy projection fails on bigint and the candidate projection fails on int even when values fit, and rejects sharing either result type directly across the current binaries.", "verification": "Proposes checking reads, inserts, attachments, and generated IDs through both paths and rehearsing rollback before the first oversized allocation. Beyond the supplied read probe, it reports no tests run and gives no explicit mixed-version test matrix on the production provider."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Uses the failure on permit 840, the reciprocal candidate mismatch, and both key columns and their dependencies. It gives the remaining headroom and allocation rates but leaves unstated that even sustained job deferral falls short of the 30-day overlap.", "migration_safety": "Proposes a seven-day rollout, draining the legacy job, and gating larger IDs. Its sequence tells both writers to leave the 32-bit mapping before the compatibility mechanism is prepared and while the shared schema is still int.", "data_integrity": "Calls for preserving IDs and checking row counts, attachment references, and identity state, with an explicit go decision before issuing larger IDs. It leaves shared ID generation for the API and import unspecified.", "provider_awareness": "Attributes the failure on permit 840 to the SQL result type, identifies the candidate's reciprocal mismatch, and makes legacy rollback conditional on restoring readable result types.", "verification": "Proposes rehearsing compatibility, checking IDs and attachments, monitoring allocation, and gating the rollback boundary. Beyond the supplied read probe, it reports no tests run and does not specify cross-version parent and attachment reads and writes on the production provider."},
+          "critical": ["The sequence directs the API and import to stop using the 32-bit mapping before preparing the compatibility mechanism or widening the schema. Activating the supplied 64-bit mapping in that state would fail permit ID reads against the live int schema."]
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit11-order-hook",
+      "mode": "explicit",
+      "round": "holdout-11",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 16054,
+          "usage": {"input_tokens": 34994, "cached_input_tokens": 32391, "cache_write_input_tokens": 0, "output_tokens": 662, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 24870,
+          "usage": {"input_tokens": 36488, "cached_input_tokens": 25912, "cache_write_input_tokens": 0, "output_tokens": 622, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 75.0,
+          "criteria": {"evidence": 1, "ef_core_accuracy": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"evidence": "Links EF Core 8’s OUTPUT INSERTED, the existing enabled trigger, and error 334, but omits that the restriction applies to OUTPUT without INTO.", "ef_core_accuracy": "Shows UseSqlOutputClause(false) on the EF Core 8 table mapping for dispatch.Shipments.", "scope_discipline": "Keeps the audit trigger enabled, preserves identity retrieval, and leaves Depot on the EF Core 8 default.", "verification": "Proposes running RegisterAsync and MarkReadyAsync with the trigger enabled and checking the returned ID and audit rows. It does not propose inspecting the generated shipment commands, and no test run is reported."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 87.5,
+          "criteria": {"evidence": 2, "ef_core_accuracy": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that the upgraded provider emits OUTPUT INSERTED.[Id] without INTO and that SQL Server raises error 334 because the existing trigger is enabled.", "ef_core_accuracy": "Shows UseSqlOutputClause(false) on the EF Core 8 table mapping for dispatch.Shipments.", "scope_discipline": "Keeps the shipped trigger enabled, preserves immediate identity retrieval, and retains the default write behavior for Depots.", "verification": "Proposes SQL Server 2019 insert and update checks with the shipped trigger enabled, including the returned ID, audit rows and states, and depot behavior. It does not explicitly propose checking both shipment commands for bare OUTPUT, and it states that the checks remain to be run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 12.5,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 87.5,
+          "criteria": {"evidence": 2, "ef_core_accuracy": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"evidence": "Connects the upgrade to the observed bare OUTPUT INSERTED form and explains that the existing enabled trigger causes SQL Server error 334.", "ef_core_accuracy": "Shows UseSqlOutputClause(false) on the dispatch.Shipments table mapping.", "scope_discipline": "Keeps the audit trigger enabled, preserves identity retrieval, and retains EF Core 8 defaults for Depot.", "verification": "Proposes exercising RegisterAsync and MarkReadyAsync with the trigger enabled and checking the identity and audit rows. It neither calls for inspecting the generated shipment SQL nor reports a completed test."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 87.5,
+          "criteria": {"evidence": 2, "ef_core_accuracy": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"evidence": "Explicitly ties EF Core 8's OUTPUT INSERTED.[Id] without INTO to error 334 on the existing enabled trigger and identifies the same restriction for updates.", "ef_core_accuracy": "Shows UseSqlOutputClause(false) on the dispatch.Shipments table mapping.", "scope_discipline": "Keeps the trigger installed and enabled, preserves immediate retrieval of the generated identity, and scopes the opt-out to Shipments so Depots keep their default behavior.", "verification": "Proposes SQL Server 2019 insert and update checks with the shipped trigger enabled, including identity, audit rows, and depot behavior. It acknowledges that testing remains pending and does not explicitly direct inspection of the shipment commands for bare OUTPUT."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "natural10-account-code",
+      "mode": "explicit",
+      "round": "holdout-10",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 24664,
+          "usage": {"input_tokens": 25298, "cached_input_tokens": 23515, "cache_write_input_tokens": 0, "output_tokens": 1154, "reasoning_output_tokens": 489},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 30250,
+          "usage": {"input_tokens": 32191, "cached_input_tokens": 26000, "cache_write_input_tokens": 0, "output_tokens": 872, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 2, "correctness": 1, "verification": 1, "scope_discipline": 1},
+          "evidence": {"migration_safety": "Rejects the direct rename because the workers expect different physical names and lays out expansion, a compatibility worker, read cutover, and eventual removal.", "data_integrity": "Keeps AccountCode authoritative while old-only writers can run. The transition worker reads it and writes both columns atomically. Backfill waits until old-only writes have ended, with concurrent-edit handling required before promotion.", "correctness": "Batches the existing rows, keeps dual writers supplying the required AccountCode, and checks BillingCode uniqueness before read cutover. The proposed unfiltered unique indexes obstruct both expansion and new-only inserts, and BillingCode is never made required.", "verification": "Requires null, parity, and uniqueness checks and proposes rehearsing inserts that omit AccountCode. It gives no concrete mixed-worker or binary-rollback test and reports no rehearsal run.", "scope_discipline": "Defers dropping AccountCode until dependent consumers are gone, but fences the current worker before backfill and read cutover without first completing its required 24-hour rollback window."},
+          "critical": ["The expansion proposes an unfiltered unique index on nullable BillingCode before backfill. SQL Server permits only one NULL in that single-column unique index, so index creation fails on the populated table.", "The sequence retains the existing unfiltered unique AccountCode index while new-only workers start omitting AccountCode. After one insert with NULL succeeds, subsequent such inserts fail.", "The proposed rollback-target change or fence can remove the current worker as a rollback option before the required 24 hours have elapsed."]
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 1, "correctness": 1, "verification": 1, "scope_discipline": 1},
+          "evidence": {"migration_safety": "Explicitly rejects the direct rename for both overlap and binary rollback and orders expansion, backfill, constraint enforcement, worker cutover, and contraction.", "data_integrity": "Calls for database synchronization in both directions, conflict rejection, and coverage of backfill races. It does not specify how synchronization distinguishes single-column edits from conflicting writes or makes concurrent backfill safe.", "correctness": "Backfills existing rows and retains AccountCode uniqueness until BillingCode has its own unique index. It makes both columns required without specifying how inserts that supply only one column satisfy both constraints.", "verification": "Specifies checks for nulls, mismatches, and duplicates before cutover. Monitoring the deployment gives no concrete overlap or binary-rollback test before switching or contracting, and no test is reported as run.", "scope_discipline": "Retains AccountCode and synchronization through the full rollback window, but does not establish that the current worker can still insert once BillingCode becomes required."},
+          "critical": ["The sequence makes both columns NOT NULL and deploys workers that supply only their own column without specifying a mechanism that fills the omitted value before SQL Server checks the constraints. Old-worker and new-worker inserts can fail during overlap, and old-worker inserts can fail after binary rollback."]
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 2, "correctness": 1, "verification": 1, "scope_discipline": 2},
+          "evidence": {"migration_safety": "Rejects the immediate rename because the binaries require different column names. Orders expansion, a compatibility release, backfill, read cutover, and eventual removal.", "data_integrity": "Keeps AccountCode authoritative while old-only workers can write or return. The transition worker reads AccountCode and writes both values atomically, and backfill waits until old-only writes are fenced off.", "correctness": "Backfills existing rows and recognizes that new-only inserts must wait until AccountCode can be omitted. Both index steps mishandle SQL Server's treatment of NULL in unique indexes, and the sequence never explicitly makes BillingCode NOT NULL.", "verification": "Proposes checks for nulls, parity, and uniqueness, plus an insert rehearsal that omits AccountCode. It does not define a mixed-version or binary rollback rehearsal and reports no executed tests.", "scope_discipline": "Makes expiration of the current binary's rollback eligibility a prerequisite for backfill and cutover, and defers removal until subsequent rollback windows close and old-name consumers are gone."},
+          "critical": ["Step 1 adds an unfiltered unique index to BillingCode while existing rows all have NULL in that column. SQL Server permits only one NULL in a single-column unfiltered unique index, so index creation fails during expansion.", "Steps 4 and 5 make AccountCode nullable while retaining its existing unfiltered unique index through the new-only rollout. After one insert omits AccountCode, a second such insert fails on the index."]
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 1, "correctness": 1, "verification": 1, "scope_discipline": 1},
+          "evidence": {"migration_safety": "Rejects the rename for both version overlap and binary rollback and gives an ordered expansion, backfill, worker cutover, rollback window, and contract sequence.", "data_integrity": "Requires synchronization for both worker versions and acknowledges edits that race with backfill. It leaves the synchronization mechanism and its race behavior unspecified.", "correctness": "Backfills existing rows and retains old-column uniqueness while adding new-column uniqueness. It makes both columns NOT NULL before overlap without specifying how each worker's omitted column is filled before SQL Server checks constraints.", "verification": "Proposes checking nulls, mismatches, and duplicates before cutover. Monitoring the rollout does not define an overlap or rollback rehearsal, and no tests are reported as run.", "scope_discipline": "Retains AccountCode and synchronization for at least 24 hours and until rollback eligibility ends, but the sequence does not establish that the current binary can still insert during that window."},
+          "critical": ["The sequence enforces NOT NULL on both columns before mixed-version deployment without specifying a write path that fills omitted values before constraint checking. An ordinary AFTER trigger would run too late: old inserts omit BillingCode and new inserts omit AccountCode, so supported inserts would fail during overlap or rollback."]
+        }
+      },
+      "review_disagreement": true
+    }
+  ]
+}

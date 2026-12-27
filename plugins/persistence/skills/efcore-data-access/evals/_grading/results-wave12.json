@@ -1,0 +1,412 @@
+{
+  "snapshot_sha256": "d22a12b0c3b621ab9d6f8d4d753e61aef384981a0c977da6bb4c23562e0d5bc5",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 6,
+    "graded_pairs": 6,
+    "wins": 3,
+    "ties": 2,
+    "losses": 1,
+    "mean_paired_delta": 8.333333333333334,
+    "mean_scores": {"baseline": 70.0, "candidate": 78.33333333333333},
+    "dimensions": {
+      "concurrency": {
+        "candidate": {"mean": 83.33333333333333, "n": 3},
+        "baseline": {"mean": 83.33333333333333, "n": 3}
+      },
+      "correctness": {
+        "candidate": {"mean": 83.33333333333333, "n": 3},
+        "baseline": {"mean": 66.66666666666667, "n": 3}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 87.5, "n": 4},
+        "baseline": {"mean": 87.5, "n": 4}
+      },
+      "ef_core_accuracy": {
+        "candidate": {"mean": 75, "n": 4},
+        "baseline": {"mean": 62.5, "n": 4}
+      },
+      "evidence": {
+        "candidate": {"mean": 83.33333333333333, "n": 6},
+        "baseline": {"mean": 83.33333333333333, "n": 6}
+      },
+      "migration_safety": {
+        "candidate": {"mean": 50, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "provider_awareness": {
+        "candidate": {"mean": 100, "n": 2},
+        "baseline": {"mean": 100, "n": 2}
+      },
+      "scope_discipline": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "verification": {
+        "candidate": {"mean": 58.333333333333336, "n": 6},
+        "baseline": {"mean": 33.333333333333336, "n": 6}
+      }
+    },
+    "critical_errors": {"baseline": 1, "candidate": 0},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 25951.333333333332, "n": 6},
+        "cached_input_tokens": {"mean": 23572.333333333332, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 713.8333333333334, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 17604.333333333332, "n": 6}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 35838.833333333336, "n": 6},
+        "cached_input_tokens": {"mean": 28755.166666666668, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 928.1666666666666, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 20904.166666666668, "n": 6}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 4
+  },
+  "cases": [
+    {
+      "case": "natural12-export-page",
+      "mode": "natural",
+      "round": "holdout-12",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 15450,
+          "usage": {"input_tokens": 25912, "cached_input_tokens": 23563, "cache_write_input_tokens": 0, "output_tokens": 647, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 21524,
+          "usage": {"input_tokens": 28155, "cached_input_tokens": 24595, "cache_write_input_tokens": 0, "output_tokens": 968, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 50,
+          "criteria": {"evidence": 2, "correctness": 1, "ef_core_accuracy": 1, "data_integrity": 1, "verification": 0},
+          "evidence": {"evidence": "Explains that eager loading transfers and materializes every merchant payout with its attempts before filtering, and that the time-only cursor skips payouts tied at the page boundary.", "correctness": "The SQL scopes results to @merchantId, uses [fromUtc, toUtc), and projects the three requested fields once per payout with EXISTS. It leaves the authenticated source of @merchantId implicit.", "ef_core_accuracy": "The SQL performs all query operations server-side, and the EF guidance puts predicates, ordering, Take(100), and projection before materialization. It stops short of showing the EF existence predicate or the execution call.", "data_integrity": "Uses the final row's exact microsecond timestamp and ID in an opaque cursor with the correct descending continuation predicate. It leaves handling of existing timestamp-only tokens unspecified.", "verification": "Describes index support but provides neither a PostgreSQL integration test proposal nor a generated SQL or representative plan check."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"evidence": 2, "correctness": 1, "ef_core_accuracy": 1, "data_integrity": 2, "verification": 0},
+          "evidence": {"evidence": "Identifies that Browse materializes every merchant payout and its attempts before filtering and limiting, and ties the timestamp-only cutoff to the omission of payout 6800.", "correctness": "The SQL scopes results to @merchantId, applies the half-open date range, and returns the requested fields once per payout via EXISTS. It leaves the authenticated source of @merchantId implicit.", "ef_core_accuracy": "The PostgreSQL query filters, orders, limits, and projects server-side without attempt fan-out. The answer supplies neither an EF translation nor a raw SQL execution path through EF.", "data_integrity": "Encodes the last row's exact completion timestamp and ID, uses a tuple comparison consistent with both descending sort keys, and explains that clients with old tokens can restart paging.", "verification": "Predicts that payout 6800 appears on the next page and describes index support. It supplies no integration test proposal, generated SQL inspection, or representative plan check."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": -10.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"evidence": 2, "correctness": 2, "ef_core_accuracy": 1, "data_integrity": 1, "verification": 0},
+          "evidence": {"evidence": "Identifies that the browser loads every merchant payout and its attempts before filtering and limiting, and explains that the timestamp-only cursor skips payouts tied at the page boundary.", "correctness": "Filters by MerchantId and the half-open UTC window, uses EXISTS to require a successful attempt without duplicating payouts, and selects Id, CompletedAtUtc, and NetMinor.", "ef_core_accuracy": "Provides bounded server-side SQL and tells EF Core callers to compose the predicates, ordering, limit, and projection before materialization, but does not show the EF query or how to execute the SQL through EF.", "data_integrity": "Uses the last row's exact timestamp and ID with the correct descending continuation predicate and keeps the cursor opaque, but leaves handling of existing timestamp-only tokens unspecified.", "verification": "Describes the expected index support, but proposes no PostgreSQL integration tests and reports no generated SQL or execution-plan checks."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "correctness": 2, "ef_core_accuracy": 1, "data_integrity": 2, "verification": 0},
+          "evidence": {"evidence": "Connects loading all merchant payouts and attempts before filtering and limiting to the timeout, and identifies payout 6800 as a row skipped by the timestamp-only cursor.", "correctness": "Filters by MerchantId and the half-open UTC window, uses EXISTS to require a successful attempt without duplicating payouts, and selects Id, CompletedAtUtc, and NetMinor.", "ef_core_accuracy": "Provides PostgreSQL SQL with server-side filtering, EXISTS, stable ordering, and a three-field projection limited to 100 rows, but shows neither an EF query nor an EF execution path for the SQL.", "data_integrity": "Encodes the last row's exact timestamp and ID in an opaque token, uses a tuple comparison consistent with descending order, and explains that clients with old tokens can restart paging.", "verification": "Predicts that payout 6800 will appear and describes expected index support, but proposes no PostgreSQL integration tests and reports no generated SQL or execution-plan checks."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "natural12-ledger-currency",
+      "mode": "natural",
+      "round": "holdout-12",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 19438,
+          "usage": {"input_tokens": 25891, "cached_input_tokens": 23564, "cache_write_input_tokens": 0, "output_tokens": 846, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 19549,
+          "usage": {"input_tokens": 26032, "cached_input_tokens": 23662, "cache_write_input_tokens": 0, "output_tokens": 886, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 2, "provider_awareness": 2, "verification": 2},
+          "evidence": {"evidence": "Identifies the USD default’s effect on historical JPY and EUR entries and notes that old writers omit the column. It does not explain that the default would also silently label legacy inserts USD or address the current required EF mapping when reads encounter nulls.", "migration_safety": "Keeps the column nullable during mixed-version operation, batches updates to null rows, and gates NOT NULL on legacy retirement and consistency checks. It leaves batch restart and repeat passes for late legacy rows unspecified.", "data_integrity": "Uses the immutable route mapping for backfill and both new writers, rejects guessed values, checks that booked amounts stay unchanged, and blocks enforcement while any null or route mismatch remains.", "provider_awareness": "Calls for production-scale testing of the SQL Server operations, measured batches with lock and log monitoring, and a separately tested constraint change.", "verification": "Proposes checking old and new writers, fallback reads, nulls, and route mismatches. It exercises both binary rollbacks in the plan and keeps the expanded schema through the later worker’s 24-hour rollback window."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 2, "provider_awareness": 2, "verification": 2},
+          "evidence": {"evidence": "Explains historical JPY and EUR mislabeling and quotes the old worker’s two-column insert. It does not connect the USD default to silent mislabeling of those inserts or address how the current required EF mapping handles null reads.", "migration_safety": "Uses a nullable expansion, calls for measured backfill batches, and gates NOT NULL on both services upgrading, rollback windows closing, and nulls clearing. It does not specify how batches resume or how rows from a late rollback are picked up by the backfill.", "data_integrity": "Takes currency from the booked route for historical and new rows, forbids changing AmountMinor, checks the three sample route currencies, and requires route agreement and null clearance before completing the transition.", "provider_awareness": "Calls for production-scale DDL tests, tracks lock and log exposure and posting latency during measured batches, and plans a monitored NOT NULL change after validation.", "verification": "Proposes checking old-writer inserts, fallback reads, new-writer route agreement, backfill completeness, and route mismatches. It preserves compatibility for each process’s own 24-hour rollback window."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 2, "provider_awareness": 2, "verification": 2},
+          "evidence": {"evidence": "Identifies the required char(3) column, the USD default’s effect on historical JPY and EUR entries, and the old worker’s omitted value. It does not explain that the default would also label new legacy inserts USD or that the required EF read mapping must tolerate transition nulls.", "migration_safety": "Adds a nullable column, batches updates to null rows during mixed-version posting, and gates NOT NULL on legacy-writer retirement. It leaves the final catch-up pass after legacy writes stop implicit.", "data_integrity": "Uses the immutable route for historical rows and new writes, checks mapping completeness, requires zero nulls and route mismatches before enforcement, and checks that the sample booked amounts stay unchanged.", "provider_awareness": "Calls for production-scale SQL Server 2022 testing of the exact DDL, measured backfill batches, lock and log monitoring, and a separately tested NOT NULL operation.", "verification": "Proposes mixed-version insert and read checks, rollback exercises for both binaries, and null and route-match checks before enforcement. It keeps compatibility through the worker’s lag and its 24-hour rollback window. These are proposed checks."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "verification": 2},
+          "evidence": {"evidence": "Connects historical JPY and EUR corruption to the USD default and names the exact columns in the legacy insert. It does not explain that the default would also label new legacy inserts USD or address the required EF read mapping explicitly.", "migration_safety": "Uses a nullable expansion, measured backfill batches, and a NOT NULL gate after both rollback windows. It does not specify resumable batch selection or a final catch-up pass for rows inserted by a legacy binary during rollback.", "data_integrity": "Derives historical and new values from the booked route, checks populated values against their routes, and explicitly preserves AmountMinor. It gives no explicit handling for unresolved route lookups or discovered mismatches.", "provider_awareness": "Requires production-scale DDL testing, measures batching, monitors locks, log growth and posting latency, and stages NOT NULL as a separately tested operation.", "verification": "Proposes old- and new-writer checks, fallback reads, null and route-match checks, and an enforcement boundary after each process’s own 24-hour rollback window. These are proposed checks."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "natural12-reserve-stock",
+      "mode": "natural",
+      "round": "holdout-12",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 19579,
+          "usage": {"input_tokens": 26181, "cached_input_tokens": 23611, "cache_write_input_tokens": 0, "output_tokens": 849, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 24356,
+          "usage": {"input_tokens": 40587, "cached_input_tokens": 34246, "cache_write_input_tokens": 0, "output_tokens": 1122, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 2, "correctness": 2, "verification": 1},
+          "evidence": {"evidence": "Reconstructs both tracked reads of 1, both local decrements to 0, and the two key-only updates that succeeded and produced two accepted reservations.", "concurrency": "Uses the existing stock key and an availability predicate in one update that subtracts from the persisted balance.", "data_integrity": "Puts the debit and insert in one transaction, rolls back a failed insert, and uses a fresh lookup after either a uniqueness collision or a zero-row update.", "correctness": "Returns Accepted for a matching stored payload, conflicts on a mismatch, and leaves OutOfStock unrecorded so replenishment can make a retry succeed.", "verification": "Proposes distinct-ID and same-ID races with balance and reservation-row assertions. The test plan does not explicitly require real PostgreSQL and two independent contexts, and no test run is reported."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 1, "correctness": 1, "verification": 0},
+          "evidence": {"evidence": "Connects both reads of 1 and both in-memory decrements to 0 with the unguarded updates, two matched rows, and two accepted reservations.", "concurrency": "Proposes one conditional decrement on the matching tenant, warehouse, and SKU row, guarded by its current available quantity.", "data_integrity": "Keeps the debit and insert in one transaction and resolves uniqueness collisions after rollback, but a zero-row debit can bypass collision handling and return OutOfStock after the same request succeeds.", "correctness": "Preserves matching replays, payload conflicts, and retries after replenishment in the paths it covers, but maps every zero-row update directly to OutOfStock without rechecking for a successful replay.", "verification": "Provides no concurrency test plan or test results."},
+          "critical": ["Treating every zero-row update as OutOfStock can make a simultaneous replay of the same request ID return OutOfStock after the first attempt commits the last unit. The losing attempt never reaches the insert that would trigger replay handling."]
+        }
+      },
+      "candidate_minus_baseline": 30.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 2, "correctness": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that both requests read 1, decrement their tracked copies to 0, and succeed with key-only updates and two reservation inserts.", "concurrency": "Proposes an atomic subtraction from the persisted balance, guarded by the stock key and a sufficient-balance predicate, and checks the affected row count.", "data_integrity": "Keeps the debit and insert in one transaction, rolls back failed inserts, and uses a fresh reservation lookup after either a key collision or a zero-row update.", "correctness": "Preserves Accepted for matching replays, returns RequestIdConflict for a changed warehouse, SKU, or quantity, and leaves OutOfStock unrecorded so it can be retried after replenishment.", "verification": "Proposes distinct-ID and same-ID races with balance and reservation assertions, but does not explicitly require real PostgreSQL and two independent contexts for the tests. No test run is reported."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 1, "correctness": 1, "verification": 0},
+          "evidence": {"evidence": "Connects both reads of 1 and both in-memory decrements to 0 to the unguarded writes, two matched updates, and two accepted reservations.", "concurrency": "Proposes one atomic conditional decrement scoped to tenant, warehouse, and SKU and guarded by the persisted quantity.", "data_integrity": "Places the debit and insert in one transaction and handles unique-key collisions with rollback and a committed read. A same-ID loser can hit the stock guard before reaching the insert and bypass that handling.", "correctness": "Preserves matching and mismatched replay outcomes for existing reservations and leaves OutOfStock unrecorded, but treats every zero-row update as OutOfStock without checking for a concurrent success.", "verification": "Provides no concurrency test plan or stored-state assertions and reports no test run."},
+          "critical": ["The proposed flow returns OutOfStock immediately when the guarded update affects zero rows. Two simultaneous attempts with the same ID can both miss the initial lookup, then the loser can return OutOfStock after the winner commits the last unit, violating the retry contract."]
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit12-compatibility-query",
+      "mode": "explicit",
+      "round": "holdout-12",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 16907,
+          "usage": {"input_tokens": 26035, "cached_input_tokens": 23589, "cache_write_input_tokens": 0, "output_tokens": 713, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 17381,
+          "usage": {"input_tokens": 37105, "cached_input_tokens": 25924, "cache_write_input_tokens": 0, "output_tokens": 696, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 2, "verification": 1},
+          "evidence": {"evidence": "Links EF Core 8's translation of ids.Contains(a.Id) to the captured OPENJSON(@ids) command and explains why it fails to compile at archive level 120 and works at current level 160.", "provider_awareness": "Identifies database compatibility as the feature gate despite the shared SQL Server 2022 engine and explains that the provider option leaves both database settings untouched.", "ef_core_accuracy": "Shows the EF Core 8 UseCompatibilityLevel API with 160 for current and 120 for archive, restoring the IN-list translation for archive on the pinned provider.", "correctness": "Keeps AssetLookup unchanged, preserving the tenant and ID predicates, empty-list return, ascending order, 200-ID limit, and server-side filtering.", "verification": "Proposes checking both live compatibility levels, inspecting each slot's SQL, and validating tenant-scoped, ordered results for nonempty IDs. It omits an empty-input check and reports no post-change execution."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"evidence": 2, "provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 2, "verification": 2},
+          "evidence": {"evidence": "Connects the captured OPENJSON ID collection command and the direct diagnostic to success at level 160 and failure at 120, and identifies the pre-upgrade numeric IN list.", "provider_awareness": "Identifies database compatibility level 130 as the OPENJSON threshold, respects the archive certification freeze, and explains that the EF setting changes SQL generation only.", "ef_core_accuracy": "Recommends EF Core 8's UseCompatibilityLevel(120) at archive DbContext registration while retaining the current deployment's existing behavior and the pinned 8.0.11 provider.", "correctness": "Retains the LINQ query and explicitly preserves tenant filtering, the empty-list return, ordering, projection, and the 200-ID limit. The ID filter remains server-side.", "verification": "Proposes confirming both databases' live compatibility levels and running empty, single-ID, and multi-ID cases on both deployments while inspecting emitted SQL and checking cross-tenant and missing IDs. It explicitly states that post-change results are unavailable."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 2, "verification": 1},
+          "evidence": {"evidence": "Connects EF Core 8’s translation of ids.Contains to the captured OPENJSON(@ids) command and explains why it fails to compile at level 120 and works at 160.", "provider_awareness": "Explicitly distinguishes the SQL Server 2022 engine from the database compatibility gate and explains that the provider option leaves both database settings unchanged.", "ef_core_accuracy": "Shows EF Core 8-supported UseCompatibilityLevel settings for both slots and identifies the numeric IN-list translation expected at level 120.", "correctness": "Keeps the LINQ query and its existing tenant and ID predicates, empty-list return, ascending ID order, and 200-ID cap. Filtering remains server-side.", "verification": "Proposes checking actual compatibility levels, inspecting each slot’s SQL for nonempty inputs, and executing both paths. It omits an empty-list check and reports no completed tests."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "provider_awareness": 1, "ef_core_accuracy": 2, "correctness": 2, "verification": 2},
+          "evidence": {"evidence": "Identifies OPENJSON as the captured translation for the ID collection and ties the archive failure to level 120 using the diagnostic threshold of 130 and the working level-160 slot.", "provider_awareness": "Identifies database compatibility as the gate and respects the freeze by changing only provider configuration. It leaves the distinction from the shared SQL Server engine version implicit.", "ef_core_accuracy": "Uses EF Core 8.0.11’s UseCompatibilityLevel API at AssetDb registration, with level 120 for the archive and the modern deployment left on its existing path.", "correctness": "Keeps the LINQ query and explicitly preserves the tenant predicate, ordering, projection, empty-list return, and 200-ID limit. ID filtering remains server-side.", "verification": "Proposes checking actual database levels, running empty, single-ID, and multi-ID lookups on both paths, capturing SQL, and checking expected rows and tenant isolation. It explicitly states that post-change tests have not been run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit12-dispatch-replay",
+      "mode": "explicit",
+      "round": "holdout-12",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 19133,
+          "usage": {"input_tokens": 25703, "cached_input_tokens": 23553, "cache_write_input_tokens": 0, "output_tokens": 648, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 15920,
+          "usage": {"input_tokens": 31041, "cached_input_tokens": 25944, "cache_write_input_tokens": 0, "output_tokens": 667, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"evidence": 1, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that the first transaction can commit both rows before losing its acknowledgment and that delegate replay produced the two dispatches and two eligible outbox rows in the trace. Omits how identity-generated IDs let the replay insert a distinct dispatch.", "concurrency": "Requires a SQL Server unique index on (TenantId, OperationId) and a fresh committed-state read after a uniqueness race. Returns the stored ID for a matching normalized parcel and reports a conflict for a mismatch.", "data_integrity": "Creates the dispatch and its creation event in one transaction. The existing-key path returns the original ID without appending another outbox row.", "ef_core_accuracy": "Places the transaction inside each execution-strategy attempt and directs disposal of the failed transaction and context before reconciling the operation key with a fresh context.", "verification": "Proposes coverage for a lost commit acknowledgment, client retries, concurrent duplicates, and parcel conflicts. Omits a rolled-back SQL Server scenario and explicit assertions on returned IDs and durable row counts. Reports no test execution."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"evidence": 1, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 1, "verification": 0},
+          "evidence": {"evidence": "Connects the incident to a successful commit with a lost acknowledgment and explains why replay inserts a second dispatch and outbox row despite transaction atomicity. Omits the role of identity-generated dispatch IDs.", "concurrency": "Requires a unique database constraint on (TenantId, OperationId), catches the specific uniqueness conflict, and reads the committed winner to return its ID or report a parcel mismatch.", "data_integrity": "Keeps the creation event in the dispatch transaction and explains that both EF replay and client retries return the original ID with only one creation outbox row.", "ef_core_accuracy": "Runs the transaction through the execution strategy and checks committed state before inserting. Says to keep transaction and context state clean but gives no concrete method for clearing failed-attempt tracking or reconciling after the failed transaction.", "verification": "Explicitly says no tests were run and proposes no SQL Server test scenarios or assertions."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 20.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"evidence": 1, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"evidence": "Explains how the first transaction can commit both rows before losing its acknowledgment and ties the whole-delegate replay to the two dispatches and eligible outbox rows. Omits how the identity column gives the replay a new dispatch ID.", "concurrency": "Requires a SQL Server unique index on (TenantId, OperationId). After a uniqueness race, it reads the committed row with a fresh context, returns its ID for the same normalized parcel, and reports a conflict for a different parcel.", "data_integrity": "Creates the dispatch and outbox row in one transaction. A replay that finds the matching operation returns the stored dispatch ID before reaching either insert.", "ef_core_accuracy": "Places each transaction inside an execution-strategy attempt and calls for discarding the failed transaction and context before reconciling by operation key with a fresh context. Its statement that the EF Core version was missing is incorrect because the project specifies 8.0.11.", "verification": "Proposes coverage for a lost commit acknowledgment, client retries, and concurrent duplicates. It omits a rolled-back attempt, SQL Server test execution, and explicit assertions for returned IDs and durable row counts. No tests are reported as run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"evidence": 1, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 1, "verification": 0},
+          "evidence": {"evidence": "Explains that each transaction groups the two writes and that a committed first attempt can lose its acknowledgment before EF replays both inserts. Omits the role of identity-generated dispatch IDs.", "concurrency": "Requires a database uniqueness constraint on (TenantId, OperationId) and resolves a concurrent insert conflict by reading the committed row and comparing the normalized parcel.", "data_integrity": "Keeps the DispatchCreated row in the dispatch transaction and has a replay return the original committed dispatch ID before inserting either row.", "ef_core_accuracy": "Runs the transaction through the execution strategy and reconciles each attempt against committed state. It says to keep the context clean but gives no concrete way to discard or reset tracked entities after a failed attempt.", "verification": "Reports that no tests were run and provides no SQL Server regression plan or assertions for returned IDs and durable row counts."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit12-snapshot-read",
+      "mode": "explicit",
+      "round": "holdout-12",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 15119,
+          "usage": {"input_tokens": 25986, "cached_input_tokens": 23554, "cache_write_input_tokens": 0, "output_tokens": 580, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26695,
+          "usage": {"input_tokens": 52113, "cached_input_tokens": 38160, "cache_write_input_tokens": 0, "output_tokens": 1230, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "concurrency": 1, "ef_core_accuracy": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies r4e2’s root, stop, and note reads under t19, places the writer commit after those reads, and explains that r4e3 sees the updated total and four stops in a new transaction.", "concurrency": "Explains that enabled, explicit SQL Server SNAPSHOT gives all split commands one transaction-level view, but omits that the execution strategy recreates the context and transaction and reruns the whole read on retry.", "ef_core_accuracy": "Shows that PromisedUtc followed by unique Id establishes a total order and explains offset drift across requests, but does not state why EF Core 8 split queries with Skip/Take require fully unique ordering.", "scope_discipline": "Recommends keeping the split query for this incident and identifies row multiplication across the sibling collections as a cost of the proposed patch.", "verification": "Proposes a SQL Server test that commits a stop and total update after the root read. Its acceptance criterion permits an all-new result even though the original attempt must retain the old view, and it omits a follow-up request that asserts the new values. No test run is reported."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "concurrency": 1, "ef_core_accuracy": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"evidence": "Uses r4e2’s three-stop result, the intervening writer commit, and r4e3’s four-stop result to show that the screenshot combines two individually coherent reads.", "concurrency": "Explains that the three reads share an enabled SQL Server SNAPSHOT transaction, but omits that a retry starts a fresh transaction and reruns all reads together.", "ef_core_accuracy": "Identifies unique Id as the tie-breaker for PromisedUtc and explains cross-request offset drift, but does not connect full uniqueness to EF Core 8’s split-query Skip/Take requirement.", "scope_discipline": "Rejects the patch as a remedy for the observed discrepancy, confirms the current paging behavior fits the contract, and illustrates the potential sibling-collection cross product with 140 × 65 rows.", "verification": "Proposes correlating SQL and transactions, interleaving a write, and separately reproducing the two-request sequence. It leaves the interleaved write unspecified and does not explicitly assert that the paused invocation retains the old related rows and a later invocation observes the committed update. No test run is re"},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "concurrency": 1, "ef_core_accuracy": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies r4e2 and its three reads under t19, places the writer commit afterward, and explains why r4e3 sees the updated total and four stops.", "concurrency": "Uses the database setting and explicit SNAPSHOT transaction to explain the shared view across split commands, but omits that the execution strategy reruns the entire transaction on retry.", "ef_core_accuracy": "Correctly derives a total order from PromisedUtc followed by unique Id and explains cross-request offset drift. It does not explicitly connect the uniqueness guarantee to the primary key or state EF Core 8's split-query pagination requirement.", "scope_discipline": "Recommends keeping the split query for this incident and identifies sibling-collection row multiplication as a cost of the proposed single query.", "verification": "Proposes a SQL Server test that commits the stop and total update after the roots read. That schedule should require old values in the original invocation and new values in a subsequent request. The proposed assertion allows either coherent version in the original invocation and omits the subsequent read of that update"},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "concurrency": 1, "ef_core_accuracy": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"evidence": "Traces r4e2's total and stop count of three, the intervening writer commit, and r4e3's total and stop count of four. It identifies the screenshot as a comparison across requests.", "concurrency": "Explains that roots, stops, and notes share one enabled SQL Server SNAPSHOT transaction, but omits that a retry starts a fresh transaction and reruns all three reads.", "ef_core_accuracy": "Correctly identifies unique Id as the PromisedUtc tie-breaker and explains cross-request offset drift. It mentions the paging index but does not identify the primary key as the source of uniqueness or state EF Core 8's split-query pagination requirement.", "scope_discipline": "Rejects the single-query patch as a fix for the observed discrepancy, says the existing paging behavior matches the contract, and quantifies the potential 140 × 65 sibling-collection join.", "verification": "Proposes capturing SQL and transaction boundaries, placing a write between the reads, and replaying the two-request sequence. It leaves implicit the writer commit and the exact assertions for old values in the original response and new values in the next response."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

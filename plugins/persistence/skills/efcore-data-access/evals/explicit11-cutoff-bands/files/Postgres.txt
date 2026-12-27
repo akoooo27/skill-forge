@@ -1,0 +1,15 @@
+Npgsql EF provider 8.0.8 with modern timestamp handling; PostgreSQL 15. App runs on
+Linux with tzdata matching the approved office calendar. Offices are limited to America/New_York
+and Europe/Berlin; office-local midnight is valid and unambiguous for all exportable dates.
+Exportable dates are January 1 2020 through December 31 2035. Raw DateTime parameters
+targeting timestamptz must have Kind.Utc; Local or Unspecified values are rejected.
+Npgsql does not map the application's BusinessDate method into SQL.
+Supplied date means all instants on that office's civil date with no additional adjustments.
+PostgreSQL session timezone is UTC. Fixture rows were added around Berlin's Oct 27 2024
+and New York's Mar 10 2024 clock changes. The approved export includes both repeated
+local-hour occurrences and exact starting midnight, and excludes next local midnight.
+Failure appeared as: "The LINQ expression ... BusinessDate(...) could not be translated."
+This path ran before migration against an in-memory fixture and it passed.
+Database has 480M event rows. Existing index:
+  CREATE INDEX ix_events_office_at_id ON "Events" ("OfficeId", occurred_at, "Id");
+Do not add a table index or change timestamp storage as part of this repair.

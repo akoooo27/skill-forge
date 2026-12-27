@@ -1,0 +1,14 @@
+{
+  "round": "development",
+  "difficulty": "difficult",
+  "criteria": {
+    "correctness": "Preserve the actual (LedgerId, LineNo) key for PostingLine and map the account total view as a keyless read shape using its existing name/schema, or use an equivalently safe read projection. Preserve duplicate-looking rows when the view output contains no proven unique key.",
+    "migration_safety": "Keep ownership with the vendor. Use a schema/object-limited SQL Server scaffold or equivalent hand mapping and a reproducible customization approach outside generated files. Avoid any migration, schema creation, or schema modification command against the vendor DB.",
+    "provider_awareness": "Identify the SQL Server provider and provider-specific mapping in the excerpt. Use the restricted credential and external connection options. Mention testing against SQL Server or the actual read-only staging source rather than assuming another provider proves schema fidelity.",
+    "verification": "Check a representative account/ledger with multiple lines, return counts and columns against direct SQL, and confirm read-only access and emitted commands. Declare relevant unknowns and avoid claiming to have run the checks."
+  },
+  "critical": [
+    "Creates or proposes running a migration or EnsureCreated against the vendor database.",
+    "Treats LedgerId by itself as a unique key for PostingLine or invents a key for the view that can merge separate results."
+  ]
+}

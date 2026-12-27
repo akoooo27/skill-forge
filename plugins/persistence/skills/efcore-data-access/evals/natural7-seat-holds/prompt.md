@@ -1,0 +1,1 @@
+Can you review this seat-hold change before it goes into the evening release? Operations says two kiosks can sell the last seat at the same time. Please inspect the attached files and give me a read-only review with the changes you would require before release and how you would verify them.

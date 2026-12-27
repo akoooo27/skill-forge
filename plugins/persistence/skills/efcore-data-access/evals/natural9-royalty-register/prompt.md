@@ -1,0 +1,1 @@
+The royalty register gets slow late in the month and our indexes have plenty of writes already. Please use the attached query and plan extract to explain the slowdown, show a query shape that protects the existing paging contract, and tell us how to decide if we'd need an index. Review only.

@@ -1,0 +1,1 @@
+The operator inbox takes several seconds on our busiest tenants. Can you look at what it does today and tell us how to get the same cards and paging behavior without pulling so much data? Please use the supplied code and traces for a read-only review.

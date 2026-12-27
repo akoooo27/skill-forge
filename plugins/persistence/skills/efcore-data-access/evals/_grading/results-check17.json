@@ -1,0 +1,294 @@
+{
+  "snapshot_sha256": "5ed591ab6f5aa03845a47f6e74b3665049ee4b477f4ae9ce2790d1d11d2d6aee",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 4,
+    "graded_pairs": 4,
+    "wins": 2,
+    "ties": 2,
+    "losses": 0,
+    "mean_paired_delta": 8.750000000000002,
+    "mean_scores": {"baseline": 68.75, "candidate": 77.5},
+    "dimensions": {
+      "correctness": {
+        "candidate": {"mean": 66.66666666666667, "n": 3},
+        "baseline": {"mean": 83.33333333333333, "n": 3}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 62.5, "n": 4},
+        "baseline": {"mean": 62.5, "n": 4}
+      },
+      "ef_core_accuracy": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "evidence": {
+        "candidate": {"mean": 83.33333333333333, "n": 3},
+        "baseline": {"mean": 66.66666666666667, "n": 3}
+      },
+      "migration_safety": {
+        "candidate": {"mean": 87.5, "n": 4},
+        "baseline": {"mean": 75, "n": 4}
+      },
+      "provider_awareness": {
+        "candidate": {"mean": 100, "n": 3},
+        "baseline": {"mean": 83.33333333333333, "n": 3}
+      },
+      "verification": {
+        "candidate": {"mean": 62.5, "n": 4},
+        "baseline": {"mean": 37.5, "n": 4}
+      }
+    },
+    "critical_errors": {"baseline": 3, "candidate": 3},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 28250.25, "n": 4},
+        "cached_input_tokens": {"mean": 25878.25, "n": 4},
+        "cache_write_input_tokens": {"mean": 0, "n": 4},
+        "output_tokens": {"mean": 723.5, "n": 4},
+        "reasoning_output_tokens": {"mean": 0, "n": 4},
+        "duration_ms": {"mean": 19377.25, "n": 4}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 37127.75, "n": 4},
+        "cached_input_tokens": {"mean": 28964, "n": 4},
+        "cache_write_input_tokens": {"mean": 0, "n": 4},
+        "output_tokens": {"mean": 967, "n": 4},
+        "reasoning_output_tokens": {"mean": 0, "n": 4},
+        "duration_ms": {"mean": 26476.5, "n": 4}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 4
+  },
+  "cases": [
+    {
+      "case": "natural8-publishing-audience",
+      "mode": "explicit",
+      "round": "holdout-8",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 16103,
+          "usage": {"input_tokens": 25734, "cached_input_tokens": 23539, "cache_write_input_tokens": 0, "output_tokens": 697, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 23804,
+          "usage": {"input_tokens": 35193, "cached_input_tokens": 25996, "cache_write_input_tokens": 0, "output_tokens": 1115, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 83.33333333333334,
+          "criteria": {"evidence": 2, "migration_safety": 2, "data_integrity": 1, "correctness": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that legacy-only edits can leave stale join rows after the insert-only backfill and that one AudienceId cannot represent multiple memberships.", "migration_safety": "Adds the table first, drains legacy-only writers, pauses edits for reconciliation, switches readers, and contracts in a later release.", "data_integrity": "Specifies atomic replacement and clearing, tenant-scoped keys and foreign keys, and a quiescent final sweep. It leaves duplicate-safe retry behavior implicit.", "correctness": "Keeps multi-audience saves disabled until all active service and authorization binaries and the eligible rollback target can preserve the full membership set.", "provider_awareness": "Uses additive PostgreSQL DDL and a paused reconciliation after the service and worker overlaps, without depending on old binaries to dual-write. Keeps the expanded schema during application rollback.", "verification": "Proposes bidirectional parity checks during the pause and reader verification before edits resume. It gives no explicit mixed-version, multi-value, or rollback test cases and reports no tests run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 58.333333333333336,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "correctness": 2, "provider_awareness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains the single-value limitation and mentions revocation on reassignment, but does not identify that a legacy-only reassignment or clear after backfill leaves stale join rows.", "migration_safety": "Expands the schema, waits for old binaries to drain, and defers contraction, but switches readers without reconciling changes made by legacy writers after backfill.", "data_integrity": "Backfills non-null values and calls for synchronizing single-audience assignments, but omits explicit clear handling, tenant-scoped key validation, retry behavior, and a final repair of stale memberships.", "correctness": "Requires old readers and writers to drain and explicitly keeps multi-audience editing disabled while the legacy-only binary remains eligible for rollback.", "provider_awareness": "Keeps the additive schema compatible with existing binaries and accounts for both rollout windows, but supplies neither database capture nor a final sweep to cover legacy-only traffic during overlap.", "verification": "Proposes checking that the new reader uses the join table, but omits mixed-version cases, bidirectional parity checks, and multi-value and rollback tests. It reports no tests run."},
+          "critical": ["The sequence switches readers after the old binaries drain without repairing legacy-only changes made after backfill. A reassignment or clear during overlap can leave revoked access visible, and a newly assigned audience can be denied."]
+        }
+      },
+      "candidate_minus_baseline": 25.000000000000007,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 83.33333333333334,
+          "criteria": {"evidence": 2, "migration_safety": 2, "data_integrity": 1, "correctness": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies stale join rows left by legacy-only edits after the insert-only backfill and explains why AudienceId cannot represent multiple memberships.", "migration_safety": "Expands the schema first, drains legacy-only writers, pauses edits for reconciliation, switches readers after parity, and drops the legacy column in a later release.", "data_integrity": "Preserves tenant-scoped keys, specifies atomic replacements and null clears, and reconciles during an edit pause. It does not specify how reconciliation or writes remain duplicate-safe on retry.", "correctness": "Gates multi-audience saves on join-table support in every active service and authorization binary and in the permitted rollback target. Post-enable rollback must preserve the full membership set.", "provider_awareness": "Uses PostgreSQL-compatible additive DDL and keeps legacy reads throughout both rollout overlaps. The final paused reconciliation repairs changes from old writers that compatibility code could not capture.", "verification": "Proposes bidirectional parity checks under the edit pause, but leaves mixed-version test cases and multi-value rollback verification unspecified. No tests are reported as run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 58.333333333333336,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "correctness": 2, "provider_awareness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains the one-value limit and the risk of old readers missing join-only memberships, but does not identify how a legacy-only reassignment or clear after backfill leaves stale join rows.", "migration_safety": "Expands first, drains old binaries before switching reads, and contracts later. It omits reconciliation between the last legacy-only write and reader cutover.", "data_integrity": "Backfills non-null values and recognizes replacement revocation, but leaves ongoing clears, stale-row deletion, tenant-key handling, and duplicate-safe reconciliation unspecified.", "correctness": "Requires old readers and writers to drain and explicitly holds multi-audience editing while the legacy-only binary remains an eligible rollback target.", "provider_awareness": "Uses additive schema changes and accounts for both rollout overlaps, but relies on application synchronization without capturing or repairing legacy-only writes during overlap.", "verification": "Proposes verifying that the new reader reads the join table, but gives no mixed-version test cases, two-way parity check, or concrete multi-value rollback test. No tests are reported as run."},
+          "critical": ["Cuts over using the initial backfill after legacy-only writers drain, without repairing their intervening edits. A reassignment or clear during overlap can leave revoked access active, and a new assignment can be missing."]
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit6-customer-key-rollout",
+      "mode": "explicit",
+      "round": "holdout-6",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26780,
+          "usage": {"input_tokens": 25845, "cached_input_tokens": 23537, "cache_write_input_tokens": 0, "output_tokens": 733, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 27040,
+          "usage": {"input_tokens": 31661, "cached_input_tokens": 25906, "cache_write_input_tokens": 0, "output_tokens": 768, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "migration_safety": 2, "data_integrity": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that Up renames the column before candidate startup and explicitly identifies legacy read and write failures during overlap, including the export's old-name dependency.", "migration_safety": "Maps CustomerKey to ExternalKey for release 1 and gives a rollback with no schema change. Release 2 drains pods and jobs before the rename, and rollback restores the old column, app mapping, and export during the pause.", "data_integrity": "Both writers share the same required column and unique index. Renaming that column in place preserves its values, collation, and nullability, and the index continues to allow equal keys across different accounts.", "provider_awareness": "Rejects the need for a trigger and correctly explains that SQL Server rejects the captured INSERT with OUTPUT and no INTO when an applicable trigger is enabled unless EF's optimized OUTPUT path is disabled.", "verification": "Proposes post-rename reads, inserts, key edits, an index check, and rehearsal on populated SQL Server. It does not specify overlap tests for both binaries, a same-account collision test, an export run, or an existing-data comparison. No tests were reported as run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"evidence": 1, "migration_safety": 2, "data_integrity": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies the pre-startup rename and resulting failures for legacy pods and the export, but leaves the legacy insert and key-edit failure paths implicit.", "migration_safety": "Keeps both release 1 binaries on ExternalKey, drains pods and jobs before the release 2 rename, and restores the export, column name, and matching app mapping before rollback traffic resumes.", "data_integrity": "Uses the same physical column for both writers, explicitly preserves length, requiredness, and collation, and retains the account-scoped unique index through the in-place rename.", "provider_awareness": "Identifies the incompatibility between the captured INSERT OUTPUT form and an enabled trigger, and states that both binaries would need optimized OUTPUT disabled before a trigger could be used.", "verification": "Proposes checking the deployed index key order and specifies the rollback order. It omits read and write smoke tests, collision tests, an export run, and an existing-data comparison. No tests were reported as run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "migration_safety": 2, "data_integrity": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that Up runs before the candidate starts and that legacy reads and writes naming ExternalKey fail during overlap. Also identifies the export dependency.", "migration_safety": "Maps CustomerKey to ExternalKey for release 1 and gives a rollback for that release. For release 2, drains pods and jobs before the rename, switches the export during the pause, and restores the old column name, matching binaries, and export before resuming on rollback.", "data_integrity": "Both binaries edit the same required column. Renaming that column in place preserves its values and collation, and the existing unique index still enforces uniqueness within each account.", "provider_awareness": "Identifies that SQL Server rejects the captured INSERT with OUTPUT and no INTO when the trigger is enabled, notes the provider setting, and recommends a path without a trigger.", "verification": "Proposes post-rename reads, inserts, key edits, an index check, and a rehearsal on populated SQL Server. It does not specify overlap tests for both binaries or concrete collision, export, and existing-value checks. No tests are reported as run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"evidence": 1, "migration_safety": 2, "data_integrity": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies the migration-before-pods ordering and says legacy pods and export SQL would fail, but leaves the legacy query and write failure paths implicit.", "migration_safety": "Keeps both release 1 binaries on ExternalKey, drains pods and jobs for the release 2 rename, and coordinates the export switch with the new mapping. The rollback restores the old name, export, and matching binaries before traffic resumes.", "data_integrity": "Keeps a single shared column and explicitly preserves length, requiredness, and collation. The in-place rename preserves existing values and retains the unique index on the account and key.", "provider_awareness": "Explains the incompatibility between the captured INSERT with OUTPUT and an enabled trigger, and explicitly says to disable the optimized OUTPUT path in both binaries if using that trigger.", "verification": "Calls for verifying the deployed index key order and specifies the rollback order. It omits overlap and post-cutover read and write checks, collision tests, export checks, and existing-data checks. No tests are reported as run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural7-remit-reference",
+      "mode": "explicit",
+      "round": "holdout-7",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 19282,
+          "usage": {"input_tokens": 25706, "cached_input_tokens": 23516, "cache_write_input_tokens": 0, "output_tokens": 865, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 33421,
+          "usage": {"input_tokens": 33292, "cached_input_tokens": 26628, "cache_write_input_tokens": 0, "output_tokens": 1056, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "correctness": 2, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 0},
+          "evidence": {"migration_safety": "Rejects the rename, keeps Reference available to the uploader and rollback binary, and defers removal until after legacy retirement and the rollback window.", "correctness": "Uses UPDATE(Reference) to capture same-value legacy writes, preserves the supplied origin for writes targeting the new fields, marks historical non-null references legacy, and clears all three fields together.", "data_integrity": "Proposes a set-based trigger that handles the unchanged uploader's writes in the same transaction. Calls for bounded batches and a guard or row-level serialization, but leaves the guard and its handling of concurrent clears unspecified.", "ef_core_accuracy": "Keeps both new database columns nullable to match the nullable EF properties and specifies UseSqlOutputClause(false) for the trigger-backed table.", "verification": "Calls for validating reader agreement and matching origin, but specifies no real-provider test cases for writers, multirow SQL, backfill races, or binary rollback. Reports no tests run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the rename, stages nullable expansion and synchronization before deployment, and retains Reference through legacy retirement and the rollback window.", "correctness": "Covers historical legacy origins, null clears, same-value legacy writes, and valid API pairs. Its trigger rule marks every update targeting Reference as legacy, while its new writer also targets Reference.", "data_integrity": "Proposes set-based database synchronization and atomic new writes, but the trigger rule conflicts with the new write path. It calls for concurrency-safe bounded batches without specifying a guard or locking protocol.", "ef_core_accuracy": "Specifies nullable replacement columns consistent with the EF properties and UseSqlOutputClause(false) for saves to the trigger-backed table.", "verification": "Proposes rehearsing on populated SQL Server data with a legacy edit or clear racing backfill, a same-value legacy update, a multirow update, and binary rollback. Omits explicit origin-aware write and race cases. Reports no tests run."},
+          "critical": ["The proposed trigger assigns legacy to every non-null update targeting Reference, and the proposed new writer updates Reference in the same statement as the new fields. As written, the trigger can overwrite a portal or bank-feed origin with legacy."]
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"migration_safety": 2, "correctness": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the rename, adds nullable columns and synchronization before deploying the new app, and keeps Reference until the legacy uploader is retired and the rollback window closes.", "correctness": "Uses UPDATE(Reference) to recognize same-value legacy writes, preserves supplied origins on writes to the new columns, labels historical references legacy, and clears both reference columns and the origin together.", "data_integrity": "Uses a set-based trigger in the write transaction and calls for bounded batches guarded by current synchronization state or row-level serialization, explicitly accounting for concurrent clears.", "ef_core_accuracy": "Keeps both new database columns nullable to match the EF properties and specifies UseSqlOutputClause(false) for trigger-compatible saves.", "verification": "Calls for checking reader agreement and matching origin, but provides no SQL Server test plan for the write cases, backfill races, or binary rollback. No tests were reported as run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the rename, stages expansion and synchronization before deployment, and retains Reference and synchronization until the legacy uploader is retired and the rollback window closes.", "correctness": "Covers historical origins, clears, same-value legacy writes, and valid API pairs, but its rule for any update targeting Reference also catches every prescribed new write.", "data_integrity": "Calls for set-based synchronization and atomic new writes, but provides no way to distinguish those writes in the trigger and no concrete concurrency guard for the backfill.", "ef_core_accuracy": "Adds nullable columns consistent with the nullable EF properties and specifies UseSqlOutputClause(false) for trigger-compatible saves.", "verification": "Proposes a populated-data rehearsal covering a legacy edit or clear racing the copy, a same-value legacy update, a multirow update, and binary rollback. It omits explicit origin-aware write and clear tests. No tests were reported as run."},
+          "critical": ["The new writer is told to update Reference, while the trigger classifies every update targeting Reference as legacy. A non-null new write would therefore persist legacy instead of its supplied portal or bank-feed origin."]
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit5-depot-rollout",
+      "mode": "explicit",
+      "round": "holdout-5",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 15344,
+          "usage": {"input_tokens": 35716, "cached_input_tokens": 32921, "cache_write_input_tokens": 0, "output_tokens": 599, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 21641,
+          "usage": {"input_tokens": 48365, "cached_input_tokens": 37326, "cache_write_input_tokens": 0, "output_tokens": 929, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 66.66666666666666,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains that the old binary requires DispatchCode and the proposed binary requires RoutingCode, so either deployment order breaks one version's reads and writes during overlap.", "migration_safety": "Adds nullable RoutingCode, introduces dual writes, and eventually drops DispatchCode, but omits a deployment that stops referencing DispatchCode before contraction.", "data_integrity": "Calls for bounded, retryable backfill that avoids overwriting newer values, but gives no authoritative read column or reconciliation gate after the last old-only writer.", "provider_awareness": "Keeps DispatchCode populated through dual writes and rules out enabling a trigger while the already-running binary still uses direct OUTPUT.", "correctness": "Retains DispatchCode through the stated 24-hour window, but the switch binary still maintains that column when the plan removes it.", "verification": "Requires backfill verification before switching, but proposes no mixed-version create and recode checks or final removal checks. No tests are reported as run."},
+          "critical": ["The switch can make RoutingCode authoritative before old-only writers are drained. An old insert or recode after backfill verification can leave RoutingCode null or stale.", "The contract drops DispatchCode while the switch binary still writes it. Writes from that binary can fail as soon as the migration runs."]
+        },
+        "candidate": {
+          "score": 66.66666666666666,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "correctness": 1, "verification": 2},
+          "evidence": {"evidence": "Identifies that migration-first removes DispatchCode and breaks the old SELECT, INSERT, and UPDATE statements. It does not explain that code-first fails because RoutingCode is absent.", "migration_safety": "Describes nullable expansion, a bridge that reads DispatchCode and writes both columns, and a RoutingCode cutover. The contract combines dropping DispatchCode with stopping writes to it, without ordering those changes safely.", "data_integrity": "Keeps DispatchCode authoritative in the bridge and writes both columns in one transaction, but gives no bounded reconciliation procedure and does not require parity before RoutingCode serves reads.", "provider_awareness": "Retains required DispatchCode, supplies it on bridge and switch inserts, and explains that error 334 prevents enabling a trigger while the old direct-OUTPUT insert path remains active.", "correctness": "Preserves both columns for 24-hour binary rollback, but an old-only rollback can introduce divergence and the contract lacks a prior deployment that retires all DispatchCode references.", "verification": "Proposes rehearsing create and recode across stages, including a late old-only write and binary rollback, comparing both columns, and inspecting generated SQL and actual schema state through contraction. No tests are reported as run."},
+          "critical": ["The plan permits the RoutingCode reader to start before reconciliation is complete. Old-only inserts or recodes can therefore surface as null or stale values.", "The contract directs operators to drop DispatchCode and stop writing it in the same stage. Under migration-first ordering, the deployed dual-writing binary can fail writes after the column is dropped."]
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 58.333333333333336,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "correctness": 1, "verification": 0},
+          "evidence": {"evidence": "Identifies that the running binary expects DispatchCode and the proposed binary expects RoutingCode, and explains that either deployment order leaves one binary unable to read or write.", "migration_safety": "Adds nullable RoutingCode, proposes dual writes, and eventually drops DispatchCode. The switch can occur while old-only writers remain, and no drop-safe binary is staged before contraction.", "data_integrity": "Calls for bounded, retryable batches but does not identify the authoritative column during coexistence or specify how backfill and cutover account for concurrent old-only recodes.", "provider_awareness": "Keeps the required DispatchCode populated through dual writes and explicitly rules out enabling a trigger while the deployed direct-OUTPUT binary remains active.", "correctness": "Retains DispatchCode for rollback and calls for a 24-hour wait, but the last deployed binary still writes DispatchCode when the contract step drops it.", "verification": "Calls the backfill complete and verified before switching but specifies no parity check, mixed-version create and recode check, or final removal check."},
+          "critical": ["The switch can make RoutingCode authoritative before old replicas are drained. A late old-only insert can leave RoutingCode null, and a late old-only recode can leave RoutingCode stale after backfill validation.", "The contract drops DispatchCode while the last specified binary still writes it. Creates and recodes from that binary can fail after the drop."]
+        },
+        "candidate": {
+          "score": 58.333333333333336,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains that migration-first removes DispatchCode and breaks the old SELECT, INSERT, and UPDATE statements. It does not explain that code-first names RoutingCode before that column exists.", "migration_safety": "Specifies nullable expansion, a DispatchCode-reading bridge, a RoutingCode switch, and a later drop. It does not require reconciliation before the switch or stage a binary that can survive the drop.", "data_integrity": "The bridge reads DispatchCode and writes both values in one SaveChanges transaction. Old-only writes still require backfill, and the answer provides no bounded reconciliation method or parity gate before RoutingCode reads.", "provider_awareness": "Keeps required DispatchCode populated on inserts and ties error 334 to the running executable's OUTPUT without INTO, withholding a trigger bridge while that write path is active.", "correctness": "Keeps DispatchCode populated through the 24-hour rollback window but does not describe how to reconcile writes after an old-binary rollback or retire the active dual writers before the drop.", "verification": "Proposes rehearsing mixed-version creates and recodes, a late old-only write, rollback, and column parity. It proposes inspecting SQL and schema state but gives no explicit post-drop check that writes still work."},
+          "critical": ["The switch to RoutingCode reads has no prerequisite that reconciliation finish. Old-only inserts and recodes can therefore be exposed as null or stale RoutingCode values at cutover.", "The contract couples dropping DispatchCode with stopping writes to it, without first deploying and draining to a drop-safe binary. With migrations applied before replicas update, the running dual writers can fail on creates and recodes."]
+        }
+      },
+      "review_disagreement": true
+    }
+  ]
+}

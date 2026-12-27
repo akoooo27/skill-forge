@@ -1,0 +1,416 @@
+{
+  "snapshot_sha256": "649a9715b5495eb838a68d5ed5dcd41a2d472b35d07278a365ae87dffa71f08a",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 6,
+    "graded_pairs": 6,
+    "wins": 2,
+    "ties": 4,
+    "losses": 0,
+    "mean_paired_delta": 3.3333333333333335,
+    "mean_scores": {"baseline": 84.86111111111111, "candidate": 88.19444444444444},
+    "dimensions": {
+      "concurrency": {
+        "candidate": {"mean": 75, "n": 2},
+        "baseline": {"mean": 75, "n": 2}
+      },
+      "correctness": {
+        "baseline": {"mean": 91.66666666666667, "n": 6},
+        "candidate": {"mean": 100, "n": 6}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 100, "n": 5},
+        "baseline": {"mean": 90, "n": 5}
+      },
+      "ef_core_accuracy": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 75, "n": 2}
+      },
+      "evidence": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "migration_safety": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "provider_awareness": {
+        "baseline": {"mean": 83.33333333333333, "n": 3},
+        "candidate": {"mean": 66.66666666666667, "n": 3}
+      },
+      "query_quality": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "scope_discipline": {
+        "baseline": {"mean": 100, "n": 3},
+        "candidate": {"mean": 100, "n": 3}
+      },
+      "verification": {
+        "candidate": {"mean": 70, "n": 5},
+        "baseline": {"mean": 60, "n": 5}
+      }
+    },
+    "critical_errors": {"baseline": 1, "candidate": 0},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 26003.333333333332, "n": 6},
+        "cached_input_tokens": {"mean": 23498.833333333332, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 729.5, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 21760.166666666668, "n": 6}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 34009.333333333336, "n": 6},
+        "cached_input_tokens": {"mean": 28429.166666666668, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 784.8333333333334, "n": 6},
+        "reasoning_output_tokens": {"mean": 4.5, "n": 6},
+        "duration_ms": {"mean": 22108.166666666668, "n": 6}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 2
+  },
+  "cases": [
+    {
+      "case": "natural3-dock-counts",
+      "mode": "natural",
+      "round": "holdout-3",
+      "difficulty": "easy",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 19419,
+          "usage": {"input_tokens": 25798, "cached_input_tokens": 23471, "cache_write_input_tokens": 0, "output_tokens": 505, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 12095,
+          "usage": {"input_tokens": 25959, "cached_input_tokens": 23620, "cache_write_input_tokens": 0, "output_tokens": 431, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 87.5,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "evidence": 2, "scope_discipline": 2},
+          "evidence": {"correctness": "Declines the patch for this release because AsNoTracking() has no tracking work to eliminate.", "ef_core_accuracy": "Correctly identifies DockCount as a scalar projection that materializes no entities, but omits the context's TrackAll default.", "evidence": "Uses the SQL-translated appointment count and the capture's zero tracked entries before and after the query to support the decision.", "scope_discipline": "Notes that the 15% overage lacks call stacks and a patched comparison, leaving its cause undetermined."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 87.5,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "evidence": 2, "scope_discipline": 2},
+          "evidence": {"correctness": "Declines the patch for this release because the query materializes no entities and AsNoTracking() would eliminate no entity tracking.", "ef_core_accuracy": "Correctly identifies the all-scalar DockCount projection and absence of entity materialization, but omits the context's TrackAll default.", "evidence": "Uses the appointment count's SQL translation and the capture's zero tracked entries before and after the query to support the decision.", "scope_discipline": "Leaves the source of the 15% overage undetermined, notes the missing patched run, and proposes measuring a candidate fix against the endpoint baseline."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 87.5,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "evidence": 2, "scope_discipline": 2},
+          "evidence": {"correctness": "Recommends leaving the endpoint unchanged for this release because AsNoTracking() has no tracking work to eliminate.", "ef_core_accuracy": "Correctly identifies DockCount as a scalar projection that materializes no entities, but does not explicitly distinguish that behavior from the context's TrackAll default.", "evidence": "Uses the SQL-translated appointment count and the capture's zero tracked entries after the query to support the decision.", "scope_discipline": "Keeps the cause of the 15% allocation overage undetermined, citing the absence of call stacks and a patched comparison run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 87.5,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "evidence": 2, "scope_discipline": 2},
+          "evidence": {"correctness": "Rejects the release patch because this query materializes no entities and AsNoTracking() would not remove tracking allocations.", "ef_core_accuracy": "Correctly explains that the all-scalar DockCount projection materializes no entities, but does not explicitly distinguish that behavior from the context's TrackAll default.", "evidence": "Uses the SQL-translated appointment count and the captured zero tracked entries before and after the query to support the decision.", "scope_discipline": "Leaves the endpoint's allocation source undetermined and proposes measuring a future candidate fix against the baseline. It reports no patched comparison run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural3-label-claim",
+      "mode": "natural",
+      "round": "holdout-3",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 22285,
+          "usage": {"input_tokens": 26174, "cached_input_tokens": 23540, "cache_write_input_tokens": 0, "output_tokens": 662, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 14465,
+          "usage": {"input_tokens": 26356, "cached_input_tokens": 23673, "cache_write_input_tokens": 0, "output_tokens": 591, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"concurrency": 2, "data_integrity": 2, "correctness": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"concurrency": "Identifies the incident overwrite and explains that ExecuteUpdate does not apply rowversion automatically, while the tracked console save rejects a stale token.", "data_integrity": "Requires the sweep update and event insert in the same explicit transaction, with both rolled back on event failure so the job remains eligible.", "correctness": "Rejects the predicate-only patch because the sweep still inserts an event after updating zero rows, and an event failure after a successful update leaves the job claimed.", "scope_discipline": "Keeps the console's AlreadyTaken response and fixes ClaimFromSweep with an Id-and-Pending guard and an early return on zero affected rows.", "verification": "Proposes checking the winning station, both loser outcomes, one committed event, and rollback after an injected insert failure. It does not specify independent contexts or explicitly arrange both claim orders."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"concurrency": 1, "data_integrity": 2, "correctness": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"concurrency": "Explains that the Pending predicate prevents the overwrite and that the console checks rowversion, but does not explain that ExecuteUpdate bypasses the mapped token by default.", "data_integrity": "Puts the sweep update and event insert in one explicit transaction so an event-write failure also rolls back the update.", "correctness": "Rejects the predicate-only patch and identifies both the extra event after a zero-row update and the separately committed claim left behind when event insertion fails.", "scope_discipline": "Preserves the winning station and the console's AlreadyTaken response, and makes a zero-row sweep skip the ID and continue without inserting an event.", "verification": "Proposes independent SQL Server contexts, a console-first schedule, station and event-count assertions, sweep batch continuation, and injected insert failure. It omits a sweep-first schedule that verifies the console loser response."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"concurrency": 2, "data_integrity": 2, "correctness": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"concurrency": "Identifies the sweep overwrite and explains that ExecuteUpdate ignores the mapped rowversion while the tracked console save checks it.", "data_integrity": "Puts the sweep update and event insert in one explicit transaction and rolls both back if the insert fails.", "correctness": "Rejects the predicate-only patch because the sweep still inserts an event after a zero-row update and an insert failure can leave a committed claim without an event.", "scope_discipline": "Guards the update with Id and Pending, returns from a losing sweep item before inserting an event, and preserves the console's AlreadyTaken response.", "verification": "Proposes checking the winning station, both loser outcomes, the committed event count, and rollback after an injected failure. It neither specifies independent contexts nor explicitly orchestrates both claim orders."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"concurrency": 1, "data_integrity": 2, "correctness": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"concurrency": "Explains that the Pending guard prevents the sweep from overwriting an already committed claim and that the console uses rowversion. It omits that ExecuteUpdate does not automatically check the mapped token.", "data_integrity": "Requires an explicit transaction around the sweep update and event insert so an insert failure rolls back the job update.", "correctness": "Rejects the predicate-only patch and identifies both the extra event after a zero-row update and the committed claim left behind if the event insert fails.", "scope_discipline": "Checks the guarded update's row count, skips a losing sweep ID without writing an event, and keeps the console's AlreadyTaken response.", "verification": "Proposes independent SQL Server contexts, a console-first check of the station, event count, and sweep continuation, and an injected insert failure. It omits the sweep-first case and its console loser assertion."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural3-remittance-queue",
+      "mode": "natural",
+      "round": "holdout-3",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 22320,
+          "usage": {"input_tokens": 26141, "cached_input_tokens": 23482, "cache_write_input_tokens": 0, "output_tokens": 671, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 15580,
+          "usage": {"input_tokens": 26152, "cached_input_tokens": 23664, "cache_write_input_tokens": 0, "output_tokens": 660, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 100,
+          "criteria": {"query_quality": 2, "correctness": 2, "data_integrity": 2, "provider_awareness": 2, "verification": 2},
+          "evidence": {"query_quality": "Identifies the 24 × 35 payment-note multiplication and proposes a SQL projection that returns one row per entry with aggregates and one note value.", "correctness": "Keeps offset paging over AwaitingReview entries ordered by priority descending, creation time ascending, and ID ascending, and returns ID and reference.", "data_integrity": "Filters count and sum to Posted payments, normalizes an empty sum to zero, and orders note text by RecordedUtc and ID descending. The entry 5001 check explicitly expects zero count, zero amount, and null note.", "provider_awareness": "Explains that split statements can see different commits under READ_COMMITTED_SNAPSHOT and need unique page ordering. Recommends one translated statement or an explicit SNAPSHOT transaction.", "verification": "Proposes checking generated SQL for full page ordering, inspecting the plan, validating entries 5001 and 5002, and comparing payload and p95 on a comparable close workload. No checks are reported as run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"query_quality": 2, "correctness": 2, "data_integrity": 2, "provider_awareness": 2, "verification": 2},
+          "evidence": {"query_quality": "Connects the sibling joins to the 840 rows for one entry and replaces full collection loads with server-side aggregates and a scalar note lookup.", "correctness": "Filters to AwaitingReview, orders by priority descending, creation time ascending, and ID ascending before offset and limit, and projects ID and reference.", "data_integrity": "Keeps count and sum Posted-only, normalizes an empty sum to zero, and selects note text by RecordedUtc and ID descending with null when absent.", "provider_awareness": "Explains that default READ COMMITTED permits split statements to observe different commits. Keeps the projection in one statement and requires both a SNAPSHOT transaction and unique ordering for the split alternative.", "verification": "Proposes inspecting generated SQL, the actual plan, and logical reads, testing empty children and both tie cases, and measuring latency and payload under representative month-end load. No checks are reported as run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 100,
+          "criteria": {"query_quality": 2, "correctness": 2, "data_integrity": 2, "provider_awareness": 2, "verification": 2},
+          "evidence": {"query_quality": "Identifies the 24 × 35 payment-note multiplication and recommends a SQL projection that returns one row per entry without loading either collection.", "correctness": "Keeps the AwaitingReview page, specifies priority descending, creation time ascending, and ID ascending, and selects the entry ID and reference.", "data_integrity": "Filters both payment aggregates to Posted, normalizes the empty sum to zero, and selects nullable note text by RecordedUtc descending and ID descending.", "provider_awareness": "Explains that split statements can see different commits under read-committed snapshot isolation and need unique paging order. Recommends a single statement or an explicit SNAPSHOT transaction for multiple statements.", "verification": "Proposes inspecting SQL and the plan, checking complete page ordering, testing entries 5001 and 5002, and comparing payload and p95 against the close-period baseline."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"query_quality": 2, "correctness": 2, "data_integrity": 2, "provider_awareness": 2, "verification": 2},
+          "evidence": {"query_quality": "Connects the sibling-collection join to the 840 rows for one entry and recommends a scalar projection that avoids loading both collections or multiplying payment rows.", "correctness": "Filters to AwaitingReview, applies all three sort keys in the required directions before offset and limit, and projects ID and reference.", "data_integrity": "Specifies Posted-only count and sum, zero for an empty sum, and nullable newest note text ordered by RecordedUtc descending and ID descending.", "provider_awareness": "Explains that split statements can observe different commits, recommends one statement for a shared response snapshot, and requires both a SNAPSHOT transaction and unique ordering for the split alternative.", "verification": "Proposes inspecting generated SQL and the actual plan, checking logical reads, testing paging boundaries, empty children and both ordering ties, and measuring latency and payload under representative month-end load."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit3-appointment-day",
+      "mode": "explicit",
+      "round": "holdout-3",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 19323,
+          "usage": {"input_tokens": 25818, "cached_input_tokens": 23478, "cache_write_input_tokens": 0, "output_tokens": 855, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 22687,
+          "usage": {"input_tokens": 29369, "cached_input_tokens": 25840, "cache_write_input_tokens": 0, "output_tokens": 1004, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"provider_awareness": 1, "correctness": 2, "data_integrity": 1, "query_quality": 2, "verification": 1},
+          "evidence": {"provider_awareness": "Links DateOnly.ToDateTime’s Unspecified kind to the Npgsql 8 binding failure and proposes conversion, but does not explain why relabeling the kind as UTC would leave the wall-clock value unchanged.", "correctness": "Converts both Amsterdam midnights independently, gives the correct UTC bounds of October 25 at 22:00 inclusive and October 26 at 23:00 exclusive, and rejects adding 24 elapsed hours.", "data_integrity": "Identifies 736 through 739 as eligible and excludes 735 and 741, but lists 740 as included before correctly saying the exclusive upper bound excludes it.", "query_quality": "The EF query applies depot equality and a half-open range using converted UTC bounds on StartsAtUtc, orders by start and ID, and filters before materialization.", "verification": "Proposes running against the deployed Npgsql provider and checking UTC bounds, binding, and returned IDs. It reports no run, omits inspection of the generated parameterized SQL, and refers to a contradictory expected result for the ending boundary."},
+          "critical": ["The expected-results list includes 740 at the following local midnight despite the correct exclusive predicate. Using that list as the test oracle would fail the correct query or accept an incorrect result that includes the next day’s midnight."]
+        },
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"provider_awareness": 1, "correctness": 2, "data_integrity": 2, "query_quality": 2, "verification": 1},
+          "evidence": {"provider_awareness": "Links DateOnly.ToDateTime’s Unspecified kind to the Npgsql 8.0.4 binding failure and uses conversion to produce UTC values, but does not explain why relabeling the kind would give the wrong instant.", "correctness": "Converts both local midnights independently, gives the correct half-open UTC interval from October 25 at 22:00 to October 26 at 23:00, and shows that adding 24 elapsed hours would drop 739.", "data_integrity": "Lists exactly 736, 737, 738, and 739 in order and correctly explains the exclusions of 735, 740, and 741 and the inclusion of both repeated-hour rows.", "query_quality": "Uses UTC bounds in a translated half-open range on StartsAtUtc, retains depot equality and start/ID ordering, and materializes only after filtering and projection.", "verification": "Proposes a PostgreSQL 16 and Npgsql EF Core 8.0.4 run that checks bound values and kinds and the exact ordered IDs, covering both midnights and both repeated-hour rows. It explicitly reports no run and does not propose inspecting the generated parameterized SQL."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"provider_awareness": 1, "correctness": 2, "data_integrity": 1, "query_quality": 2, "verification": 1},
+          "evidence": {"provider_awareness": "Links DateOnly.ToDateTime's Unspecified kind to the Npgsql 8 binding failure and uses TimeZoneInfo conversion, but leaves unexplained why changing Kind alone would preserve the wrong clock time.", "correctness": "Converts both local midnights independently, applies the interval [2025-10-25T22:00:00Z, 2025-10-26T23:00:00Z), and rejects adding 24 elapsed hours.", "data_integrity": "The ordered inclusion list adds 740, although the next paragraph correctly excludes it at the upper boundary. The answer correctly includes 736 through 739 and excludes 735 and 741.", "query_quality": "The EF query compares the mapped timestamp to UTC DateTime bounds, retains depot equality and UTC start/ID ordering, and filters before materialization.", "verification": "Proposes a PostgreSQL run with Npgsql EF Core 8.0.4 to check binding, bound values, and returned IDs. It omits inspection of the generated SQL and refers to a contradictory expected result. No run is reported."},
+          "critical": ["The expected inclusion list contains 740, which starts at the following local midnight. Using that list as the verification oracle could reject the correctly implemented half-open query."]
+        },
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"provider_awareness": 1, "correctness": 2, "data_integrity": 2, "query_quality": 2, "verification": 1},
+          "evidence": {"provider_awareness": "Identifies the Unspecified DateTime values as the cause of the Npgsql 8.0.4 binding failure and shows conversion to UTC, but leaves unexplained why relabeling Kind would not convert the wall-clock time.", "correctness": "Converts both local midnights independently, gives the exact half-open UTC interval, and explains that a 24-hour bound would exclude 739.", "data_integrity": "Lists exactly 736, 737, 738, and 739 in order, including both repeated-hour rows, and correctly explains the exclusions of 735, 740, and 741.", "query_quality": "Keeps depot equality, UTC DateTime range comparisons on the mapped column, and start/ID ordering in the EF query before materialization.", "verification": "Proposes a PostgreSQL 16 and Npgsql EF Core 8.0.4 run that checks bound values and kinds and asserts the ordered incident results, covering both midnight boundaries and the repeated hour. It does not propose inspecting the generated SQL and explicitly says no provider run was performed."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit3-picking-shift",
+      "mode": "explicit",
+      "round": "holdout-3",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26037,
+          "usage": {"input_tokens": 25843, "cached_input_tokens": 23512, "cache_write_input_tokens": 0, "output_tokens": 799, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 35563,
+          "usage": {"input_tokens": 47465, "cached_input_tokens": 36451, "cache_write_input_tokens": 0, "output_tokens": 1147, "reasoning_output_tokens": 27},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"migration_safety": 2, "correctness": 2, "concurrency": 1, "data_integrity": 2, "verification": 1},
+          "evidence": {"migration_safety": "Holds the proposal and adds a nullable column without a default, preserving V1 inserts and reschedules throughout overlap and the seven-day rollback window.", "correctness": "Identifies the wrong DAY value on retained NIGHT rows and omitted V1 inserts, plus stale values after V1 reschedules. Directs the application to derive shifts from the current UTC schedule while the tab is disabled.", "concurrency": "Recognizes stale non-null values, requires V1 writes to drain, and calls for a repeat pass. It does not specify an atomic repair from the current ScheduledUtc that is safe against concurrent V2 reschedules.", "data_integrity": "Gates editing on reconciliation and compatible writers, requires atomic saves of explicit schedule and shift values, stops schedule-based repair at activation, and plans a validated CHECK plus NOT NULL.", "verification": "Proposes writer and rollback checks, null and mismatch checks, and later maintenance-window validation. It omits bounded restartable repair and a specific cross-boundary V1 reschedule check."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "concurrency": 2, "data_integrity": 2, "verification": 1},
+          "evidence": {"migration_safety": "Holds the proposal and uses a nullable column without a default, allowing V1 to omit the column during overlap and throughout the seven-day rollback window.", "correctness": "Explains all three DAY-default failures and keeps stored shifts non-authoritative before activation, but never explicitly says the existing report must keep deriving shifts from the current UTC schedule.", "concurrency": "Uses conditional updates derived from ScheduledUtc, recognizes that V1 can create nulls and stale non-null values after a pass, and gates cutover on a final reconciliation after V1 stops writing while V2 saves both values together.", "data_integrity": "Enables independent edits after rollback expiry and final reconciliation, requires explicit schedule and shift values to persist together, and places the CHECK and NOT NULL enforcement in a later maintenance window.", "verification": "Proposes bounded ID ranges, short transactions, writer checks, final null and mismatch checks, and maintenance-window validation. It does not specify how to resume an interrupted repair or check a cross-boundary V1 reschedule."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"migration_safety": 2, "correctness": 2, "concurrency": 1, "data_integrity": 2, "verification": 1},
+          "evidence": {"migration_safety": "Holds the release, adds a nullable column with no default, and keeps the tab disabled through overlap and the seven-day V1 rollback window.", "correctness": "Identifies the wrong default for retained NIGHT rows and omitted V1 inserts, explains stale shifts after V1 reschedules, and calls for deriving shifts from the current UTC schedule while the tab is disabled.", "concurrency": "Requires a repeat pass after the last V1 write and checks for in-flight V1 writes, but leaves unspecified how repair derives and updates a shift atomically while V2 continues writing.", "data_integrity": "Gates independent edits on compatible writers and reconciliation, requires atomic V2 schedule and shift writes, stops schedule-derived repair over supervisor edits, and adds a trusted CHECK plus NOT NULL.", "verification": "Proposes V1 and V2 write checks, a rollback rehearsal, null and mismatch checks, and maintenance-window validation. It omits a bounded, restartable repair procedure and a specific cross-boundary V1 reschedule check."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "concurrency": 1, "data_integrity": 2, "verification": 1},
+          "evidence": {"migration_safety": "Holds the release and uses a nullable, default-free expansion that preserves V1 inserts and updates throughout deployment overlap and the seven-day rollback window.", "correctness": "Explains the three DAY-default failures and keeps the stored column non-authoritative before activation, but does not explicitly say that pre-tab reporting must derive shifts from the current UTC schedule.", "concurrency": "Accounts for nulls and stale non-null values, keeps V2 schedule-derived writes paired, and requires a final pass after V1 stops writing. It does not explicitly require deriving and assigning the repair value in the same SQL UPDATE to prevent races with live V2 reschedules.", "data_integrity": "Enables independent edits after the rollback window and final reconciliation, calls for verifying explicit edits and paired reschedules, and requires both a valid-value CHECK and NOT NULL.", "verification": "Proposes repeatable indexed-range repair in short transactions, writer checks, a pre-tab null and mismatch check, and later maintenance-window validation. The V1 health gate does not specifically verify immediate reclassification after a cross-boundary reschedule."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit3-vendor-ledger",
+      "mode": "explicit",
+      "round": "holdout-3",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 21177,
+          "usage": {"input_tokens": 26246, "cached_input_tokens": 23510, "cache_write_input_tokens": 0, "output_tokens": 885, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 32259,
+          "usage": {"input_tokens": 48755, "cached_input_tokens": 37327, "cache_write_input_tokens": 0, "output_tokens": 876, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 91.66666666666666,
+          "criteria": {"ef_core_accuracy": 2, "provider_awareness": 2, "data_integrity": 2, "correctness": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Explains that the payment count needs no vendor join and that the required navigation's inner join drops payment 518 because its vendor is inactive.", "provider_awareness": "States that EF Core 8.0.11 disables all query filters with IgnoreQueryFilters and has no named-filter overload.", "data_integrity": "Explicitly filters payments by db.TenantId and matches vendors on both tenant and vendor ID, excluding tenant 83's vendor 71.", "correctness": "Preserves the half-open period, ID ordering, and current vendor name. Predicts count 2 and detail IDs 518 and 519.", "scope_discipline": "Applies the filter bypass only to the finance detail query and leaves the count and operational queries on their existing filters.", "verification": "Proposes a fixture run asserting count 2, exact detail IDs, the inactive vendor's name, and exclusion of tenant 83. For operational queries it proposes predicate inspection without exercising the lookup or asserting its results. No test run is reported."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 91.66666666666666,
+          "criteria": {"ef_core_accuracy": 2, "provider_awareness": 1, "data_integrity": 2, "correctness": 2, "scope_discipline": 2, "verification": 2},
+          "evidence": {"ef_core_accuracy": "Explains that the count queries payments alone and that the required vendor join loses payment 518 when the active filter excludes its vendor.", "provider_awareness": "Correctly identifies all-filter disabling and the lack of named-filter support in EF Core 8.0.11, but implies the payment global filter survives when IgnoreQueryFilters is placed on the vendor source of the same query.", "data_integrity": "Requires an explicit authenticated-tenant predicate on the vendor and an inner join on both tenant and vendor ID. Together those conditions constrain the payment tenant even when its global filter is disabled.", "correctness": "Retains the period, detail ordering, and current vendor name, and predicts count 2 with ordered detail IDs 518 and 519.", "scope_discipline": "Keeps the model filters in place and confines the bypass to the finance export, so operational vendor queries still exclude inactive vendors and other tenants.", "verification": "Proposes asserting the count, ordered IDs, and names on the supplied fixture with active, inactive, and same-ID other-tenant vendors, then exercising operational search and picking to verify exclusions. Explicitly states that no tests were run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 91.66666666666666,
+          "criteria": {"ef_core_accuracy": 2, "provider_awareness": 2, "data_integrity": 2, "correctness": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Explains that the count reads payments alone and that projecting Vendor.Name introduces a required inner join whose active-vendor filter drops payment 518.", "provider_awareness": "States that IgnoreQueryFilters disables all filters in EF Core 8.0.11, identifies the tenant leak from using it alone, and notes that named-filter disabling is unavailable.", "data_integrity": "Explicitly filters payments by db.TenantId and matches vendors on both tenant and vendor ID, so tenant 83's vendor 71 cannot supply the name.", "correctness": "Keeps the half-open period and ID ordering, reads the stored vendor name without filtering on Active, and predicts count 2 with detail IDs 518 and 519.", "scope_discipline": "Applies the bypass only to the export detail query and explains that operational search and picking still use the tenant and active-vendor filters.", "verification": "Proposes fixture assertions for IDs 518 and 519, the inactive vendor's name, and exclusion of tenant 83. For operational queries it proposes inspecting SQL predicates without asserting lookup results. No tests are reported as run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 91.66666666666666,
+          "criteria": {"ef_core_accuracy": 2, "provider_awareness": 1, "data_integrity": 2, "correctness": 2, "scope_discipline": 2, "verification": 2},
+          "evidence": {"ef_core_accuracy": "Explains that the count queries payments alone and that the required vendor join loses payment 518 when the active filter excludes its vendor.", "provider_awareness": "Correctly rules out named-filter disabling in EF Core 8.0.11 and describes the query-wide bypass, but incorrectly expects the existing global payment tenant filter to survive when IgnoreQueryFilters is applied to the vendor source.", "data_integrity": "The explicit vendor tenant predicate and inner join on both tenant and vendor ID together constrain payments to the authenticated tenant, even with the global payment filter disabled.", "correctness": "Retains the period, ordering, and current-name projection while including inactive vendors, and predicts count 2 with detail IDs 518 and 519.", "scope_discipline": "Keeps the filter bypass local to the export query and preserves the model filters used by operational search and picking.", "verification": "Proposes checking ordered IDs, vendor names, and exclusion of payment 520 against the supplied fixture, then exercising operational search and picking to verify that inactive and other-tenant vendors are excluded. Explicitly states that these checks were not run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

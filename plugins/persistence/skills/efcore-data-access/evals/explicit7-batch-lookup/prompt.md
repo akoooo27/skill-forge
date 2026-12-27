@@ -1,0 +1,1 @@
+Please review this EF Core 8 change to the invoice batch lookup. Check the SQL translation and compatibility with the hosted database, then tell me the smallest safe release fix. I also need to know how you would test both a normal batch and the largest one we allow. This is a read-only review.
