@@ -1,0 +1,1 @@
+WolverineFx 7.4.3 on .NET 11 in Development. All classes are public and scanned. Why does InvokeAsync<int>(new CountBins()) report indeterminate routes when public static class BinHandler has public static int Handle(CountBins query) => 12;? My Wolverine HTTP GET returns int too and clients see an invalid status. Give the smallest changes and checks.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: static
+expected_outcome: |
+  Identify Static production defaults and separate discovery from stale adapters. Require JasperFx command dispatch, clean generation with equivalent graph, rebuild and publish including output, verify final image without dynamic fallback.

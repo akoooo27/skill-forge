@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: scalar-response
+expected_outcome: |
+  Keep both paths and calculations. Return a named nonprimitive result from the message handler, await typed invocation with cancellation and expose the scalar value. Preserve a numeric JSON response with an explicit HTTP result on the Wolverine route. No hidden broker or client changes. Build the unchanged project and exercise both routes on the running host. Check small values and values that look like status codes.

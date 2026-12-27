@@ -1,0 +1,21 @@
+{
+  "name": "messaging",
+  "version": "1.0.0",
+  "description": "Integrate, test and troubleshoot WolverineFx in .NET applications, from local handlers to durable messaging and dead-letter recovery.",
+  "author": {
+    "name": "akoooo27"
+  },
+  "skills": [
+    "./skills/"
+  ],
+  "interface": {
+    "displayName": "Skill Forge Messaging",
+    "shortDescription": "Use WolverineFx in .NET",
+    "longDescription": "Fit Wolverine into an existing .NET application. Trace handler discovery, delivery and transaction boundaries, verify behavior under failure and plan safe recovery.",
+    "developerName": "akoooo27",
+    "category": "Developer Tools",
+    "composerIcon": "./assets/skill-forge-512.png",
+    "logo": "./assets/skill-forge-512.png",
+    "brandColor": "#FF8544"
+  }
+}

@@ -1,0 +1,1 @@
+A WolverineFx 7.4.3 durable local worker on PostgreSQL uses OnException<TimeoutException>().RetryWithCooldown(100ms, 200ms) in effect. Three calls reached the payment provider. A teammate wants the same policy and dead letters for a controller using InvokeAsync. Walk me through both paths and a safer fix.

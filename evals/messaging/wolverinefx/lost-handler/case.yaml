@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: lost-handler
+expected_outcome: |
+  Identify the declared primitive return exclusion and distinguish the HTTP status convention. Use a named public response and matching caller, preserve status/body contract and verify both through real requests. No broker.

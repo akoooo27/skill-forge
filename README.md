@@ -35,19 +35,22 @@
 | 🧩 | **[design](plugins/design/skills/nesteruk-patterns/SKILL.md)** | Choose a design pattern, or decide that none is needed, and refactor C# code toward it. | Nesteruk, *Design Patterns in .NET 6* |
 | 🔌 | **[api](plugins/api/skills/geewax-api-design/SKILL.md)** | Design endpoints, DTOs and `.proto` services, or review an API diff with breaking changes first. | Geewax, *API Design Patterns* |
 | 🏗️ | **[architecture](plugins/architecture/skills/system-design/SKILL.md)** | Design a system, review production risks or plan a migration against workload, cost and team constraints. | Newman, *Building Microservices* · Xu, *System Design Interview* · Richards & Ford, *Fundamentals of Software Architecture* |
+| 📨 | **[messaging](plugins/messaging/skills/wolverinefx/SKILL.md)** | Add Wolverine to .NET, diagnose delivery failures and plan safe recovery. | [Wolverine documentation](https://wolverinefx.net/) · [NuGet packages](https://www.nuget.org/packages/WolverineFx) |
 | ✍️ | **[prompting](plugins/prompting/skills/prompt-forge/SKILL.md)** | Turn a rough idea dump into a structured, ready-to-paste prompt. | [promptingguide.ai](https://www.promptingguide.ai) |
 
-Each plugin holds one skill. Four skills draw on books and include a source map plus separate notes on additional guidance. The testing, design and API skills target .NET and C# projects and were tested on .NET 11. Architecture works across stacks and includes optional .NET guidance.
+Each plugin holds one skill. Four skills draw on books and include a source map plus separate notes on additional guidance. The testing, design, API and messaging skills target .NET and C# projects and were tested on .NET 11. The WolverineFx [source map](plugins/messaging/skills/wolverinefx/references/sources.md) connects the guidance to documentation, release code and runtime checks. Architecture works across stacks and includes optional .NET guidance.
 
 ### Use a skill
 
-Just describe the task. Both tools pick a skill on their own when a request matches its description:
+Describe the task in your own words. Both tools can select a relevant skill automatically.
 
 > *"Review this PR's API changes. Will anything break our partners?"*
 >
 > *"This switch on order status keeps growing. Which pattern fits, if any?"*
 >
 > *"Write tests for the discount calculation."*
+>
+> *"Our Wolverine handler failed after charging the customer. Where did the message go, and is it safe to replay?"*
 >
 > *"Our queue grows during the nightly import. Can we catch up before opening time?"*
 
@@ -59,7 +62,10 @@ To call one by name:
 | `design` | `/design:nesteruk-patterns` | `$design:nesteruk-patterns` |
 | `api` | `/api:geewax-api-design` | `$api:geewax-api-design` |
 | `architecture` | `/architecture:system-design` | `$architecture:system-design` |
+| `messaging` | `/messaging:wolverinefx` | `$messaging:wolverinefx` |
 | `prompting` | `/prompting:prompt-forge` | `$prompting:prompt-forge` |
+
+For a Wolverine review that forbids commands, start your Codex request with `$messaging:wolverinefx` and include the relevant code and configuration. This lets Codex include the entry guidance without opening files through the shell. For projects that mix frameworks, see [how to limit WolverineFx discovery](docs/advanced.md#limit-wolverinefx-discovery).
 
 ## Install
 
@@ -80,6 +86,7 @@ claude plugin install testing@skill-forge --scope project
 claude plugin install design@skill-forge --scope project
 claude plugin install api@skill-forge --scope project
 claude plugin install architecture@skill-forge --scope project
+claude plugin install messaging@skill-forge --scope project
 claude plugin install prompting@skill-forge --scope project
 ```
 
@@ -93,6 +100,7 @@ codex plugin add testing@skill-forge
 codex plugin add design@skill-forge
 codex plugin add api@skill-forge
 codex plugin add architecture@skill-forge
+codex plugin add messaging@skill-forge
 codex plugin add prompting@skill-forge
 ```
 
@@ -136,10 +144,13 @@ plugins/<plugin>/
   .codex-plugin/plugin.json         Codex manifest        ┘ and description
   skills/<skill>/SKILL.md           one copy, read by both tools
   assets/                           plugin icon
+evals/messaging/wolverinefx/        WolverineFx evaluation cases and checks
 templates/skill/                    skeleton for a new skill
 docs/advanced.md                    scopes, auto-update, new plugins, design notes
 LICENSE                             terms of use
 ```
+
+The [WolverineFx checks](evals/messaging/wolverinefx/_grading/README.md) run from the repository and stay outside the installed plugin.
 
 ## License
 

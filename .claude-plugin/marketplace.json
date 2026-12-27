@@ -34,6 +34,12 @@
       "source": "./plugins/architecture",
       "description": "Design, review and evolve software systems with capacity estimates, data ownership, failure analysis and migration plans.",
       "category": "development"
+    },
+    {
+      "name": "messaging",
+      "source": "./plugins/messaging",
+      "description": "Integrate, test and troubleshoot WolverineFx in .NET applications, from local handlers to durable messaging and dead-letter recovery.",
+      "category": "development"
     }
   ]
 }

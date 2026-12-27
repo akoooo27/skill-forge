@@ -68,6 +68,18 @@ f="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"; jq -e '.extraKnownMarketp
   export CODEX_HOME="$(mktemp -d)" && codex plugin marketplace add "$PWD" && codex plugin add testing@skill-forge
   ```
 
+### Limit WolverineFx discovery
+
+If Codex opens the WolverineFx skill for general queue questions, give it the scope before it
+selects a skill. In a project that mixes frameworks, you can add the following rule to `AGENTS.md`.
+
+> Use the WolverineFx skill only when the request names Wolverine or the affected application depends on it.
+> For other tasks, skip the skill and its references. Look for project evidence in application files and
+> exclude installed tools and plugin caches from searches.
+
+For a single session, if `codex features list` shows `omit_skill_descriptions`, run
+`codex --disable omit_skill_descriptions` to show skill descriptions during selection.
+
 ## Add a plugin
 
 1. Create `plugins/<category>/skills/` and put the skill in it, starting from `templates/skill/`.

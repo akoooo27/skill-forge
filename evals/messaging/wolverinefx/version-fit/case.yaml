@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: version-fit
+expected_outcome: |
+  Reject incompatible 7.4.3 assets and asynchronous credential handling. Preserve request-local validation, security decisions, safe redirects and existing dispatch. Separate an optional compatible pilot or deliberate framework upgrade.

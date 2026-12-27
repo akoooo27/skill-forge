@@ -1,0 +1,1 @@
+Our WolverineFx 7.4.3 app works in Development. Production throws MissingPreBuiltTypesException after adding middleware. We publish a container and disallow runtime compilation. How should the pipeline and verification change?
