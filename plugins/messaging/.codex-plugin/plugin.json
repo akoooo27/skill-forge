@@ -1,6 +1,6 @@
 {
   "name": "messaging",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Integrate, test and troubleshoot WolverineFx in .NET applications, from local handlers to durable messaging and dead-letter recovery.",
   "author": {
     "name": "akoooo27"

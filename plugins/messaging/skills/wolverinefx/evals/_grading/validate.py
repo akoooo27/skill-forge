@@ -7,9 +7,9 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 EVALS = HERE.parent
-ROOT = EVALS.parents[2]
-PLUGIN = ROOT / "plugins" / EVALS.parent.name
-SKILL = PLUGIN / "skills" / EVALS.name
+SKILL = EVALS.parent
+PLUGIN = SKILL.parents[1]
+ROOT = PLUGIN.parents[1]
 
 
 def load(path):
@@ -53,7 +53,8 @@ def validate():
         require(ROOT / source == PLUGIN, source)
     readme = (ROOT / "README.md").read_text()
     for term in ("/messaging:wolverinefx", "$messaging:wolverinefx", "claude plugin install messaging@skill-forge",
-                 "codex plugin add messaging@skill-forge", "plugins/messaging/skills/wolverinefx/SKILL.md"):
+                 "codex plugin add messaging@skill-forge", "plugins/messaging/skills/wolverinefx/SKILL.md",
+                 "plugins/messaging/skills/wolverinefx/evals/_grading/README.md"):
         require(term in readme, term)
     entry = SKILL / "SKILL.md"
     body = entry.read_text()
@@ -61,8 +62,10 @@ def validate():
     refs = set((SKILL / "references").glob("*.md"))
     for path in PLUGIN.rglob("*"):
         require(not path.is_symlink(), f"Unexpected package symlink: {path}")
+        if path.is_relative_to(EVALS):
+            continue
         require(path.name not in {"evals", "_grading", "case.yaml", "prompt.md", "suite.json"},
-                f"Evaluation material in installed plugin: {path}")
+                f"Evaluation material outside {EVALS}: {path}")
     require(refs and all("references/" + f.name in body for f in refs), "unrouted reference")
     urls = set()
     for f in refs | {entry}:

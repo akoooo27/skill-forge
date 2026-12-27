@@ -1,13 +1,15 @@
 # Evaluating WolverineFx
 
-Keep the suite outside the installed plugin so project searches cannot expose the prompts or grading criteria through the plugin cache. The fixtures are public regressions. Use new independently written problems after each freeze for a holdout. One correct build cannot establish durable delivery.
+The suite lives alongside the skill. For comparisons, use the isolated projects prepared by `compare.py` and keep the repository and plugin cache outside the session's search scope. The script copies only `SKILL.md` and `references/` into each project that uses the skill.
+
+The fixtures are public regressions. Use new independently written problems after each freeze for a holdout. One correct build cannot establish durable delivery.
 
 ## Repository and executable checks
 
 From the repository root, using Python 3.9+ and the .NET 11 SDK, run
 
 ```sh
-H=evals/messaging/wolverinefx/_grading
+H=plugins/messaging/skills/wolverinefx/evals/_grading
 python3 -B "$H/validate.py"
 python3 -B "$H/test_reads.py"
 python3 -B "$H/test_effects.py"

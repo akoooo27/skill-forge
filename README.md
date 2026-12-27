@@ -149,14 +149,14 @@ plugins/<plugin>/
   .claude-plugin/plugin.json        Claude Code manifest  ┐ same name, version
   .codex-plugin/plugin.json         Codex manifest        ┘ and description
   skills/<skill>/SKILL.md           one copy, read by both tools
+  skills/<skill>/evals/             evaluation cases and checks, where available
   assets/                           plugin icon
-evals/messaging/wolverinefx/        WolverineFx evaluation cases and checks
 templates/skill/                    skeleton for a new skill
 docs/advanced.md                    scopes, auto-update, new plugins, design notes
 LICENSE                             terms of use
 ```
 
-The [WolverineFx checks](evals/messaging/wolverinefx/_grading/README.md) run from the repository and stay outside the installed plugin.
+The [WolverineFx evaluation guide](plugins/messaging/skills/wolverinefx/evals/_grading/README.md) explains how to run the checks and keep grading criteria out of test projects.
 
 ## License
 

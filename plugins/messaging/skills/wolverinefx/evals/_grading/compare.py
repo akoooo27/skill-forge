@@ -10,8 +10,7 @@ from validate import EVALS, HERE, PLUGIN, SKILL, fingerprint, load, require, val
 
 def prepare(run, previous):
     validate()
-    require(not run.is_relative_to(PLUGIN) and not run.is_relative_to(EVALS),
-            "Keep runs outside the plugin and the evaluation suite")
+    require(not run.is_relative_to(PLUGIN), "Keep runs outside the plugin")
     run.mkdir(parents=True, exist_ok=False)
     snapshot = run / "runtime"
     snapshot.mkdir()
