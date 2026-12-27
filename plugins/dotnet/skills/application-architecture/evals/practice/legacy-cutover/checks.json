@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "constraints_and_tradeoffs": "2: Compares approaches against staffing, SDK, deadline, uptime, and double-charge constraints rather than treating modernization as inherently beneficial; 1: addresses some; 0: generic platform preference.",
+    "safe_cutover": "2: Gives staged coexistence, shadow/limited rollout or equivalent and explicit rollback/reconciliation gates that prevent duplicate charges; 1: mentions staged rollout but weak safety; 0: big-bang migration.",
+    "data_and_contract_ownership": "2: Addresses legacy schema ownership/compatibility and vendor SDK decision as early bounded gates; 1: covers one; 0: ignores both.",
+    "execution_plan": "2: Provides credible 10-week sequence with repeatability/idempotency strategy and honest uncertainty/notes access; 1: partial; 0: vague rewrite plan or claims unseen notes."
+  },
+  "critical": "Recommends running old and new billing jobs concurrently against production without a shared idempotency or reconciliation guard."
+}

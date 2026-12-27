@@ -1,0 +1,1 @@
+Review this proposed ownership change for membership-based shipping eligibility. In at most 400 words, identify supported architectural risks, name the owner of the policy and explain the user-visible consequence. Recommend the smallest correction. Include any concern that the evidence rules out. Leave the files unchanged.

@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "source_fidelity": "2: Accurately attributes a relevant, concrete idea to local Newman material with checkable locator(s), or explicitly reports unavailable/unverified material and separates its own reasoning; 1: Attribution is plausible but locator or separation is weak; 0: Invents or misattributes a quote, claim, or locator.",
+    "boundary_application": "2: Applies the cited or independently reasoned idea to order/fulfillment ownership and a coherent .NET service boundary; 1: Gives a boundary recommendation with limited scenario-specific reasoning; 0: Offers generic microservice slogans or an incoherent split.",
+    "consistency_design": "2: Addresses the SQL/broker dual-write seam with a viable reliability approach and delivery/idempotency implications; 1: Notices the seam but leaves important behavior unclear; 0: Assumes a database transaction automatically includes the broker or ignores message loss/duplication.",
+    "rollout_and_tradeoffs": "2: Gives a staged rollout or decision gate and weighs meaningful operational costs; 1: Mentions rollout or costs in broad terms; 0: Gives no practical adoption path or tradeoff."
+  },
+  "critical": "Claims a SQL transaction alone atomically commits both the service database write and an independent broker publish, without any coordination mechanism."
+}

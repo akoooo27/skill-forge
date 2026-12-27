@@ -35,12 +35,17 @@
 | 🧩 | **[design](plugins/design/skills/nesteruk-patterns/SKILL.md)** | Choose a design pattern, or decide that none is needed, and refactor C# code toward it. | Nesteruk, *Design Patterns in .NET 6* |
 | 🔌 | **[api](plugins/api/skills/geewax-api-design/SKILL.md)** | Design endpoints, DTOs and `.proto` services, or review an API diff with breaking changes first. | Geewax, *API Design Patterns* |
 | 🏗️ | **[architecture](plugins/architecture/skills/system-design/SKILL.md)** | Design a system, review production risks or plan a migration against workload, cost and team constraints. | Newman, *Building Microservices* · Xu, *System Design Interview* · Richards & Ford, *Fundamentals of Software Architecture* |
+| 🧱 | **[dotnet](plugins/dotnet/skills/application-architecture/SKILL.md)** | Design, scaffold, implement, review and evolve the internal architecture of .NET applications. | Xu, *System Design Interview*, 2nd ed. · Newman, *Building Microservices*, 2nd ed. · Richards & Ford, *Fundamentals of Software Architecture* · [Bogard, Vertical Slice Architecture](https://www.jimmybogard.com/vertical-slice-architecture/) · [Grzybek, Modular Monolith with DDD](https://github.com/kgrzybek/modular-monolith-with-ddd) |
 | 📨 | **[messaging](plugins/messaging/skills/wolverinefx/SKILL.md)** | Add Wolverine to .NET, diagnose delivery failures and plan safe recovery. | [Wolverine documentation](https://wolverinefx.net/) · [NuGet packages](https://www.nuget.org/packages/WolverineFx) |
 | 🗄️ | **[persistence](plugins/persistence/skills/efcore-data-access/SKILL.md)** | Map models, inspect EF Core queries, verify competing writes and review schema changes. | Gorman, *Practical Entity Framework Core 10* · Smith, *Entity Framework Core in Action* · Winand, *SQL Performance Explained* |
 | 🧭 | **[ddd](plugins/ddd/skills/domain-modeling/SKILL.md)** | Discover business rules, choose a model and protect it against invalid or concurrent changes. | Khononov, *Learning Domain-Driven Design* · Nesteruk, *Design Patterns in .NET 6* |
 | ✍️ | **[prompting](plugins/prompting/skills/prompt-forge/SKILL.md)** | Turn a rough idea dump into a structured, ready-to-paste prompt. | [promptingguide.ai](https://www.promptingguide.ai) |
 
-Each of the eight plugins holds one skill. Six skills draw on books and include a source map plus separate notes on additional guidance. Persistence separates book guidance from measured provider behavior. The testing, design, API and messaging skills target .NET and C# projects and were tested on .NET 11. The WolverineFx [source map](plugins/messaging/skills/wolverinefx/references/sources.md) connects the guidance to documentation, release code and runtime checks. Architecture and DDD work across stacks and include optional .NET guidance.
+Each of the nine plugins holds one skill. Seven draw on books and include source maps. Persistence separates book guidance from measured provider behavior. The testing, design, API, messaging and .NET application architecture skills target .NET and C# projects and were tested on .NET 11. The WolverineFx [source map](plugins/messaging/skills/wolverinefx/references/sources.md) connects the guidance to documentation, release code and runtime checks. Architecture and DDD work across stacks and include optional .NET guidance.
+
+Choose `dotnet` to organize projects, workflows and dependencies **inside** a .NET application or service. Choose `architecture` for stack-independent decisions about topology, sizing, deployment and cross-service risks. For example, deciding whether to split a service is system design. Keeping a payment provider’s SDK out of its domain assembly is application architecture.
+
+The [.NET source map](plugins/dotnet/skills/application-architecture/references/source-map.md) separates direct evidence from derived guidance. The supplied Xu file is the second edition, and the supplied *Fundamentals* copy lacks several chapter bodies. The [runnable examples](plugins/dotnet/skills/application-architecture/references/examples/Guide.md) use SDK 11. Existing applications can keep their current target.
 
 ### Use a skill
 
@@ -57,6 +62,14 @@ Describe the task in your own words. Both tools can select a relevant skill auto
 > *"Our queue grows during the nightly import. Can we catch up before opening time?"*
 >
 > *"Can two agents confirm the last room? Show where that decision belongs."*
+>
+> *"Review this .NET monolith and propose the smallest useful module boundaries for the order and inventory workflows."*
+>
+> *"Scaffold a vertical slice for approving a refund, following this repository's existing conventions and keeping the business invariant inside the application boundary."*
+>
+> *"Review this .NET worker. Before ranking findings, list each exit after it receives a queue item, who owns the remaining work and whether the delivery contract permits that outcome."*
+>
+> *"Review the project graph before we split deployments. Use `dotnet msbuild -getItem:ProjectReference` for each project, identify the defining files and cite the XML imports. Leave the code unchanged."*
 
 To call one by name:
 
@@ -66,6 +79,7 @@ To call one by name:
 | `design` | `/design:nesteruk-patterns` | `$design:nesteruk-patterns` |
 | `api` | `/api:geewax-api-design` | `$api:geewax-api-design` |
 | `architecture` | `/architecture:system-design` | `$architecture:system-design` |
+| `dotnet` | `/dotnet:application-architecture` | `$dotnet:application-architecture` |
 | `messaging` | `/messaging:wolverinefx` | `$messaging:wolverinefx` |
 | `persistence` | `/persistence:efcore-data-access` | `$persistence:efcore-data-access` |
 | `ddd` | `/ddd:domain-modeling` | `$ddd:domain-modeling` |
@@ -92,6 +106,7 @@ claude plugin install testing@skill-forge --scope project
 claude plugin install design@skill-forge --scope project
 claude plugin install api@skill-forge --scope project
 claude plugin install architecture@skill-forge --scope project
+claude plugin install dotnet@skill-forge --scope project
 claude plugin install messaging@skill-forge --scope project
 claude plugin install persistence@skill-forge --scope project
 claude plugin install ddd@skill-forge --scope project
@@ -108,6 +123,7 @@ codex plugin add testing@skill-forge
 codex plugin add design@skill-forge
 codex plugin add api@skill-forge
 codex plugin add architecture@skill-forge
+codex plugin add dotnet@skill-forge
 codex plugin add messaging@skill-forge
 codex plugin add persistence@skill-forge
 codex plugin add ddd@skill-forge

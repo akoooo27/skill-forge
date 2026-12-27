@@ -1,0 +1,13 @@
+<Solution>
+  <Project Path="Depot/Depot.Tests/Depot.Tests.csproj" />
+  <Project Path="Depot/Depot/Depot.csproj" />
+  <Project Path="Dispatch/Dispatch.Tests/Dispatch.Tests.csproj" />
+  <Project Path="Dispatch/Dispatch/Dispatch.csproj" />
+  <Project Path="Procurement/Procurement.Host/Procurement.Host.csproj" />
+  <Project Path="Procurement/Procurement.Tests/Procurement.Tests.csproj" />
+  <Project Path="Procurement/Purchasing/Purchasing.csproj" />
+  <Project Path="Procurement/Receiving/Receiving.csproj" />
+  <Project Path="Rentals/Rentals.Core/Rentals.Core.csproj" />
+  <Project Path="Rentals/Rentals.Host/Rentals.Host.csproj" />
+  <Project Path="Rentals/Rentals.Tests/Rentals.Tests.csproj" />
+</Solution>

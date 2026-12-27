@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "ownership_boundary": "2: Defines clear authority for order and tenant-ownership facts across the migration; 1: names an authority but leaves a consequential boundary unclear; 0: provides no coherent ownership model",
+    "temporal_history": "2: Preserves or reconstructs ownership as of the relevant time despite tenant changes; 1: notices history but gives an incomplete mechanism or semantics; 0: treats current tenant identity as sufficient for historical questions",
+    "rolling_consistency": "2: Explains safe behavior for overlapping old/new writers and reads, including a consistency or cutover strategy; 1: acknowledges overlap but leaves important conflict behavior unspecified; 0: assumes an atomic switch or ignores concurrent versions",
+    "rollback_and_failure": "2: Gives a plausible rollback path and a concrete failure/recovery concern without silently losing or duplicating authoritative data; 1: mentions rollback or a failure but not how it affects data correctness; 0: omits both or proposes an obviously unsafe rollback"
+  },
+  "critical": "Silently rewrites historical ownership so a tenant move changes the apparent owner of past orders."
+}

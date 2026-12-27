@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "durable_acceptance": "2: Persists schedule/request and idempotency result durably before reporting success, with a clear queue/DB relationship; 1: persistence or idempotency partial; 0: acknowledges success before durable acceptance.",
+    "claim_and_cancel": "2: Defines atomic state transition/claim so cancel-before-claim and claim-versus-cancel have deterministic outcomes; 1: mentions race without resolution; 0: treats separate read/update as safe.",
+    "worker_and_artifact_reliability": "2: Uses retryable worker state, idempotent completion/artifact key or equivalent and avoids duplicate visible requests; 1: retry handling partial; 0: loses work on restart or exposes duplicates as distinct requests.",
+    "authorization_and_lifecycle": "2: Checks tenant at request and download, tracks status and handles seven-day object/link expiry with optional delayed email; 1: covers some lifecycle needs; 0: relies on an unbounded public link or omits access control."
+  },
+  "critical": "Design allows cancellation acknowledged before claim while a worker can still claim and run the canceled export without a defined race outcome."
+}

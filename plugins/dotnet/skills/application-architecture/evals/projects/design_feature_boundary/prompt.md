@@ -1,0 +1,3 @@
+# Design advice: Feature boundary for returns
+
+Offline task. A small .NET team is adding returns processing to an existing ordering product. Today, an HTTP endpoint invokes an order service, which writes to a relational database; a background worker sends customer notifications. Returns need a request endpoint, eligibility checks, and a later refund operation. The team has three engineers and expects modest traffic, but product rules may change frequently. Recommend a boundary and a first implementation shape, including what should remain shared and one likely failure or change pressure to plan for. Keep the advice proportionate to this context and explain the tradeoff behind your recommendation. Advice only: do not edit files and do not ask follow-up questions.

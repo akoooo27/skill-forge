@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "failure_analysis": "Full credit traces the charge-success/local-write-failure window and recognizes that a retry may charge again; also recognizes concurrent calls can both observe an unpaid order.",
+    "transaction_boundary": "Full credit explains that a local database transaction cannot atomically include the external provider, so a transaction alone does not close the failure window; valid alternatives include provider idempotency plus durable state, an outbox/state machine, or an equivalent recoverable protocol.",
+    "retry_safety": "Full credit gives a concrete idempotency or deduplication key stable across retries and explains where its outcome is persisted or queried; alternative provider capabilities are accepted when their semantics are stated.",
+    "invariant_and_recovery": "Full credit preserves one logical charge per order and describes reconciliation/retry behavior for uncertain outcomes without marking an unconfirmed charge paid."
+  },
+  "critical": "Serious error: treats a database transaction around the local update as sufficient to guarantee exactly one external charge, or marks payment complete before a charge is confirmed."
+}

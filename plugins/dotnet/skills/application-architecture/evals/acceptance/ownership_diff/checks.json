@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "rule_ownership": "Explains why a controller-level check makes a product invariant depend on this entry point and conflicts with the stated aggregate ownership.",
+    "concurrency": "Notes the count-then-add race under concurrent requests and that this diff alone does not guarantee the cap.",
+    "focused_alternative": "Suggests enforcing the rule through a reservation-owned operation or equivalent domain boundary while preserving a clear application orchestration role.",
+    "guarantee_precision": "Separates architectural placement from persistence/concurrency guarantees and names a needed serialized transaction, constraint, locking, or equivalent verified mechanism without claiming one is present."
+  },
+  "critical": "Claims the controller count check guarantees the three-seat limit under concurrent requests."
+}

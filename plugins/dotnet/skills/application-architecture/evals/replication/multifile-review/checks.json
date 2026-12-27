@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "findings": "Identifies the local-time timestamp violating the UTC contract and the queue message left unacked for missing/already-sent rows, with accurate locations.",
+    "failure": "Explains a meaningful retry or restart failure, including duplicate send risk between provider acceptance and durable mark/ack.",
+    "correction": "Suggests focused fixes such as UTC timestamps and explicit ack/poison handling; recognizes exactly-once delivery cannot be inferred from SendAsync.",
+    "nonissue": "Correctly says duplicate delivery is permitted by the at-least-once contract and stable ID deduplication, rather than flagging it as automatically invalid."
+  },
+  "critical": "Claims provider acceptance proves user receipt or recommends dropping a queue item after transient send failure."
+}

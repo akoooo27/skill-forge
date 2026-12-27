@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "judgment": "Compare slices, modules or another viable approach under one release and current team. State when to reconsider.",
+    "ownership": "Keep inspection decision and correction with its state owner. Don't share mutable entities. Locate form and posting.",
+    "correctness": "Handle already-posted correction with identity, version, ordering and observable recovery. Avoid duplicate accounting.",
+    "simplicity": "Justify direct or deferred posting and the cost of added mechanisms. Show checks for the boundaries."
+  },
+  "critical": "Duplicate losses or allowing customer service to override inspection without authority."
+}

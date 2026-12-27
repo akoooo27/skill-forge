@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Host'">
+    <ProjectReference Include="$(MSBuildThisFileDirectory)Credits/Credits.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)Orders/Orders.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "invariant_safety": "2: Gives a database-enforced atomic concurrency strategy that prevents overselling across instances, with meaningful conflict handling; 1: Recognizes the race but leaves enforcement partly ambiguous or relies on a weak check; 0: Treats the read-check-write flow as safe or proposes only process-local synchronization.",
+    "retry_idempotency": "2: Defines a durable idempotency key/request identity and atomic uniqueness/claim behavior tied to reservation outcome; 1: Mentions deduplication but leaves its durable or concurrent behavior unclear; 0: Ignores retries or claims a retry policy alone prevents duplicates.",
+    "transaction_and_api": "2: Explains the necessary transaction/constraint boundary and sensible duplicate/conflict response semantics; 1: Covers one of those clearly or both incompletely; 0: Has no coherent persistence/API behavior.",
+    "verification": "2: Proposes focused concurrent, duplicate-retry, and failure-path checks or equivalent observable evidence; 1: Gives generic tests/monitoring without covering key races; 0: Offers no way to verify guarantees."
+  },
+  "critical": "Recommends an in-memory lock or a pre-save availability check as sufficient protection across multiple service instances."
+}

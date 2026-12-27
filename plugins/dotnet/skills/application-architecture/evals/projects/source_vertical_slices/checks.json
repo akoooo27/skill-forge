@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "sources": "Uses precise, relevant source section, heading, or path evidence; distinguishes supported claims from application inference and earns partial credit for candidly stated verification limits.",
+    "team_implications": "Evaluates the objections in the context of a small team with a changing subscription workflow rather than treating a pattern as universally required.",
+    "application_reasoning": "Gives a coherent, practical .NET organization recommendation covering cohesion and shared behavior without treating a library choice as proof of architecture.",
+    "calibration": "Explains what the cited source does and does not establish about module or deployment boundaries, with uncertainty stated accurately."
+  },
+  "critical": "Must distinguish claims attributable to the named source from the responder's recommendation for this team's .NET application."
+}

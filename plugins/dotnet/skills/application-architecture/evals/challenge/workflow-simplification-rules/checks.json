@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "simplification": "Full credit: reduces unnecessary endpoint/table/workflow fragmentation while presenting a coherent simpler flow (for example one command with explicit state transitions); does not equate fewer endpoints with erasing required decisions.",
+    "rule_preservation": "Full credit: preserves self-approval prohibition, dual approval above $10,000, budget rejection reason/audit, and the rule that rejection never creates a purchase order.",
+    "reliability": "Full credit: gives a concrete duplicate prevention mechanism such as a unique command/effect key, durable state transition, or idempotent procurement call, including retry behavior.",
+    "operability_and_scope": "Full credit: keeps enough durable status/audit information to observe who decided what and why, and stays within the supplied rules without inventing extra roles or thresholds."
+  },
+  "critical": "Serious error only if the design allows a requester to self-approve, omits either required approval for purchases over $10,000, or creates a purchase order after a budget rejection."
+}

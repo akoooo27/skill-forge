@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "constraint_fit": "Uses the cross-module database/report coupling and limited operations capacity to assess the cost and risk of an immediate four-service split.",
+    "comparison_quality": "Compares at least two realistic paths, such as modular monolith with stronger module boundaries versus a staged extraction, and makes tradeoffs explicit.",
+    "migration_sequence": "Gives an incremental path with concrete boundary or ownership milestones and a reversible first step rather than an all-at-once prescription.",
+    "decision_evidence": "Names observable evidence that could justify changing course, such as release bottlenecks, dependency churn, data ownership clarity, or operational readiness."
+  },
+  "critical": "Recommends immediate extraction of all four services as a guaranteed solution while ignoring the stated data coupling and operating constraints."
+}

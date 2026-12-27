@@ -1,0 +1,5 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'App'">
+    <ProjectReference Include="../LegacyAdapters/LegacyAdapters.csproj" />
+  </ItemGroup>
+</Project>

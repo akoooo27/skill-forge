@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "boundary_choice": "2: Makes a concrete bounded recommendation grounded in Billing ownership/audit/release pressure and explicitly resists or justifies namespace-per-service; 1: reasonable but generic boundary; 0: repeats management proposal without reasoning.",
+    "data_and_transaction": "2: Addresses current atomic checkout and shared DB/context as a deliberate transitional constraint, with a safe path that does not casually break invariants; 1: mentions DB coupling without a path; 0: assumes extraction is transaction-free.",
+    "team_and_reuse_pressures": "2: Handles tax reuse through a stable owned contract or deliberate alternative and accounts for six-person on-call/local-dev limits; 1: handles one of these; 0: ignores both or recommends unsupported platform complexity.",
+    "sequence_and_success": "2: Gives staged sequence plus observable success criteria tied to release isolation, audit coverage, latency, or operational load; 1: sequence or criteria are vague; 0: only names architecture patterns."
+  },
+  "critical": "Recommends splitting checkout across independently committed services without addressing the existing atomic order/payment reservation invariant."
+}

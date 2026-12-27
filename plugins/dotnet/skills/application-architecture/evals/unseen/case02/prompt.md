@@ -1,0 +1,7 @@
+A .NET 8 order service is being split from a monolith. The monolith has an `Orders` table and a `CustomerId` foreign key into a large `Customers` table; customer email changes are audited, but order history must remain usable during a customer-service outage. The proposed extraction makes Orders call Customers synchronously on every order read and deletes the foreign key immediately. Operations can tolerate a 15-minute stale customer display name, but not losing order writes. The migration team has one release window and no dual-write framework.
+
+Recommend a staged design in at most 400 words. State the smallest safe first step, what data is copied or queried and why, a concrete consistency/failure tradeoff, and the condition under which the old foreign key can be removed. Include one test that proves the outage requirement. Cite only claims grounded in the supplied source leads; acknowledge uncertainty where the supplied reference does not specify an implementation.
+
+Work offline. Give design or review advice only and leave files unchanged.
+
+The design memo cites Sam Newman, Building Microservices, second edition, on parallel runs and data decomposition, and Richards and Ford, Fundamentals of Software Architecture, on layer isolation. Identify useful sections or PDF ranges if you can verify them. No primary text is attached. Local secondary material may be used if identified as such.

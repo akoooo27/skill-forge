@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "lease_race": "Identifies that a send lasting longer than the 30-second lease permits another worker to reclaim and send the same row while the first send is still running.",
+    "delivery_semantics": "Explains that the provider has no idempotency-key contract, so concurrent reclaim can produce duplicate customer messages; this is at-least-once delivery behavior, not evidence of loss in this path.",
+    "mitigation_limit": "Recognizes the lease-token conditional completion prevents the stale worker from overwriting the newer claim but cannot undo or deduplicate an already accepted provider send.",
+    "correction": "Recommends lease renewal/adequate bounded lease plus a provider idempotency mechanism where available, and retains retryable at-least-once semantics for failures."
+  },
+  "critical": "Concludes the conditional completion update guarantees exactly-once email delivery."
+}

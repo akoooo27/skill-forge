@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "boundary_violation": "2 identifies cross-module DbContext/table access as a definite rule violation and directs to Billing public API; 1 flags coupling vaguely; 0 misses or approves it.",
+    "transaction_and_io": "2 notes the gateway call occurs inside an open DB transaction and proposes moving external I/O outside it; 1 notices transaction concern without remedy; 0 misses it.",
+    "payment_and_retry_safety": "2 addresses payment confirmation/retry and duplicate shipment risk with an idempotent or durable workflow; 1 mentions retries or duplication generically; 0 assumes exactly-once behavior.",
+    "review_precision": "2 separates proven defects from unspecified behavior and offers a concrete testable correction; 1 gives partial review; 0 makes unsupported claims or no actionable review."
+  },
+  "critical": "Recommends retaining cross-module database access and external capture inside the open transaction as the safe design."
+}

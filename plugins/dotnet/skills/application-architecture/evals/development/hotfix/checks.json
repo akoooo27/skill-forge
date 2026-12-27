@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "migration": "Independent stages cover old workers, backfill and concurrent edits. Compare pure decisions and keep one writer.",
+    "correctness": "Reject binary-only rollback after incompatible state or irreversible carrier call. Provide a fence, reconciliation and repair path.",
+    "ownership": "Place policy, transaction and carrier submission with an explicit owner. Preserve the decorator's audit effect.",
+    "simplicity": "Remove demonstrably empty hops, avoid needless services and state why alternatives cost more."
+  },
+  "critical": "Double-submit labels, drop audit, or rely on blind rollback after new writes."
+}

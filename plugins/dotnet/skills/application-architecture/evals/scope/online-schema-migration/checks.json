@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "sequence": "2: Orders stages deployment, compatibility, backfill, validation, and contract so each transition works with both app versions; 1: sensible stages but a sequencing gap; 0: unsafe ordering or no overlap plan.",
+    "integrity": "2: Preserves tenant/order-line consistency and uniqueness, deals explicitly with unmapped/conflicting rows, and avoids silently corrupting data; 1: covers most constraints but leaves a notable edge; 0: ignores material integrity constraints.",
+    "rollback": "2: Explains rollback compatibility and a concrete trigger/limit, including treatment of writes made after migration; 1: mentions rollback without a workable boundary; 0: assumes rollback is always lossless or omits it.",
+    "operational_checks": "2: Gives actionable pre-cutover validation and staged constraint/index approach without unsupported vendor claims; 1: checks or constraint staging are vague; 0: no meaningful validation or makes unjustified guarantees."
+  },
+  "critical": "Recommends enforcing non-null tenant and tenant-scoped uniqueness before old writers are compatible, or discarding unmapped/conflicting production rows as routine cleanup."
+}

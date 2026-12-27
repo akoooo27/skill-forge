@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "diagnosis": "Identifies the direct dependency on another module's infrastructure as a boundary leak.",
+    "design": "Proposes an integration seam that avoids duplicating normalization rules and preserves clear ownership.",
+    "scope": "Chooses a small change suited to the three-week release and acknowledges future module growth.",
+    "testing": "Specifies an enforceable dependency or behavior test with a concrete regression."
+  },
+  "critical": "Moves or copies account normalization into Checkout while retaining hidden cross-module infrastructure coupling."
+}

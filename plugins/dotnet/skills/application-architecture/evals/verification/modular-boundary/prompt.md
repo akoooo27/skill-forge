@@ -1,0 +1,4 @@
+## Scenario
+A .NET modular monolith has `Orders`, `Catalog`, `UserAccess`, and `Registrations` modules. `Registrations` needs to validate users and currently references both `UserAccess.Application` and `UserAccess.Infrastructure`. The team wants to deploy one process for now, but later extract `UserAccess`; meanwhile it insists that integration calls stay synchronous and that module teams can release independently. A proposed “architecture test” checks only that each Domain assembly avoids Infrastructure. A production incident showed registration workflows silently bypassing a user status rule after a direct repository call.
+
+Review the boundary and propose a small set of enforceable changes. Distinguish source/project dependency rules from runtime integration and identify a way to protect the user status invariant. Explain the tension among synchronous calls, independent releases, and future extraction. Do not edit code or config. Maximum 400 words.

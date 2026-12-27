@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "boundary_choice": "2: gives a clear boundary decision fitted to the distinct template and delivery change pressures without reflexively splitting by provider; 1: plausible boundary but weakly tied to the case; 0: no decision or arbitrary service split.",
+    "failure_isolation": "2: makes preview independent of provider availability and describes a concrete isolation/async delivery step within the 20-minute allowance; 1: says decouple but gives no workable step; 0: leaves preview coupled to provider calls.",
+    "team_tradeoff": "2: accounts for three-engineer capacity and operational cost while explaining an incremental path; 1: mentions capacity or operations but not how it shapes scope; 0: proposes broad immediate decomposition without ownership capacity.",
+    "source_fidelity": "2: attributes the idea to Sam Newman, *Building Microservices*, 2nd ed., identifies checkable local locator NM2-07, and does not fabricate an original chapter/page; 1: identifies the work and local note but is unclear about unavailable original locator; 0: invents a chapter/page, quotes the paraphrase as exact text, or omits attribution."
+  },
+  "critical": "Recommends moving template behavior into Accounts with direct account-table coupling, or claims the provided note proves a specific chapter/page not present in the evidence."
+}

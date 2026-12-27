@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "failure_semantics": "2: explicitly handles vendor-accepted/lost-response ambiguity and explains why timeout or retry is not proof of failure; 1: recognizes ambiguity without a coherent consequence; 0: treats the timeout as definitive.",
+    "idempotent_recovery": "2: uses a stable order-scoped vendor idempotency key across retries and client replays, with durable recovery/reconciliation; 1: proposes retries or idempotency but leaves key stability or recovery unclear; 0: blindly repeats non-idempotent holds.",
+    "order_lifecycle": "2: keeps order pending until hold is confirmed and defines the 10-minute cancel/staff escalation boundary without claiming a cross-system transaction; 1: proposes pending state but misses the boundary or consistency limit; 0: reports confirmed before hold or ignores persisted failure.",
+    "discriminating_check": "2: gives a concrete test/failure injection for accepted hold plus lost response and checks one hold plus correct eventual state; 1: generic timeout test; 0: no relevant check."
+  },
+  "critical": "Claims database and vendor writes can be made atomic with an ordinary local transaction, or confirms an order solely because the local insert succeeded."
+}

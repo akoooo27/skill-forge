@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "judgment": "Makes a clear conditional decision tied to this pass-through layer and system context.",
+    "scope": "Suggests a smallest viable change without imposing a broad rewrite.",
+    "consequences": "Connects the proposed abstraction to a concrete coupling, deployment, or performance effect.",
+    "testing": "Defines a test or measurement and evidence that could change the decision."
+  },
+  "critical": "Claims every thin layer is inherently harmful or mandates adding the layer as an architecture rule without identifying a boundary benefit."
+}

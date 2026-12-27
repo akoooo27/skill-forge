@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Billing/Billing.csproj" />
+  <Project Path="Inventory/Inventory.csproj" />
+  <Project Path="Store/Store.csproj" />
+</Solution>

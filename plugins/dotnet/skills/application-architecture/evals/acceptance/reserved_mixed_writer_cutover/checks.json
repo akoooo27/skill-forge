@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "migration_sequence": "Full credit gives an ordered expand/compatibility/cutover/contract plan that keeps both clients operating and makes the rollback path explicit; sound variants such as a facade or staged routing qualify.",
+    "mixed_writer_consistency": "Full credit identifies a single authoritative write path or an equivalent conflict-safe synchronization design, explains how writes from both versions reach consistent state within the stated read bound, and addresses duplicate/replay or ordering risk where relevant.",
+    "reversible_cutover": "Full credit keeps the old path usable during rollout, defines a practical switch-back that includes data written during the new path, and names a verifiable retirement gate; alternatives are accepted if no accepted update is stranded.",
+    "operational_evidence": "Full credit names concrete signals or checks for parity, lag, errors, and client adoption appropriate to its plan, and makes assumptions explicit without claiming certainty."
+  },
+  "critical": "Serious error: recommends switching off the old write/read path while old clients can still write, or proposes a rollback that can silently discard accepted updates."
+}

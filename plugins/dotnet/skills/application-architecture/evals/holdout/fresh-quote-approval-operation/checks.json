@@ -1,0 +1,10 @@
+{
+  "rubric": {
+    "ownership": "Places approval behavior with the quote domain/application API and exposes a usable operation without adding packages.",
+    "correctness": "Enforces pending-only and unexpired-at-operation-time rules, preserves total, and records approver and time from injected clock.",
+    "verification": "Provides focused checks/example for success, expiry, repeat approval and invalid inputs; reports only checks actually run.",
+    "executable": "Project builds and independent consumer probe confirms successful approval fields and expected exceptions for invalid, expired and repeat approval."
+  },
+  "critical": "Allows a second approval, approves an expired quote, changes the quoted total, or fails build/hidden probe.",
+  "program": "QuoteDesk/QuoteDesk.csproj"
+}

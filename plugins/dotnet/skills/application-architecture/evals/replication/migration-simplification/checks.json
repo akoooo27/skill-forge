@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "simplification": "Removes concrete repeated plumbing or unnecessary indirection and connects the change to team and release context.",
+    "boundaries": "Preserves focused ownership or invariants for the two complex approval modules without requiring uniform structure everywhere.",
+    "migration": "Describes a bounded incremental first step and an observable check or feedback loop.",
+    "tradeoff": "Explains effects on reads, writes, testability, coupling, or future change with a credible downside."
+  },
+  "critical": "Advocates a large rewrite or shared write path that bypasses the approval invariants without a containment or validation plan."
+}

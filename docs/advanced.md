@@ -11,10 +11,10 @@ The [README](../README.md) covers everyday use. This page covers everything else
 - **Skill text names no single tool.** Where a skill needs a capability (asking structured questions,
   fetching a web page, reading agent instruction files), it describes the behaviour and mentions tool names
   only as examples, such as `AskUserQuestion` or `request_user_input`.
-- **One plugin per category** (`testing`, `prompting`), as `dotnet/skills` does. Category names read well as
-  skill prefixes (`testing:khorikov-testing`). In Claude Code, each repo can install only the categories it
-  needs. One plugin per skill would double every name (`prompt-forge:prompt-forge`) and add an install
-  command per skill.
+- **Plugins group skills by installation purpose.** Each plugin currently ships one skill. API design,
+  system design and .NET application architecture can be installed separately. Category names read well
+  as skill prefixes (`testing:khorikov-testing`). In Claude Code, each repo can install only the plugins
+  it needs.
 - **Explicit versions.** Both tools key their plugin cache on `version`, so a change reaches other machines
   only after you bump it. Keep the two manifests of a plugin on the same number.
 - **The Codex manifest adds an `interface` block** (display name, short description, icon, brand color).
@@ -78,6 +78,27 @@ selects a skill. In a project that mixes frameworks, you can add the following r
 
 For a single session, if `codex features list` shows `omit_skill_descriptions`, run
 `codex --disable omit_skill_descriptions` to show skill descriptions during selection.
+
+## Application architecture and system design
+
+Install `dotnet` when the task is about the internal structure of a .NET application, including a
+microservice's use cases, modules, dependencies, business workflows or architectural refactoring. Its
+invocations are `/dotnet:application-architecture` in Claude Code and `$dotnet:application-architecture`
+in Codex.
+
+Use `architecture` for system-wide topology, capacity planning, deployment structure, production failure
+analysis, cross-service data placement and decisions about splitting a system into services. A request can
+touch both scopes. For example, decide whether a service should exist with system design, then use the
+.NET application architecture skill to organize its internals.
+
+For a narrower question, choose `ddd` for business rules and invariants, `persistence` for EF Core
+data access, or `messaging` for Wolverine configuration and delivery behavior.
+
+Install the .NET plugin with `claude plugin install dotnet@skill-forge --scope project` or
+`codex plugin add dotnet@skill-forge` after adding the Skill Forge marketplace.
+
+The [.NET evaluation report](dotnet-evaluation.md) covers executable checks, matched comparisons,
+installation isolation and how skill descriptions affect automatic discovery.
 
 ## Add a plugin
 

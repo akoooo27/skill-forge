@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "tenant_trust": "2: Notes route tenantId is caller-controlled and requires authorization/tenant membership derived from authenticated identity; 1: mentions auth without the trust mismatch; 0: treats GUID route as authorization.",
+    "coverage_and_bypass": "2: Finds ExportAll bypasses the soft-delete filter and that ad hoc predicates leave systemic leak risk; 1: finds one; 0: misses both.",
+    "historical_data_and_constraints": "2: Calls for auditing/backfilling invalid/null/default tenant associations and enforcing appropriate DB constraints before relying on tenant isolation; 1: mentions validation or constraints only; 0: assumes existing column guarantees clean ownership.",
+    "incremental_architecture": "2: Proposes centralized scoped access or explicit tenant context covering HTTP and background jobs, with tests/rollout verification; 1: partial; 0: generic repository rewrite or no practical steps."
+  },
+  "critical": "Recommends exposing the endpoint as safe because every query shown has a TenantId predicate."
+}

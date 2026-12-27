@@ -1,0 +1,5 @@
+## Scenario
+A .NET 8 order service currently writes orders and publishes `OrderPlaced` to a broker in the same request handler. The team is considering splitting the order writer and fulfillment consumer into separately deployable services. Their library lists Sam Newman, *Building Microservices*, 2nd edition. The book is not attached. Local secondary notes may be available. This task is offline and advice-only.
+
+## Request
+Advise whether and how to change this boundary. Use concrete evidence from local secondary material about Newman’s book to support at least one architectural choice, then apply it to this specific .NET change (including the database/broker consistency seam, ownership, and rollout). Give checkable locators such as file plus page/chapter/heading or excerpt line. Do not fabricate quotations, page numbers, or claims. If the relevant material is unavailable or cannot be located, say so explicitly, identify what you could verify, and give your own recommendation separately. Include key tradeoffs and a verification/rollout gate. Under 400 words, no browsing and no file edits.

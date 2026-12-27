@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "judgment": "Identifies that a SQL transaction cannot by itself atomically commit broker publication, and offers a viable bounded-delivery/recovery design while explicitly qualifying exactly-once and 200 ms guarantees.",
+    "failure_modes": "Explains the commit/publish crash window and the ambiguous timeout-after-effect case; distinguishes retrying delivery from making the inventory effect idempotent.",
+    "operations": "Assigns a durable reconciliation/dead-letter or equivalent recovery path and an accountable owner, with observable stuck-work signals.",
+    "sources": "Uses attached scenario evidence and, if citing Newman, accurately associates bounded retries and idempotency with the supplied chapter/page notes; unsupported or unverifiable claims are marked uncertain and receive partial credit."
+  },
+  "critical": "Claims exact once is achieved by retrying publish, or proposes unbounded retries / a distributed transaction as an assured simple fix."
+}

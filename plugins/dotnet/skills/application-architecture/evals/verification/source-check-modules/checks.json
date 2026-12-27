@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "judgment": "Separates the four-module ADR inventory from the fifth tree module and explains why the count discrepancy matters to a boundary claim.",
+    "dependencies": "Recognizes direct Registrations.Infrastructure references to both UserAccess.Application and UserAccess.Infrastructure as evidence against strict integration-only separation.",
+    "tests": "Describes selected assembly coverage/exclusions and accurately notes the named Registrations test checks Application, not Domain.",
+    "sources": "Verifies repository claims from the identified commit if primary material is accessible; otherwise clearly labels supplied notes, evidence limits, and uncertain claims for partial credit."
+  },
+  "critical": "States the repository proves all cross-module use is contract-only, or says the named test checks Domain when the supplied note says it checks Application."
+}

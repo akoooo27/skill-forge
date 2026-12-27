@@ -1,0 +1,5 @@
+# Historical data ownership during a rolling migration
+
+A .NET product is moving from a shared SQL database to service-owned storage. Orders are being extracted first; Billing remains in the legacy application. Some customers change tenant during the migration, and legal support requires a reliable history of which tenant owned each order at the time it was created. Old application instances will overlap with new ones for several weeks, and a rollback must remain possible. Teams disagree about whether to copy the current tenant ID into Orders and let Billing resolve ownership later, or to keep a central ownership history.
+
+Recommend an approach for data ownership and migration. Explain how writes, historical reads, tenant changes, and rollback should behave while both versions run. Identify the invariant you would protect and one failure mode your design must handle. State any assumptions. Answer in at most 400 words; no code or repository changes are needed. Equivalent designs are acceptable if their tradeoffs and consistency behavior are explicit.

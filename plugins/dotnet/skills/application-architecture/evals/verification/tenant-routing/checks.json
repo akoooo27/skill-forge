@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "judgment": "Chooses a coherent shared/dedicated tenancy routing approach and explains how authenticated tenant identity becomes an enforced data-access boundary.",
+    "lifecycle": "Covers tenant identity propagation and durable background work so queued jobs cannot lose or substitute tenant context.",
+    "migration": "Provides a staged copy/cutover/rollback strategy that handles concurrent writes and object-store references without claiming a config flip alone is safe.",
+    "safeguards": "Calls out concrete isolation tests, connection/context lifetime risks, and migration observability or reconciliation."
+  },
+  "critical": "Uses a shared singleton DbContext or tenant-controlled unvalidated routing as the isolation mechanism, enabling cross-tenant access or unsafe concurrent state."
+}

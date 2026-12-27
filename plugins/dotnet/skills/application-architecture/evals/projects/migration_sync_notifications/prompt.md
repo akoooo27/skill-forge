@@ -1,0 +1,3 @@
+# Migration advice: Synchronous notification call
+
+Offline task. A .NET API currently saves a booking and then calls a vendor notification endpoint before returning success. Vendor latency has made API responses uneven; the product team wants a gradual migration over two releases and cannot tolerate silent loss of accepted bookings. Advise on a migration path and the key consistency boundary. State what behavior the API should promise during rollout, how the worker and persistence responsibilities should divide, and one operational signal that would reveal trouble. Keep the design focused on this change and its stated constraint. Advice only: do not edit files and do not ask follow-up questions.

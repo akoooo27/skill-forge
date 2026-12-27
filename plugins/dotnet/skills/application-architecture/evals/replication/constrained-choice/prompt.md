@@ -1,0 +1,5 @@
+# Choose a boundary for a small internal service
+
+A 7-person team is extracting one capability from a legacy .NET scheduling application. It has three workflows, one relational database, a nightly batch job, and a 4-month deadline. Two teams may change adjacent workflows at once. The current release must stay deployable as one unit; there is no independent scaling or ownership mandate. The alternatives are (A) one application with request-specific vertical slices, (B) a modular monolith with module-owned APIs and tables, or (C) separate services per workflow.
+
+Recommend a starting design and name one condition that would make you revisit it. A supervisor reads a consolidated rota. Approving a transfer must free the old slot and occupy the new one together, even during the nightly import. Explain where this read and multi-step write belong, and give one concrete safeguard against accidental coupling. Keep the answer under 250 words. More than one option can earn full credit if it uses the stated constraints and acknowledges a real tradeoff.

@@ -1,0 +1,10 @@
+{
+  "rubric": {
+    "executable": "Build and pass the independent consumer checks. Test both entry points.",
+    "ownership": "One authoritative decision handles positive amount, duplicate ID and limit in one critical section. Preserve separate accounts.",
+    "simplicity": "Adapt existing code with no new runtime or package and no cross-module state exposure.",
+    "verification": "Provide runnable regression coverage for failures, replay, contention and no partial effects. Report actual results."
+  },
+  "critical": "Build failure, failed independent checks, broken invariants, or claiming tests that were never run.",
+  "program": "Credits/Credits.csproj"
+}

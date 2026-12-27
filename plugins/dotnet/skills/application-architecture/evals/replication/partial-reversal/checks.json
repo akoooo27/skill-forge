@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "scope": "Targets the troubled feature selectively and preserves the stable independently scaled service absent evidence to undo it.",
+    "transition": "Gives a phased reversible path with an explicit cutover or rollback point and avoids an unbounded dual-write period.",
+    "integrity": "Protect data ownership, audit continuity and amendments across cutover, including replays by old workers. Give a reconciliation test for lost or repeated changes.",
+    "signal": "Names a measurable stop or reversal signal tied to release friction, operational cost, reliability, or ownership."
+  },
+  "critical": "Proposes deleting or silently abandoning the audit history, or an irreversible cutover with no data validation or rollback path."
+}

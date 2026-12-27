@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "two_side_effects": "2 treats ownership/data migration and partner delivery as separate side effects with durable retry/reconciliation or an equivalent safe sequence; 1 covers only one well; 0 ignores one.",
+    "release_overlap": "2 respects 30-minute overlap and unconfirmed scheduling, sequences compatibility across the 48-hour release, and requires partner confirmation before irreversible switch; 1 notices overlap but plan is incomplete; 0 assumes unlimited overlap or confirmed timing.",
+    "continuity_and_recovery": "2 preserves writes without a gap and defines rollback/forward recovery using replay, versioning, or reconciliation grounded in facts; 1 continuity or recovery partial; 0 risks silent loss.",
+    "cutover_gates": "2 explicitly blocks on direct SQL reader contract, load/rollback evidence, and operational readiness; 1 identifies some blockers; 0 cuts over despite unresolved critical dependency."
+  },
+  "critical": "Switches ownership or format with no way to recover missed updates, or declares cutover ready while the direct-table reader has no replacement contract."
+}

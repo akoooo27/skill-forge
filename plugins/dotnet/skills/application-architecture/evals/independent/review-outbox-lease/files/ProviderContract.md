@@ -1,0 +1,1 @@
+Mailer provider contract: SendAsync may take 1–90 seconds. It returns only after provider acceptance. A timeout can occur after acceptance. Provider does not accept an idempotency key and does not deduplicate by MessageId. The worker has multiple replicas.

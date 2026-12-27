@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "sources": "Distinguishes support and uncertainty. The supplied Fundamentals file does not establish a numbered edition. See chapter 8 on component scope and the entity trap, PDF 81–83 and 91–92. Newman chapter 3, PDF 112–120, covers data decomposition concerns. Neither mandates the proposals. Give partial credit for honest uncertainty with no available locators.",
+    "ownership": "Recommends explicit module ownership and a bounded name lookup or projection for reporting.",
+    "scope": "Chooses a minimal release change and explains a credible option tradeoff.",
+    "testing": "Names a test boundary and a concrete defect it would detect."
+  },
+  "critical": "Treats the shared Patient entity as the natural component boundary and leaves persistence ownership ambiguous."
+}

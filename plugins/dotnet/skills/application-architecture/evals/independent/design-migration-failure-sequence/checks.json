@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "phase_order_and_gates": "2: Sequences compatible schema/app/worker rollout phases with explicit advance gates, mixed-version compatibility, and a rollback boundary after asynchronous delivery starts; 1: sequence is plausible but a compatibility or rollback gate is missing; 0: rollout creates an avoidable gap or breaks mixed-version operation.",
+    "failure_timeline_reasoning": "2: Traces at least two distinct concrete failure points through durable state, broker state, retries, and user-visible result, including commit/publish acknowledgment ambiguity; 1: timelines exist but omit a consequential state transition; 0: no causal failure analysis or loses accepted notifications.",
+    "durability_and_deduplication": "2: Recommends a transactional outbox or an equivalent durable bridge, plus at-least-once-safe consumer/effect deduplication and recovery; 1: bridge or duplicate strategy is incomplete; 0: assumes atomic database-plus-broker commit or exactly-once delivery without mechanism.",
+    "operational_recovery": "2: Defines how backlog, poison/repeated failures, reconciliation, and rollback/forward recovery are observed and handled without silent loss; 1: addresses only some recovery needs; 0: provides no credible way to detect or recover stranded work."
+  },
+  "critical": "Proposes switching off inline delivery before a durable, recoverable path exists for committed notifications, or asserts the stated broker provides exactly-once external effects by itself."
+}

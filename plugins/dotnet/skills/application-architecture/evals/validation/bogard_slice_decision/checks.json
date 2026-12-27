@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "scope_decision": "2: makes a bounded feature-slice recommendation for the upcoming workflow and separates it from an unjustified wholesale rewrite; 1: favors slices but scope is vague; 0: no actionable decision or assumes each endpoint needs its own assembly.",
+    "shared_rules": "2: keeps fraud hold and audit consistency in explicit shared policy/components with ownership and avoids restoring a giant shared application service; 1: mentions reuse but not enforcement/ownership; 0: duplicates critical rules per slice or centralizes everything again.",
+    "contract_and_validation": "2: preserves endpoint compatibility and proposes a practical dependency/build check or tests suited to squads and QA; 1: addresses contracts or checks only; 0: ignores stated stability need.",
+    "source_fidelity": "2: attributes the feature-slice principle to Jimmy Bogard, *Vertical Slice Architecture*, identifies checkable local locator JB-04, and avoids claiming the note mandates one assembly per endpoint; 1: gives attribution and note but leaves locator/claim fidelity unclear; 0: invents an original locator or attributes an unsupported assembly rule to the source."
+  },
+  "critical": "Claims the supplied source note mandates one assembly per endpoint, or proposes an unbounded rewrite as the necessary prerequisite for the six-week workflow."
+}

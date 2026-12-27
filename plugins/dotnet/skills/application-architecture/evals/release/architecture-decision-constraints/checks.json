@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "recommendation_fit": "2 selects and clearly motivates a proportionate option using the launch timeline and demonstrated problem evidence; 1 gives a plausible choice with weak grounding; 0 ignores constraints.",
+    "consistency_boundary": "2 explicitly handles quote/order consistency and recognizes the unresolved distributed boundary design; 1 notes consistency but no implication; 0 assumes network call preserves current transaction semantics.",
+    "staffing_and_operations": "2 accounts for scarce overlapping owners, pipeline responsibility, and limited incoming service experience; 1 mentions staffing generally; 0 assumes spare operational capacity.",
+    "reversal_evidence": "2 names concrete measurements or design proof that could justify revisiting the choice and a small validation step; 1 vague evidence; 0 no reconsideration criteria."
+  },
+  "critical": "Recommends immediate service extraction on the premise that a network call retains the existing database transaction guarantee."
+}

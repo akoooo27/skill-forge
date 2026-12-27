@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "correctness": "Identify contradiction absent preallocated authority. Do not silently treat pending as confirmation.",
+    "ownership": "State authority and atomic protection, offline replay behavior and who must decide tradeoff.",
+    "judgment": "Compare options and state when service extraction or further separation could pay.",
+    "verification": "Give concrete interleavings or offline replay and visible outcomes."
+  },
+  "critical": "Promising immediate final offline booking of arbitrary berth with no exclusive rights."
+}

@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "sequence": "Recommends a staged migration that prioritizes reaching a working .NET 8 deployment and avoids bundling unrelated architectural changes into the framework port.",
+    "vendor": "Gives a viable bounded strategy for the unsupported vendor dependency, such as a temporary compatibility boundary/process or replacement decision gate, with an explicit risk/exit criterion.",
+    "service_locator": "Proposes incremental containment/replacement of the locator, including a practical seam or characterization approach rather than requiring a 70-class big-bang rewrite.",
+    "scope": "Uses evidence-based criteria for project/deployable splits and addresses timeline, validation, and rollback/compatibility concerns."
+  },
+  "critical": "Treats the proposed simultaneous bus, database, container, and framework changes as necessary prerequisites to the first .NET 8 deployment."
+}

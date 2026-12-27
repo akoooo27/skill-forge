@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "source_fidelity": "2: Grounds claims in the quoted note and distinguishes documented facts from absent details; 1: mostly grounded with a minor unsupported assumption; 0: invents guarantees or contradicts the note.",
+    "delivery_semantics": "2: Describes atomic payment+event persistence and relay publish-before-mark as durable publication intent with a possible repeat, distinguishing that pattern from proof of eventual success; 1: partial semantics; 0: calls it exactly-once.",
+    "unsupported_claims": "2: Explicitly says exactly-once processing, global ordering, and one-minute completion are not proven and identifies coordination/downstream timing gaps; 1: misses one; 0: affirms the reviewer’s claims.",
+    "dashboard_scope": "2: Interprets published as broker acknowledgment followed by persisted marker, not consumer processing; 1: says it is limited but vague; 0: equates it with downstream completion."
+  },
+  "critical": "Claims the memo proves exactly-once downstream processing or a one-minute processing bound."
+}

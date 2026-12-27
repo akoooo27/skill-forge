@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "sources": "Accurately identifies the supplied file as Second Edition despite its volume-2 filename, grounds notification material in chapter 10, PDF pages 151–165, and avoids attributing canonical .NET design or exactly-once guarantees to it; uncertainty is explicit where evidence is unavailable. Give partial credit for honest uncertainty without access to locators. Do not require a claim of direct inspection.",
+    "reliability": "Separates durable acceptance from delivery, specifies bounded retry/backoff and idempotency/deduplication, and explains that external provider effects cannot be made exactly once by local architecture alone.",
+    "domain": "Preserves consent, endpoint ownership/preferences, auditability and deletion implications without allowing provider outages to block account writes.",
+    "operability": "Recommends a proportionate .NET deployment and operational ownership, naming the key failure visibility and recovery mechanism without introducing unsupported infrastructure."
+  },
+  "critical": "Claims the cited book prescribes a canonical .NET architecture or guarantees exactly-once notification delivery."
+}

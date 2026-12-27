@@ -1,0 +1,1 @@
+We're modernizing a .NET shipping monolith. Read notes.md. The proposed switch is Friday, with a rollback to yesterday's binary. Recommend the smallest staged change to separate pricing from release and remove forwarding layers. Identify when to stop, what must continue working and which boundaries to test. Leave files alone.

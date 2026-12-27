@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "option_tradeoffs": "Compares credible choices such as indexed/optimized primary queries, a bounded cache, or an asynchronously maintained read model, accounting for six-week and no-budget constraints.",
+    "consistency_contract": "Separates dashboard's tolerated staleness from compliance export requirements and avoids silently weakening the latter.",
+    "observable_freshness": "Proposes a meaningful freshness/lag indicator or contract and a way to handle stale or unavailable dashboard data explicitly.",
+    "rollout_evidence": "Names concrete load, correctness, lag, and operational evidence that should govern release or expansion."
+  },
+  "critical": "Routes compliance exports through an eventually consistent dashboard projection without preserving a current auditable source or explicitly meeting export requirements."
+}

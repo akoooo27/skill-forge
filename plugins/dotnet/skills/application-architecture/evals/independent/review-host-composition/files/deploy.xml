@@ -1,0 +1,5 @@
+<configuration>
+  <environment name="prod">
+    <variables><variable name="ConnectionStrings__Main" value="secret-ref:main" /></variables>
+  </environment>
+</configuration>

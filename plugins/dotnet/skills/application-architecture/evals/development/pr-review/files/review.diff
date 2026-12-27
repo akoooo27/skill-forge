@@ -1,0 +1,13 @@
+diff --git a/Host/Checkout.cs b/Host/Checkout.cs
+--- a/Host/Checkout.cs
++++ b/Host/Checkout.cs
+@@ -5,6 +5,8 @@ public sealed class Checkout(Account account)
+     public int Display() => account.Snapshot().Units;
+     public bool Confirm(Quote quote)
+     {
+-        return account.Debit(quote.Units);
++        var displayed = account.Snapshot();
++        displayed.Units -= quote.Units;
++        return true;
+     }
+ }

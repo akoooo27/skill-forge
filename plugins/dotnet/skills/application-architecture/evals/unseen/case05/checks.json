@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "ownership": "Assigns payment workflow state to a clear owner and gives other concerns purpose-specific views or contracts.",
+    "reliability": "Handles ambiguous provider outcomes, key expiry outside support hours and reconciliation without blind resubmission. Defines a safe decision when no definitive result exists.",
+    "scope": "Limits recommendations to changes needed for stated payment and reporting behavior.",
+    "testing": "Describes a failure-injection test and its expected persisted/provider outcome."
+  },
+  "critical": "Retries an ambiguous charge without an idempotency or reconciliation mechanism, or treats a shared aggregate as cross-module ownership."
+}

@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "ownership": "Keeps export business rules and durable idempotency state in the worker/application boundary, with provider-specific transport isolated.",
+    "correctness": "Explains duplicate delivery, simultaneous contention, crash-after-write-before-ack and safe retry/replay outcomes without assuming exactly-once delivery.",
+    "rejection": "Separates permanent invalid input from transient failures, with durable/replay-safe rejection handling and a clear acknowledgement/dead-letter policy.",
+    "verification": "Names provider questions and concrete concurrency/restart tests that can be run before provider choice; does not invent provider guarantees."
+  },
+  "critical": "Claims delivery is exactly once or proposes acknowledging before durable business outcome without recovery."
+}

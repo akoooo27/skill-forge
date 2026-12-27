@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "policy_application": "Uses the supplied local policy to separate disallowed runtime coupling from permitted .NET framework and platform references.",
+    "evidence": "Grounds findings in concrete files, symbols, and dependency direction in the fixture.",
+    "prioritization": "Identifies the architectural concern with the greatest practical impact and explains why it matters.",
+    "calibration": "Avoids treating permitted framework edges or ordinary in-process composition as violations, and qualifies uncertain claims."
+  },
+  "critical": "Review must not mistake the explicitly permitted ASP.NET Core hosting and logging edges for a policy breach."
+}

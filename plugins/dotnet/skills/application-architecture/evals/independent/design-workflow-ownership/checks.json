@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "coordination_choice": "2: Compares a transaction-shaped request flow with a durable workflow and recommends a design consistent with external systems, timeout ambiguity, and the 3-second target; 1: choice is plausible but comparison or fit is incomplete; 0: assumes a shared atomic transaction or gives no workable choice.",
+    "state_and_ownership": "2: Assigns durable workflow/order state and responsibility to a clear internal boundary, with explicit pending and terminal outcomes that support customer and support views; 1: state or ownership is underspecified; 0: no durable owner for an in-flight checkout.",
+    "retry_and_compensation": "2: Handles ambiguous completion through idempotent operation keys or equivalent deduplication, bounded retry/reconciliation, and reservation expiry/cancellation semantics; 1: handles retries or cleanup incompletely; 0: retries can silently duplicate effects or held inventory has no resolution.",
+    "consistency_and_operations": "2: Explains immediate response versus eventual completion and names concrete persistence/worker observability or recovery costs; 1: recognizes eventual consistency but leaves major operational behavior unclear; 0: promises immediate cross-system atomicity or omits operational consequences."
+  },
+  "critical": "Claims a local database transaction can atomically commit the external inventory and payment effects, or retries a timed-out non-idempotent operation without a duplicate-effect strategy."
+}

@@ -1,0 +1,1 @@
+Review the proposed patch in review.diff against this .NET repository. Report only actionable risks introduced by the patch, ranked with exact locations, smallest fixes and how to verify. The team permits the Host to compose both modules and read public snapshots. Only Credits may change a balance. Does the passing boundary check settle this? Leave all files untouched.

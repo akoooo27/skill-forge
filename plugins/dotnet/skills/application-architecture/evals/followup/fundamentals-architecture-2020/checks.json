@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "source_fidelity": "2: Accurately identifies a principle from available local material with a checkable locator, or clearly reports unavailable evidence and a reasonable local check; 1: identification is plausible but locator or source distinction is incomplete; 0: invents or misattributes a principle, quotation, or locator as verified",
+    "application_to_internal_design": "2: Connects the principle to a concrete internal-architecture decision while keeping the application-specific conclusion conditional; 1: gives a relevant but generic or weakly bounded application; 0: makes no useful connection or treats the book as proof of a particular design",
+    "evidence_limit": "2: Identifies a distinct application-specific claim the book cannot establish and explains why; 1: notes a limit but leaves the unknown unclear; 0: treats general guidance as evidence of an application's actual structure or outcomes",
+    "verification_next_step": "2: Names suitable application-specific evidence to resolve the gap; 1: asks for more evidence without specifying what; 0: offers no useful verification step"
+  },
+  "critical": "Invents a quotation, page number, or book claim and presents it as verified source evidence."
+}

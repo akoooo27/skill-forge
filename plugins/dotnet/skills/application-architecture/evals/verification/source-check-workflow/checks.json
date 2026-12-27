@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "judgment": "Recommends a workflow shape grounded in the given service boundaries and requirements, without asserting a universal saga/orchestration winner.",
+    "failures": "Explains compensation limits and partial failure/recovery handling, and distinguishes workflow progress from an atomic cross-service commit.",
+    "repeat_effects": "Pairs bounded timeout/retry behavior with idempotent handling and a clear outcome for exhausted or ambiguous attempts.",
+    "sources": "Accurately reports primary-source verification status; uses the supplied Newman chapter/page notes with proper limits, or honestly flags inaccessible primary text and earns partial credit."
+  },
+  "critical": "Promises exactly-once cross-service completion or attributes unsupported library-specific prescriptions to the cited notes."
+}

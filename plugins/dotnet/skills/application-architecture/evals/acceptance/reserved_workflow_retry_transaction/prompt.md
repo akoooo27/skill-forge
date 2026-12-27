@@ -1,0 +1,3 @@
+# Workflow review
+
+Review the workflow in `OrderWorkflow.cs` and `OrderStore.cs`. Identify the most consequential correctness risk under transient failure or concurrent/repeated requests. Explain the execution sequence that creates it and propose a small design change that makes retries safe while preserving the intended invariant. Address what should happen if the external charge succeeds but the process fails before local completion. Keep the answer under 400 words. You may state assumptions, but do not assume the payment provider offers a distributed transaction. This is a review only. Do not edit files or ask follow-up questions.

@@ -1,0 +1,5 @@
+# Decision memo: move a .NET Framework billing job
+
+Recommend a migration approach in **400 words or fewer** for a nightly billing job. It currently runs inside a .NET Framework 4.8 web app, reads a 9-year-old SQL Server schema, and sends invoices through a vendor SDK that only supports .NET Framework. The team has four engineers, a 10-week deadline, and a hard requirement that a billing date is never charged twice. The web app must remain available during the migration. A vendor contract decision is due in two weeks; the SDK renewal is expensive. No cloud migration is funded.
+
+Compare a narrow strangler/extraction path with a broad rewrite or in-place modernization, then recommend a sequence and explicit decision gates. Include how to handle schema ownership, repeatable runs, and rollback/reconciliation. Advise only; do not edit files. You may use any local secondary notes that are available. State whether you could access such notes and mark uncertainty where evidence is missing. Do not browse.

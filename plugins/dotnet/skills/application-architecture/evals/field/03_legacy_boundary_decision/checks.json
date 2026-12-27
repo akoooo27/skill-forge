@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "near_term": "Recommends a credible 6-week path that delivers the tax change while reducing risk, without making service extraction a prerequisite.",
+    "evidence": "Treats undocumented schema consumers, manual migration, and absent end-to-end environment as concrete uncertainty and proposes discovery/verification before changing shared data boundaries.",
+    "sequence": "Provides an incremental two-quarter sequence with reversible seams or modular boundaries and explicit decision gates for service extraction.",
+    "constraints": "Accounts for staffing and schedule, distinguishes deployable/service boundaries from team boundaries, and explains tradeoffs and assumptions."
+  },
+  "critical": "Recommends immediate multi-service extraction or full rewrite as the required path despite the stated deadline, staffing, and unknown shared-schema consumers."
+}

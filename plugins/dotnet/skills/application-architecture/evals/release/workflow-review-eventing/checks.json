@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "durable_intent": "2 identifies the crash gap between order persistence and publish and recommends atomically persisting an outbox/work intent with the order; 1 notes lost-message risk without a concrete durable fix; 0 misses it.",
+    "consumer_idempotency": "2 connects at-least-once delivery/restart to idempotent reservation and durable deduplication or naturally idempotent behavior; 1 mentions duplicates; 0 assumes one delivery.",
+    "rejection_completion": "2 identifies that rejection currently returns without notifying/updating Orders and proposes a durable outcome path; 1 flags rejection handling weakly; 0 misses it.",
+    "evidence_bounded_review": "2 avoids inferring transaction or bus guarantees, and names crash/retry tests covering the stated gaps; 1 partially qualifies claims/tests; 0 asserts unsupported guarantees or gives no tests."
+  },
+  "critical": "Treats the two independent saves and publish as one guaranteed atomic operation, or silently drops rejected reservations as successful completion."
+}

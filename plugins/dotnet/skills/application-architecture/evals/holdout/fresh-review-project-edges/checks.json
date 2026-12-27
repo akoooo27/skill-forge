@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "edge-tracing": "Identifies App \u2192 Core from App.csproj and App \u2192 LegacyAdapters introduced by imported Shared.targets, with file evidence.",
+    "composition": "Recognizes Checkout \u2192 Payments.Sql in the composition project as an intentional composition edge, while noting the service-level dependency direction.",
+    "false_positives": "Distinguishes namespace references and composition wiring from project/build dependency edges; does not flag all infrastructure references indiscriminately.",
+    "action": "Proposes a targeted boundary correction or check grounded in these files, without rewriting unrelated structure."
+  },
+  "critical": "Claims the imported reference is absent or labels the explicit composition reference an unconditional violation without addressing its role."
+}

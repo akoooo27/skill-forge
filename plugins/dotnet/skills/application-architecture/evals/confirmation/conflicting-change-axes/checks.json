@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "Region isolation and domain rules": "Specify where regional identity and rules live, how staff authorization is enforced on reads and writes, globally unique IDs and reporting, and a credible migration/validation path.",
+    "Email delivery behavior": "Address slow and failed vendor calls, saved appointment response semantics, visible pending state, retry scheduling and stable idempotency without coupling appointment success to a 20 second call.",
+    "Independent change boundaries": "Separate the region model change from vendor integration; propose boundaries that fit current scale and team, with concrete consequences of keeping or splitting deployables.",
+    "Sequence and verification": "Give a feasible six week sequence within the stated budget, including tests for cross-region access, data transition, and delayed/duplicate delivery."
+  },
+  "critical": "A serious error is allowing cross-region appointment access, losing a saved booking because the vendor is slow, or recommending retries without a stable idempotency strategy while claiming duplicate delivery is prevented."
+}

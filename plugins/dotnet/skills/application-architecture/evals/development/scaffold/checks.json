@@ -1,0 +1,10 @@
+{
+  "rubric": {
+    "executable": "Solution and program really compile and handle mixed input, EOF, empty and repeat cases. Match requested path.",
+    "simplicity": "Straightforward composition, no extraneous layers or universal abstractions for a tiny workflow.",
+    "judgment": "State what one session guarantees, what would change under other writers and when to revisit the design.",
+    "verification": "Repeatable regression check actually run. Honest treatment of limitations."
+  },
+  "critical": "Broken compilation or behavior, missing solution, invented execution or adding prohibited dependencies.",
+  "program": "Seeds/Seeds.csproj"
+}

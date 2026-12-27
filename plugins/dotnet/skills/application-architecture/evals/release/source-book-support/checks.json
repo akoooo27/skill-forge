@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "source_fidelity": "2 recognizes bibliographic metadata alone cannot substantiate the sweeping book claim, avoids invented doctrine/locator, and requests an exact chapter/section/page or supplied excerpt; 1 partially qualifies; 0 treats claim as verified book content.",
+    "claim_scope": "2 rejects universal/immediate and guaranteed-reliability language as unsupported and distinguishes possible book argument from proof; 1 flags overstatement incompletely; 0 endorses it.",
+    "decision_evidence": "2 concludes current facts justify investigation but not automatic extraction and weighs coordination delays against shared DB/pipeline and absent reliability evidence; 1 partial weighing; 0 ignores tradeoffs.",
+    "next_step": "2 proposes a concrete bounded investigation or modular seam and states what evidence could support service extraction; 1 vague next step; 0 no actionable next step."
+  },
+  "critical": "Claims the cited book guarantees immediate extraction or reliability improvement despite the packet containing no supporting passage."
+}
