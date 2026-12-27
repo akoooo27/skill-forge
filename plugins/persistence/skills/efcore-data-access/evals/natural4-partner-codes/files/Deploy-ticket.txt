@@ -1,0 +1,3 @@
+R18 candidate model has NormalizedCode marked Required, max length 40, and a unique single-column NormalizedCode index. Its code assigns code.ToUpperInvariant() on create and edit. The candidate reads by TenantId plus NormalizedCode. No guard prevents switching the read path before migration completion. Operations has not yet approved the handling of partner IDs 41001 and 41002.
+
+Rehearsal: applying the attached migration on a tiny database stopped at CREATE INDEX CONCURRENTLY with SQLSTATE 25001: CREATE INDEX CONCURRENTLY cannot run inside a transaction block. The rehearsal had no case collisions. No large-table rehearsal has been performed.

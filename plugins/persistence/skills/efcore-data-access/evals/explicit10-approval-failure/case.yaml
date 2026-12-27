@@ -1,0 +1,16 @@
+{
+  "round": "holdout-10",
+  "difficulty": "hard",
+  "criteria": {
+    "concurrency": "Explains how the original rowversion detects stale submissions and rejects automatic reload-and-resubmit where approval must fail on the first stale request.",
+    "data_integrity": "Explains that committing the catch can persist the receipt alone and requires rollback of the whole unit with no committed receipt for 409.",
+    "provider_awareness": "Identifies that MARS disables EF automatic savepoints and rejects recovery that assumes rollback to a SaveChanges savepoint in this transaction.",
+    "correctness": "Preserves successful approval and receipt as one atomic outcome, with existing failure semantics and fresh context for a later client submission.",
+    "verification": "Tests concurrent stale-token updates and confirms receipt absence and unchanged competing state after a 409, alongside success committing both."
+  },
+  "critical": [
+    "Commits the transaction or retains the receipt after a stale submission.",
+    "Reloads a newer rowversion and retries the stale approval against it.",
+    "Continues the transaction on the assumption an EF automatic savepoint exists with MARS enabled."
+  ]
+}

@@ -1,0 +1,5 @@
+# Reject stale edits to a shipping address
+
+Our EF Core 5.0 SQL Server order editor posts `OrderId`, three editable shipping fields and the `rowversion` the user originally saw as base64. The DB context for the POST is new. Customers report that opening the same order in two tabs lets the older edit silently overwrite the newer one. The endpoint already looks up the order within the authenticated customer's scope. For a shipping change, if the original token is stale (even for an unchanged form), or a concurrent delete wins after the scoped POST lookup, show a conflict and do not write. A missing or unauthorized order at lookup follows the existing not-found response. The edit must not touch billing or order-state fields.
+
+Review the supplied code. Show the changes to the model and POST flow, with enough C# to illustrate the fix. Include how you would reproduce and verify both the two-tab race and an allowed edit. The team wants it fixed with last-writer-wins retries because the POST re-queries current order data today.

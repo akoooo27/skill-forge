@@ -1,0 +1,27 @@
+{
+  "starter": "Failed stale edit",
+  "mutants": [
+    {
+      "name": "returns success before checking unchanged name",
+      "base": "reference",
+      "replace": [
+        [
+          "        db.Entry(card).Property(card => card.Version).OriginalValue = change.ExpectedVersion;",
+          "        if (card.DisplayName == name)\n            return PatchOutcome.Applied;\n\n        db.Entry(card).Property(card => card.Version).OriginalValue = change.ExpectedVersion;"
+        ]
+      ],
+      "failure": "Failed stale no-op"
+    },
+    {
+      "name": "checks version before an unconditional update",
+      "base": "reference",
+      "replace": [
+        [
+          "        db.Entry(card).Property(card => card.Version).OriginalValue = change.ExpectedVersion;\n        card.DisplayName = name;\n        card.Version++;\n        try\n        {\n            await db.SaveChangesAsync(cancellationToken);\n            return PatchOutcome.Applied;\n        }\n        catch (DbUpdateConcurrencyException)\n        {\n            return PatchOutcome.Conflict;\n        }",
+          "        if (card.Version != change.ExpectedVersion)\n            return PatchOutcome.Conflict;\n\n        await db.Cards.Where(card => card.Tenant == tenant && card.Id == cardId)\n            .ExecuteUpdateAsync(setters => setters.SetProperty(card => card.DisplayName, name)\n                .SetProperty(card => card.Version, card => card.Version + 1), cancellationToken);\n        return PatchOutcome.Applied;"
+        ]
+      ],
+      "failure": "Failed competing write at execution"
+    }
+  ]
+}

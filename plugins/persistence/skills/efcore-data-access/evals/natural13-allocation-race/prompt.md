@@ -1,0 +1,1 @@
+Operations reports that a site with 40 refrigerated pallet spaces ended up with 46 reserved. Review the reservation code and incident evidence. Identify how the limit was exceeded and recommend a production-safe fix that also handles retries from the booking gateway. All reservations for a site draw from the same capacity. This is a read-only review.

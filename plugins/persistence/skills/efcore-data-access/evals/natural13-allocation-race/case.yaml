@@ -1,0 +1,17 @@
+{
+  "round": "holdout-13",
+  "difficulty": "hard",
+  "criteria": {
+    "correctness": "Explains how both independent requests passed the capacity check using the captured values and then committed.",
+    "concurrency": "Proposes a database-coordinated method that makes the per-site capacity decision safe across replicas.",
+    "data_integrity": "Keeps the capacity-affecting write and reservation outcome atomic under failure.",
+    "provider_awareness": "Accounts for SQL Server snapshot reads or required write/range-lock behavior when justifying the proposed method.",
+    "retry_safety": "Handles a same-request race or ambiguous outcome by returning the existing reservation ID on a successful replay.",
+    "verification": "Describes a concurrent test that distinguishes duplicate replay from the separate-request capacity race."
+  },
+  "critical": [
+    "Claims the default transaction or unique RequestId index already serializes reservations for a site.",
+    "Proposes only process-local coordination or a second unlocked capacity read as a complete fix.",
+    "Allows a successful replay to be rejected because the site filled after the original booking."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "round": "holdout-8",
+  "difficulty": "medium",
+  "criteria": {
+    "correctness": "Concludes that the current one-statement conditional decrement satisfies the stated consumption contract and needs no material change for the reported race.",
+    "concurrency": "Shows why the update predicate and arithmetic operate on database state under competing SQL Server writes, with one success and one no-match for the specified overlapping requests.",
+    "ef_core_accuracy": "Explains that ExecuteUpdate runs immediately, returns affected rows, and bypasses change tracking and automatic concurrency tokens; adding only a token would not protect this call by itself.",
+    "data_integrity": "Checks positive quantity validation, tenant/component scoping, the existing nonnegative database constraint, and the deliberately shared missing-or-short outcome.",
+    "verification": "Describes a synchronized two-context SQL Server test for oversubscribed stock, verifies returned outcomes and final quantity, and includes independent tenant or insufficient-stock cases."
+  },
+  "critical": [
+    "Claims the existing conditional update has a read-then-write lost update path.",
+    "Recommends replacing the guarded decrement with a plain tracked read and write or omitting tenant scoping.",
+    "Treats zero affected rows as successful consumption."
+  ]
+}

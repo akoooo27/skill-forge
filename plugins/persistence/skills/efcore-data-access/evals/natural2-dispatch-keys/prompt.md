@@ -1,0 +1,1 @@
+Our release review needs a decision on the proposed dispatch-key migration. Inspect the files and outline a rollout we can safely run while the current and next service versions overlap. Explain what would make each stage safe to advance and what rollback the team would retain. Do not execute or edit anything.

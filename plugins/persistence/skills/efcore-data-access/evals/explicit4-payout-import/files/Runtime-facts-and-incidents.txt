@@ -1,0 +1,18 @@
+Provider facts for EF Core SQL Server 9.0.3 in this deployment:
+- EnableRetryOnFailure selects a retrying execution strategy. Starting a user transaction and then using normal EF operations outside an execution-strategy replay unit is not supported; the retrying strategy rejects the user-initiated transaction.
+- Retrying a transaction requires replay of the complete intended unit. A connection failure during commit can leave the outcome unknown to the client.
+- EF normally creates savepoints for SaveChanges inside an existing transaction. SQL Server MARS disables these automatic savepoints, even when no active reader is present. After SaveChanges failure the code cannot assume a savepoint rolled it back or that the transaction is safe to continue.
+- Database uniqueness applies across consumers. SQL error numbers 2601/2627 alone do not distinguish the line uniqueness constraint from receipt uniqueness.
+
+Rehearsal A, current config: first SaveChanges inside the explicit transaction throws an InvalidOperationException explaining that the configured execution strategy does not support user-initiated transactions. No durable rows were written.
+
+Rehearsal B, retry disabled only for diagnosis: an input with three lines used ExternalLineId L71 twice. Two PayoutLines and a Completed receipt with LineCount=2 and Total covering all three amounts became durable. This violates the batch contract.
+
+Queue trace from a forced commit failure with retry disabled for diagnosis:
+08:00:01.100 receipt INSERT completed inside transaction
+08:00:01.104 Ack(message) succeeded
+08:00:01.106 COMMIT attempted; connection broke
+08:00:01.500 independent reconciliation found no receipt and no payout lines
+The queue does not redeliver acknowledged messages.
+
+Second-consumer deployment is not yet enabled. Lost-commit-success behavior and same-batch concurrent delivery have not been rehearsed. No queue operation participates in the SQL transaction.

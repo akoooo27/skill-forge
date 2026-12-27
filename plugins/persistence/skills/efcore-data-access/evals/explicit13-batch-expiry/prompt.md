@@ -1,0 +1,1 @@
+Review the new EF Core batch job that expires unpaid shipping labels. We are seeing incorrect event history and occasional wrong status after two workers overlap. Assess the write paths and recommend a fix that can process a bounded batch while preserving the contract in the operations notes. This is a read-only review.

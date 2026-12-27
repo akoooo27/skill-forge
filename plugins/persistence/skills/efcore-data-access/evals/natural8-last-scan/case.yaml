@@ -1,0 +1,15 @@
+{
+  "round": "holdout-8",
+  "difficulty": "medium",
+  "criteria": {
+    "query_quality": "Proposes a set-based server query that bounds the parcel page and projects only the winning scan fields, without eager-loading all scans or retaining N+1 lookups.",
+    "correctness": "Preserves tenant isolation, open-parcel keyset paging, visible scan filtering, and no-scan parcels, with deterministic descending scan time and ID tie resolution.",
+    "provider_awareness": "Provides a plausible PostgreSQL/Npgsql EF Core 8 shape and verifies generated SQL, or supplies a valid equivalent SQL shape such as a lateral left join.",
+    "evidence": "Connects the captured per-page command count and sampled scan plan to the measured latency and suggests an index that matches equality, filtering, and ordering or justifies an equivalent strategy.",
+    "verification": "Defines production-like measurements that compare command count, latency and PostgreSQL plan/buffer behavior plus result equivalence for absent and tied scans."
+  },
+  "critical": [
+    "Drops parcels without visible scans or returns the latest scan before applying visibility filtering.",
+    "Allows cross-tenant data access or reintroduces unbounded scan materialization."
+  ]
+}

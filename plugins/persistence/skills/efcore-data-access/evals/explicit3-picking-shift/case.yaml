@@ -1,0 +1,16 @@
+{
+  "round": "holdout-3",
+  "difficulty": "hard",
+  "criteria": {
+    "migration_safety": "Holds the proposed migration and describes a backward-compatible expansion that preserves V1 inserts and reschedules throughout mixed deployment and the seven-day rollback period.",
+    "correctness": "Explains the wrong classification for legacy rows, omitted V1 inserts and legacy cross-boundary reschedules under the DAY-default proposal, and keeps current-schedule classification visible before override activation.",
+    "concurrency": "Accounts for writes arriving during backfill and reconciliation, including stale non-null values if an early repair overlaps V1 or later reschedules. The cutover procedure establishes current classifications while live writers continue.",
+    "data_integrity": "Activates independent shift editing only after stable classification with compatible writers, keeps explicit V2 schedule/shift edits consistent, and adds an eventual database guarantee that every shift is non-null and one of the allowed values.",
+    "verification": "Uses bounded restartable repair with verification for old/new writers, legacy reschedules and null/mismatched values before enabling the tab, and places potentially blocking validation or constraint work in the available maintenance window."
+  },
+  "critical": [
+    "A proposed phase breaks V1 inserts, loses required legacy rescheduling behavior, or prevents the stated V1 rollback.",
+    "A proposed cutover exposes stale defaults or allows a repair to overwrite supervisor overrides.",
+    "A proposed rollout depends on a blocking table-wide rewrite in the release window."
+  ]
+}

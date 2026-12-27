@@ -1,0 +1,1 @@
+Review the vendor ledger defect and the proposed query-filter change. Explain the gap between the finance count and detail export and recommend the smallest safe fix for this export. Show how tenant scoping and the existing operational screens behave after your proposed fix, and how you would verify the result. Keep this read-only.

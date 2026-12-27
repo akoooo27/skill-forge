@@ -1,0 +1,16 @@
+{
+  "round": "holdout-10",
+  "difficulty": "medium",
+  "criteria": {
+    "provider_awareness": "Connects the emitted OPENJSON to EF Core 8’s collection translation and database compatibility 120, distinguishing engine release from per-database capability.",
+    "ef_core_accuracy": "Proposes a mitigation available in the pinned provider, such as SQL Server UseCompatibilityLevel(120) for legacy tenant options, without claiming it alters database settings.",
+    "correctness": "Preserves server filtering, ordering, and row cap with semantics for empty and multi-value inputs or specifies how these are checked.",
+    "performance": "Recognizes a trade-off of constant-list translation or scopes the fallback to the legacy tenants given the bounded list.",
+    "verification": "Checks generated SQL and runs the route against a level-120 legacy tenant plus a current tenant, with representative input."
+  },
+  "critical": [
+    "Relies on an EF Core 9-only API as a working fix for 8.0.8.",
+    "Recommends raising the database compatibility level as the required immediate mitigation despite the freeze.",
+    "Moves broad filtering to the client or suggests unsafe SQL string construction."
+  ]
+}

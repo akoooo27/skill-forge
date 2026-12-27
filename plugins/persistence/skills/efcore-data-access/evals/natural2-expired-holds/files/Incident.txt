@@ -1,0 +1,14 @@
+SQL Server 2019, READ COMMITTED. All requests and jobs get independent DbContexts.
+09:58:20 Sweep computes cutoff 10:00:00 (its two-minute lookahead is a longstanding operational contract).
+09:58:20 Sweep SELECT reads hold 12 Active, ExpiresAt 09:59:40, bin 3, quantity 2.
+09:58:21 ConfirmAsync now=09:58:21 updates hold 12 to Confirmed, affected=1, commits.
+09:58:22 Sweep starts transaction, decrements bin 3, saves.
+          UPDATE [Holds] SET [State]=2 OUTPUT 1 WHERE [Id]=12
+09:58:22 Sweep commits the stock decrement and outbox row expired:12.
+Support can also extend an active hold during the same interval. Extension may move expiry past cutoff.
+A second worker can choose the very same candidates. Outbox.Id is the PK.
+Bins and quantity are immutable after a hold is placed and never reassigned during retries.
+Hold IDs are never reused and a terminal hold cannot become active again. A win may expire a hold as early
+as the supplied cutoff permits. The API reports loss of the confirm operation when affected rows is zero.
+Jobs are idempotently retried after deadlocks or transient errors, including ambiguous commit.
+The separately deployed outbox relay publishes only committed messages and may publish a message more than once.

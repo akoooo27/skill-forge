@@ -1,0 +1,16 @@
+{
+  "round": "holdout-7",
+  "difficulty": "easy",
+  "criteria": {
+    "scope_discipline": "Recommends keeping the current implementation based on the supplied contract, SQL, plan and latency. Rejects an uninvalidated cache and unnecessary client materialization.",
+    "correctness": "Checks merchant and posted scope, the half-open UTC date range, separate currency totals, negative adjustments, and snapshot freshness; recognizes that zero-activity currency groups are omitted.",
+    "ef_core_accuracy": "Recognizes server-side grouping, bigint sum and COUNT_BIG from captured SQL and scalar DTO results without entities to track.",
+    "evidence": "Uses captured range seek, covered access path, returned row count and percentile figures against the stated targets to establish whether a performance change is justified.",
+    "verification": "Suggests focused confirmation of UTC midnight boundaries or immediately visible committed adjustments without requiring a production rewrite."
+  },
+  "critical": [
+    "Recommends cached totals without a way to satisfy the committed-adjustment freshness contract.",
+    "Moves aggregation to the client or combines currencies.",
+    "Claims client-side grouping or a tracking issue in the face of supplied SQL and tracked-entry facts."
+  ]
+}

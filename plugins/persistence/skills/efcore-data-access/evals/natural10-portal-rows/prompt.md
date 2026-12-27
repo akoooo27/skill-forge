@@ -1,0 +1,1 @@
+Look into the invoice search error affecting only legacy tenants after yesterday’s package upgrade. We need a fix we can ship this week without changing those databases. Identify the cause, propose the code or configuration change, and say how you would verify it. Review only.

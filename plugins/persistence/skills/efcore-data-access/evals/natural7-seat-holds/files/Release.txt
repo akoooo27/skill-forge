@@ -1,0 +1,7 @@
+The app runs on .NET 8 with Microsoft.EntityFrameworkCore.SqlServer 8.0.12 against SQL Server 2022. Each kiosk call gets its own request-scoped context. The database uses READ COMMITTED with READ_COMMITTED_SNAPSHOT ON. No retrying execution strategy is configured and callers do not retry automatically.
+
+The live Sailings table has a primary key on Id, an int SeatsLeft with CHECK (SeatsLeft >= 0), and no rowversion or other concurrency token. SeatHolds has a primary key on Id and an enforced foreign key to Sailings. The current EF mapping configures no concurrency token. The trace for the current decrement shows the UPDATE predicate contains Id only.
+
+The endpoint treats a missing sailing and insufficient availability alike. A successful call must create exactly one hold and decrement availability by its quantity. If creating the hold fails, the decrement must roll back. All sales use this endpoint. Availability imports do not run for sailings open for sales. The release window does not permit a schema change.
+
+A reproduction log starts with Sailing 104 at 1 available seat. Both kiosk requests ask for 1 and read 1, both return Held, and both hold rows exist with SeatsLeft = 0. Our SQL integration environment can synchronize requests and can reject a hold insert with an isolated test trigger.

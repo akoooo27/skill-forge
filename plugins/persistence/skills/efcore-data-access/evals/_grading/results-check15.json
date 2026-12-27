@@ -1,0 +1,184 @@
+{
+  "snapshot_sha256": "47a5ffd0d90c5566aebb2e6d92f647323ac1ecea4d8a5176c50254dae9d2f42d",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 2,
+    "graded_pairs": 2,
+    "wins": 2,
+    "ties": 0,
+    "losses": 0,
+    "mean_paired_delta": 25.0,
+    "mean_scores": {"baseline": 55.0, "candidate": 80.0},
+    "dimensions": {
+      "correctness": {
+        "candidate": {"mean": 100, "n": 2},
+        "baseline": {"mean": 50, "n": 2}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "ef_core_accuracy": {
+        "candidate": {"mean": 75, "n": 2},
+        "baseline": {"mean": 75, "n": 2}
+      },
+      "migration_safety": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "provider_awareness": {
+        "baseline": {"mean": 50, "n": 1},
+        "candidate": {"mean": 50, "n": 1}
+      },
+      "scope_discipline": {
+        "baseline": {"mean": 50, "n": 1},
+        "candidate": {"mean": 50, "n": 1}
+      },
+      "verification": {
+        "candidate": {"mean": 75, "n": 2},
+        "baseline": {"mean": 25, "n": 2}
+      }
+    },
+    "critical_errors": {"baseline": 1, "candidate": 0},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 30449.5, "n": 2},
+        "cached_input_tokens": {"mean": 28064, "n": 2},
+        "cache_write_input_tokens": {"mean": 0, "n": 2},
+        "output_tokens": {"mean": 661, "n": 2},
+        "reasoning_output_tokens": {"mean": 0, "n": 2},
+        "duration_ms": {"mean": 20961.5, "n": 2}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 34132.5, "n": 2},
+        "cached_input_tokens": {"mean": 26487, "n": 2},
+        "cache_write_input_tokens": {"mean": 0, "n": 2},
+        "output_tokens": {"mean": 985, "n": 2},
+        "reasoning_output_tokens": {"mean": 0, "n": 2},
+        "duration_ms": {"mean": 22222, "n": 2}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 1
+  },
+  "cases": [
+    {
+      "case": "natural7-remit-reference",
+      "mode": "explicit",
+      "round": "holdout-7",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 29537,
+          "usage": {"input_tokens": 35052, "cached_input_tokens": 32576, "cache_write_input_tokens": 0, "output_tokens": 858, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 30652,
+          "usage": {"input_tokens": 38325, "cached_input_tokens": 26976, "cache_write_input_tokens": 0, "output_tokens": 1428, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"migration_safety": 2, "correctness": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the rename, adds nullable columns and synchronization before deploying the new binary, and defers contraction until the rollback window closes.", "correctness": "Defines same-value legacy writes as new legacy observations, clears both fields together, backfills historical references as legacy, and requires origin changes to persist on same-text resubmissions.", "data_integrity": "Uses a set-based trigger to synchronize both representations in the write transaction and limits bounded backfill updates to uninitialized rows so newer synchronized pairs are preserved.", "ef_core_accuracy": "Keeps the new columns nullable in line with the nullable model and specifies ToTable(tb => tb.UseSqlOutputClause(false)) for trigger-backed saves.", "verification": "Proposes SQL Server checks for exact legacy SQL, same-value writes, clears, new writes, multirow updates, and binary rollback. It proposes interrupting the backfill but does not explicitly test a competing write during a batch. No rehearsal was run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the rename, sequences nullable expansion and synchronization before the new binary, and keeps compatibility in place until legacy retirement and rollback closure.", "correctness": "Covers same-value legacy writes, clears, historical legacy origin, and database write order. It assumes the EF writer sends both fields, leaving same-text origin changes unsafe under competing writes.", "data_integrity": "Calls for database-side multirow synchronization and bounded backfill of rows with no new reference, but does not specify that backfill eligibility must be checked atomically with the update.", "ef_core_accuracy": "Retains nullable reference and origin columns and names UseSqlOutputClause(false) for SQL Server trigger compatibility.", "verification": "Calls for checking that both readers agree and the new reader sees the matching origin, but gives no concrete SQL Server test cases for multirow writes, same-value writes, clears, backfill races, or binary rollback. No provider tests are reported as run."},
+          "critical": ["The answer says RemittanceWriter writes both new columns. EF can send an origin-only update when the submitted reference matches the tracked value. If a competing write changes the reference before the save, the origin-only update can attach the submitted origin to a different reference."]
+        }
+      },
+      "candidate_minus_baseline": 20.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"migration_safety": 2, "correctness": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the rename while the uploader and rollback binary still use Reference. Adds nullable columns first and defers removing compatibility storage until the rollback window closes.", "correctness": "Defines synchronization in both directions, uses UPDATE(Reference) to recognize same-value legacy writes, assigns legacy to historical references, preserves new origins on same-text resubmissions, and clears both fields together.", "data_integrity": "Uses a set-based trigger to synchronize both representations within the write transaction. The bounded backfill copies the current Reference only for rows whose new pair is still uninitialized and explicitly guards against overwriting newer writes.", "ef_core_accuracy": "Keeps both new columns nullable to match the C# properties and specifies ToTable(tb => tb.UseSqlOutputClause(false)) for writes to the trigger-backed table.", "verification": "Proposes a disposable SQL Server rehearsal covering exact legacy SQL, multi-row updates, same-value writes, NULLs, new API writes, and old-binary rollback. Interrupting the backfill between batches does not exercise a concurrent backfill race. No rehearsal was run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 0},
+          "evidence": {"migration_safety": "Rejects the early rename, installs synchronization before deploying the new binary, and keeps Reference until legacy retirement and the end of rollback.", "correctness": "Covers legacy same-value writes, historical provenance, explicit clears, and valid API pairs. It leaves unspecified how EF identifies a new write when the reference text stays the same and only the origin changes.", "data_integrity": "Includes the unchanged uploader in database-side synchronization and limits backfill to rows with a legacy reference and no new reference. It calls for multi-row handling and safe reruns without specifying how synchronization processes each affected row or how the backfill checks eligibility atomically with its update.", "ef_core_accuracy": "Uses nullable columns for absent references and origins and specifies UseSqlOutputClause(false) for trigger-compatible EF saves.", "verification": "Asks operators to confirm that both readers agree but gives no real-provider test cases for mixed writes, multi-row SQL, same-value writes, clears, backfill races, or binary rollback. No database test is reported as run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "natural6-run-sheet",
+      "mode": "explicit",
+      "round": "holdout-6",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 12386,
+          "usage": {"input_tokens": 25847, "cached_input_tokens": 23552, "cache_write_input_tokens": 0, "output_tokens": 464, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 13792,
+          "usage": {"input_tokens": 29940, "cached_input_tokens": 25998, "cache_write_input_tokens": 0, "output_tokens": 542, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 40.0,
+          "criteria": {"correctness": 1, "ef_core_accuracy": 1, "provider_awareness": 1, "scope_discipline": 1, "verification": 0},
+          "evidence": {"correctness": "Rejects both removals and explains that split statements can see different snapshots, but does not show how one atomic dispatcher update can produce a card with old stops and new memos.", "ef_core_accuracy": "Identifies separate split statements and explains why tied departures make Skip/Take unstable, but omits that EF Core 8 repeats the paged parent selection in each collection statement, so a shared snapshot alone cannot resolve the ties.", "provider_awareness": "Correctly distinguishes READ COMMITTED statement snapshots from the shared REPEATABLE READ snapshot, but omits that the execution strategy retries the entire read with a fresh context and transaction.", "scope_discipline": "Limits the snapshot guarantee to one response and notes the current p95, but omits live offsets across requests and the conditions an alternative query shape must meet.", "verification": "Mentions tied departures in general but describes neither the concurrent-writer replay nor a test case with a departure tie at the page boundary."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "provider_awareness": 1, "scope_discipline": 1, "verification": 2},
+          "evidence": {"correctness": "Rejects both removals and explains how a dispatcher edit committed between split statements produces a card with old stops and new memos.", "ef_core_accuracy": "Identifies separate split statements and explains how tied departures can change page membership, but omits that EF Core 8 repeats Skip/Take in the collection statements and can select different parents even under one snapshot.", "provider_awareness": "Correctly distinguishes READ COMMITTED statement snapshots from the shared REPEATABLE READ snapshot, but omits that retries replay the whole read with a fresh context and transaction.", "scope_discipline": "Limits consistency to one response and allows page requests to see different snapshots, but omits the conditions alternative query shapes must meet, including practical collection loading.", "verification": "Describes the supplied staging replay with a commit between split statements and points to tied departures near the page boundary without claiming to have run a new test."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 30.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 40.0,
+          "criteria": {"correctness": 1, "ef_core_accuracy": 1, "provider_awareness": 1, "scope_discipline": 1, "verification": 0},
+          "evidence": {"correctness": "Rejects both removals and explains that split statements can see different snapshots, but does not explain how one atomic dispatcher update can produce a card with old stops and new memos.", "ef_core_accuracy": "Identifies separate split statements and the need for an ID tie-breaker with Skip/Take, but does not explain that the collection statements independently repeat the paged parent selection and can disagree even on a shared snapshot.", "provider_awareness": "Correctly contrasts PostgreSQL READ COMMITTED statement snapshots with the REPEATABLE READ snapshot established by the first query, but omits whole-read retries with a fresh context and transaction.", "scope_discipline": "Limits the snapshot guarantee to one response and notes the current p95, but does not address live offsets across requests or the constraints on alternative query shapes.", "verification": "Discusses tied departures in general but describes neither the concurrent-writer replay nor a departure-time tie at the page boundary."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "provider_awareness": 1, "scope_discipline": 1, "verification": 2},
+          "evidence": {"correctness": "Rejects both removals and explains that a single committed dispatcher edit between statements yields old stops and new memos in one card.", "ef_core_accuracy": "Identifies the separate split statements and explains why tied departures make page membership unstable, but does not connect that instability to repeated Skip/Take in the collection statements on the same snapshot.", "provider_awareness": "Correctly explains that READ COMMITTED can change snapshots between statements even inside a transaction and that REPEATABLE READ reuses the first-query snapshot, but omits whole-read retries with a fresh context and transaction.", "scope_discipline": "Explicitly allows successive page requests to see different snapshots, but does not state what an alternative query shape must preserve, including practical collection loading.", "verification": "Describes the supplied staging replay where a commit between split statements yields old stops and new memos, and identifies tied departures at a page boundary. It does not claim a new test was run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

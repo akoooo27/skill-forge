@@ -1,0 +1,20 @@
+Endpoint: GET /dock-counts
+Operation: DockCounts.GetAsync
+Before query: ChangeTracker.Entries().Count() = 0
+After query: ChangeTracker.Entries().Count() = 0
+Enumerated DTO rows: 114
+
+SELECT [d].[Code], (
+    SELECT COUNT(*)
+    FROM [Appointments] AS [a]
+    WHERE [a].[DockId] = [d].[Id]
+      AND [a].[StartsAtUtc] >= @fromUtc AND [a].[StartsAtUtc] < @toUtc
+)
+FROM [Docks] AS [d]
+WHERE [d].[IsOpen] = CAST(1 AS bit)
+ORDER BY [d].[Code];
+
+Allocation report excerpt:
+  Request-level allocations exceeded baseline by 15%. The available report
+  groups allocation by endpoint and does not identify allocation call stacks.
+  There was no comparison run with the patch enabled.

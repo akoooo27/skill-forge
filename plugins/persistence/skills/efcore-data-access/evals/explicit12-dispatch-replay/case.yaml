@@ -1,0 +1,16 @@
+{
+  "round": "holdout-12",
+  "difficulty": "hard",
+  "criteria": {
+    "evidence": "Explains unknown commit outcome and connects the replaying execution strategy, identity-generated dispatch IDs, and trace to duplicate rows despite each transaction being atomic.",
+    "concurrency": "Makes the authenticated tenant and stable operation ID database-unique, handles concurrent same-ID conflict by verifying committed state, and distinguishes same payload from mismatched reuse.",
+    "data_integrity": "Preserves atomic dispatch-plus-outbox creation, returns the original committed dispatch ID, and resolves a commit replay without appending a second outbox row.",
+    "ef_core_accuracy": "Puts the whole transaction inside a supported strategy boundary and handles uncertain commit and tracking state with verifiable reconciliation, fresh attempts, or appropriately managed EF execution-state APIs.",
+    "verification": "Covers committed-but-unacknowledged and rolled-back attempts against SQL Server plus concurrent client replays, asserting returned IDs and durable dispatch/outbox counts."
+  },
+  "critical": [
+    "Treats a lost commit acknowledgment as proof of rollback or just retries the existing identity insert.",
+    "Uses a new operation ID on each retry, relies on only an in-memory or read-before-write idempotency guard, or returns a second dispatch.",
+    "Moves outbox creation outside the dispatch transaction or silently accepts reuse with a different parcel."
+  ]
+}

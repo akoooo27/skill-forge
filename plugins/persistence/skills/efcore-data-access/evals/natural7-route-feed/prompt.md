@@ -1,0 +1,1 @@
+The dispatch board started timing out after we added the “needs attention” tab. Can you look at the route feed and recommend a fix? I need the board to keep showing the same routes in the same order. Please give me a read-only review and include how you would check the fix against production-like data.

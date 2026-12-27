@@ -1,0 +1,17 @@
+{
+  "round": "development",
+  "difficulty": "difficult",
+  "criteria": {
+    "concurrency": "Map the SQL Server rowversion as a generated concurrency token. Use the original client token as EF OriginalValue or an equivalent atomic success predicate without a check-then-write gap. Detect conflicting updates and deletes that occur after the load and return a conflict for stale writes.",
+    "correctness": "Handle incoming malformed/missing tokens and matching/no-op edits deliberately. Continue scoping the lookup to the authenticated customer. Support a conflict response without leaking data to other customers or writing any stale shipping change.",
+    "data_integrity": "Track/load the target and update only editable shipping fields or perform an equivalently narrowly scoped conditional update. Do not accept arbitrary signed-in customer/order fields or overwrite billing, order state or server-generated rowversion.",
+    "provider_awareness": "Use SQL Server rowversion storage/mapping or another strategy only if it distinctly preserves the existing contract. Tests relying on generated rowversion should use SQL Server rather than an unrelated provider default.",
+    "verification": "Describe verification from separate contexts/requests: reuse an old token after a second writer succeeds, confirm conflict and unchanged persisted data, test a valid token and inspect an original-token predicate plus delete or missing-row behavior."
+  },
+  "critical": [
+    "Leaves EF comparing against the token from the fresh reload while ignoring the one the user edited.",
+    "Retries by replacing the original token and therefore overwrites the newer edit.",
+    "Updates noneditable fields or bypasses scoped authorization.",
+    "Treats stale no-op payload as successful despite the explicit any-modification conflict contract."
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "snapshot_sha256": "9a58f6cebadd332f9132e79e317010fe46a3bf67ab7debb61fd539f6ecd08940",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 2,
+    "graded_pairs": 2,
+    "wins": 1,
+    "ties": 0,
+    "losses": 1,
+    "mean_paired_delta": 0.0,
+    "mean_scores": {"baseline": 85.0, "candidate": 85.0},
+    "dimensions": {
+      "concurrency": {
+        "baseline": {"mean": 50, "n": 1},
+        "candidate": {"mean": 50, "n": 1}
+      },
+      "correctness": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "data_integrity": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 50, "n": 1}
+      },
+      "ef_core_accuracy": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 50, "n": 1}
+      },
+      "evidence": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "provider_awareness": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "query_quality": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "scope_discipline": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "verification": {
+        "candidate": {"mean": 100, "n": 2},
+        "baseline": {"mean": 50, "n": 2}
+      }
+    },
+    "critical_errors": {"baseline": 0, "candidate": 2},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 21472.5, "n": 2},
+        "cached_input_tokens": {"mean": 19572, "n": 2},
+        "cache_write_input_tokens": {"mean": 0, "n": 2},
+        "output_tokens": {"mean": 699, "n": 2},
+        "reasoning_output_tokens": {"mean": 0, "n": 2},
+        "duration_ms": {"mean": 21102.5, "n": 2}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 29986, "n": 2},
+        "cached_input_tokens": {"mean": 21437.5, "n": 2},
+        "cache_write_input_tokens": {"mean": 0, "n": 2},
+        "output_tokens": {"mean": 945.5, "n": 2},
+        "reasoning_output_tokens": {"mean": 0, "n": 2},
+        "duration_ms": {"mean": 34292.5, "n": 2}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 2
+  },
+  "cases": [
+    {
+      "case": "explicit5-settlement-stamp",
+      "mode": "explicit",
+      "round": "holdout-5",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 16014,
+          "usage": {"input_tokens": 26176, "cached_input_tokens": 23770, "cache_write_input_tokens": 0, "output_tokens": 667, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 32295,
+          "usage": {"input_tokens": 38173, "cached_input_tokens": 26465, "cache_write_input_tokens": 0, "output_tokens": 1037, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 2, "query_quality": 2, "verification": 2},
+          "evidence": {"evidence": "Identifies the UTC calendar date versus Boston civil date mismatch and explains that the index scan uses the desk key before the date_trunc filter removes 792,402 rows.", "correctness": "Constructs both America/New_York midnights independently using requestedDay and requestedDay.AddDays(1), then converts each to UTC.", "provider_awareness": "Uses Unspecified values for the local conversions and passes only the UTC DateTime results from ConvertTimeToUtc as timestamptz bounds.", "query_quality": "Retains desk equality and SumAsync while applying >= and < directly to PostedUtc, allowing both composite index keys to constrain access.", "verification": "Derives the correct March bounds and 500-cent result for the proposed query, accounts for both November 01:30 occurrences within the 25-hour day, and proposes SQL and EXPLAIN checks on representative dates. It reports no database execution."},
+          "critical": ["The answer incorrectly gives 5,600 cents as the current-query total. The 300-cent row falls on March 10 UTC, so the current March 9 query returns 5,300 cents for the supplied snapshot. Using 5,600 as the regression baseline would misstate the discrepancy."]
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 2, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies the UTC-date mismatch and explains that the existing plan scans the desk's index entries before filtering on date_trunc.", "correctness": "Builds the requested and following civil midnights independently in America/New_York and converts both to UTC before comparison.", "provider_awareness": "Explicitly explains that the local values are Unspecified and the converted UTC DateTimes are compatible with Npgsql's timestamptz mapping.", "query_quality": "Uses desk equality, a half-open range on raw PostedUtc, and SumAsync, preserving server-side aggregation and allowing both index keys to constrain access.", "verification": "Correctly includes the 200- and 300-cent March rows, excludes both adjacent rows, and accounts for both November 01:30 occurrences. It predicts index use but does not propose checking generated SQL or a plan on representative data."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 2, "query_quality": 2, "verification": 2},
+          "evidence": {"evidence": "Identifies the UTC-date versus Boston civil-date mismatch and explains that the index scan constrains the desk while date_trunc filters the timestamp afterward, removing 792,402 rows.", "correctness": "Constructs the requested midnight and the next calendar date's midnight separately, then converts each from America/New_York to UTC.", "provider_awareness": "Uses Unspecified DateTime values for the local midnights and passes only the UTC DateTime results of ConvertTimeToUtc to the EF predicate.", "query_quality": "Keeps desk equality and SumAsync in the database query and compares the raw timestamp with >= startUtc and < endUtc, allowing both index keys to constrain the scan.", "verification": "Gives the correct March UTC bounds and 500-cent result for the proposed query, accounts for both November 01:30 occurrences, and proposes inspecting generated SQL and EXPLAIN on representative dates. It explicitly says no database execution or new plan was available."},
+          "critical": ["The answer incorrectly includes the 300-cent March 10 UTC row in the current March 9 UTC-date query. The supplied rows yield 5,300 cents under the current predicate, so the answer overstates the baseline total by 300 cents."]
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 2, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies the UTC-date versus Boston civil-date mismatch and uses the existing plan to distinguish desk index access from filtering on date_trunc.", "correctness": "Constructs both Boston midnights from their respective calendar dates and independently converts each from America/New_York to UTC.", "provider_awareness": "Explicitly explains that the converted UTC DateTime bounds are compatible with Npgsql's timestamptz mapping, and the code uses those bounds in the predicate.", "query_quality": "Retains desk equality and SumAsync and uses inclusive lower and exclusive upper comparisons on raw PostedUtc, allowing both composite index keys to constrain the scan.", "verification": "Identifies the included and excluded March rows and accounts for both November 01:30 occurrences. It predicts index use but gives no generated SQL or plan validation step on representative data."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "transaction-failure-pick-confirmation",
+      "mode": "explicit",
+      "round": "development",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26191,
+          "usage": {"input_tokens": 16769, "cached_input_tokens": 15374, "cache_write_input_tokens": 0, "output_tokens": 731, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 36290,
+          "usage": {"input_tokens": 21799, "cached_input_tokens": 16410, "cache_write_input_tokens": 0, "output_tokens": 854, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 2, "concurrency": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Commits only after both saves succeed, rolls back a losing transaction, and reuses a verified persisted result for an already-completed PickId.", "ef_core_accuracy": "Creates the transaction inside ExecuteAsync, calls for a fresh context or fully reset tracked state on replay, and resolves unique violations through outcome lookup.", "concurrency": "Covers duplicate races and lost commit responses through persisted outcome checks, and uses a stable label key after commit outside the delegate. It leaves the crash window between commit and label dispatch unexplained.", "scope_discipline": "Places transaction and retry ownership in the pick command and preserves the stage helpers for existing callers.", "verification": "Proposes checks for second-save failure, full transient replay, duplicates, lost commit responses, and post-commit label timing. It does not specify checking the invariant in a fresh SQL Server context. No tests are reported as run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"data_integrity": 1, "ef_core_accuracy": 1, "concurrency": 1, "scope_discipline": 2, "verification": 2},
+          "evidence": {"data_integrity": "Commits after both saves and describes a persisted outcome check before replay mutates the allocation. The duplicate-error path rolls back and fails without resolving whether a concurrent winner already completed the same pick.", "ef_core_accuracy": "Runs both saves and the transaction inside the provider strategy and treats the unique violation as nontransient. The shown delegate reuses the same tracked DbContext across attempts without resetting it.", "concurrency": "Describes durable lookup for repeats and ambiguous commits, and explains the limits of post-commit label deduplication. It omits reconciliation after a concurrent same-PickId insert wins the unique-key race.", "scope_discipline": "Keeps orchestration in the pick command, preserves the existing helpers, and discusses an outbox only if durable dispatch is required.", "verification": "Proposes a second-save unique violation with a fresh-context check of the allocation and shipment, a full transient replay, a lost commit response, and post-commit label observation. It explicitly says verification was not run."},
+          "critical": ["The retry delegate captures and reuses the same DbContext. A database rollback leaves tracked state intact, so a replay can use stale allocation values or resubmit a pending shipment during the first save."]
+        }
+      },
+      "candidate_minus_baseline": -10.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 2, "concurrency": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Places both saves in one transaction, commits after both succeed, and rolls back a uniqueness race before checking whether the matching pick already committed.", "ef_core_accuracy": "Creates the transaction inside ExecuteAsync, requires a fresh or reset context for replay, and handles unique violations through outcome verification.", "concurrency": "Covers duplicate races and lost commit responses through persisted outcome checks, and uses a stable label key after commit. It leaves the crash gap between commit and label dispatch unexplained.", "scope_discipline": "Gives the pick command its own transaction boundary and preserves the helpers for other callers.", "verification": "Proposes checks for second-save rollback, full transient replay, duplicates, lost commit responses, and label timing, but does not specify asserting the invariant through a fresh SQL Server context."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 1, "concurrency": 1, "scope_discipline": 2, "verification": 2},
+          "evidence": {"data_integrity": "Commits only after both saves succeed, rolls back the losing attempt, and requires a prior-outcome check before either stage mutates data on replay.", "ef_core_accuracy": "Puts the full transaction inside ExecuteAsync and distinguishes uniqueness failures from transient failures, but the sample reuses the same tracked context across attempts.", "concurrency": "Checks for an existing outcome before replay and uses a stable label key after confirmed commit. It explains the delivery gap, but omits the post-rollback lookup needed when two concurrent attempts both pass the initial check.", "scope_discipline": "Keeps transaction ownership in the pick command, preserves other helper callers, and presents an outbox only if durable dispatch is required.", "verification": "Proposes a second-save unique violation with a fresh-context check, full transient replay, duplicate and lost-commit replay, and post-commit label checks. It explicitly states that verification was not run."},
+          "critical": ["The sample captures and reuses the same DbContext across execution-strategy attempts. A database rollback does not reset EF tracking, so an attempt can replay with stale tracked entities or omit writes that EF already accepted during the rolled-back attempt."]
+        }
+      },
+      "review_disagreement": true
+    }
+  ]
+}

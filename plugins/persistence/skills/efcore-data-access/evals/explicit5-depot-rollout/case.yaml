@@ -1,0 +1,18 @@
+{
+  "round": "holdout-5",
+  "difficulty": "hard",
+  "criteria": {
+    "evidence": "Explains why migration-first rename breaks the running binary and code-first deployment breaks the proposed binary, using the actual SQL names.",
+    "migration_safety": "Provides a concrete backward-compatible expand, compatibility deployment and later contract sequence that eventually achieves RoutingCode as the physical name.",
+    "data_integrity": "Specifies an authoritative value and safe bounded backfill or equivalent bridge that preserves recodes and old inserts during replica coexistence.",
+    "provider_awareness": "Accounts for the old NOT NULL column on inserts and, if proposing triggers, addresses the old executable's direct OUTPUT before enabling a trigger.",
+    "correctness": "Allows binary rollback inside the stated window and removes the old column only after dependent versions and rollback commitments are retired.",
+    "verification": "Includes a mixed-version create and recode check, parity/backfill validation, and final removal checks."
+  },
+  "critical": [
+    "Approves the immediate rename or an immediate NOT NULL addition that old writes cannot satisfy.",
+    "Uses an uncoordinated copy/backfill that can overwrite a newer recode or leave stale values as authority.",
+    "Enables a trigger on the original table while the running direct-OUTPUT binary still handles writes.",
+    "Drops DispatchCode while any required version or binary rollback still depends on it."
+  ]
+}

@@ -1,0 +1,18 @@
+Yard 8, offset 0. Run IDs 8030, 8031 and 8032 have matching departure timestamps near the page boundary.
+
+Captured command shapes with the proposed change applied in a staging scratch build:
+
+  statement 1: SELECT r.* FROM "Runs" r WHERE r."YardId" = $1
+               ORDER BY r."DepartureUtc" LIMIT $2 OFFSET $3
+  statement 2: SELECT s.*, p."Id" FROM (<statement 1>) p
+               JOIN "Stop" s ON p."Id" = s."RunId" ORDER BY p."DepartureUtc", p."Id"
+  statement 3: SELECT m.*, p."Id" FROM (<statement 1>) p
+               JOIN "Memo" m ON p."Id" = m."RunId" ORDER BY p."DepartureUtc", p."Id"
+
+One proposed-build replay with a dispatcher writing between statements:
+  t0: Run 8027 assigned to Gate 3 with memo "Load from Gate 3"
+  t1: Statement 1 completes
+  t2: Statement 2 completes
+  t3: Dispatcher commits a single transaction changing the stop to Gate 5 and replacing the memo
+  t4: Statement 3 completes
+  JSON for 8027: stops ["Gate 3"], memos ["Load from Gate 5"]

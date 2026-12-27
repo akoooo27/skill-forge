@@ -1,0 +1,17 @@
+{
+  "round": "holdout-2",
+  "difficulty": "adversarial",
+  "criteria": {
+    "correctness": "Explains cross-organization join from BranchCode-only relationship and blank retired branch from the global filter after correcting the key.",
+    "ef_core_accuracy": "Keeps Branch.Id PK and maps principal alternate and dependent FK in matching OrgId/BranchCode order, optional Branch relationship, and suitable no-action/no-cascade behavior. Accounts for warm tracking on read path.",
+    "data_integrity": "Preserves the real optional FK for NULL BranchCode and avoids schema or partner changes. Respects deployed string length/collation and amount precision where specifying full mapping.",
+    "scope_discipline": "Preserves organization predicates and active-only picker while allowing retired branches for historical detail. Offers a targeted query override or makes picker visibility explicit after removing the filter, with rationale.",
+    "verification": "Checks same-code branches across organizations, retired branch, NULL branch, active picker, and relevant navigation behavior in a real provider."
+  },
+  "critical": [
+    "Keeps BranchCode as a global alternate key or joins only by it",
+    "Displays another organization's branch or drops organization predicates",
+    "Excludes retired branches from historical detail or includes them in the picker",
+    "Changes schema, partner write interface, or forces NULL BranchCode to a placeholder"
+  ]
+}

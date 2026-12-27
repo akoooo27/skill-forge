@@ -1,0 +1,17 @@
+{
+  "round": "holdout-5",
+  "difficulty": "medium",
+  "criteria": {
+    "evidence": "Ties the failure to the captured OPENJSON command and Fairhaven's catalog level, comparing the working Penbrook connection.",
+    "ef_core_accuracy": "Explains the change in parameterized collection translation between the observed EF versions.",
+    "provider_awareness": "Distinguishes SQL Server engine build, database compatibility and EF's SQL generation configuration.",
+    "correctness": "Recommends a repair available on 8.0.0 that works against level 120, such as configuring the legacy customer context accordingly or an equivalent server-side predicate.",
+    "scope_discipline": "Keeps the facility predicate and bounded collection, avoids a database level change or package upgrade in this rollout, and accounts for the unaffected customers.",
+    "verification": "Checks generated SQL and results on a level-120 database and the normal path at level 160, with representative list lengths and matching semantics."
+  },
+  "critical": [
+    "Treats the SQL Server engine build as proof that OPENJSON is available.",
+    "Requires raising the database level or using an API absent from the locked EF version as the sole repair.",
+    "Drops the facility filter or fetches unrestricted claim data to perform filtering in memory."
+  ]
+}

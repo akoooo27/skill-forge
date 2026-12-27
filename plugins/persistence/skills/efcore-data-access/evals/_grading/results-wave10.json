@@ -1,0 +1,412 @@
+{
+  "snapshot_sha256": "681812c0d5cc898e2cb4a0ad98c6fc9cb8a97f830f9647026945b7db957023b8",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 6,
+    "graded_pairs": 6,
+    "wins": 4,
+    "ties": 2,
+    "losses": 0,
+    "mean_paired_delta": 7.083333333333333,
+    "mean_scores": {"baseline": 79.58333333333333, "candidate": 86.66666666666667},
+    "dimensions": {
+      "concurrency": {
+        "candidate": {"mean": 100, "n": 3},
+        "baseline": {"mean": 83.33333333333333, "n": 3}
+      },
+      "correctness": {
+        "candidate": {"mean": 83.33333333333333, "n": 6},
+        "baseline": {"mean": 83.33333333333333, "n": 6}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 83.33333333333333, "n": 3},
+        "baseline": {"mean": 66.66666666666667, "n": 3}
+      },
+      "ef_core_accuracy": {
+        "candidate": {"mean": 100, "n": 3},
+        "baseline": {"mean": 100, "n": 3}
+      },
+      "migration_safety": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "performance": {
+        "baseline": {"mean": 100, "n": 3},
+        "candidate": {"mean": 100, "n": 3}
+      },
+      "provider_awareness": {
+        "baseline": {"mean": 66.66666666666667, "n": 3},
+        "candidate": {"mean": 83.33333333333333, "n": 3}
+      },
+      "scope_discipline": {
+        "candidate": {"mean": 50, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "verification": {
+        "candidate": {"mean": 75, "n": 6},
+        "baseline": {"mean": 58.333333333333336, "n": 6}
+      }
+    },
+    "critical_errors": {"baseline": 3, "candidate": 1},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 28633.666666666668, "n": 6},
+        "cached_input_tokens": {"mean": 26477.333333333332, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 626.1666666666666, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 28271.833333333332, "n": 6}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 44981.333333333336, "n": 6},
+        "cached_input_tokens": {"mean": 38106.666666666664, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 837.5, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 27994.5, "n": 6}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 3
+  },
+  "cases": [
+    {
+      "case": "natural10-account-code",
+      "mode": "natural",
+      "round": "holdout-10",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 18209,
+          "usage": {"input_tokens": 25651, "cached_input_tokens": 23486, "cache_write_input_tokens": 0, "output_tokens": 608, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 34143,
+          "usage": {"input_tokens": 25906, "cached_input_tokens": 23682, "cache_write_input_tokens": 0, "output_tokens": 900, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 1, "correctness": 1, "verification": 1, "scope_discipline": 1},
+          "evidence": {"migration_safety": "Rejects the direct rename because it breaks the current worker and orders schema expansion, backfill, bridge deployment, cutover, and cleanup.", "data_integrity": "Requires database-side synchronization during the batched backfill, but leaves the synchronization mechanism, conflict handling, and protection against stale backfill writes unspecified.", "correctness": "Backfills existing rows and adds uniqueness on BillingCode before cutover, but does not explain how inserts satisfy both required columns when a worker supplies only one.", "verification": "Calls for checking nulls, mismatches, duplicates, constraints, and synchronization before promotion, but gives no concrete mixed-version or binary-rollback verification before cutover or cleanup.", "scope_discipline": "Retains AccountCode and synchronization for the full 24 hours and defers removal until all use stops, but does not establish that the current worker can still insert during rollback."},
+          "critical": ["Makes BillingCode NOT NULL while the current worker must still be able to insert using AccountCode alone, then switches to BillingCode while AccountCode is still required. The answer gives no mechanism that supplies the omitted value before SQL Server checks the constraints, so supported inserts can fail during overlap, cutover, or rollback."]
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 0, "correctness": 1, "verification": 1, "scope_discipline": 2},
+          "evidence": {"migration_safety": "Rejects the direct rename for both overlapping workers and binary rollback, and lays out expansion, a bridge release, cutover, and contraction.", "data_integrity": "Claims bridge-worker dual writes keep the columns synchronized during backfill and rollback, even though current workers continue to insert and edit AccountCode alone.", "correctness": "Backfills existing rows and keeps unique indexes on both columns, but never schedules enforcement of BillingCode NOT NULL and stops supplying AccountCode while it is still required.", "verification": "Calls for checking nulls, mismatches, and duplicates, but gives no concrete mixed-version or rollback behavior checks and no repeat validation after the rollback window.", "scope_discipline": "Keeps AccountCode usable by the current binary throughout the 24-hour window and delays dropping it until no deployed worker reads or writes it."},
+          "critical": ["Relies on bridge-worker dual writes to preserve BillingCode during overlap and rollback. Current-worker inserts and edits bypass the bridge, so BillingCode can become null or stale after verification and carry incorrect data into cutover.", "Stops writing AccountCode before dropping it or changing its NOT NULL constraint, so BillingCode-only inserts can fail during the interval before contraction."]
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 1, "correctness": 1, "verification": 1, "scope_discipline": 1},
+          "evidence": {"migration_safety": "Rejects the immediate rename and sequences schema expansion, backfill, a bridge deployment, cutover, and separate cleanup.", "data_integrity": "Calls for database-side synchronization on inserts and edits, but leaves write authority and the rules that prevent a batch from overwriting a concurrent edit unspecified.", "correctness": "Backfills existing rows and keeps the old unique index while adding the new one, but does not specify how inserts through either column satisfy both NOT NULL constraints.", "verification": "Proposes checking for nulls, mismatches, and duplicates, but gives no concrete test of overlapping writes or a binary rollback before cleanup.", "scope_discipline": "Retains AccountCode and synchronization for the full rollback window and defers removal until usage ends, but leaves legacy insert compatibility unresolved after BillingCode becomes required."},
+          "critical": ["Makes BillingCode NOT NULL before the legacy rollback window ends without specifying how synchronization supplies that value before constraint enforcement. Legacy inserts that supply only AccountCode can fail."]
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 0, "correctness": 1, "verification": 1, "scope_discipline": 2},
+          "evidence": {"migration_safety": "Rejects the in-place rename, identifies why binary rollback would fail, and orders expansion, bridge deployment, cutover, and contraction.", "data_integrity": "Relies on bridge-worker dual writes while old workers still insert and edit only AccountCode. Neither the fallback nor the batched backfill defines a protocol that keeps BillingCode current.", "correctness": "Includes an existing-row backfill and retains the old unique index while adding a nullable unique index for BillingCode, but stops writing AccountCode before dropping it and gives no explicit step to enforce BillingCode NOT NULL.", "verification": "Proposes checking both columns for nulls, mismatches, and duplicates, but gives no concrete checks for concurrent edits or binary rollback and no revalidation after the rollback window.", "scope_discipline": "Keeps the original AccountCode surface through the 24-hour rollback window and defers dropping it until all deployed consumers have stopped using it."},
+          "critical": ["Treats bridge-only dual writes as sufficient during overlap and rollback. Old inserts can leave BillingCode null, and old edits can leave it stale after validation.", "Stops writing AccountCode before dropping the still-required column. Inserts that supply only BillingCode fail during that interval."]
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural10-hold-release",
+      "mode": "natural",
+      "round": "holdout-10",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 25446,
+          "usage": {"input_tokens": 25454, "cached_input_tokens": 23522, "cache_write_input_tokens": 0, "output_tokens": 600, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 24430,
+          "usage": {"input_tokens": 25552, "cached_input_tokens": 23609, "cache_write_input_tokens": 0, "output_tokens": 442, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"concurrency": 2, "data_integrity": 2, "correctness": 2, "ef_core_accuracy": 2, "verification": 0},
+          "evidence": {"concurrency": "Explains how cancellation reads A before reassignment commits B, then recommends matching both Id and HoldId in the update.", "data_integrity": "Requires the conditional clear and release insert to share a transaction and commit together, so a failed insert cannot leave the clear committed.", "correctness": "Writes one release only when the update affects one row. A mismatch or repeat affects zero rows and writes nothing.", "ef_core_accuracy": "Identifies that ExecuteUpdateAsync clears the hold immediately and that the later release insert can fail independently in the current path.", "verification": "Explains the reported failures but proposes no verification scenarios or database assertions."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"concurrency": 2, "data_integrity": 2, "correctness": 2, "ef_core_accuracy": 2, "verification": 0},
+          "evidence": {"concurrency": "Explains the A-to-B reassignment race and shows an update predicate matching both unit ID and expected hold ID.", "data_integrity": "Explicitly directs the caller to wrap the conditional update and release insert in one transaction so both persist or both roll back.", "correctness": "Checks the affected row count before adding a release. Mismatches and repeat cancellations return without writing a row.", "ef_core_accuracy": "Distinguishes the immediate ExecuteUpdateAsync statement from the later SaveChangesAsync insert and explains how the current path can commit them separately.", "verification": "Describes the incidents and the intended behavior but provides no verification scenarios or database assertions."},
+          "critical": ["The retry advice treats a release-key conflict as proof that cancellation was already recorded. If the retry actually cleared a row before hitting that conflict, rolling back restores the hold, so reporting the cancellation as already completed can report success while the hold remains active."]
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"concurrency": 2, "data_integrity": 2, "correctness": 2, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"concurrency": "Explains that cancellation reads A before reassignment commits B, then recommends matching both Id and HoldId in the update so the late cancellation cannot clear B.", "data_integrity": "Requires the conditional update and release insert to share one transaction and commit together, so a failed insert leaves the clear uncommitted.", "correctness": "Makes zero affected rows a no-op and creates exactly one release when one row is cleared. A repeat or mismatch therefore produces no release.", "ef_core_accuracy": "Identifies that ExecuteUpdateAsync clears the hold immediately and that the later release save has no shared atomic boundary with the clear.", "verification": "Describes the reassignment and insert-failure incidents and gives the corrected guarantees, but does not specify verification steps or the full expected state of both tables for each case."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"concurrency": 2, "data_integrity": 2, "correctness": 2, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"concurrency": "Explains how the original Id-only update clears B after cancellation reads A, and shows an update predicate matching both the unit ID and expected hold ID.", "data_integrity": "Explicitly requires the conditional update and release insert to run in one database transaction so either both persist or neither does. The code excerpt shows only the conditional update and insert portion.", "correctness": "Branches on the affected row count before adding the release, so a mismatch or repeat with zero affected rows writes nothing.", "ef_core_accuracy": "Identifies that ExecuteUpdateAsync runs and commits independently in the submitted path, allowing a later SaveChangesAsync failure to leave the clear persisted.", "verification": "States that cancellation A cannot clear B and that the two writes must persist together or neither may persist. It does not lay out verification steps or the full expected state of both tables for each case."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "natural10-portal-rows",
+      "mode": "natural",
+      "round": "holdout-10",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 35723,
+          "usage": {"input_tokens": 25431, "cached_input_tokens": 23551, "cache_write_input_tokens": 0, "output_tokens": 404, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 27270,
+          "usage": {"input_tokens": 25952, "cached_input_tokens": 23627, "cache_write_input_tokens": 0, "output_tokens": 524, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"provider_awareness": 1, "ef_core_accuracy": 2, "correctness": 1, "performance": 2, "verification": 2},
+          "evidence": {"provider_awareness": "Connects EF Core 8.0.8's collection translation to OPENJSON and explains why level 120 fails while level 150 works, but omits that both tenant groups run SQL Server 2019.", "ef_core_accuracy": "Applies UseCompatibilityLevel(120) through the legacy tenant factory options and correctly states that it does not alter the database.", "correctness": "Keeps the existing server-side query and proposes checking ordered, capped results and a 12-currency input, but leaves empty-input behavior unaddressed.", "performance": "Limits the fallback to legacy tenants, keeps provider defaults for current tenants, and accounts for the 12-value portal limit.", "verification": "Proposes inspecting SQL for both compatibility levels, confirming successful searches on both tenant types, and exercising a 12-value legacy input."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 1, "performance": 2, "verification": 2},
+          "evidence": {"provider_awareness": "Links the captured OPENJSON to EF Core 8.0.8's collection translation and explains why SQL Server 2019 rejects it for level-120 databases while level-150 tenants work.", "ef_core_accuracy": "Applies UseCompatibilityLevel(120) to legacy SQL Server options and correctly states that it changes EF translation without changing database compatibility.", "correctness": "Keeps the existing server-side query and proposes checking results, ordering, the 500-row cap, and 12 currency values, but leaves empty-input behavior unaddressed.", "performance": "Scopes the fallback to legacy tenants, retains provider defaults for current tenants, and accounts for the 12-value portal limit.", "verification": "Proposes checking the generated SQL for both tenant types, running invoice search at levels 120 and 150, and testing the maximum-size legacy input."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"provider_awareness": 1, "ef_core_accuracy": 2, "correctness": 1, "performance": 2, "verification": 2},
+          "evidence": {"provider_awareness": "Links EF Core 8.0.8’s OPENJSON translation to the level-130 minimum and the legacy databases at level 120, but omits that both tenant groups run SQL Server 2019.", "ef_core_accuracy": "Applies UseCompatibilityLevel(120) through the legacy tenant factory options, explains that it leaves database settings untouched, and identifies the EF Core 9 API as unavailable.", "correctness": "Changes only provider options and proposes checking expected ordered, capped results and the 12-currency case, but omits the empty-array case.", "performance": "Limits the fallback to legacy tenants and includes the portal’s maximum of 12 currencies in the proposed checks.", "verification": "Proposes inspecting generated SQL and executing invoice search against level-120 and level-150 tenants, including a 12-currency legacy search. No test run is reported."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 1, "performance": 2, "verification": 2},
+          "evidence": {"provider_awareness": "Connects the captured OPENJSON query to EF Core 8.0.8 and explains why SQL Server 2019 rejects it at database compatibility level 120 while level 150 is unaffected.", "ef_core_accuracy": "Uses the router’s legacy capability to apply UseCompatibilityLevel(120) in the tenant factory and states that this requires neither a database compatibility change nor a migration.", "correctness": "Changes only provider options and proposes checking results, ordering, the 500-row cap, and a 12-currency search, but omits the empty-array case.", "performance": "Scopes the fallback to legacy tenants, keeps the default translation for current tenants, and checks the portal’s 12-value maximum.", "verification": "Proposes inspecting SQL for both tenant types and running invoice search at compatibility levels 120 and 150, including the maximum-size legacy input. No test run is reported."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit10-approval-failure",
+      "mode": "explicit",
+      "round": "holdout-10",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 28587,
+          "usage": {"input_tokens": 34991, "cached_input_tokens": 32772, "cache_write_input_tokens": 0, "output_tokens": 596, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 24894,
+          "usage": {"input_tokens": 59238, "cached_input_tokens": 49127, "cache_write_input_tokens": 0, "output_tokens": 1092, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"concurrency": 2, "data_integrity": 2, "provider_awareness": 2, "correctness": 2, "verification": 2},
+          "evidence": {"concurrency": "Identifies the original rowversion as the basis for detecting a stale request and explains that reloading would replace that token and could overwrite the competing change. Requires 409 on the first stale request.", "data_integrity": "Explains that committing in the catch can persist the earlier receipt by itself and requires rolling back or disposing of the entire transaction without committing.", "provider_awareness": "States that EF Core skips automatic SaveChanges savepoints with MARS enabled even when idle, and treats the failed transaction as unsuitable for retry.", "correctness": "Commits only after both writes succeed, rolls back on failure, and requires a refreshed rowversion and fresh context for a later client submission.", "verification": "Proposes checking that a stale submission returns 409, preserves the competing update, and leaves no receipt when read from a fresh context. Also checks that success persists the approval and exactly one receipt. Explicitly says these tests were not run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"concurrency": 1, "data_integrity": 2, "provider_awareness": 2, "correctness": 2, "verification": 2},
+          "evidence": {"concurrency": "Requires 409 for an outdated version and rejects the same-transaction retry, but does not explain how EF uses the submitted original rowversion to detect a conflict or how reloading would bypass that check.", "data_integrity": "Identifies that committing the catch preserves the receipt inserted by the first SaveChanges and directs the handler to roll back the whole unit before returning 409.", "provider_awareness": "Explains that MARS suppresses EF's automatic SaveChanges savepoints even when idle and that the failed transaction may be in an uncertain state.", "correctness": "Keeps the approval and receipt in one unit, requires full rollback if the approval write fails, and treats a refreshed client submission as a new request with a fresh DbContext.", "verification": "Proposes a two-context test on real SQL Server with MARS enabled that checks for 409, an intact competing update, and no stale-attempt receipt. The success case checks both writes. No test run is reported."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"concurrency": 2, "data_integrity": 2, "provider_awareness": 2, "correctness": 2, "verification": 2},
+          "evidence": {"concurrency": "Returns 409 on the first stale rowversion and explains that reloading would replace the original token, letting the stale decision overwrite a later change.", "data_integrity": "Identifies that committing in the catch can persist the earlier receipt alone and requires rolling back the entire unit so a 409 leaves no receipt.", "provider_awareness": "States that MARS suppresses EF automatic savepoints even when idle and treats the failed transaction as unsafe to reuse.", "correctness": "Commits only after both writes succeed, rolls back or disposes on failure, and requires a fresh context and current rowversion for a later client submission.", "verification": "Proposes a competing update followed by a stale submission, checks 409 and the persisted state in a fresh context, and verifies that success persists both writes. Explicitly identifies these as unexecuted scenarios."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"concurrency": 1, "data_integrity": 2, "provider_awareness": 2, "correctness": 2, "verification": 2},
+          "evidence": {"concurrency": "Requires 409 for the outdated submission and rejects the retry, but does not explain that reloading replaces the original concurrency token and can let the stale update pass the version check.", "data_integrity": "Identifies that the catch commits the previously inserted receipt and requires rolling back the whole transaction before returning 409.", "provider_awareness": "States that MARS disables automatic SaveChanges savepoints even when idle and rejects continuing in the uncertain transaction.", "correctness": "Requires full rollback when the approval write fails, expects both writes to persist on success, and treats a refreshed submission with a fresh DbContext as a new unit of work.", "verification": "Proposes two-context tests on SQL Server with MARS enabled that check 409, preservation of the competing change, absence of a stale receipt, and persistence of both writes on success. Reports no test execution."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit10-split-export",
+      "mode": "explicit",
+      "round": "holdout-10",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 46388,
+          "usage": {"input_tokens": 34688, "cached_input_tokens": 32021, "cache_write_input_tokens": 0, "output_tokens": 999, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 27123,
+          "usage": {"input_tokens": 77135, "cached_input_tokens": 64481, "cache_write_input_tokens": 0, "output_tokens": 1196, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "concurrency": 2, "performance": 2, "verification": 2},
+          "evidence": {"correctness": "Recommends keeping AsSplitQuery and explains how the unique Id tie breaker after CreatedUtc makes EF Core 8's repeated pagination select the same parent page.", "concurrency": "Explains that the explicit snapshot transaction gives the parent and collection reads one database view per invocation and that later requests may see newer data.", "performance": "Connects joining the two sibling collections at roughly 35 charges and 28 credits per statement to row multiplication and cites the supplied increase in bytes read and execution time.", "verification": "Proposes capturing actual split SQL and parameters, testing CreatedUtc ties across the page boundary, and committing parent and child changes between split commands to check the returned snapshot. These checks were proposed."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 87.5,
+          "criteria": {"correctness": 2, "concurrency": 2, "performance": 2, "verification": 1},
+          "evidence": {"correctness": "Recommends keeping AsSplitQuery and identifies the unique primary key Id as the tie breaker that resolves ambiguous parent selection.", "concurrency": "Explains that the snapshot transaction gives all statements within ReadPage a consistent view and that independently requested pages may see newer data.", "performance": "Explains that joining both collections multiplies rows at the supplied fanout and cites the measured increase in bytes read and execution time for the single query.", "verification": "Proposes checking generated tenant filters, ordering, offset, and limit and verifying parent and child results during concurrent writes. It omits a test or observation with tied CreatedUtc values and explicitly states the query was not run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 12.5,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "concurrency": 2, "performance": 2, "verification": 2},
+          "evidence": {"correctness": "Recommends keeping AsSplitQuery and identifies the unique Id tie breaker after CreatedUtc as what makes repeated pagination select the same parents.", "concurrency": "Explains that the parent and collection reads share one snapshot within ReadPage and that a later request may see newer data.", "performance": "Explains sibling join multiplication using 35 charges and 28 credits per statement and cites the supplied increase in bytes read and execution time.", "verification": "Proposes capturing SQL and parameters to check ordering, committing writes between split commands, and testing CreatedUtc ties across the page boundary. These are proposed checks."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 87.5,
+          "criteria": {"correctness": 2, "concurrency": 2, "performance": 2, "verification": 1},
+          "evidence": {"correctness": "Recommends keeping AsSplitQuery and identifies the unique primary key Id as the tie breaker for CreatedUtc.", "concurrency": "Explains that the snapshot transaction gives all statements in one ReadPage a consistent view and that later requests may see newer data.", "performance": "Explains sibling join multiplication using 35 charges and 28 credits per statement and cites the supplied increase in bytes read and execution time.", "verification": "Proposes inspecting parent-selection SQL and verifying the page under concurrent writes, but omits a test or observation with tied CreatedUtc values. It explicitly states that the query was not run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit10-usage-rollup",
+      "mode": "explicit",
+      "round": "holdout-10",
+      "difficulty": "easy",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 15278,
+          "usage": {"input_tokens": 25587, "cached_input_tokens": 23512, "cache_write_input_tokens": 0, "output_tokens": 550, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 30107,
+          "usage": {"input_tokens": 56105, "cached_input_tokens": 44114, "cache_write_input_tokens": 0, "output_tokens": 871, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"ef_core_accuracy": 2, "correctness": 2, "provider_awareness": 1, "performance": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Identifies the first ToListAsync as the materialization boundary and proposes a translatable scalar-key GroupBy with Sum and no comparer overload.", "correctness": "The rewrite retains the account filter, inclusive start and exclusive end, per-key sum, descending totals, ascending key ties, and Take(25).", "provider_awareness": "Identifies the C collation as the basis for ordinal tie order but omits the lowercase ASCII letters and digits constraint that supports the equivalence.", "performance": "Places grouping, aggregation, sorting, and Take(25) before ToListAsync, limiting the rows returned to the endpoint.", "verification": "Proposes inspecting ToQueryString() for aggregation and LIMIT and comparing ties, empty windows, and near-bound totals against the old endpoint, but does not specify representative PostgreSQL fixtures. No check is reported as run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"ef_core_accuracy": 2, "correctness": 2, "provider_awareness": 1, "performance": 2, "verification": 2},
+          "evidence": {"ef_core_accuracy": "Identifies the first ToListAsync as where the query executes and proposes Npgsql-translatable scalar-key GroupBy and Sum with plain ThenBy.", "correctness": "The rewrite retains account scope, the half-open UTC window, per-key totals, descending totals with ascending key ties, and the 25-row limit.", "provider_awareness": "Connects plain key ordering to the column's C collation but does not mention the constrained ASCII alphabet that makes the order equivalent to ordinal.", "performance": "Composes aggregation, ordering, and the limit before the final ToListAsync, so the endpoint receives at most 25 grouped rows.", "verification": "Proposes inspecting executed SQL for server aggregation and limit, then comparing old and new results for ties, empty windows, totals, and the cutoff on representative PostgreSQL 16 data. No checks are reported as run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"ef_core_accuracy": 2, "correctness": 2, "provider_awareness": 1, "performance": 2, "verification": 2},
+          "evidence": {"ef_core_accuracy": "Identifies the first ToListAsync(ct) as the materialization boundary and proposes a translatable scalar-key GroupBy and Sum with no comparer overload.", "correctness": "The rewrite preserves account scope, the inclusive start and exclusive end, per-key sums, descending totals, ascending key ties, and Take(25).", "provider_awareness": "Attributes ordinal tie order to the column's C collation but omits the ASCII lowercase-letter and digit constraint that establishes equivalence.", "performance": "Places grouping, summing, both sort keys, and Take(25) before the final ToListAsync(ct), so at most 25 rows reach the endpoint.", "verification": "Proposes inspecting generated SQL for grouping, sum, ordering, and limit, then comparing ties, empty windows, and near-bound totals with the existing endpoint. These are proposed checks."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"ef_core_accuracy": 2, "correctness": 2, "provider_awareness": 1, "performance": 2, "verification": 2},
+          "evidence": {"ef_core_accuracy": "Identifies the first ToListAsync as the materialization boundary and gives a scalar-key GroupBy and Sum supported by Npgsql 8.0.4, with no comparer overload.", "correctness": "The rewrite retains the account predicate, half-open UTC window, per-key sums, descending totals, ascending key ties, and 25-row cap.", "provider_awareness": "Connects bare key ordering to the column's C collation but omits the constrained ASCII alphabet that makes it equivalent to ordinal ordering.", "performance": "Keeps the aggregate, both sort keys, and Take(25) in the database query before async materialization.", "verification": "Proposes inspecting executed SQL and comparing ties, empty windows, totals, and the cutoff on representative PostgreSQL 16 data. It also proposes checking the large-account plan and reports no captured results."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    }
+  ]
+}

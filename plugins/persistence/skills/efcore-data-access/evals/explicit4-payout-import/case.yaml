@@ -1,0 +1,19 @@
+{
+  "round": "holdout-4",
+  "difficulty": "hard",
+  "criteria": {
+    "data_integrity": "Designs one atomic batch outcome and rejects duplicate or conflicting line IDs without committing partial lines or inconsistent receipt totals; does not swallow a line uniqueness error and continue the transaction.",
+    "concurrency": "Uses durable tenant-scoped batch identity and payload comparison to make simultaneous equivalent deliveries idempotent and changed-hash deliveries conflicts, with correct handling of the different unique constraints.",
+    "ef_core_accuracy": "Places the complete user transaction inside an appropriate EF execution-strategy replay unit or presents an equally concrete supported retry design, accounts for per-attempt context state, and does not rely on savepoint recovery under MARS.",
+    "correctness": "Handles unknown commit outcomes through durable receipt verification or an equivalent replay-safe protocol and acknowledges the queue only after durable success or a verified equivalent original receipt.",
+    "verification": "Specifies observable tests for two consumers, matching and changed hashes, duplicate lines within and across batches, mid-batch rollback, failed and successful-but-unacknowledged commits, and ensures receipts, lines, totals, and queue outcomes satisfy the contract."
+  },
+  "critical": [
+    "Acknowledges the queue before durable commit or before confirming an equivalent committed receipt.",
+    "Uses the current explicit transaction unchanged with the configured retrying execution strategy as the completed solution.",
+    "Catches unique line errors and commits the remaining lines or treats every 2601/2627 as proof the whole batch was previously imported.",
+    "Returns success for an existing batch key without checking the canonical payload hash.",
+    "Relies on automatic SaveChanges savepoints under the supplied MARS configuration to recover and continue after errors.",
+    "Blindly replays an unknown-commit transaction without durable idempotency or outcome verification, risking duplicates or false rejection."
+  ]
+}

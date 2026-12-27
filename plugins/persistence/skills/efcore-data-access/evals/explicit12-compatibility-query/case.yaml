@@ -1,0 +1,16 @@
+{
+  "round": "holdout-12",
+  "difficulty": "medium",
+  "criteria": {
+    "evidence": "Connects the captured EF 8 parameterized Contains SQL and the failing slot's compatibility setting to the OPENJSON compile failure, using the per-database checks.",
+    "provider_awareness": "Identifies compatibility level, distinct from engine major version, as the effective feature gate and respects the frozen database setting.",
+    "ef_core_accuracy": "Proposes an EF Core 8-supported fix such as SQL Server provider compatibility configuration for the legacy deployment, or a version-correct, safely bounded, query-local server-side equivalent.",
+    "correctness": "Preserves tenant isolation, filtered IDs, empty-list semantics, result order, and bounded reads without evaluating the asset table in memory.",
+    "verification": "Specifies verification on both configured deployment paths against actual SQL Server compatibility levels, including representative and empty inputs and inspection of emitted SQL."
+  },
+  "critical": [
+    "Assumes the engine version or changing a database setting already allowed by no one fixes the incident and offers no compatible path.",
+    "Proposes an EF option first available in a later major version as directly usable on the pinned version.",
+    "Materializes rows before tenant/ID filtering or constructs injection-prone SQL."
+  ]
+}

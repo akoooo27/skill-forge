@@ -1,0 +1,24 @@
+{
+  "starter": "Failed feed rows for east",
+  "mutants": [
+    {
+      "name": "scopes correctly but queries each article",
+      "base": "starter",
+      "replace": [
+        ["author => author.Id == article.AuthorId", "author => author.Tenant == article.Tenant && author.Id == article.AuthorId"],
+        ["comment => comment.ArticleId == article.Id", "comment => comment.Tenant == article.Tenant && comment.ArticleId == article.Id"]
+      ],
+      "failure": "Failed command budget"
+    },
+    {
+      "name": "applies pagination after materialization",
+      "base": "reference",
+      "replace": [
+        ["return await db.Articles", "var allRows = await db.Articles"],
+        ["            .Skip(offset)\n            .Take(limit)\n", ""],
+        [".ToListAsync(cancellationToken);", ".ToListAsync(cancellationToken);\n        return allRows.Skip(offset).Take(limit).ToList();"]
+      ],
+      "failure": "Failed bounded page reads"
+    }
+  ]
+}

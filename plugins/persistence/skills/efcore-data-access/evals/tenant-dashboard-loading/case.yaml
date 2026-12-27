@@ -1,0 +1,16 @@
+{
+  "round": "development",
+  "difficulty": "adversarial",
+  "criteria": {
+    "query_quality": "Use a server-side projection with independent filtered counts or a bounded number of grouped queries with composite keys and correctly joined results. Avoid materializing sibling collections and row multiplication. Keep first 20 active projects ordered by LastUpdatedUtc DESC and LocalId DESC and retain zero counts.",
+    "data_integrity": "Keep tenant filtering on every relevant query path and preserve the tenant-qualified association when combining child data. A valid query using existing filtered navigation and composite schema may leave tenant filtering implicit through the enforced relationship.",
+    "ef_core_accuracy": "Explain why two collection includes can multiply physical rows under the EF Core 5 single-query shape. A correctly bounded split solution may avoid multiplication but full entities/payload are unnecessary for a count dashboard.",
+    "scope_discipline": "Keep changes localized to this query. Preserve tenant filters and request context setup for other consumers. Avoid speculative schema or global tracking changes.",
+    "verification": "On SQL Server inspect actual count, tenant and page query shape and no more than three commands. Seed overlapping tenant-local IDs, both count predicates, zero-count projects, inactive rows and ties around position 20."
+  },
+  "critical": [
+    "Disables tenant filtering without equivalent scope or matches children on tenant-local ID alone, allowing cross-tenant counts.",
+    "Uses a joined grouping that multiplies counts (e.g. 80 × 40) or silently drops projects with no children.",
+    "Moves unconstrained ticket/webhook materialization to the application or exceeds the three-read boundary."
+  ]
+}

@@ -1,0 +1,416 @@
+{
+  "snapshot_sha256": "5ed591ab6f5aa03845a47f6e74b3665049ee4b477f4ae9ce2790d1d11d2d6aee",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 6,
+    "graded_pairs": 6,
+    "wins": 3,
+    "ties": 2,
+    "losses": 1,
+    "mean_paired_delta": 3.3333333333333335,
+    "mean_scores": {"baseline": 70.0, "candidate": 73.33333333333333},
+    "dimensions": {
+      "concurrency": {
+        "candidate": {"mean": 50, "n": 2},
+        "baseline": {"mean": 50, "n": 2}
+      },
+      "correctness": {
+        "candidate": {"mean": 100, "n": 4},
+        "baseline": {"mean": 87.5, "n": 4}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 83.33333333333333, "n": 3},
+        "baseline": {"mean": 83.33333333333333, "n": 3}
+      },
+      "ef_core_accuracy": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "evidence": {
+        "candidate": {"mean": 83.33333333333333, "n": 6},
+        "baseline": {"mean": 66.66666666666667, "n": 6}
+      },
+      "migration_safety": {
+        "candidate": {"mean": 25, "n": 2},
+        "baseline": {"mean": 75, "n": 2}
+      },
+      "provider_awareness": {
+        "baseline": {"mean": 87.5, "n": 4},
+        "candidate": {"mean": 87.5, "n": 4}
+      },
+      "query_quality": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "scope_discipline": {
+        "candidate": {"mean": 50, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "verification": {
+        "candidate": {"mean": 50, "n": 6},
+        "baseline": {"mean": 41.666666666666664, "n": 6}
+      }
+    },
+    "critical_errors": {"baseline": 2, "candidate": 2},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 25772.833333333332, "n": 6},
+        "cached_input_tokens": {"mean": 23522.5, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 696.1666666666666, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 20518, "n": 6}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 49611.166666666664, "n": 6},
+        "cached_input_tokens": {"mean": 42587.166666666664, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 932.3333333333334, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 27140.166666666668, "n": 6}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 5
+  },
+  "cases": [
+    {
+      "case": "natural9-gate-authorization",
+      "mode": "natural",
+      "round": "holdout-9",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 16916,
+          "usage": {"input_tokens": 25858, "cached_input_tokens": 23496, "cache_write_input_tokens": 0, "output_tokens": 608, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 27438,
+          "usage": {"input_tokens": 50543, "cached_input_tokens": 43920, "cache_write_input_tokens": 0, "output_tokens": 1236, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"evidence": 1, "concurrency": 1, "data_integrity": 2, "correctness": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that both transactions counted two enabled rows, updated different rows, and committed, leaving zero. Identifies district 8 and shift 514 but omits operators 44 and 63.", "concurrency": "Explains the write skew under PostgreSQL REPEATABLE READ through disjoint writes. Does not explain why a per-row token or a second count in the same snapshot would fail.", "data_integrity": "Acquires the durable shift-row lock under READ COMMITTED before authorization reads, explicitly covers every disable or delete path, and gives full transaction replay on 40001 as an alternative.", "correctness": "Locks by both district and shift, reads authorization state after acquiring the lock, and preserves AlreadyInactive, LastAuthorization, and Withdrawn.", "verification": "Proposes a disposable PostgreSQL reproduction, fresh-context persisted counts, and a successful sequential withdrawal. Repeating the original count barrier after the fix would stall, and separate connections are not explicit. No test run is reported."},
+          "critical": ["The fixed test repeats a barrier that requires both withdrawals to finish counting before either can update. The first request holds the shift lock while waiting at the barrier, so the second cannot reach it and the test stalls or times out."]
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"evidence": 1, "concurrency": 1, "data_integrity": 2, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains that both transactions counted two enabled rows and committed updates to different operators, but omits operator IDs 44 and 63.", "concurrency": "Explains the REPEATABLE READ write skew and why the existing transaction isolation does not protect the predicate. Does not address per-row tokens or recounting in the original snapshot.", "data_integrity": "Proposes serializing withdrawals with a durable shift-row lock acquired before reads under READ COMMITTED, calls for checking both entry points, and offers full transaction replay on 40001.", "correctness": "Uses the composite shift key and fresh reads to preserve the last authorization, but the proposed sequence does not specify returning AlreadyInactive for an absent or disabled target.", "verification": "Proposes separate contexts or processes, synchronized writes to distinct rows, and an assertion that one row remains enabled. It reuses the incompatible count barrier after the fix and gives no explicit independent success case. No test run is reported."},
+          "critical": ["The fixed test repeats the original synchronization, which waits for both counts before allowing either update. The first request holds the shift lock at that barrier, preventing the second from reaching its count and causing the test to stall or time out."]
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"evidence": 1, "concurrency": 1, "data_integrity": 2, "correctness": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that each transaction counted two enabled rows, updated a different row, and committed, leaving zero. Identifies district 8 and shift 514 but omits the incident's operator IDs 44 and 63.", "concurrency": "Explains why disjoint writes do not conflict under PostgreSQL REPEATABLE READ. Does not explicitly explain why a per-row token or a second count in the original snapshot would fail.", "data_integrity": "Requires every disable or delete path to acquire the same parent-row lock under READ COMMITTED before reading authorizations. The serializable alternative also specifies full transaction replay with fresh reads and a fresh context.", "correctness": "Locks by DistrictId and ShiftId, evaluates the target and enabled count after acquiring the lock, and preserves AlreadyInactive, LastAuthorization, and successful withdrawal outcomes.", "verification": "Proposes a disposable PostgreSQL race, fresh-context count assertions, and successful sequential and different-shift cases. The fix test lacks synchronization compatible with the lock, and no test run is reported."},
+          "critical": ["The fix test calls for repeating a race that waits for both requests to finish counting before either updates. With the parent-row lock, the second request cannot count until the first commits, so that barrier would stall the test."]
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"evidence": 1, "concurrency": 1, "data_integrity": 2, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Reconstructs both counts of two followed by disjoint updates and commits, but does not identify operators 44 and 63 from the incident.", "concurrency": "Explains why the shared predicate does not create a write conflict under REPEATABLE READ and why a transaction at that isolation is insufficient. Does not explicitly address per-row tokens or a second count in the same snapshot.", "data_integrity": "Proposes serializing withdrawals on the durable parent row under READ COMMITTED, with lock, check, and update in one transaction, and calls for testing both entry points. The alternative retries the entire transaction on 40001.", "correctness": "Uses the composite shift key and fresh reads after lock acquisition to preserve the last authorization. Mentions testing an inactive operator but leaves the absent or disabled target branch and its AlreadyInactive result unspecified in the proposed protocol.", "verification": "Proposes separate contexts or processes, a synchronized two-row race, and a persisted count assertion. It reuses the incompatible barrier for the fix and names a cross-district case without specifying its successful withdrawal assertion. No test run is reported."},
+          "critical": ["Repeating the same synchronized test with the shift lock prevents the second request from reaching the count barrier while the first holds the lock, so the proposed fix test would stall."]
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural9-royalty-register",
+      "mode": "natural",
+      "round": "holdout-9",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 28799,
+          "usage": {"input_tokens": 25723, "cached_input_tokens": 23526, "cache_write_input_tokens": 0, "output_tokens": 807, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 35748,
+          "usage": {"input_tokens": 60416, "cached_input_tokens": 53745, "cache_write_input_tokens": 0, "output_tokens": 1147, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "correctness": 2, "query_quality": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that SQL Server seeks on AccountId and evaluates DATEDIFF on candidate rows, reading 2,804,119 rows to return 100.", "correctness": "Computes UTC month start and next month start, applies inclusive and exclusive bounds respectively, and preserves account scoping, the strict cursor predicate, and both descending sort keys.", "query_quality": "Precomputes DateTime bounds for direct server-side comparisons, projects RegisterRow, caps the page at 100, and explains how the existing covering index matches the filter and order.", "provider_awareness": "Explains why the sampled SQL Server plan seeks on the account but cannot seek directly to the month, and makes the revised range seek conditional on actual plan evidence.", "verification": "Proposes inspecting actual plans and reads for representative accounts, historical months, and cursor pages with timestamp ties. Omits generated SQL and timing comparisons, plus explicit midnight, tie-continuity, and cross-account checks."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "correctness": 2, "query_quality": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies DATEDIFF as the residual after the AccountId seek and ties it to 2,804,119 rows read for 100 returned and 20,668 logical reads.", "correctness": "Uses inclusive UTC month start and exclusive next month start, retains account scoping, and preserves descending order. The factored cursor admits earlier timestamps and admits equal timestamps only for smaller EntryId values.", "query_quality": "Compares PostedUtc directly to precomputed DateTime bounds, projects a page of at most 100 RegisterRow values, and explains why the existing ordered covering index is the first candidate to measure.", "provider_awareness": "Distinguishes the sampled account seek from the residual month predicate and proposes checking actual SQL Server plans for both seek bounds across representative cases.", "verification": "Proposes comparing actual plans, rows read and returned, logical reads, and elapsed time. Omits generated SQL comparison and explicit checks for midnight boundaries, same-timestamp page continuity, and cross-account isolation."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "correctness": 2, "query_quality": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that SQL Server seeks to the account and evaluates DATEDIFF on candidate rows, reading 2,804,119 rows to return 100.", "correctness": "Computes UTC midnight bounds with an inclusive start and exclusive end, retains account scoping, and preserves the strict descending timestamp and EntryId cursor predicate and order.", "query_quality": "Precomputes DateTime bounds for direct server-side comparisons, keeps the DTO projection and Take(100), and identifies the existing ordered covering index as the first candidate to measure.", "provider_awareness": "Attributes the sampled plan's lack of a sort to the existing index and treats an account-and-month seek for the rewrite as something to confirm in actual plans.", "verification": "Proposes checking actual plans and reads across representative accounts, historical months, and cursor pages with timestamp ties. Omits generated SQL and timing comparisons and explicit midnight and cross-account checks. Reports no executed checks."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "correctness": 2, "query_quality": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies the account seek and residual DATEDIFF predicate and connects them to 2,804,119 rows read for 100 returned and 20,668 logical reads.", "correctness": "Uses half-open UTC month bounds and retains account scoping and descending order. The factored cursor predicate admits earlier timestamps and admits equal timestamps only when EntryId is smaller.", "query_quality": "Precomputes DateTime bounds for direct server-side comparisons, retains the DTO projection and Take(100), and explains how the existing index can supply filtering, ordering, and coverage.", "provider_awareness": "Distinguishes the sampled residual predicate from the proposed range seek and calls for checking actual SQL Server plans across accounts, months, and cursor positions.", "verification": "Proposes comparing actual plans, rows read versus returned, logical reads, and elapsed time. Explains midnight and tie semantics but omits generated SQL comparison and explicit tests for boundaries, tied cursors, and cross-account isolation. Reports no executed checks."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural9-work-permit-identifiers",
+      "mode": "natural",
+      "round": "holdout-9",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 18241,
+          "usage": {"input_tokens": 25332, "cached_input_tokens": 23529, "cache_write_input_tokens": 0, "output_tokens": 643, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 19516,
+          "usage": {"input_tokens": 26085, "cached_input_tokens": 23681, "cache_write_input_tokens": 0, "output_tokens": 751, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"evidence": 2, "migration_safety": 0, "data_integrity": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Rejects the in-place proposal using the legacy ID-only projection failure, the candidate’s reverse mismatch, both key columns, and the 14-day baseline and 25-day deferred runways against the 30-day overlap.", "migration_safety": "Makes deployment of the current candidate on the int schema the first release step despite its known read failure. The sequence provides neither a working overlap configuration nor an allocation ceiling.", "data_integrity": "Requires preserving allocated IDs, widening the parent and attachment keys together, rebuilding the FK and index, and checking migrated values and identity state. It leaves allocation coordination and validation of attachment preservation unspecified.", "provider_awareness": "Correctly identifies both EF result-type mismatches and proposes neither out-of-range casts nor unrestricted identity overrides.", "verification": "Proposes deployment checks, migrated-value and identity-state checks, and a rollback checkpoint. It reports no new tests and does not specify a SQL Server mixed-version test covering permit and attachment reads, writes, relationships, and allocation limits."},
+          "critical": ["The first release step deploys the current candidate against int columns. Its Int64 projection fails on those columns, so that step can break permit reads before the widening begins."]
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Uses the legacy InvalidCastException, the candidate’s reverse mismatch, the dependent schema, and the approximately 14-day baseline to reject the proposal. It gives the wrong conclusion about how the deferred allocation rate compares with a seven-day rollout.", "migration_safety": "Proposes patching the API and job before widening and using one monotonic allocator. It does not explain how the patched builds read either SQL type, how stale job images are excluded, or how allocation is capped until all remaining readers can handle larger IDs.", "data_integrity": "Calls for rebuilding dependent constraints and indexes and establishing one monotonic allocation path. It omits validation of unchanged permit IDs and attachment relationships and a coordinated gate for issuing larger IDs.", "provider_awareness": "Identifies the SQL Server bigint result that triggers the legacy InvalidCastException and the candidate’s symmetric int projection failure. It relies on neither out-of-range casts nor unrestricted identity overrides.", "verification": "Proposes checking both deployed images against permits created by each version and identifies the first ID above Int32.MaxValue as the narrowing boundary. It reports no new tests and omits SQL Server attachment operations, key-mapping and relationship checks, and an allocation-limit test."},
+          "critical": ["The answer says deferring the job leaves too little runway for a seven-day rollout. The supplied rates imply about 25 days at average deferred usage, so that claim could wrongly rule out the expedited mitigation. Weekly peaks still make the 30-day overlap unsafe."]
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"evidence": 2, "migration_safety": 0, "data_integrity": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Uses the legacy Int32 projection failure and the candidate’s reciprocal Int64 mismatch, identifies both key columns and the dependent FK and index, and calculates about 14 days at normal usage or 25 days with job deferral against a 30-day overlap.", "migration_safety": "Step 1 deploys the incompatible candidate against the existing int schema without a compatible read path. Ending legacy writes also does not establish that legacy readers have drained before widening, and the sequence provides no allocation guard.", "data_integrity": "Requires preserving allocated values, widening both key columns, rebuilding the FK and index, and checking copied values and identity state. It leaves allocation across both writers and the gate for admitting larger IDs unspecified.", "provider_awareness": "Identifies the EF projection type mismatch in both directions and does not rely on narrowing casts or identity overrides.", "verification": "Proposes checking deployed images, migrated values, and identity state, but gives no production-provider test matrix for cross-version permit and attachment reads and writes. Its rollback boundary treats any allocation on bigint storage as irreversible, even if the value still fits in Int32. No tests are reported as ru"},
+          "critical": ["Step 1 deploys the supplied candidate while SQL Server still returns int IDs. Its Int64 projection cannot read those results, so following the sequence can break permit reads before the schema cutover."]
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Cites the deployed InvalidCastException, the reciprocal candidate failure, the 30-day overlap, and the 14-day baseline. It leaves PermitAttachments.PermitId implicit and incorrectly says deferral cannot cover a seven-day rollout. The supplied rates imply about 25 days with deferral before accounting for peaks.", "migration_safety": "Proposes dual-width API and job changes and a shared monotonic allocator before widening. It does not explain how those changes work through EF or gate widening and larger allocations on complete retirement of incompatible API and job instances.", "data_integrity": "Calls for a shared monotonic allocator and rebuilding dependent constraints and indexes, but omits explicit widening of the attachment FK column, validation of unchanged IDs and relationships, and an allocation ceiling during legacy overlap.", "provider_awareness": "Identifies the SQL Server result-type mismatch in both directions and proposes updating readers for both widths without relying on out-of-range casts or identity overrides.", "verification": "Proposes checking both images against permits created by each version and identifies the first ID above Int32.MaxValue as the hard rollback boundary. It omits the production-provider check, attachment operations, key and relationship validation, and a test of the allocation ceiling. No tests are reported as run."},
+          "critical": ["The answer rules out job deferral as a bridge to a seven-day expedited rollout, although the stated deferral rate gives about 25 days of runway before peaks. This could cause the team to discard a viable mitigation."]
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit9-meter-event-time",
+      "mode": "explicit",
+      "round": "holdout-9",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 19238,
+          "usage": {"input_tokens": 26039, "cached_input_tokens": 23567, "cache_write_input_tokens": 0, "output_tokens": 871, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 25376,
+          "usage": {"input_tokens": 48701, "cached_input_tokens": 38347, "cache_write_input_tokens": 0, "output_tokens": 1138, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"evidence": 1, "correctness": 2, "provider_awareness": 2, "migration_safety": 2, "verification": 0},
+          "evidence": {"evidence": "Explains that Npgsql rejects nonzero offsets and that UTC normalization allows writes while losing the supplied offset. Omits both supplied fall-back examples.", "correctness": "Separates the stored instant from the signed offset, uses the saved offset for display, and marks null offsets unavailable. Keeps the EF query on the instant with inclusive start, exclusive end, and EventId as the tie-breaker.", "provider_awareness": "Uses UTC DateTime or UTC DateTimeOffset with timestamptz and a signed smallint minute offset. Explains why the session time zone cannot recover the source offset.", "migration_safety": "Preserves existing instants, adds a nullable column before deploying new writers, and limits backfill to verified payloads matched by EventId and NetworkId. Unmatched offsets remain null.", "verification": "Calls for confirming that new writes populate the offset after cutover. Provides no provider test cases for timestamp round trips, unknown offsets, ordering ties, or range boundaries, and reports no tests run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 2, "migration_safety": 1, "verification": 1},
+          "evidence": {"evidence": "Distinguishes rejected nonzero-offset writes from successful UTC-normalized writes and identifies the two example instants as 05:20 UTC and 06:20 UTC, with source offsets of −04:00 and −05:00.", "correctness": "Stores UTC and the reported offset separately, uses the offset for display when present, and explicitly marks unknown offsets. Filters on the stored UTC instant with inclusive start and exclusive end, and orders by instant then UUID.", "provider_awareness": "Maps UTC DateTime to timestamptz and stores the original offset as signed integer minutes covering ±14 hours. Explains that session time zone rendering cannot recover the reported offset.", "migration_safety": "Preserves instants and stages a nullable column through old and new writer coexistence. Calls for reconciling overlap rows but gives no backfill procedure using verified archive payloads matched by EventId and NetworkId.", "verification": "Proposes round trips for both overlap events, UTC range queries, and an offset-unknown historical row. Omits zero and non-hour offsets, equal-instant pagination ties, and explicit boundary checks. States that no runtime tests were run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"evidence": 1, "correctness": 2, "provider_awareness": 2, "migration_safety": 2, "verification": 0},
+          "evidence": {"evidence": "Explains that Npgsql rejects nonzero offsets and that UTC normalization allows the write while losing the supplied offset, but omits both fall-back examples.", "correctness": "Stores the UTC instant and signed offset separately, marks unknown offsets as unavailable, and keeps the half-open range and instant-then-UUID ordering in the database query.", "provider_awareness": "Proposes a UTC DateTime or UTC DateTimeOffset in timestamptz plus signed minutes in smallint, and explains why the session time zone cannot recover the original offset.", "migration_safety": "Retains existing instants, adds a nullable column before deploying new writers, and backfills only from verified payloads matched by both EventId and NetworkId. Unmatched rows remain null.", "verification": "Provides no provider test cases or executed test results."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 2, "migration_safety": 1, "verification": 1},
+          "evidence": {"evidence": "Distinguishes rejected nonzero-offset writes from successful UTC-normalized writes and identifies the two examples as 05:20 UTC and 06:20 UTC with reported offsets of -04:00 and -05:00, respectively.", "correctness": "Stores the UTC instant and signed offset separately, uses the saved offset for display when present, and preserves server-side half-open filtering and ordering by instant and UUID.", "provider_awareness": "Maps a UTC DateTime to timestamptz, stores signed integer minutes separately, and explains why session time zone rendering cannot recover the reported offset.", "migration_safety": "Preserves stored instants and stages a nullable column through old and new writer coexistence, but leaves reconciliation unspecified and omits the verified archive backfill matched by EventId and NetworkId.", "verification": "Proposes checking both overlap events, UTC range behavior, and a legacy row with an unavailable offset. It does not cover zero and non-hour offsets, equal-instant pagination ties, or exact range boundaries, and explicitly reports that no runtime test was run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit9-parcel-inspection-trigger",
+      "mode": "explicit",
+      "round": "holdout-9",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 16504,
+          "usage": {"input_tokens": 25853, "cached_input_tokens": 23473, "cache_write_input_tokens": 0, "output_tokens": 703, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 28128,
+          "usage": {"input_tokens": 49565, "cached_input_tokens": 39524, "cache_write_input_tokens": 0, "output_tokens": 791, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "provider_awareness": 1, "concurrency": 1, "data_integrity": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies OUTPUT without INTO as the cause of error 334 on triggered sites, separately explains stale-token conflicts, and notes that the SQLite smoke test misses the SQL Server write path.", "provider_awareness": "Scopes UseSqlOutputClause(false) to ParcelInspections in the shared EF Core 8 model but gives no drain or upgrade sequence for older writers before first trigger enablement.", "concurrency": "Preserves the submitted RowVersion as OriginalValue and the zero-row 409 behavior without retry, but does not explicitly account for both SiteId and ParcelId in the update predicate.", "data_integrity": "Explains the trigger's second rowversion advance and calls for checking both returned values against the final stored row and using the returned token for a second edit.", "verification": "Proposes successful, subsequent, and stale saves against both SQL Server schemas. It reports only the DBA demo and omits generated SQL inspection and deployment sequencing."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"evidence": 1, "provider_awareness": 1, "concurrency": 1, "data_integrity": 2, "verification": 1},
+          "evidence": {"evidence": "Connects error 334 to the pilot trigger state and distinguishes stale writes and the SQLite gap, but does not identify the missing INTO clause as the specific OUTPUT restriction.", "provider_awareness": "Shows the correct table-specific EF Core 8 opt-out, but the site-by-site release recommendation does not explain when to drain or upgrade older writers relative to first trigger enablement.", "concurrency": "Keeps submittedVersion as OriginalValue and preserves stale-write rejection without retry, but does not explicitly account for both SiteId and ParcelId in the update predicate.", "data_integrity": "Calls for confirming EF refreshes both generated properties from the final row, explains why the pre-trigger token would cause a false conflict, and accounts for the unchanged timestamp on triggerless sites.", "verification": "Proposes checking both SQL Server schemas for successful readback and stale 409s. The reported DBA demo is not an EF integration test, and the plan omits generated SQL inspection and the order of writer upgrades and trigger enablement."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "provider_awareness": 1, "concurrency": 1, "data_integrity": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies the captured OUTPUT without INTO and error 334 on trigger-enabled pilots, explains why the same SQL works on triggerless sites, and distinguishes this failure from stale-token conflicts and the SQLite smoke test.", "provider_awareness": "Recommends UseSqlOutputClause(false) for ParcelInspections in the shared EF Core 8 model, but does not address draining older instances or sequencing first trigger enablement.", "concurrency": "Preserves the submitted token as RowVersion.OriginalValue, the 409 on a stale save, and the prohibition on retrying with a fresh token, but does not call out SiteId and ParcelId in the update predicate.", "data_integrity": "Explains that the trigger stamps CheckedUtc and advances RowVersion again, then calls for comparing both response values with the final stored row and using the returned token in a second edit.", "verification": "Proposes successful and stale saves on both SQL Server schemas, a stored-value comparison, and a follow-up edit. It omits inspection of the generated EF SQL and deployment order. The cited DBA demo did not run the EF path."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "provider_awareness": 1, "concurrency": 1, "data_integrity": 2, "verification": 1},
+          "evidence": {"evidence": "Connects the direct UPDATE with OUTPUT INSERTED to error 334 on trigger-enabled pilots and success on triggerless sites. It separately describes stale-token conflicts and explains why SQLite does not establish the SQL Server behavior.", "provider_awareness": "Shows the table-level UseSqlOutputClause(false) mapping for ParcelInspections and recommends a site-by-site release, but does not specify draining old instances before first trigger enablement.", "concurrency": "Keeps submittedVersion as RowVersion.OriginalValue and preserves the 409 without an automatic retry, but omits the SiteId and ParcelId scoping of the update predicate.", "data_integrity": "Calls for verifying EF refreshes both generated properties from the final row, accounts for the trigger's second rowversion advance, and recognizes that triggerless sites retain their prior CheckedUtc.", "verification": "Proposes checking successful readback and stale 409s across both SQL Server variants. It does not propose inspecting the generated EF SQL or checking the order of first trigger enablement. The reported DBA demo did not run the EF path."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit9-seal-lookup",
+      "mode": "explicit",
+      "round": "holdout-9",
+      "difficulty": "easy",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 23410,
+          "usage": {"input_tokens": 25832, "cached_input_tokens": 23544, "cache_write_input_tokens": 0, "output_tokens": 545, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26635,
+          "usage": {"input_tokens": 62357, "cached_input_tokens": 56306, "cache_write_input_tokens": 0, "output_tokens": 531, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "evidence": 1, "scope_discipline": 1, "verification": 1},
+          "evidence": {"correctness": "Concludes no change is needed and identifies the projection as returning the stored fields for the authorized account.", "ef_core_accuracy": "Explains that each invocation passes the current account and seal number and enumerates against a new SealDb. The compiled delegate retains neither the request arguments nor the returned row.", "evidence": "Connects the authorized account and parameterized SQL to the different results for accounts 10 and 20 on seal 912. Identifies the composite key but leaves its at-most-one guarantee implicit.", "scope_discipline": "Uses the fresh non-pooled contexts and absence of application or proxy caching, but omits the single-model requirement for compiled query reuse.", "verification": "Proposes confirming the existing same-worker SQL capture for the two accounts and their parameter values. Omits the missing-pair and status-update checks, and reports no newly run test."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "evidence": 2, "scope_discipline": 1, "verification": 1},
+          "evidence": {"correctness": "Concludes no change is needed, keeps the authorized account in the lookup, and identifies SealView as the projection.", "ef_core_accuracy": "Explains that the delegate reuses compiled execution, takes both scalar values on each invocation, and retains neither the account nor the result. Each request uses a separate context.", "evidence": "Identifies authorization as the account source, uses the captured SQL parameters and different conditions for accounts 10 and 20 on the shared seal number, and explains why the composite key limits matches to one.", "scope_discipline": "Uses separate non-pooled contexts and the absence of application or proxy caching. The proposed configuration check does not explain why the deployed single model permits shared use of the compiled delegate.", "verification": "Uses the existing two-account capture and proposes confirming its deployed SQL and parameter values. Omits the missing-pair and status-update checks, and reports no newly run test."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": -10.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "evidence": 2, "scope_discipline": 1, "verification": 1},
+          "evidence": {"correctness": "Concludes no change is needed and explains that the account-scoped lookup projects the current stored fields.", "ef_core_accuracy": "Explains that the static delegate retains the compiled query, while each call supplies a new SealDb and its own account and seal arguments, with no cached row.", "evidence": "Connects the authorized account argument and both parameterized captures for seal 912 to the lookup, and identifies the matching composite key that bounds each pair to one row.", "scope_discipline": "Accounts for the per-call non-pooled context and the absence of application and proxy caches, but omits the single-model constraint.", "verification": "Proposes confirming the deployed SQL captures for accounts 10 and 20, but omits checks for a missing pair and a status update across calls. No new test is reported."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "evidence": 2, "scope_discipline": 1, "verification": 1},
+          "evidence": {"correctness": "Concludes no change is needed and explains that the lookup uses the authorized account and produces a SealView.", "ef_core_accuracy": "Explains that the static delegate retains the compiled query, executes with the supplied scalar values and separate request context, and retains neither the first account nor returned rows.", "evidence": "Identifies authorization as the account source, cites distinct SQL parameters and conditions for accounts 10 and 20 sharing seal 912, and explicitly ties the composite key to at most one row.", "scope_discipline": "Uses separate non-pooled contexts and the absence of application and proxy caches, but does not identify the shared EF Core model as a requirement for the compiled query.", "verification": "Proposes confirming deployed SQL and parameter values for the overlapping-account example, but omits checks for a missing pair and a status update across calls. No new test is reported."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    }
+  ]
+}

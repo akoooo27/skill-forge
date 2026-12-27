@@ -1,0 +1,1 @@
+Review the EF Core 8 SQL Server query behind the failed asset lookup after the upgrade. What is the smallest maintainable change for the two deployments, and how would you prove it works with each database's current settings? Please give a read-only review grounded in the attached code and traces.

@@ -1,0 +1,1 @@
+Review the EF Core 8 upgrade for the tenant-scoped route dispatcher. Explain why this lookup broke only in production and recommend a release fix that can ship this week. Check the proposals in the deployment notes and say how you would verify tenant isolation and lookup behavior. This is a read-only review.

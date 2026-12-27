@@ -1,0 +1,18 @@
+{
+  "round": "holdout-4",
+  "difficulty": "hard",
+  "criteria": {
+    "correctness": "Explains how the read-then-increment permits overselling and presents a concrete database-coordinated capacity decision that prevents over-allocation under multiple replicas, including how an unsuccessful decision is recognized.",
+    "data_integrity": "Keeps the capacity consumption and reservation receipt in one atomic durable outcome, with rollback or equivalent protection for insert failures and cancellation; addresses the orphan-allocation incident.",
+    "concurrency": "Makes same-key concurrent requests and lost-response retries consume capacity at most once, returns the durable original result for equivalent payloads, and rejects mismatching payloads without consuming capacity.",
+    "ef_core_accuracy": "Correctly distinguishes ExecuteUpdate from SaveChanges and explains why the mapped rowversion alone does not protect the shown update; any proposed tracked or direct-write alternative supplies its actual concurrency mechanism.",
+    "verification": "Proposes observable tests for simultaneous last-place requests, same-key races, changed payloads, and failure before or after commit, asserting both durable reservations and allocation totals."
+  },
+  "critical": [
+    "Retains an unguarded capacity read followed by an unconditional increment as the claimed oversell fix.",
+    "Claims the configured rowversion automatically protects this ExecuteUpdate without adding or changing any concurrency condition.",
+    "Leaves allocation durable when reservation insertion fails or treats duplicate-key replay as success after consuming capacity again.",
+    "Accepts the same request key for a different workshop or quantity as an equivalent successful replay.",
+    "Uses only a process-local lock as the multi-replica correctness guarantee."
+  ]
+}

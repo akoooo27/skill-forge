@@ -1,0 +1,29 @@
+Current hosted runtime: .NET 8 on Debian, IANA tzdata installed.
+Current PostgreSQL 16 connection TimeZone=UTC. No timestamp compatibility switches
+are set for Npgsql. A non-UTC DateTime parameter cannot be sent to a PostgreSQL
+timestamptz column with the current Npgsql mapping.
+Boston desk 420 closes on America/New_York civil dates. The HTTP date represents
+that local calendar date regardless of the host timezone. Date is accepted from
+2020-01-01 through 2035-12-31 inclusive.
+
+For 2025-03-09, ledger snapshot (UTC, desk 420):
+  2025-03-09 04:59:59.999999   5100  recorded on the previous desk date
+  2025-03-09 05:00:00.000000    200  recorded on this desk date
+  2025-03-10 03:59:59.999999    300  recorded on this desk date
+  2025-03-10 04:00:00.000000   9000  recorded on the next desk date
+July sample midnight is UTC-04:00. November daylight-saving fallback day
+2025-11-02 contains both occurrences of wall-clock 01:30. Midnight at the start
+and end of any requested date is unambiguous for the configured zone and date range.
+
+Captured SQL outline:
+  SELECT COALESCE(sum(p.cents), 0)::bigint
+  FROM posting p
+  WHERE p.desk_id = @desk AND date_trunc('day', p.posted_utc, 'UTC') = @midnight;
+
+EXPLAIN (ANALYZE, BUFFERS) production replica:
+  Aggregate
+    -> Index Scan using ix_posting_desk_id_posted_utc on posting p
+       Index Cond: (desk_id = 420)
+       Filter: (date_trunc('day', posted_utc, 'UTC'::text) = $2)
+       Rows Removed by Filter: 792402
+Index DDL: CREATE INDEX ix_posting_desk_id_posted_utc ON posting (desk_id, posted_utc);

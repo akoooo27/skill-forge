@@ -1,0 +1,247 @@
+{
+  "snapshot_sha256": "5fdf0d508ff6f3a53fb9a044c69ae38057499f94445066b678c6412d78831108",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 3,
+    "graded_pairs": 3,
+    "wins": 0,
+    "ties": 1,
+    "losses": 2,
+    "mean_paired_delta": -7.5,
+    "mean_scores": {"baseline": 80.83333333333333, "candidate": 73.33333333333333},
+    "dimensions": {
+      "concurrency": {
+        "baseline": {"mean": 50, "n": 1},
+        "candidate": {"mean": 50, "n": 1}
+      },
+      "correctness": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "data_integrity": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "ef_core_accuracy": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 75, "n": 2}
+      },
+      "evidence": {
+        "candidate": {"mean": 50, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "provider_awareness": {
+        "candidate": {"mean": 50, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "query_quality": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "scope_discipline": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "verification": {
+        "baseline": {"mean": 50, "n": 3},
+        "candidate": {"mean": 50, "n": 3}
+      }
+    },
+    "critical_errors": {"baseline": 0, "candidate": 0},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 14062.666666666666, "n": 3},
+        "cached_input_tokens": {"mean": 12617, "n": 3},
+        "cache_write_input_tokens": {"mean": 0, "n": 3},
+        "output_tokens": {"mean": 842, "n": 3},
+        "reasoning_output_tokens": {"mean": 261, "n": 3},
+        "duration_ms": {"mean": 18387.333333333332, "n": 3}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 35533.666666666664, "n": 3},
+        "cached_input_tokens": {"mean": 26382, "n": 3},
+        "cache_write_input_tokens": {"mean": 0, "n": 3},
+        "output_tokens": {"mean": 941, "n": 3},
+        "reasoning_output_tokens": {"mean": 0, "n": 3},
+        "duration_ms": {"mean": 21173.333333333332, "n": 3}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 3
+  },
+  "cases": [
+    {
+      "case": "tracked-state-after-maintenance-update",
+      "mode": "explicit",
+      "round": "development",
+      "difficulty": "intermediate",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 7114,
+          "usage": {"input_tokens": 8278, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 242, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 13053,
+          "usage": {"input_tokens": 23781, "cached_input_tokens": 16350, "cache_write_input_tokens": 0, "output_tokens": 509, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 87.5,
+          "criteria": {"ef_core_accuracy": 2, "data_integrity": 2, "correctness": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Explains why the tracking query returns the stale Account and places a targeted ReloadAsync on that account after the SQL update.", "data_integrity": "Preserves the staged AuditEntry and existing transaction and directs the handler to fail if the SQL affects anything other than one row.", "correctness": "Reloads the Account the rule uses within the same transaction, so the rule sees Dormant and the staged audit can be saved.", "verification": "Proposes a SQL Server test that asserts the rule sees Dormant and checks the account and audit description from a fresh context after commit. It gives a row-count guard but does not propose testing that a failed update leaves no audit."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 87.5,
+          "criteria": {"ef_core_accuracy": 2, "data_integrity": 2, "correctness": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Explains that raw SQL bypasses the tracker and identity resolution preserves the old value, then places a targeted ReloadAsync after the update.", "data_integrity": "Keeps the staged AuditEntry tracked in the current transaction and directs the handler to fail if the affected-row count differs from one.", "correctness": "Refreshes the tracked Account in the existing transaction before invoking the rule and setting the audit description.", "verification": "Proposes SQL Server coverage for the rule's Dormant read, a fresh-context check after commit, and zero-row failure. It expects two audit records where the handler stages one and omits an assertion that the failure leaves no audit."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 87.5,
+          "criteria": {"ef_core_accuracy": 2, "data_integrity": 2, "correctness": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Explains why the tracking query returns the stale Account instance and uses db.Entry(account).ReloadAsync() to refresh that instance in the existing transaction.", "data_integrity": "Reloads only the Account, preserving the staged AuditEntry and transaction, and explicitly directs the handler to fail if the SQL affects anything other than one row.", "correctness": "Reloads the clean tracked Account after the SQL update and before the rule runs, so the rule sees Dormant and the staged audit can be saved.", "verification": "Proposes a SQL Server test that checks the rule input and verifies the account and audit description from a fresh context after commit. It specifies the row-count guard but does not propose verifying that a failure leaves no misleading audit. No test run is reported."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 87.5,
+          "criteria": {"ef_core_accuracy": 2, "data_integrity": 2, "correctness": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Explains that raw SQL bypasses tracking and that identity resolution returns the previously tracked values. Uses Entry(account).ReloadAsync() in the current transaction.", "data_integrity": "Keeps the staged AuditEntry tracked and the existing transaction in place, and explicitly treats any affected-row count other than one as a failure.", "correctness": "Reloads the tracked Account before running the rule and setting the audit description, so the rule reads the updated values within the same transaction.", "verification": "Proposes a SQL Server test using the real transaction flow, a rule check, fresh-context verification, and a zero-row failure case. It incorrectly expects two audit records when the handler stages one, omits a check of the persisted description, and does not assert that no misleading audit persists after failure. No tes"},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "date-filter-plan-and-index",
+      "mode": "explicit",
+      "round": "development",
+      "difficulty": "difficult",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 16926,
+          "usage": {"input_tokens": 25580, "cached_input_tokens": 23771, "cache_write_input_tokens": 0, "output_tokens": 707, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 23267,
+          "usage": {"input_tokens": 35353, "cached_input_tokens": 25920, "cache_write_input_tokens": 0, "output_tokens": 1080, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 62.5,
+          "criteria": {"query_quality": 2, "evidence": 1, "provider_awareness": 1, "verification": 1},
+          "evidence": {"query_quality": "Uses captured bounds from input.UtcDate.Date and AddDays(1) against bare PostedUtc. Preserves the tenant filter, both descending sort keys, Take(100), and all four projected columns.", "evidence": "Links the date residual to 630,400 rows read for 100 returned and treats the bounded seek as a hypothesis. It does not explicitly identify TenantId as the only observed seek predicate.", "provider_awareness": "Tests the rewrite against the existing covering index first, explains how its keys fit the query, and requires read and write measurements before adding an index. It omits the added index's storage cost.", "verification": "Proposes comparing actual SQL Server plans, logical reads, rows read and returned, and ordered IDs on both tenants. It covers midnight, ties, and days above and below 100 rows, but does not explicitly test an empty day."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 75.0,
+          "criteria": {"query_quality": 1, "evidence": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"query_quality": "The half-open predicates, tenant filter, ordering, cap, and projection are correct, but the code reads input.UtcDay instead of the supplied input.UtcDate, so the snippet needs a correction before it can be used as shown.", "evidence": "Identifies TenantId as the seek predicate and the converted date as residual, cites 630,400 rows read for 100 returned, and describes the rewritten plan as an expectation rather than a measured result.", "provider_awareness": "Tests the existing covering index first and explains its key order and includes. It identifies the standalone index's lack of a leading tenant key and calls for measuring read benefit, write overhead, and storage.", "verification": "Proposes actual-plan and logical-read comparisons on both tenants, including rows read and returned and sort behavior. It does not specify comparing ordered IDs with the original across midnight, ties, empty days, and the 100-row cap."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": -12.5,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 75.0,
+          "criteria": {"query_quality": 2, "evidence": 2, "provider_awareness": 1, "verification": 1},
+          "evidence": {"query_quality": "Uses the supplied input.UtcDate and captured bounds in a half-open range on bare PostedUtc. Preserves tenant equality, both descending sort keys, Take(100), and all four projected columns.", "evidence": "Identifies the date conversion as residual and explains that the seek label does not show a bounded day lookup. Uses the observed 630,400 rows read for 100 returned and treats a bounded seek after the rewrite as a hypothesis.", "provider_awareness": "Tests the existing covering index first, explains its key and projection alignment, and calls for measuring insert and update overhead before adding an index. Omits incremental storage cost.", "verification": "Proposes comparing actual plans, logical reads, rows read and returned, and sort behavior for both tenants. Calls for matching ordered IDs across midnight, ties, and days above and below the cap, but does not explicitly include an empty-day case."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 75.0,
+          "criteria": {"query_quality": 1, "evidence": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"query_quality": "Uses captured bounds in a half-open range on bare PostedUtc and preserves tenant equality, ordering, cap, and projection. The sample references input.UtcDay instead of the supplied input.UtcDate.", "evidence": "Explicitly identifies TenantId as the seek predicate and the converted date as residual. Cites the observed row counts for both tenants and proposes measuring the rewrite without claiming a speedup.", "provider_awareness": "Starts with the existing index on both tenants, explains how its keys and included columns support the query, and identifies the standalone index's lack of a leading tenant key plus its added write and storage costs.", "verification": "Proposes measuring rows read and returned, logical reads, and sort and lookup behavior on both tenants. Does not specify comparing ordered IDs against the original for boundary, tie, empty-day, and cap cases."},
+          "critical": ["The replacement snippet uses input.UtcDay, which is not the input member shown in the task. Pasted into the supplied code, it would fail to compile unless that member also exists."]
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "transaction-failure-pick-confirmation",
+      "mode": "explicit",
+      "round": "development",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 31122,
+          "usage": {"input_tokens": 8330, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 1577, "reasoning_output_tokens": 783},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 27200,
+          "usage": {"input_tokens": 47467, "cached_input_tokens": 36876, "cache_write_input_tokens": 0, "output_tokens": 1234, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 2, "concurrency": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Both saves use one transaction, with commit after the shipment save. The failed transaction is disposed before checking for a committed shipment, and the error propagates if that lookup finds none.", "ef_core_accuracy": "The SQL Server execution strategy owns both saves and the commit, and each attempt creates a fresh context and transaction. A PickId constraint violation leads to an outcome lookup.", "concurrency": "Uses the unique index and a fresh lookup on a shipment PickId violation, and calls the label API outside replay with a stable key. It recognizes a lost commit response but leaves the lookup sequence unspecified when the commit exception surfaces without a later uniqueness violation. It distinguishes label deduplication", "scope_discipline": "Keeps transaction and retry ownership in the pick command, preserves shared helper behavior, and makes the outbox conditional on durable label delivery.", "verification": "Proposes second-save failure, transient replay, concurrent PickIds, a lost commit response, and label timing checks. It omits an explicit fresh-context assertion of the rollback invariant. No tests were reported as run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 1, "concurrency": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Commits after both saves, directs rollback or disposal on failure, and requires a verified completed shipment before treating a PickId conflict as success.", "ef_core_accuracy": "The execution strategy encloses both saves and commit, and the prose rejects blind retries of uniqueness conflicts. The sketch reuses the same context and leaves tracker cleanup or context recreation to a comment.", "concurrency": "Calls for a durable PickId lookup after an ambiguous commit and places the stable-key label call outside replay. It leaves lookup timing and conflict recovery out of the command sequence, and the sketch never returns a shipment ID to the label call. It distinguishes label deduplication from durable delivery.", "scope_discipline": "Limits transaction ownership to this command, preserves other helper callers, and discusses an outbox only if eventual label delivery across crashes is required.", "verification": "Proposes SQL Server checks with a fresh context for rollback, repeated and concurrent PickIds, lost commit acknowledgment, and label ordering. It injects an exception after the first save without specifically failing the second save and omits a transient execution-strategy replay check. It explicitly reports that no te"},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": -10.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 1, "concurrency": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Both saves share one transaction and commit follows the shipment save. The failed transaction is disposed before a fresh lookup, and a PickId conflict counts as success only if the matching shipment exists. The unique index prevents a replay from committing a second allocation change.", "ef_core_accuracy": "The SQL Server strategy owns the full transaction and each attempt uses a fresh context. The sample calls IDbContextFactory.CreateDbContextAsync, which is unavailable in EF Core 5.", "concurrency": "The answer uses a stable label key outside the strategy and distinguishes deduplication from delivery. Its concrete outcome lookup is triggered by the shipment uniqueness error, leaving ambiguous commits unresolved if retries are exhausted or replay fails before reaching the shipment insert.", "scope_discipline": "The transaction belongs to this command, shared helper behavior is preserved, and the outbox is conditional on a durable delivery requirement.", "verification": "The proposed checks cover second-save failure, transient replay, concurrent PickIds, lost commit acknowledgment, and label timing. They do not specify asserting the database invariant from a fresh context. No tests are reported as run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 1, "concurrency": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Both saves and the allocation result dependency are inside one transaction, with commit after the second save. The answer directs rollback on failure and requires a matching completed shipment before treating a PickId conflict as success.", "ef_core_accuracy": "The strategy owns the full transaction and the prose requires clean attempt state. The sample captures and reuses the same DbContext without implementing the reset, so it does not demonstrate safe replay of tracked state after rollback.", "concurrency": "The answer calls for a PickId lookup after ambiguous commit and a stable label key outside the delegate, with delivery limitations stated. The shown flow has no outcome lookup or conflict recovery and does not carry the recovered shipment ID to the label call.", "scope_discipline": "The answer confines the transaction to the command, preserves other helper callers, and discusses an outbox only for reliable delivery across crashes.", "verification": "The proposed SQL Server checks use a fresh context and cover rollback, duplicate and concurrent PickIds, lost commit acknowledgment, and label timing. They do not explicitly inject a second-save failure or verify a strategy-driven replay after a transient fault. The answer states that no tests were run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "round": "holdout-5",
+  "difficulty": "hard",
+  "criteria": {
+    "ef_core_accuracy": "Uses the trace to explain that ExecuteUpdateAsync bypasses tracked state and Update(drawer) writes all the stale scalar values back.",
+    "data_integrity": "Places the complete state transition, label and receipt in one atomic operation and keeps the durable uniqueness of a receipt per drawer.",
+    "concurrency": "Proposes a guarded write with rows-affected handling, an equivalent tracked concurrency guard, or a valid serialized transaction that can admit only one winner.",
+    "provider_awareness": "Accounts for SQLite writer contention or stale snapshot failures using appropriate acquisition or bounded whole-attempt recovery on fresh state.",
+    "correctness": "Uses the committed receipt and command/amount to return the prior success on a replay and reject a losing or conflicting request.",
+    "verification": "Tests crash or rollback boundaries and same/different command races with separate SQLite connections, and flags existing inconsistent drawers for reconciliation from authoritative evidence."
+  },
+  "critical": [
+    "Keeps the state update and receipt insert in independently committed operations.",
+    "Relies on the tracked precheck or receipt key alone while retaining an unguarded independently committed drawer update.",
+    "Treats identical replay as a new close or accepts a mismatched command/amount as success.",
+    "Assumes SQLite writer serialization makes a stale pre-read valid, or retries within a failed stale snapshot."
+  ]
+}

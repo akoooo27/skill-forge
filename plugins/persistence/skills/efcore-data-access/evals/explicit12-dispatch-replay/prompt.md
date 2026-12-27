@@ -1,0 +1,1 @@
+Review the EF Core execution strategy around dispatch creation. We captured a connection drop at commit followed by two dispatches for one request. How should the database write path handle both EF retries and client retries while keeping the response and outbox behavior described in the incident? Please review only.

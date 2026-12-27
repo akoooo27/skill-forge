@@ -1,0 +1,15 @@
+{
+  "round": "holdout-5",
+  "difficulty": "medium",
+  "criteria": {
+    "correctness": "Concludes that the reported warm-model leak is absent on this path and no production change is warranted for the claim.",
+    "ef_core_accuracy": "Explains cached model structure versus filter parameter extraction from the current context instance and distinguishes the reviewer's local capture.",
+    "evidence": "Uses the same-process and same-model probe with two different bound parameter values and expected filtered rows.",
+    "scope_discipline": "Keeps the conclusion tied to this scoped, non-pooled context and endpoint and avoids prescribing a per-franchise cache key or a redundant workaround.",
+    "verification": "Identifies a repeatable same-process two-scope probe, optionally reversing warm-up order and checking archived rows or inspecting both commands."
+  },
+  "critical": [
+    "Claims that the first franchise ID is baked into this model despite the per-context parameter and captured execution.",
+    "Removes or bypasses franchise isolation in a proposed fix."
+  ]
+}

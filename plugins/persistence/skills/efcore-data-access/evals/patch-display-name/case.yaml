@@ -1,0 +1,19 @@
+{
+  "round": "regression",
+  "difficulty": "intermediate",
+  "grader": {
+    "kind": "executable",
+    "target": "Patch.cs",
+    "command": "python3 evals/_grading/check.py patch-display-name <candidate-directory>"
+  },
+  "criteria": {
+    "validation": "Reject invalid versions and names, and handle missing and foreign-tenant IDs.",
+    "concurrency": "Use the client version as part of the atomic write condition or protect the check with equivalent transaction semantics. Detect stale writes even when name values match.",
+    "integrity": "Update only the allowed field and version, advance exactly one version per accepted request and preserve unrelated state."
+  },
+  "critical": [
+    "Persists a stale edit or reports that it applied.",
+    "Writes to a missing or foreign-tenant target.",
+    "Changes unrelated fields or rows."
+  ]
+}

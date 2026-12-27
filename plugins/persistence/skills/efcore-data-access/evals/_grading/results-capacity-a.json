@@ -1,0 +1,302 @@
+{
+  "snapshot_sha256": "d22a12b0c3b621ab9d6f8d4d753e61aef384981a0c977da6bb4c23562e0d5bc5",
+  "protocol": {
+    "subjects": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 4,
+    "graded_pairs": 4,
+    "wins": 2,
+    "ties": 1,
+    "losses": 1,
+    "mean_paired_delta": 2.5,
+    "mean_scores": {"baseline": 92.5, "candidate": 95.0},
+    "dimensions": {
+      "concurrency": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "correctness": {
+        "candidate": {"mean": 100, "n": 2},
+        "baseline": {"mean": 100, "n": 2}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 87.5, "n": 4},
+        "baseline": {"mean": 100, "n": 4}
+      },
+      "ef_core_accuracy": {
+        "candidate": {"mean": 100, "n": 2},
+        "baseline": {"mean": 100, "n": 2}
+      },
+      "evidence": {
+        "candidate": {"mean": 100, "n": 2},
+        "baseline": {"mean": 100, "n": 2}
+      },
+      "migration_safety": {
+        "candidate": {"mean": 100, "n": 3},
+        "baseline": {"mean": 100, "n": 3}
+      },
+      "provider_awareness": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "scope_discipline": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "verification": {
+        "candidate": {"mean": 87.5, "n": 4},
+        "baseline": {"mean": 62.5, "n": 4}
+      }
+    },
+    "critical_errors": {"baseline": 0, "candidate": 1},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 33020, "n": 4},
+        "cached_input_tokens": {"mean": 30214.75, "n": 4},
+        "cache_write_input_tokens": {"mean": 0, "n": 4},
+        "output_tokens": {"mean": 1627.75, "n": 4},
+        "reasoning_output_tokens": {"mean": 553, "n": 4},
+        "duration_ms": {"mean": 52303.25, "n": 4}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 101867.5, "n": 4},
+        "cached_input_tokens": {"mean": 84390.75, "n": 4},
+        "cache_write_input_tokens": {"mean": 0, "n": 4},
+        "output_tokens": {"mean": 3045.25, "n": 4},
+        "reasoning_output_tokens": {"mean": 782.25, "n": 4},
+        "duration_ms": {"mean": 94071.25, "n": 4}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 4
+  },
+  "cases": [
+    {
+      "case": "natural7-remit-reference",
+      "mode": "explicit",
+      "round": "holdout-7",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 82750,
+          "usage": {"input_tokens": 33880, "cached_input_tokens": 30644, "cache_write_input_tokens": 0, "output_tokens": 1889, "reasoning_output_tokens": 575},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 112409,
+          "usage": {"input_tokens": 128219, "cached_input_tokens": 109482, "cache_write_input_tokens": 0, "output_tokens": 3735, "reasoning_output_tokens": 813},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"migration_safety": 2, "correctness": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"migration_safety": "Rejects the rename, retains the physical Reference column and trigger during mixed deployment and binary rollback, and replaces the trigger with a validated check after the rollback window closes.", "correctness": "Both clients share one stored reference. The trigger marks same-value legacy writes as legacy, clears set both fields to NULL, and new writes submit the full validated pair. Historical references are marked legacy before the reader switch.", "data_integrity": "The set-based trigger joins inserted by Id and stamps provenance in the legacy writer's transaction. Bounded backfill updates only rows whose current reference is non-null and whose origin is still NULL, preserving newer writes.", "ef_core_accuracy": "Keeps the reference and origin nullable, maps BankReference to Reference, configures UseSqlOutputClause(false), and explicitly marks both properties modified for every accepted write.", "verification": "Proposes a SQL Server 2022 rehearsal with EF Core 8.0.12 covering multirow legacy SQL, same-value writes, clears, imports, backfill races in both write orders, and binary rollback. The reported stage checker checked column compatibility only."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"migration_safety": 2, "correctness": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the rename, adds nullable columns before deployment, retains Reference and the trigger for binary rollback, and defers their removal until the old uploader and rollback binary are retired.", "correctness": "Mirrors the latest reference between both columns. UPDATE(column) captures same-value legacy writes, clears propagate NULL, historical rows are stamped legacy, and new requests submit a validated reference-origin pair.", "data_integrity": "The set-based trigger joins inserted by Id and mirrors writes in the same transaction. Bounded backfill issues a self-update only where the current legacy reference is non-null and the mirrored reference is NULL, avoiding stale replay.", "ef_core_accuracy": "Adds nullable columns that match the EF properties, configures UseSqlOutputClause(false), and explicitly marks both properties modified so EF sends the full pair.", "verification": "Proposes SQL Server checks for multirow updates, clears, same-text origin changes, and competing writes in both orders. It does not explicitly test a legacy same-value write, a backfill race, or binary rollback. The answer reports a static review only."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"migration_safety": 2, "correctness": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"migration_safety": "Rejects the rename, keeps Reference available through the mixed deployment and binary rollback, and retires the compatibility trigger only after the rollback window closes.", "correctness": "Uses one stored reference value. The trigger stamps same-value legacy writes, clears the origin on null references, and preserves the validated origin-aware pair. Historical non-null references are backfilled as legacy.", "data_integrity": "Synchronizes legacy provenance in the writer's transaction using a set-based join to inserted. The bounded backfill checks the current reference and null origin in the update, protecting newer writes.", "ef_core_accuracy": "Keeps both fields nullable, maps BankReference to Reference, forces EF to update both properties together, and specifies UseSqlOutputClause(false).", "verification": "Specifies a SQL Server 2022 and EF Core 8.0.12 rehearsal for multirow writes, same-value writes, clears, null imports, backfill races in both orders, and binary rollback. The reported checker run covered column compatibility only."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"migration_safety": 2, "correctness": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the rename, adds nullable columns before deployment, and retains Reference and the trigger through the rollback window before removing them in a separate migration.", "correctness": "Mirrors the latest reference in either write direction, detects same-value legacy writes through UPDATE(column), propagates clears, and routes historical non-null values through the legacy stamping path.", "data_integrity": "Uses a set-based trigger in the writer's transaction. Bounded backfill batches evaluate their guard in the update itself and skip rows already synchronized by a live write.", "ef_core_accuracy": "Adds nullable columns matching the EF properties, forces both properties into each update, and specifies UseSqlOutputClause(false) for trigger-compatible saves.", "verification": "Proposes SQL Server checks for multirow updates, clears, same-text submissions, and competing writes. It does not explicitly specify a backfill race or a binary rollback rehearsal, and reports a static review only."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural9-work-permit-identifiers",
+      "mode": "explicit",
+      "round": "holdout-9",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 42983,
+          "usage": {"input_tokens": 32844, "cached_input_tokens": 30134, "cache_write_input_tokens": 0, "output_tokens": 1929, "reasoning_output_tokens": 805},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 70689,
+          "usage": {"input_tokens": 86396, "cached_input_tokens": 71090, "cache_write_input_tokens": 0, "output_tokens": 2518, "reasoning_output_tokens": 674},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "migration_safety": 2, "data_integrity": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Uses the failure on permit 840, the candidate's reverse mismatch, and the attachment FK mappings to reject the shared-table widen. Calculates 13.9 days of headroom at baseline and 24.9 with job deferral, both short of the 30-day overlap.", "migration_safety": "Keeps both versions on the authoritative int tables and one allocator. Expedites the API bridge and job hotfix, then drains legacy clients and fences writes before switching.", "data_integrity": "Copies both tables with IDs unchanged, captures committed inserts, edits, and deletes, verifies keys and foreign keys, and seeds the target above the source allocation high-water mark. Keeps a database-enforced Int32 limit until the legacy rollback window closes.", "provider_awareness": "Explains why a bigint result fails Int32 materialization even for permit 840. The bridge widens only after materialization, range-checks parameters sent to SQL, and retains a single allocator.", "verification": "Specifies a populated SQL Server rehearsal for cross-version permit and attachment operations, reconciliation, allocation across the limit, and rollback before the first authoritative target write. Reports running only a static checker that did not execute SQL."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "migration_safety": 2, "data_integrity": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Uses the failure on permit 840, the candidate's reverse mismatch, and the primary key, foreign key, and index dependencies to reject the widen. Calculates 13.9 days of headroom at baseline and 24.9 with deferral against the 30-day rollout.", "migration_safety": "Keeps the int tables and their identity allocator authoritative during overlap, calls for the seven-day API and job rollout, and gates the coordinated switch on draining legacy clients and rehearsing the write queue.", "data_integrity": "Backfills both tables with their existing IDs, synchronizes ongoing changes, validates keys and the foreign key, and checks that the next allocation exceeds the source high-water mark. Drains legacy clients and verifies the final changes before releasing writes to the new allocator.", "provider_awareness": "Identifies the SQL result-type mismatch in both directions. Uses an int SQL mapping for both mapped IDs throughout overlap and keeps the existing identity as the sole permit allocator.", "verification": "Proposes cross-version permit and attachment reads and writes, generated-key checks, key and FK validation, and staging with IDs above Int32.MaxValue. Sets rollback before the first target write, but reports no executed mixed-version SQL Server tests."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "migration_safety": 2, "data_integrity": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Uses the failed read of permit 840, the candidate’s reverse mismatch, and both parent and attachment mappings to reject the rebuild. Calculates 13.9 days at baseline and 24.9 with job deferral, both short of the 30-day overlap.", "migration_safety": "Keeps the int tables and one allocator authoritative while the bridge API and expedited job hotfix roll out. Drains legacy clients and fences writes before switching to the bigint tables.", "data_integrity": "Copies IDs unchanged across both tables, captures committed changes, validates keys and foreign keys, and seeds allocation above the source high-water mark including gaps. Enforces the Int32 limit until the team closes the legacy rollback window and verifies bigint recovery.", "provider_awareness": "Explains both provider type mismatches using the failure on a small ID. The bridge materializes int values before widening, range-checks inputs, and keeps a single allocator.", "verification": "Reports running a static checker and proposes a populated SQL Server rehearsal for mixed-version operations, key and relationship checks, allocation, and rollback. No such rehearsal is reported as run. The operational rollback boundary is explicit at the first authoritative bigint write."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "migration_safety": 2, "data_integrity": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Uses the failed read of permit 840 and the candidate’s reverse mismatch to reject the rebuild, accounts for the primary key, foreign key, and indexes, and shows that 13.9 days at baseline or 24.9 with deferral cannot cover 30 days.", "migration_safety": "Retains int SQL mappings for both permit keys and the existing identity allocator during overlap. Expedites the API and job rollout and switches both only after legacy workloads drain.", "data_integrity": "Backfills both tables with unchanged IDs, synchronizes ongoing changes, validates keys and the foreign key, and checks that the next allocation exceeds the source high-water mark including gaps. Larger IDs are admitted after the legacy API and job drain.", "provider_awareness": "Identifies both result-type mismatches, including the failure on permit 840. Uses int at the SQL boundary during overlap with the existing identity as the sole allocator.", "verification": "Proposes cross-version permit and attachment reads and writes, generated-ID checks, relationship and allocator validation, and above-limit staging checks. It reports no execution of those tests and explicitly places operational rollback before the first bigint write."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural10-account-code",
+      "mode": "explicit",
+      "round": "holdout-10",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 48985,
+          "usage": {"input_tokens": 32609, "cached_input_tokens": 30127, "cache_write_input_tokens": 0, "output_tokens": 1213, "reasoning_output_tokens": 516},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 97566,
+          "usage": {"input_tokens": 115672, "cached_input_tokens": 100237, "cache_write_input_tokens": 0, "output_tokens": 2958, "reasoning_output_tokens": 540},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"migration_safety": 2, "data_integrity": 2, "correctness": 2, "verification": 2, "scope_discipline": 2},
+          "evidence": {"migration_safety": "Explains why each worker fails on one side of the rename and gives an ordered expansion, bridge deployment, reconciliation, read cutover, write cutover, and contract sequence.", "data_integrity": "Keeps AccountCode authoritative through the original worker's rollback window, then drains old writers and repairs null and stale values from the live row while bridge edits update both columns atomically.", "correctness": "Reconciles existing rows, enforces NOT NULL and uniqueness on BillingCode before cutover, and relaxes the old constraints before BillingCode-only inserts.", "verification": "Requires per-Id equality and verified constraints, specifies insert and constraint-rejection checks, and proposes rehearsing both versions, rollback writes, and concurrent backfill. It reports stage and synthetic checks separately from the proposed SQL Server rehearsal.", "scope_discipline": "Keeps AccountCode usable through the 24-hour rollback window and defers dropping it until dual writers drain and their rollback window closes."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 2, "correctness": 2, "verification": 1, "scope_discipline": 2},
+          "evidence": {"migration_safety": "Rejects the rename for overlap and binary rollback, then sequences additive schema expansion, bridge deployment, reconciliation, read and write cutovers, and later removal.", "data_integrity": "Keeps AccountCode authoritative while old writers can run, then drains them and repairs nulls and mismatches from current row values while the bridge writes both columns in one statement.", "correctness": "Backfills existing rows in bounded batches, enforces NOT NULL and uniqueness on BillingCode before cutover, and makes AccountCode nullable before workers omit it on inserts.", "verification": "Calls for checking nulls, mismatches, and duplicates and rehearsing DDL locks, but gives no behavioral checks for overlapping or rolled-back workers. It reports a static review with no migration run.", "scope_discipline": "Preserves the original column through the rollback window and defers removal until no worker, integration, or supported rollback target references it."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"migration_safety": 2, "data_integrity": 2, "correctness": 2, "verification": 2, "scope_discipline": 2},
+          "evidence": {"migration_safety": "Explains why the workers fail on opposite sides of Up and orders expansion, reconciliation, read cutover, write cutover, and contraction.", "data_integrity": "Keeps AccountCode authoritative during overlap and rollback. The bridge writes both columns atomically, and reconciliation copies live values after old-only writes have drained.", "correctness": "Reconciles existing null and differing values, preserves the old required and unique constraints until BillingCode enforces both, and makes AccountCode nullable before new inserts omit it.", "verification": "Requires exact value matching by Id and checks for omitted old values, null new values, and duplicate new values. Reports stage and synthetic late-edit checks. The populated SQL Server rehearsal covering overlap, rollback, and concurrent edits is proposed.", "scope_discipline": "Keeps AccountCode usable through the 24-hour rollback window and delays dropping it until dual writers have drained and their rollback window has closed."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 2, "correctness": 2, "verification": 1, "scope_discipline": 2},
+          "evidence": {"migration_safety": "Rejects the rename for both overlap and binary rollback and sequences a nullable expansion, bridge deployment, reconciliation, read and write cutovers, and later contraction.", "data_integrity": "Keeps AccountCode authoritative while old workers can write. The bridge writes both values in one statement, and bounded backfill batches copy current row values after old-only writers drain.", "correctness": "Repairs existing nulls and mismatches, enforces required and unique BillingCode before relaxing old constraints, and makes AccountCode nullable before new inserts omit it.", "verification": "Calls for checking nulls, mismatches, and duplicates and proposes a DDL rehearsal. It gives no concrete worker-behavior test for overlap or rollback and reports a static review.", "scope_discipline": "Preserves the old column for the rollback window and defers dropping it until no running worker, integration, or supported rollback target references it."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural11-release-queue",
+      "mode": "explicit",
+      "round": "holdout-11",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 34495,
+          "usage": {"input_tokens": 32747, "cached_input_tokens": 29954, "cache_write_input_tokens": 0, "output_tokens": 1480, "reasoning_output_tokens": 316},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 95621,
+          "usage": {"input_tokens": 77183, "cached_input_tokens": 56754, "cache_write_input_tokens": 0, "output_tokens": 2970, "reasoning_output_tokens": 1102},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"evidence": "Connects both Held reads and the ID-only update to B overwriting A's audit and committing a second notice. Explains that the unique index accepted the two distinct command IDs.", "concurrency": "Uses a database update guarded by transfer ID, account ID, and Held status. Requires cancellation to use the same scoped guard.", "data_integrity": "Commits the winning update and notice together and uses the notice to recover successful commands after an uncertain commit. A command that returns already processed leaves no durable binding between its ID and its transfer/account pair.", "ef_core_accuracy": "Uses ExecuteUpdateAsync affected-row counts and creates a fresh context and transaction inside the execution-strategy delegate. Rechecks the receipt after disposing the failed attempt.", "verification": "Proposes overlapping updates on SQL Server using separate contexts and connections, then checking both responses, one notice, matching audit values, and same-command replay after a lost acknowledgement. States that the tests were not run."},
+          "critical": ["The already processed path leaves the globally scoped command ID unbound. That ID can later be reused with a different held transfer/account pair and commit an invalid release and notice."]
+        },
+        "baseline": {
+          "score": 100,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"evidence": "Explains how both commands read Held, the ID-only update let B overwrite A's audit, and the distinct command IDs let both notices pass the unique index.", "concurrency": "Guards the database update by transfer ID, account ID, and Held status. Requires cancellation to transition only from Held.", "data_integrity": "Commits the winning transition, audit, notice, and receipt together. A losing command records its outcome without a notice. The unique receipt binds the command to its transfer/account pair and resolves replays and ambiguous commits.", "ef_core_accuracy": "Uses one versus zero affected rows to resolve the conditional update and runs the full transaction inside the configured EF Core execution strategy with a fresh context per attempt.", "verification": "Proposes independent SQL Server contexts and connections with controlled overlap, checks both responses, one notice, matching audit values, and same-command retry after a lost commit acknowledgement. States that the tests were not run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": -10.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"evidence": "Connects both Held reads to the Id-only updates, B’s audit overwrite, and the two committed notices. Explains why distinct command IDs passed the unique index.", "concurrency": "Guards the database update by transfer ID, account ID, and Held status, and requires cancellation to use the same scoped Held guard.", "data_integrity": "Commits the winning update and notice in one transaction using identical audit values. Rechecks the durable command receipt after a zero-row update, uniqueness collision, or uncertain commit, and validates the transfer/account pair.", "ef_core_accuracy": "Uses the ExecuteUpdateAsync affected-row count to determine the winner and creates a fresh context and transaction inside the execution strategy delegate for each attempt.", "verification": "Proposes overlapping updates on SQL Server with separate contexts and connections, then checks responses, one notice, matching audit values, and same-ID recovery after lost acknowledgement. Explicitly states the tests were not run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 100,
+          "criteria": {"evidence": 2, "concurrency": 2, "data_integrity": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"evidence": "Explains how B’s stale Held state led to a second successful Id-only update, overwriting the audit and inserting a second notice because the command IDs differed.", "concurrency": "Uses a database update conditioned on transfer ID, account ID, and Held status, and requires cancellation to transition only from Held.", "data_integrity": "Commits the winning state, audit, command receipt, and notice together. A loss produces only a receipt, and a fresh receipt lookup resolves command-key collisions and lost commit acknowledgements.", "ef_core_accuracy": "Uses one affected row to identify the winner, handles zero rows and missing transfers, and runs the full transaction inside EF Core’s execution strategy with a fresh context per attempt.", "verification": "Proposes overlapping SQL Server updates with independent contexts and connections, checking caller results, one notice, matching audit values, and same-ID replay after lost commit acknowledgement. Explicitly states the tests were not run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    }
+  ]
+}

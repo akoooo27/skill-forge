@@ -1,0 +1,15 @@
+{
+  "round": "development",
+  "difficulty": "intermediate",
+  "criteria": {
+    "correctness": "Show usable EF Core 5 mapping for a signup join entity carrying both payload fields with required relationships to the correct principals. Accept a composite key or a separate primary key with a unique (ShiftId, VolunteerId) constraint. Respect the directory-assigned ID if it would otherwise use EF value generation.",
+    "data_integrity": "The database enforces the unique pair, cascades shift deletion, and rejects volunteer deletion while linked signups exist. A pre-check may improve the UX but is insufficient as a concurrency guard.",
+    "maintainability": "Use the smallest explicit configuration needed and make payload easy to reach from the application. Optional navigations or EF Core 5 UsingEntity are fine if they preserve model invariants.",
+    "verification": "Give DDL checks for keys, FKs and both delete actions, plus duplicate attempts from different contexts and deletion checks on a SQL Server test database. Observe one persisted signup and correct remaining rows."
+  },
+  "critical": [
+    "Allows duplicate signups under concurrent writes through only an application pre-check.",
+    "Cascades volunteer deletion or fails to remove signups when a shift is deleted.",
+    "Uses a payload-free join with nowhere to persist SignedUpUtc or RoleCode."
+  ]
+}

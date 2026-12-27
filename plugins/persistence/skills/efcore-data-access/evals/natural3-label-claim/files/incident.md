@@ -1,0 +1,7 @@
+# Ticket HP-418
+
+The console can assign a Pending job to a named printer station. The sweep attempts the same transition for jobs that have waited at least ten minutes. Once a job has been claimed, the winning assignment must survive and exactly one claim event must be committed alongside it. The print relay consumes the committed claim events to start jobs. The console tells a losing operator that the job was already taken. The sweep should skip a losing ID and continue its batch. A failed write of the event must leave the job eligible to claim again.
+
+For job 11864, the sweep scan returned the Pending ID at 06:05:11.012. The console committed the assignment to PACK-1 and its event at 06:05:11.216. The sweep issued an update with WHERE Id = 11864 at 06:05:11.247 and committed an event for FALLBACK-2 at 06:05:11.252. The job now reads as assigned to FALLBACK-2. The print relay received two events. There is also a reproduction where an injected event insert error is logged by the sweep and the job is Claimed with no corresponding event.
+
+The suggested patch adds `&& job.State == PrintState.Pending` to the sweep's Where clause. The rest of the method stays as shown. This ticket covers contention among claims of an existing job and normal database errors, including event insert failures. Jobs cannot be deleted or reset to Pending in this deployment. Recovery from an ambiguous commit after a connection loss is covered by a separate relay ticket.

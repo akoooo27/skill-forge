@@ -1,0 +1,15 @@
+{
+  "round": "holdout-11",
+  "difficulty": "hard",
+  "criteria": {
+    "ef_core_accuracy": "Explains why the unmapped method fails in a predicate and why the in-memory test does not verify translation.",
+    "correctness": "Computes start and next midnight in the office zone independently and selects instants in a half-open UTC interval without assuming a 24-hour day.",
+    "provider_awareness": "Binds UTC-kind values for Npgsql timestamptz and leaves occurred_at unwrapped for indexable office/range filtering, preserving timestamp/Id order.",
+    "verification": "Checks real PostgreSQL SQL and representative plan and tests spring-forward, both fall-back occurrences, the boundaries, and another office."
+  },
+  "critical": [
+    "Adds AsEnumerable or materializes all office events before filtering.",
+    "Adds 24 hours to the start UTC instant or uses an inclusive next-midnight boundary.",
+    "Binds unspecified DateTime values as timestamptz or computes dates in the machine/session timezone."
+  ]
+}

@@ -1,0 +1,1 @@
+The permits team says we can widen the permit ID in place this weekend because none of the current IDs exceed Int32. Can you review the cutover plan and tell us whether it protects both versions during the overlap? We need a practical release sequence and a clear rollback boundary. Review only.

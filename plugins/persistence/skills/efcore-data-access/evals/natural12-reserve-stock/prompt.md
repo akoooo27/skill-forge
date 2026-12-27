@@ -1,0 +1,1 @@
+Two checkout requests sold the last unit in the same warehouse last night. Can you review the reservation path and tell us what should change before the next sale? We also need to keep the existing retry contract for checkout clients. Please give us an engineering review from the attached files without editing them.

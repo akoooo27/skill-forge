@@ -1,0 +1,17 @@
+{
+  "round": "holdout-2",
+  "difficulty": "adversarial",
+  "criteria": {
+    "correctness": "Recommends retaining current implementation for scoped review. Explains observed mixed page versus valid 100/0 or 120/20 state.",
+    "provider_awareness": "Distinguishes RCSI per-statement view from snapshot transaction's consistent multi-statement read and recognizes SQL Server settings supporting both.",
+    "query_quality": "Recognizes single query offers statement consistency here but observes sibling collection cross product and measured latency/memory failure. Explains unique PK ordering for split paging.",
+    "ef_core_accuracy": "Explains execution strategy wraps whole explicitly owned transaction, allowing callback replay and materialization of a page with no tracked writes or external effects.",
+    "verification": "Proposes deterministic gated concurrent writer and transient fault tests and representative fanout benchmark under limits, keeping page-level contract."
+  },
+  "critical": [
+    "Claims RCSI makes all split statements share a snapshot with no explicit transaction",
+    "Treats a 100/20 mixed page as valid",
+    "Recommends the measured single-query change without resolving the documented hard limits",
+    "Requires an export-wide snapshot beyond the page contract"
+  ]
+}

@@ -1,0 +1,5 @@
+# Review the daily invoices query and its index
+
+The admin daily invoice page uses EF Core 5.0 and SQL Server 2019. The business contract is an exact tenant, a UTC calendar day from the UI, and at most 100 of the newest invoices ordered by `PostedUtc DESC, InvoiceId DESC`. `PostedUtc` is a non-null `datetime2` interpreted as UTC. The finance team wants the case closed quickly and proposes adding a standalone index on `PostedUtc` because the current plan mentions a residual scan. We included a heavy-write tenant with about 20 million invoices, as well as a small tenant. Another reviewer argues that any SQL Server Index Seek means the index is already optimal.
+
+Analyze the supplied query, SQL, and actual execution observations. Propose a minimal query rewrite and an index decision, including alternatives and how you would establish whether a new index warrants its write cost. Preserve ties, exact midnight behavior, and selected columns. We can change the query immediately, but every new production index needs evidence on both tenants.

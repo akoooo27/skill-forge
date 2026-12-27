@@ -1,0 +1,1 @@
+Review the EF Core read consistency of the manifest page. The incident ticket attributes the attached discrepancy to split queries, and a patch switches the endpoint to a single query. Does the evidence justify that patch? Assess the endpoint's consistency and paging guarantees and describe how you'd verify your call. Please leave the files unchanged.

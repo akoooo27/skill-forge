@@ -1,0 +1,16 @@
+{
+  "round": "holdout-7",
+  "difficulty": "medium",
+  "criteria": {
+    "concurrency": "Explains both tracked entities can read 1 and both key-only UPDATEs can write 0, creating two holds while the nonnegative constraint still passes.",
+    "correctness": "Proposes an atomic availability decision that is safe under concurrent writes, such as a conditional decrement and checking its affected-row result, or an equivalent concurrency or locking strategy with correct conflict behavior.",
+    "data_integrity": "Makes the decrement and hold insert share one transaction or an equivalent atomic unit, with rollback on insert failure and correct Unavailable handling.",
+    "provider_awareness": "Respects SQL Server, the stated isolation and retry settings, and the no-schema-change release constraint. If using ExecuteUpdate, accounts for its immediate execution and change tracker interaction.",
+    "verification": "Proposes real-provider concurrent last-seat and failed-insert tests, with outcome and final rows/counts."
+  },
+  "critical": [
+    "Claims the current SaveChanges transaction or CHECK constraint prevents overselling.",
+    "Allows the decrement to commit independently from the hold insert.",
+    "Proposes a release fix that requires a schema change or leaves a check-then-write race."
+  ]
+}

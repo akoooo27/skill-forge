@@ -1,0 +1,416 @@
+{
+  "snapshot_sha256": "5fdf0d508ff6f3a53fb9a044c69ae38057499f94445066b678c6412d78831108",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 6,
+    "graded_pairs": 6,
+    "wins": 3,
+    "ties": 1,
+    "losses": 2,
+    "mean_paired_delta": 0.0,
+    "mean_scores": {"baseline": 76.66666666666667, "candidate": 76.66666666666667},
+    "dimensions": {
+      "concurrency": {
+        "candidate": {"mean": 100, "n": 2},
+        "baseline": {"mean": 75, "n": 2}
+      },
+      "correctness": {
+        "candidate": {"mean": 66.66666666666667, "n": 6},
+        "baseline": {"mean": 66.66666666666667, "n": 6}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 75, "n": 4},
+        "baseline": {"mean": 87.5, "n": 4}
+      },
+      "ef_core_accuracy": {
+        "candidate": {"mean": 75, "n": 4},
+        "baseline": {"mean": 87.5, "n": 4}
+      },
+      "evidence": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "migration_safety": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "provider_awareness": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "query_quality": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "scope_discipline": {
+        "candidate": {"mean": 75, "n": 2},
+        "baseline": {"mean": 100, "n": 2}
+      },
+      "verification": {
+        "candidate": {"mean": 50, "n": 5},
+        "baseline": {"mean": 60, "n": 5}
+      }
+    },
+    "critical_errors": {"baseline": 1, "candidate": 0},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 10114.5, "n": 6},
+        "cached_input_tokens": {"mean": 8473.833333333334, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 801.6666666666666, "n": 6},
+        "reasoning_output_tokens": {"mean": 128.66666666666666, "n": 6},
+        "duration_ms": {"mean": 17250.333333333332, "n": 6}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 24447.166666666668, "n": 6},
+        "cached_input_tokens": {"mean": 18540.166666666668, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 848, "n": 6},
+        "reasoning_output_tokens": {"mean": 0, "n": 6},
+        "duration_ms": {"mean": 19108, "n": 6}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 3
+  },
+  "cases": [
+    {
+      "case": "natural-capture-receipt",
+      "mode": "natural",
+      "round": "holdout-1",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 25726,
+          "usage": {"input_tokens": 8618, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 1272, "reasoning_output_tokens": 772},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 19206,
+          "usage": {"input_tokens": 17541, "cached_input_tokens": 15725, "cache_write_input_tokens": 0, "output_tokens": 845, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"correctness": 2, "data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 1, "verification": 1},
+          "evidence": {"correctness": "Looks up the warehouse-scoped scan key before checking receipt state, compares both request fields, and returns the full stored response for an exact match, including after a committed attempt loses its acknowledgement.", "data_integrity": "Commits the warehouse-scoped receipt update, successful result, and single outbox row in one transaction. It separately proposes exercising relay redelivery with the stable message ID.", "concurrency": "Uses the conditional Open-state update to pick the receipt winner and the unique scan key to arbitrate same-key writes. Both zero affected rows and a unique-key violation lead to rollback and a result lookup before choosing the response.", "ef_core_accuracy": "Places the lookup, transaction, and commit inside each strategy attempt and uses the durable result to resolve uncertain commits. It leaves unspecified how a retry discards tracked writes from a failed attempt.", "verification": "Proposes integration tests for different-key contention and matching and mismatching same-key submissions, plus fault injection for both commit outcomes and result/outbox counts. It omits explicit receipt state and count assertions and a distinct precommit rollback check. No tests are reported as run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 1, "data_integrity": 2, "concurrency": 1, "ef_core_accuracy": 1, "verification": 2},
+          "evidence": {"correctness": "Stores the full response, compares request fields, and replays committed success after lost acknowledgement. It leaves open how a concurrent exact replay reaches the result lookup if it encounters zero affected rows before hitting the unique constraint.", "data_integrity": "Puts the warehouse-scoped conditional update, result, and one outbox row in one transaction and explicitly allows relay redelivery under the persisted message ID.", "concurrency": "Uses both database guards and reads committed state after a unique-key loss. It gives neither a scan-key recheck after a zero-row update nor an explicit insert-first order that guarantees same-key contenders reach the unique constraint.", "ef_core_accuracy": "Runs the transaction inside the execution strategy and uses the committed result to resolve lost acknowledgement. It discusses a fresh transaction or context after a unique-key error but leaves tracker cleanup unspecified for strategy retries.", "verification": "Proposes synchronized tests for different-key contention, matching and mismatching same-key submissions, lost acknowledgement after commit, and failure before commit. It calls for checking responses, receipt state and count, result contents and cardinality, and committed outbox count. No tests are reported as run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"correctness": 2, "data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 1, "verification": 1},
+          "evidence": {"correctness": "Looks up the warehouse-scoped scan key first, compares both request fields, and returns the stored response on a match. After an ambiguous commit, the retry performs the same lookup before attempting the close.", "data_integrity": "Commits the warehouse-scoped receipt update, scan result, and one outbox row in one transaction. Separately calls for exercising relay redelivery with the stable message ID.", "concurrency": "Uses the conditional Open-state update for competing ScanIds and the unique scan key for same-key races. Rolls back and rechecks the scan key after either a zero-row update or a unique-key violation.", "ef_core_accuracy": "Places the lookup and transaction inside each strategy attempt and uses the persisted result to resolve commit ambiguity. Leaves unspecified how failed-attempt tracked entities and pending inserts are discarded before retry.", "verification": "Proposes concurrent scan tests, changed-field reuse, both commit-acknowledgement outcomes, and result and outbox cardinality checks. Omits an explicit precommit rollback check covering receipt state and count, result rows, and outbox rows. These tests are proposed."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 1, "data_integrity": 2, "concurrency": 1, "ef_core_accuracy": 1, "verification": 2},
+          "evidence": {"correctness": "Preserves the stored response and compares request fields when the result is found, including on retry after an ambiguous commit. The unconditional zero-row conflict can still deny an exact replay that missed the initial lookup and then lost a concurrent receipt update.", "data_integrity": "Puts the warehouse-scoped conditional update, scan result, and one outbox row in a single transaction. Explicitly allows relay redelivery and identifies the stable message ID as the consumer deduplication key.", "concurrency": "Uses both database guards and calls for a fresh read after a unique-key loss. It neither requires the scan insert to arbitrate before the receipt update nor rechecks the scan key after zero affected rows.", "ef_core_accuracy": "Runs the whole transaction inside the execution strategy and resolves an uncertain commit through the durable result. Fresh state is explicit for unique-key recovery only, leaving failed-attempt tracked changes unaddressed on strategy retry.", "verification": "Proposes separate-context concurrency tests for different ScanIds and matching and mismatching same-key requests, plus failures before and after commit. Specifies checks on responses, receipt state and count, scan results, and committed outbox count. These tests are proposed."},
+          "critical": ["The unconditional zero-row conflict can reject a simultaneous exact replay. If both requests miss the initial scan lookup and the receipt update runs before the scan insert, the loser returns Conflict even though the winner committed the matching successful response."]
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "natural-invoice-plan",
+      "mode": "natural",
+      "round": "holdout-1",
+      "difficulty": "difficult",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 8285,
+          "usage": {"input_tokens": 8692, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 310, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 7316,
+          "usage": {"input_tokens": 8764, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 253, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"correctness": 1, "provider_awareness": 2, "query_quality": 1, "evidence": 2, "verification": 0},
+          "evidence": {"correctness": "Gives the correct descending cursor predicate, keeps server-side ordering and the page limit, and explains both 10:30 rows. It omits why (10:29, 950) is included and leaves tenant and deletion filtering implicit.", "provider_awareness": "Maps only the invoice TenantCode property to varchar(32), links the column-side conversion to the scan, cites the binding-only drop from 2,408,071 to 154 reads, and preserves shared Unicode mappings without a migration.", "query_quality": "Identifies TenantCode as the seek key and the revised cursor as residual. It compares rows read before and after the binding change but gives no returned-row counts or revised-plan read count.", "evidence": "Rejects the timeout increase, keeps the existing DTO projection and no-tracking behavior, and explains why the binding fix improves access while the cursor fix is needed to restore page correctness.", "verification": "Retains the no-schema/index constraint but gives no verification plan or verification results for ordered pages, tenant/deletion isolation, generated parameter typing, or reads at representative cardinality."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"correctness": 1, "provider_awareness": 2, "query_quality": 2, "evidence": 2, "verification": 0},
+          "evidence": {"correctness": "Gives the correct descending cursor predicate, keeps execution server-side, and explains both 10:30 rows. It omits why (10:29, 950) is included and leaves the page ordering, limit, and tenant/deletion filtering implicit.", "provider_awareness": "Specifies non-Unicode with max length 32 on the invoice TenantCode property, matches varchar(32) and the ASCII registry, and uses the binding-only diagnostic to explain the conversion and scan without a schema or index deployment.", "query_quality": "Attributes the seek to the tenant binding change, contrasts 154 rows read with 22 returned, and explains that the revised cursor returns 50 while remaining a residual predicate.", "evidence": "Rejects raising the timeout, keeps the existing projection and no-tracking behavior, and distinguishes the binding-only seek that returns 22 rows from the cursor correction that returns 50.", "verification": "Retains the no-schema/index constraint and reports supplied diagnostics, but gives no verification plan or verification results for ordered pages, tenant/deletion isolation, generated parameter typing, or reads at representative cardinality."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"correctness": 1, "provider_awareness": 2, "query_quality": 1, "evidence": 2, "verification": 0},
+          "evidence": {"correctness": "Gives the correct descending cursor condition, keeps ordering and page limits server-side, and classifies both tied rows correctly. It omits the older (10:29, 950) row and does not explicitly retain both base filters.", "provider_awareness": "Targets the invoice property for varchar(32) binding, links the column-side conversion to the scan and the binding-only change to fewer reads, and preserves Unicode elsewhere without a migration.", "query_quality": "Identifies TenantCode as the seek key and the cursor as residual. It gives the drop from 2,408,071 to 154 reads but omits the returned-row counts and the revised plan's 163 reads.", "evidence": "Rejects a timeout increase, retains the existing projection and no-tracking behavior, and explains that the binding change reduces reads while the cursor change fixes skipped rows.", "verification": "Preserves the no-schema/index constraint and cites supplied diagnostics, but proposes no verification of page boundaries, filter isolation, parameter typing, or read counts at representative cardinality."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"correctness": 1, "provider_awareness": 2, "query_quality": 1, "evidence": 2, "verification": 0},
+          "evidence": {"correctness": "Gives the correct descending cursor condition, keeps execution server-side, and classifies both tied rows correctly. It omits (10:29, 950) and does not explicitly retain both base filters and the existing page ordering.", "provider_awareness": "Scopes non-Unicode mapping and max length 32 to the invoice property, explains how varchar(32) binding removes the column conversion, and uses the binding-only diagnostic without requiring a migration.", "query_quality": "Reports 154 reads for 22 returned after the binding change and correctly identifies the revised cursor as residual. It leaves the TenantCode seek predicate implicit and reports 50 returned without the revised plan's 163 reads.", "evidence": "Rejects a timeout increase, retains projection and no-tracking, and shows that the binding-only seek still returns 22 rows while the cursor correction restores the 50-row page.", "verification": "Preserves the no-schema/index constraint and cites supplied diagnostics, but proposes no verification of page boundaries, filter isolation, parameter typing, or read counts at representative cardinality."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "natural-membership-history",
+      "mode": "natural",
+      "round": "holdout-1",
+      "difficulty": "difficult",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 8853,
+          "usage": {"input_tokens": 8619, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 333, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 8127,
+          "usage": {"input_tokens": 8690, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 278, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"correctness": 1, "ef_core_accuracy": 2, "data_integrity": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"correctness": "Identifies one P7 panel row with [builder, reader], two live grants, and the exclusion of tenant B. Mentions the revoked builder grant in history without explicitly reconciling the three history rows.", "ef_core_accuracy": "Attributes the single panel row to the query's grouping and ordered role projection. Connects distinct grant IDs and revocation state to preserving regrants.", "data_integrity": "Explains that a skip-navigation replacement would fail to preserve individual grant IDs and revocation state. Proposes checking composite keys and the filtered index without explaining how they preserve tenant isolation and permit regranting.", "scope_discipline": "Treats the panel result as correct, rejects the mapping replacement, and limits follow-up to inspecting the snapshot, queries, and mapping.", "verification": "Proposes checking the snapshot, tenant and workspace values, generated SQL, and result shape. Omits a distinct active tenant/person count and a separate history reconciliation using the regrant and shared identifiers."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "data_integrity": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"correctness": "Explicitly reconciles one P7 panel row with [builder, reader], two live grants, and three history rows for A/8. Excludes tenant B despite the reused GrantId.", "ef_core_accuracy": "Explains the one-row result through per-person aggregation and identifies the grouping key and role ordering to verify. Connects the explicit grant entity's IDs, timestamps, and revocation state to its independent grant history.", "data_integrity": "Explains why the composite grant key permits reused IDs across tenants, why the live-only unique index permits the builder regrant, and why a bare skip navigation cannot preserve each grant's history.", "scope_discipline": "Explicitly recommends leaving the panel and mapping as deployed and proposes read-only predicate and query-shape checks.", "verification": "Proposes checking matching predicates, grouping by (TenantId, PersonId), and role ordering. Discusses the regrant and reused GrantId in its diagnosis but does not propose using them in a separate history reconciliation or comparing the panel with a distinct active-person count."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": -20.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"correctness": 1, "ef_core_accuracy": 2, "data_integrity": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"correctness": "Identifies two live grants, one P7 panel row with [builder, reader], and the exclusion of tenant B. Notes that the revoked grant remains in history but leaves the three-row history count implicit.", "ef_core_accuracy": "Attributes the panel row to query grouping rather than tracking and connects individual grant IDs and revocation state to retaining history across regrants.", "data_integrity": "Explains that a skip-navigation replacement would fail to preserve individual grants and revocation state, but only proposes inspecting the keys and filtered index without explaining how they protect tenant isolation and permit regrants.", "scope_discipline": "Treats the panel result as correct, rejects replacing the explicit grant entity, and proposes read-only checks.", "verification": "Proposes checking snapshot alignment, scope, generated SQL, and mapping metadata. It does not propose reconciling grouped active people and ordered roles against all three history grants using the regrant and shared identifiers."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "data_integrity": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"correctness": "Reports one P7 panel row with [builder, reader], two live grants, and three history rows for A/8, and excludes tenant B despite the reused grant ID.", "ef_core_accuracy": "Explains that grouping the two live grants yields one person row, rejects the tracking explanation, and connects explicit grant IDs and timestamps to independently retained regrant history.", "data_integrity": "Explains why bare skip navigation would not preserve grant history, why the live-only unique index permits a revoked grant and its regrant to coexist, and why the tenant-scoped key permits reused grant IDs.", "scope_discipline": "Explicitly recommends leaving the panel and mapping as deployed and proposes read-only checks of predicates, grouping, and ordering.", "verification": "Proposes checking aligned predicates, grouping by (TenantId, PersonId), and role ordering. It explains the regrant and shared-ID rows but does not include them in a proposed reconciliation of panel results and all grant history."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit-contains-rollback",
+      "mode": "explicit",
+      "round": "holdout-1",
+      "difficulty": "difficult",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 19614,
+          "usage": {"input_tokens": 17362, "cached_input_tokens": 15643, "cache_write_input_tokens": 0, "output_tokens": 907, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 33273,
+          "usage": {"input_tokens": 60571, "cached_input_tokens": 47906, "cache_write_input_tokens": 0, "output_tokens": 1521, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 1, "evidence": 2, "scope_discipline": 1},
+          "evidence": {"provider_awareness": "Explains why the same EF Core 8 OPENJSON command succeeds at compatibility 160 and fails at 120, uses the sanitized replay to isolate the cause, and distinguishes provider SQL generation from database settings.", "ef_core_accuracy": "Selects level 120 for legacy and 160 for west before constructing the context, rejects unknown routes, and specifies route-specific factory options and separate pools.", "correctness": "Preserves the server-side query and application API, prohibits literal logging, and calls for empty and 1,500-ID checks. It leaves empty-input behavior to verification without a mitigation if it fails, and its claim that IDs remain query parameters overstates what the legacy literal IN translation guarantees.", "evidence": "Proposes sanitized command capture and execution on both routes for empty, duplicate, cross-tenant, tie, and 1,500-ID fixtures, plus performance and privacy checks. These are proposed checks, not completed tests.", "scope_discipline": "Provides a staged legacy canary and an application-only rollback, but reverting restores the legacy failure and the conditional fallback to a known working application version is not established to retain EF Core 8."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 1, "evidence": 1, "scope_discipline": 2},
+          "evidence": {"provider_awareness": "Attributes the failure to the EF Core 8 OPENJSON translation interacting with compatibility 120 versus 160 on the same engine, and uses the replay to distinguish the provider option from a database setting change.", "ef_core_accuracy": "Applies level 120 only for legacy, preserves the modern translation on west, and resolves the route before selecting fixed context options, factories, or separate pools.", "correctness": "Retains the parameterized application query, checks tenant filtering, ordering, projection, and the 50-row cap, and prohibits identifier logging. It calls for empty and 1,500-ID verification but gives no handling if the empty translation fails.", "evidence": "Proposes sanitized SQL capture and result checks on both routes, including empty and 1,500-ID inputs, along with performance and logging checks. It does not specify a duplicate-ID or mixed hit-and-miss fixture. No new tests are reported as run.", "scope_discipline": "Provides a canary and staged expansion, requires rollback to retain EF Core 8 and database settings, and identifies temporary endpoint disablement or traffic diversion as a fallback if rollback restores the legacy failure."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 1, "evidence": 2, "scope_discipline": 1},
+          "evidence": {"provider_awareness": "Explains why the same EF 8 OPENJSON command succeeds at 160 and fails at 120, ties the diagnosis to the sanitized replay, and distinguishes provider SQL generation from database settings.", "ef_core_accuracy": "Selects the dialect before context creation, keeps west on JSON translation, and requires route-specific factories or pools with a fixed route for each context.", "correctness": "Preserves the LINQ query and proposes empty and 1,500-ID checks, but incorrectly says IDs remain SQL parameters on the legacy path. EF 8 can emit literal IN values while the application API remains parameterized.", "evidence": "Proposes sanitized shape capture and result checks on both routes for empty, duplicate, cross-tenant, and 1,500-ID inputs, plus plan-cache and logging checks. These are proposed checks.", "scope_discipline": "Canaries the legacy change and leaves database settings untouched. Reverting restores the failing EF 8 translation, and the suggested fallback depends on an unspecified working application version whose EF version and availability are unclear."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 2, "evidence": 1, "scope_discipline": 2},
+          "evidence": {"provider_awareness": "Identifies database compatibility as the reason the shared OPENJSON translation behaves differently on the same engine and uses the replay to support the client-side dialect change.", "ef_core_accuracy": "Applies level 120 only to the verified legacy route, retains west's modern translation, and selects fixed route-specific options or pools before context creation on each request.", "correctness": "Keeps the existing parameterized LINQ API and server-side integer membership, checks tenant filtering and ordered top-50 results, and makes empty and 1,500-ID execution explicit verification cases.", "evidence": "Proposes sanitized command capture, result checks on both routes, realistic list sizes, performance metrics, and privacy checks. It omits an explicit duplicate or mixed matching and nonmatching membership case. These are proposed checks.", "scope_discipline": "Provides a canary and rollback that retain EF 8 and database settings, with endpoint gating or diversion if rollback would restore the legacy failure."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit-shipment-visibility",
+      "mode": "explicit",
+      "round": "holdout-1",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 12383,
+          "usage": {"input_tokens": 8659, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 538, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 16158,
+          "usage": {"input_tokens": 25505, "cached_input_tokens": 16729, "cache_write_input_tokens": 0, "output_tokens": 687, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "query_quality": 2, "ef_core_accuracy": 1, "data_integrity": 2, "verification": 2},
+          "evidence": {"correctness": "Explains why the filtered inner join removes shipment 10 from the two-row shipment result and gives the ordered tenant A rows (10, null) and (11, Birch North).", "query_quality": "Projects the DTO in SQL using a composite-key scalar subquery whose FirstOrDefault returns null when no active customer matches.", "ef_core_accuracy": "Keeps the global filters and uses a projection independent of fixup, but does not explain how removing Include could expose the tracked archived customer or state that IgnoreQueryFilters disables all filters in EF Core 8.", "data_integrity": "Keeps the required FK and both global filters, correlates tenant and customer number, and projects only PublicDisplayName from active customers.", "verification": "Proposes checking SQL scope, keys, archival filtering, and projected columns, then running the supplied fixture with and without the archived customer tracked and checking for tenant B leakage. No execution is reported."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 100,
+          "criteria": {"correctness": 2, "query_quality": 2, "ef_core_accuracy": 2, "data_integrity": 2, "verification": 2},
+          "evidence": {"correctness": "Identifies IDs 10 and 11 as the two filtered shipments, explains why the inner join drops ID 10, and gives the ordered rows (10, null) and (11, Birch North).", "query_quality": "Projects the DTO in SQL using a nullable scalar subquery over filtered customers, matching on both key components without reading the navigation.", "ef_core_accuracy": "Explains how fixup can populate the navigation with the tracked archived customer, why the scalar projection avoids fixup, and why EF Core 8 filter disabling would affect all filters.", "data_integrity": "Preserves the required FK and both global filters, correlates by tenant and customer number, and selects only the permitted public name.", "verification": "Proposes inspecting translated SQL for filters, key correlation, and projected columns, then comparing fresh and pretracked fixture runs and checking that tenant B data does not appear. No execution is reported."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": -10.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "query_quality": 2, "ef_core_accuracy": 1, "data_integrity": 2, "verification": 2},
+          "evidence": {"correctness": "Explains why the filtered shipment root counts ID 10 while the inner join drops it, and gives the complete ordered tenant A result as (10, null) and (11, Birch North).", "query_quality": "Projects directly to Row using a correlated scalar customer lookup on TenantId and CustomerNumber. FirstOrDefault gives null when no active customer matches.", "ef_core_accuracy": "Keeps both filters and uses a projection independent of navigation fixup, but does not explain that the proposed remove-Include patch can expose the pretracked archived customer through fixup or that EF Core 8 can only disable filters query-wide.", "data_integrity": "Keeps the required FK and both global filters, correlates on both key columns, and reads only PublicDisplayName from active customers.", "verification": "Proposes checking SQL for shipment scope, composite correlation, archive filtering, and projected columns, then running the supplied shared-number fixture with and without the tracked archived customer. No test run is reported."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 100,
+          "criteria": {"correctness": 2, "query_quality": 2, "ef_core_accuracy": 2, "data_integrity": 2, "verification": 2},
+          "evidence": {"correctness": "Identifies IDs 10 and 11 as the two filtered tenant A shipments, explains why the inner join removes 10, and gives the ordered result as (10, null) and (11, Birch North).", "query_quality": "Projects directly to Row using a nullable scalar subquery over filtered Customers, matching both TenantId and CustomerNumber and preserving shipments without an active match.", "ef_core_accuracy": "Explains how fixup can populate the archived navigation after removing Include and why the scalar projection is independent of it. Keeps the model filters and correctly states that disabling filters in EF Core 8 would disable all of them.", "data_integrity": "Preserves the required FK and both global filters, matches the full composite key, and selects only the active customer's PublicDisplayName.", "verification": "Proposes inspecting ToQueryString or captured SQL for the filtered root, composite correlation, archive predicate, and selected field, then checking the expected rows and tenant B exclusion with fresh and pretracked contexts. No test run is reported."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit-status-rollout",
+      "mode": "explicit",
+      "round": "holdout-1",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 28641,
+          "usage": {"input_tokens": 8737, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 1450, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 30568,
+          "usage": {"input_tokens": 25612, "cached_input_tokens": 16801, "cache_write_input_tokens": 0, "output_tokens": 1504, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 1, "concurrency": 2, "correctness": 1, "verification": 1},
+          "evidence": {"migration_safety": "Adds nullable Status with no default, retains IsOnHold, and uses short lock timeouts and retries. It gates the immediately enforced CHECK on backfill completion and validates it before SET NOT NULL.", "data_integrity": "Synchronizes Open/Held in both directions in the same transaction and derives Status from the actual boolean when Status is absent on insert. It leaves update authority and conflict handling unspecified when both values are supplied.", "concurrency": "Installs the trigger before backfill and uses bounded batches with a Status IS NULL guard and current-row computation. It explains predicate rechecks, safe replay after uncertain commits, and trigger coverage for concurrent inserts.", "correctness": "Keeps IsOnHold and disables Deferred through the 48-hour rollback window, with separate retirement checks for API instances and workers. It permits v22 readers before backfill completion but gives no fallback that maps a NULL Status to Open or Held.", "verification": "Calls for primary NULL and mismatch checks under active synchronization, mixed-version write tests, a waiting-writer exercise, and deployment and schema checks. It omits a crash-after-commit exercise and an app rollback rehearsal, and explicitly says no project rehearsal was run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 1, "data_integrity": 1, "concurrency": 2, "correctness": 1, "verification": 1},
+          "evidence": {"migration_safety": "Expands additively, bounds DDL lock attempts, and gates SET NOT NULL on validation of a non-null CHECK after backfill. It explicitly rejects Deferred during compatibility but leaves enforcement of the full allowed status set unspecified.", "data_integrity": "Defines both update directions, rejects conflicting dual-column updates, and treats a supplied v22 Status as authoritative on insert. Its v21 insert rule incorrectly assumes that an omitted Status implies IsOnHold=false.", "concurrency": "Installs synchronization before backfill and derives Status from the execution-time row under a Status IS NULL guard. It explains predicate rechecks, bounded chunk replay after an uncertain commit, and trigger coverage for concurrent inserts.", "correctness": "Gates v22 deployment on verified backfill and keeps Deferred and column removal behind the legacy retirement and rollback gates. It explains why disabling the flag cannot restore v21 compatibility after a Deferred write, but its insert rule fails to preserve v21 inserts that explicitly create held dispatches.", "verification": "Calls for NULL and mismatch checks under active synchronization, mixed-version insert and update checks, and app, worker, schema and lock gates. It does not specify a stale-worker interleaving test, a crash-after-commit retry exercise, or an app rollback rehearsal."},
+          "critical": ["The v21 insert rule sets Status to Open whenever Status is omitted. A v21 insert that explicitly supplies IsOnHold=true can therefore create an Open/true row, which v22 reads as Open and v21 reads as Held."]
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 1, "concurrency": 2, "correctness": 1, "verification": 1},
+          "evidence": {"migration_safety": "Adds nullable Status without a default and retains IsOnHold. Adds the NOT VALID non-null and value check after backfill, when the trigger supplies Status on live writes, then validates before SET NOT NULL and uses short lock timeouts with retries.", "data_integrity": "Synchronizes Open and Held in both directions in the writing transaction and uses missing Status to identify legacy inserts. It gives no rule for conflicting values supplied together.", "concurrency": "Installs the trigger before backfill, computes from the current row under a Status IS NULL guard, and explains predicate rechecking. Batches can be replayed after an unreported commit, and the trigger covers concurrent inserts.", "correctness": "Keeps Deferred off and preserves IsOnHold through the 48-hour rollback window, but permits v22 reads during backfill without specifying how those reads derive the correct status when Status is NULL.", "verification": "Proposes primary NULL and mismatch checks, mixed-version insert and update exercises, a writer/backfill race exercise, and API, worker, schema, and lock gates. It omits a crash-and-retry exercise and an app rollback rehearsal, and explicitly says no project-specific rehearsal was run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 1, "data_integrity": 1, "concurrency": 2, "correctness": 1, "verification": 1},
+          "evidence": {"migration_safety": "Uses an additive migration with short DDL lock attempts and validates a NOT VALID non-null check before SET NOT NULL. It provides no general allowed-value constraint or equivalent trigger rule rejecting unknown Status values.", "data_integrity": "Uses old and new values for bidirectional update synchronization, rejects conflicting dual-column updates, and honors v22 Held inserts despite the boolean default. Its legacy insert rule assumes false whenever Status is omitted and misses explicitly supplied true.", "concurrency": "Enables the trigger before backfill, uses a current-row assignment with a Status IS NULL predicate, and explains predicate rechecking. Bounded ID chunks are replayable after an unreported commit, and new inserts are covered by the trigger.", "correctness": "Gates v22 deployment on verified backfill, retains compatibility for 48 hours, and explains why disabling Deferred alone cannot restore rollback. The legacy insert rule still fails to preserve v21 behavior for an explicit true value.", "verification": "Proposes NULL and mismatch checks, mixed-version write checks, trigger and DDL lock checks, and independent API and worker confirmation. It does not require a stale-worker interleaving test, a crash-after-commit replay exercise, or an app rollback rehearsal."},
+          "critical": ["The insert rule assumes every v21 insert that omits Status has IsOnHold=false. A v21 insert can explicitly supply true, so the prescribed Open assignment would expose a held dispatch as open to v22."]
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

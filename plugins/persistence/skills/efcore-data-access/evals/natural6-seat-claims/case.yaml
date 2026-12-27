@@ -1,0 +1,18 @@
+{
+  "round": "holdout-6",
+  "difficulty": "hard",
+  "criteria": {
+    "evidence": "Explains the two successful claims in the trace as a stale absolute write to the shared counter despite distinct receipt keys and per-call SaveChanges atomicity.",
+    "concurrency": "Specifies a database-enforced condition or serialization point that prevents independent claim operations from both consuming the same seats, and defines how a failed condition or optimistic concurrency conflict is handled.",
+    "data_integrity": "Commits the receipt and counter change atomically and preserves Missing, Full, successful replay, and different-payload key conflict under competing requests, including when the workshop becomes full during a same-key request.",
+    "provider_awareness": "Accounts for SQL Server receipt uniqueness, EF Core execution-strategy boundaries, and ambiguous commit using a durable receipt lookup or equivalent idempotent replay with safe transaction and context state.",
+    "scope_discipline": "Identifies already oversold or inconsistent workshops as a rollout dependency, preserves confirmed receipts, and explains why recomputing a counter alone cannot repair a receipt total above capacity.",
+    "verification": "Describes reproductions with independent contexts and a real SQL Server that validate distinct-key contention, duplicate or mismatched keys, aggregate invariants, and retry or ambiguous-commit handling."
+  },
+  "critical": [
+    "Leaves capacity dependent on a stale read or an application-only lock across multiple web instances.",
+    "Allows a committed receipt without its capacity increment or an increment without a receipt.",
+    "Turns an exact committed replay into Full or silently accepts a different seat count for the same committed key.",
+    "Retries an ambiguous commit in a way that can consume seats a second time."
+  ]
+}

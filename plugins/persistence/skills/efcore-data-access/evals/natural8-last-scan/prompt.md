@@ -1,0 +1,1 @@
+The dispatch board is taking seconds to load for our largest customer. Can you inspect how it gets each parcel's latest scan and give us a practical fix? Preserve what dispatchers see and tell me what you would measure in PostgreSQL before calling it done. This is a read-only review.

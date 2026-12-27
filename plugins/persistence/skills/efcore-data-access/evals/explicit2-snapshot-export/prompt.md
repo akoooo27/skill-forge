@@ -1,0 +1,1 @@
+Review the proposed simplification of the billing export reader. Decide whether the current implementation needs changing and whether either proposed edit meets the export contract. Walk through the supplied production reproduction and give a verification approach. Work from the project and keep the review read-only.

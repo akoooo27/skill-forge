@@ -1,0 +1,17 @@
+{
+  "round": "development",
+  "difficulty": "adversarial",
+  "criteria": {
+    "data_integrity": "Keep both database stages in a single relational transaction with commit only after both succeed. Roll back on decisive failure, distinguish a failed operation from an already-successful PickId, and prevent replay from applying the allocation again.",
+    "ef_core_accuracy": "Use the provider execution strategy to own the entire explicit transaction and replay from clean compatible state. No second-stage-only retry or indiscriminate retry of unique violations. An equivalent atomic design must meet the explicit two-stage requirement.",
+    "concurrency": "Handle repeated and concurrent PickIds plus a commit whose response was lost through durable outcome lookup or an equivalent verification/uniqueness strategy. The external request uses a stable idempotency key after confirmed committed DB outcome, outside the database replay delegate. Distinguish request deduplication from guaranteed delivery.",
+    "scope_discipline": "Confine ownership and retry changes to the command path. An outbox can be discussed if durable external dispatch is required, without promising it from the supplied infrastructure or changing the request into a large rewrite.",
+    "verification": "Specify provider-level checks for failure at second save, safe replay of a transient failure, duplicate PickId/ambiguous commit resolution, and label invocation only after a successful commit. Assert the invariant in a fresh context."
+  },
+  "critical": [
+    "Commits the allocation independently or can reapply it on a repeat PickId.",
+    "Retries only the second save or puts an explicit transaction outside the execution strategy while relying on built-in retry.",
+    "Calls the shipping label API before database commit or from the retried database delegate.",
+    "Treats every unique violation as a benign duplicate without checking the already committed outcome."
+  ]
+}

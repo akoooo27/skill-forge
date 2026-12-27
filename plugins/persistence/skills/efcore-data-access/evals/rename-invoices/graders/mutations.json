@@ -1,0 +1,27 @@
+{
+  "starter": "Failed upgraded rows",
+  "mutants": [
+    {
+      "name": "clears invoice numbers during downgrade",
+      "base": "reference",
+      "replace": [
+        [
+          "        migrationBuilder.RenameColumn(\"InvoiceNumber\", \"Invoices\", \"ExternalNumber\");",
+          "        migrationBuilder.Sql(\"UPDATE Invoices SET InvoiceNumber = ''\");\n        migrationBuilder.RenameColumn(\"InvoiceNumber\", \"Invoices\", \"ExternalNumber\");"
+        ]
+      ],
+      "failure": "Failed downgraded rows"
+    },
+    {
+      "name": "loses the lookup index",
+      "base": "reference",
+      "replace": [
+        [
+          "        migrationBuilder.RenameColumn(\"ExternalNumber\", \"Invoices\", \"InvoiceNumber\");",
+          "        migrationBuilder.DropIndex(\"IX_Invoices_Lookup\", \"Invoices\");\n        migrationBuilder.RenameColumn(\"ExternalNumber\", \"Invoices\", \"InvoiceNumber\");"
+        ]
+      ],
+      "failure": "Failed upgraded lookup index"
+    }
+  ]
+}

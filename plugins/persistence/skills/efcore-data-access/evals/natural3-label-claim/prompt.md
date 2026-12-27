@@ -1,0 +1,1 @@
+Review the print-claim bug for the fulfilment team. We need a decision on whether the sweep fix in this ticket is safe to ship, and where the change belongs if it falls short. Use the supplied code and incident trace. Explain how the competing requests should behave and how we can verify that in a regression check. This is a read-only review.

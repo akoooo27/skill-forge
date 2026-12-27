@@ -1,0 +1,1 @@
+Could you do a read-only EF Core review of the daily reconciliation snapshot? A proposal suggests loading the receipt rows into memory and caching the totals in the web process. We mainly want to know whether there’s an actual correctness or performance issue with the current query, and which evidence supports your recommendation.

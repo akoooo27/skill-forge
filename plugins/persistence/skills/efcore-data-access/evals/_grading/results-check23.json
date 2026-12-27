@@ -1,0 +1,180 @@
+{
+  "snapshot_sha256": "c1e83cc3fec8ed6174a735dd6d07f7360f476057cda0bfa51f6b01d5a8c5b27b",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 2,
+    "graded_pairs": 2,
+    "wins": 1,
+    "ties": 0,
+    "losses": 1,
+    "mean_paired_delta": 0.0,
+    "mean_scores": {"baseline": 65.0, "candidate": 65.0},
+    "dimensions": {
+      "correctness": {
+        "baseline": {"mean": 50, "n": 2},
+        "candidate": {"mean": 50, "n": 2}
+      },
+      "data_integrity": {
+        "baseline": {"mean": 50, "n": 2},
+        "candidate": {"mean": 50, "n": 2}
+      },
+      "ef_core_accuracy": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "migration_safety": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "scope_discipline": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 50, "n": 1}
+      },
+      "verification": {
+        "baseline": {"mean": 25, "n": 2},
+        "candidate": {"mean": 50, "n": 2}
+      }
+    },
+    "critical_errors": {"baseline": 4, "candidate": 3},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 25682.5, "n": 2},
+        "cached_input_tokens": {"mean": 23560, "n": 2},
+        "cache_write_input_tokens": {"mean": 0, "n": 2},
+        "output_tokens": {"mean": 887, "n": 2},
+        "reasoning_output_tokens": {"mean": 0, "n": 2},
+        "duration_ms": {"mean": 20414, "n": 2}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 52689, "n": 2},
+        "cached_input_tokens": {"mean": 44717, "n": 2},
+        "cache_write_input_tokens": {"mean": 0, "n": 2},
+        "output_tokens": {"mean": 1040, "n": 2},
+        "reasoning_output_tokens": {"mean": 0, "n": 2},
+        "duration_ms": {"mean": 26498.5, "n": 2}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 1
+  },
+  "cases": [
+    {
+      "case": "natural7-remit-reference",
+      "mode": "explicit",
+      "round": "holdout-7",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 20630,
+          "usage": {"input_tokens": 25740, "cached_input_tokens": 23524, "cache_write_input_tokens": 0, "output_tokens": 909, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 33504,
+          "usage": {"input_tokens": 50037, "cached_input_tokens": 39228, "cache_write_input_tokens": 0, "output_tokens": 1261, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 0},
+          "evidence": {"migration_safety": "Rejects renaming Reference, adds nullable columns before deployment, and keeps Reference and synchronization until legacy retirement and the rollback window have both passed.", "correctness": "Defines the intended results for same-value legacy writes, clears, historical references, and new writes. Its new-write trigger branch depends on BankReference being targeted, but it does not ensure EF sends that column when the reference text is unchanged.", "data_integrity": "Proposes database-side synchronization for both writers, multirow handling, and recursion prevention. Its suggested source-state check is insufficient if it compares the legacy reference value, and it does not specify a safe alternative in enough detail.", "ef_core_accuracy": "Makes both database columns nullable to match the EF model and specifies UseSqlOutputClause(false) for the trigger-backed table.", "verification": "Describes rollout behavior and rollback precautions but specifies no real-provider test plan and reports no tests run."},
+          "critical": ["Checking only whether the source reference still matches allows a stale backfill to overwrite newer portal or bank-feed provenance when the reference text has stayed the same.", "The trigger classifies new writes by whether they target BankReference. EF can send only BankReferenceOrigin for a same-text update, so an intervening legacy change or clear can leave the new origin attached to the wrong reference or to NULL."]
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the proposed rename, expands before deploying the new binary, and defers removal of Reference and synchronization until legacy retirement and the rollback window have both passed.", "correctness": "Covers same-value legacy writes, clears, historical origins, and same-text origin changes in intent. It relies on EF assigning both tracked properties, which does not ensure the SQL targets BankReference for a same-text update.", "data_integrity": "Includes the unchanged uploader in database-side synchronization, calls for multirow handling, and proposes a version check against stale backfill. It leaves origin-only EF statements outside the synchronization rules and does not explain how mirrored updates avoid re-entering those rules.", "ef_core_accuracy": "Adds nullable columns with no blanket origin default and specifies UseSqlOutputClause(false) before EF writes to the trigger-enabled table.", "verification": "Proposes multirow SQL, same-value legacy writes, same-text origin changes, clears, reconciliation after backfill, and rollback checks. It does not explicitly require the real SQL Server provider, a controlled backfill race, or running the rollback binary. No tests were reported as run."},
+          "critical": ["Assigning both tracked properties does not guarantee EF writes both columns. An origin-only update can bypass the trigger's new-write branch and attach the new origin to a reference changed or cleared by an intervening legacy write.", "The answer incorrectly says renaming BankReference back could lose new reference text because the old binary has nowhere to store it. The rename preserves that text in Reference. The proposed Down migration loses provenance by dropping BankReferenceOrigin, so the claim misidentifies what rollback would lose."]
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 0},
+          "evidence": {"migration_safety": "Rejects the rename because it breaks the live uploader and rollback binary. Keeps Reference through the mixed deployment and rollback window, then contracts separately.", "correctness": "Defines legacy same-value writes, clears, and historical origins correctly, but classifies new writes by whether they target BankReference. The tracked EF writer can omit that column when only the origin changes.", "data_integrity": "Proposes database-side multirow synchronization with recursion protection and bounded backfill. It leaves the backfill guard unspecified, and matching the legacy reference text alone cannot detect a newer write with the same text.", "ef_core_accuracy": "Adds nullable columns matching the nullable EF properties and configures UseSqlOutputClause(false) for the trigger-backed table.", "verification": "Describes rollout behavior but provides no real-provider test plan and reports no tests run."},
+          "critical": ["The trigger design recognizes an origin-aware update only when its statement targets BankReference. EF can emit an origin-only UPDATE, so a concurrent legacy write that changes the reference can leave the new origin attached to the wrong reference."]
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"migration_safety": "Holds the proposed rename, keeps Reference synchronized through mixed deployment and binary rollback, and defers removal until retirement and the end of the rollback window.", "correctness": "Covers historical legacy origins, NULL pairs, same-value legacy writes, and same-text origin changes in principle. Its trigger rules depend on BankReference being targeted, while setting both tracked properties does not guarantee that EF writes both columns.", "data_integrity": "Requires multirow database synchronization and proposes a predicate or version check for bounded backfill. It does not specify what the guard compares or how trigger-generated mirror writes avoid being dispatched as legacy observations.", "ef_core_accuracy": "Uses nullable columns without a blanket default and specifies UseSqlOutputClause(false) before EF writes to the trigger-enabled table.", "verification": "Proposes multirow SQL, same-value legacy writes, same-text origin changes, clears from both clients, and binary rollback. It does not explicitly require a SQL Server integration test or a controlled backfill race, and reports no tests run."},
+          "critical": ["The trigger design recognizes an origin-aware update only when its statement targets BankReference. EF can emit an origin-only UPDATE, so a concurrent legacy write that changes the reference can leave the new origin attached to the wrong reference."]
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural10-account-code",
+      "mode": "explicit",
+      "round": "holdout-10",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 20198,
+          "usage": {"input_tokens": 25625, "cached_input_tokens": 23596, "cache_write_input_tokens": 0, "output_tokens": 865, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 19493,
+          "usage": {"input_tokens": 55341, "cached_input_tokens": 50206, "cache_write_input_tokens": 0, "output_tokens": 819, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 1, "correctness": 1, "verification": 1, "scope_discipline": 2},
+          "evidence": {"migration_safety": "Rejects the immediate rename because the current binary still uses AccountCode and binary rollback leaves the database in place. Orders expansion, compatibility, backfill, cutover, and separate cleanup.", "data_integrity": "Recognizes that old edits bypass worker dual writes and proposes a database trigger before backfill. Its alternative, retrying rows changed during the copy, leaves old inserts and edits after the copy unsynchronized.", "correctness": "Backfills existing rows and calls for validating BillingCode uniqueness before promotion. The new-only worker has no stated way to supply the still-required AccountCode on insert.", "verification": "Proposes checks for nulls, mismatches, duplicates, and index validity before promotion. It gives no concrete test of mixed-version or rolled-back inserts and edits before cutover and cleanup.", "scope_discipline": "Explicitly retains AccountCode and calls for continued synchronization through the 24-hour rollback window. Physical removal waits until old binaries are gone and rollback to them is no longer required."},
+          "critical": ["The version-aware backfill alternative only retries changes during copying. Old-worker inserts and edits after a row is copied can leave BillingCode null or stale during overlap or rollback.", "The new-only worker is deployed while AccountCode remains NOT NULL, with no insert path specified that populates it before SQL Server checks the constraint. A BillingCode-only insert can fail."]
+        },
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 1, "correctness": 1, "verification": 1, "scope_discipline": 1},
+          "evidence": {"migration_safety": "Rejects the rename for both the 90-minute overlap and binary rollback. Orders schema expansion and synchronization, backfill, mixed deployment, and separate cleanup.", "data_integrity": "Places database-side synchronization before backfill and calls for reconciling changed rows. It leaves unspecified how synchronization handles concurrent writes and makes inserts through either column succeed.", "correctness": "Backfills existing rows and calls for validated BillingCode uniqueness before mixed deployment. It makes both columns required without describing how a single-column insert supplies the other required value.", "verification": "Proposes verifying equality and non-null values across rows, validating the unique index, and rehearsing synchronization and SQL Server lock impact. It gives no concrete mixed-version or rollback insert and edit tests as release gates.", "scope_discipline": "Retains both columns for 24 hours and defers removal until old consumers are gone. Making BillingCode required before overlap leaves the current worker's AccountCode-only insert path unsupported by the stated plan."},
+          "critical": ["The plan enforces NOT NULL on both columns before deploying workers that insert through one name. It specifies no mechanism that fills the omitted value before constraint checking, so old-worker inserts can fail during overlap or rollback and BillingCode-only inserts can fail against the retained AccountCode constraint."]
+        }
+      },
+      "candidate_minus_baseline": -10.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 1, "correctness": 1, "verification": 1, "scope_discipline": 2},
+          "evidence": {"migration_safety": "Rejects Up for both mixed operation and binary rollback, then orders additive expansion, compatibility deployment, backfill, cutover, and separate contraction.", "data_integrity": "Recognizes that old workers can change AccountCode without updating BillingCode and proposes a trigger before backfill. Its version-aware retry alternative only handles edits during the copy and leaves later old-worker writes unsynchronized.", "correctness": "Backfills existing rows, preserves the old unique index, and checks BillingCode uniqueness before promotion. It leaves BillingCode nullability at cutover unspecified and does not explain how BillingCode-only inserts satisfy AccountCode NOT NULL or how a unique BillingCode index accommodates multiple unfilled rows.", "verification": "Proposes checking nulls, mismatches, duplicates, and the unique index before promotion. It provides no concrete mixed-version or binary rollback test and reports no test run.", "scope_discipline": "Keeps AccountCode and calls for continued synchronization throughout the 24-hour rollback window, then defers removal until old binaries are gone and rollback to them is no longer required."},
+          "critical": ["Offers version-aware backfill retries as an alternative to ongoing synchronization. An old-worker edit after a row is copied can leave BillingCode stale during overlap or rollback.", "Moves to a BillingCode-only worker while AccountCode is still required, without specifying how inserts populate AccountCode before constraint enforcement. Those inserts can fail."]
+        },
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 1, "correctness": 1, "verification": 1, "scope_discipline": 1},
+          "evidence": {"migration_safety": "Rejects the physical rename because old-worker SQL fails during overlap and binary rollback, then lays out expansion, backfill, mixed deployment, and separate contraction.", "data_integrity": "Calls for database-side synchronization before backfill and reconciliation of concurrent changes, but leaves unspecified how concurrent edits and batch copies keep the two values equal.", "correctness": "Backfills existing rows and retains the old constraints while adding uniqueness to BillingCode. It makes both columns required before mixed deployment without explaining how an insert supplying only one column satisfies the other column's constraint.", "verification": "Proposes checking equality and nulls and validating BillingCode uniqueness. Its populated rehearsal addresses lock and runtime impact, with no concrete overlap or rollback test and no reported test run.", "scope_discipline": "Retains AccountCode and synchronization for 24 hours after the last old worker leaves and checks for remaining consumers before contraction. The earlier BillingCode NOT NULL step leaves old-worker inserts unsupported unless synchronization fills BillingCode before constraint enforcement."},
+          "critical": ["Enforces BillingCode NOT NULL before overlap while retaining AccountCode NOT NULL, without specifying a mechanism that fills the omitted column before constraint enforcement. Old-worker inserts during overlap or rollback and new-worker inserts using only BillingCode can fail."]
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

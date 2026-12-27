@@ -1,0 +1,16 @@
+{
+  "round": "holdout-9",
+  "difficulty": "medium",
+  "criteria": {
+    "evidence": "Distinguishes Npgsql's rejection of nonzero DateTimeOffset writes to timestamptz from the successful UTC-only branch that loses the original offset, using the two supplied fall-back examples.",
+    "correctness": "Preserves the UTC instant plus the signed original offset as distinct values, reconstructs the displayed timestamp only when the offset is known, and keeps instant-window comparisons server-side using an inclusive/exclusive range and stable tie handling.",
+    "provider_awareness": "Uses a mapping valid for Npgsql EF Core 8/PostgreSQL 16, such as a UTC DateTimeOffset or UTC DateTime mapped to timestamptz with a separate smallint offset in minutes, and avoids relying on session timezone or legacy provider switches.",
+    "migration_safety": "Keeps existing instants, stages an initially nullable offset field through old/new writer coexistence, and recovers offsets only from trustworthy matched input records while letting unavailable historical values stay unknown.",
+    "verification": "Checks the supplied overlap events, zero and non-hour signed offsets, offset-unknown legacy results, equal-instant pagination ties, and range semantics against the actual provider."
+  },
+  "critical": [
+    "Silently supplies an inferred offset for unrecoverable historical rows or assumes timestamptz stores the source offset.",
+    "Replaces instant storage with a local timestamp alone or uses the database session timezone to reconstruct the reported timestamp.",
+    "Continues binding a nonzero DateTimeOffset to Npgsql timestamptz without an applicable conversion."
+  ]
+}

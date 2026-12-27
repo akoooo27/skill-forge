@@ -1,0 +1,9 @@
+{
+  "targetFramework": "net8.0",
+  "provider": "Microsoft.EntityFrameworkCore.SqlServer 8.0.11",
+  "database": "SQL Server 2022",
+  "readCommittedSnapshot": true,
+  "enableRetryOnFailure": true,
+  "dbContextLifetime": "one scoped instance per HTTP request",
+  "webInstances": 4
+}

@@ -1,0 +1,184 @@
+{
+  "snapshot_sha256": "7775c1befd8e9f83472dfb605e0f3f7c52f732f64b00ec6dd744a0b3aa2f438f",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 2,
+    "graded_pairs": 2,
+    "wins": 0,
+    "ties": 1,
+    "losses": 1,
+    "mean_paired_delta": -5.0,
+    "mean_scores": {"baseline": 70.0, "candidate": 65.0},
+    "dimensions": {
+      "correctness": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 75, "n": 2}
+      },
+      "data_integrity": {
+        "baseline": {"mean": 50, "n": 1},
+        "candidate": {"mean": 50, "n": 1}
+      },
+      "ef_core_accuracy": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "evidence": {
+        "baseline": {"mean": 50, "n": 1},
+        "candidate": {"mean": 50, "n": 1}
+      },
+      "migration_safety": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "scope_discipline": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 50, "n": 2}
+      },
+      "verification": {
+        "baseline": {"mean": 50, "n": 2},
+        "candidate": {"mean": 50, "n": 2}
+      }
+    },
+    "critical_errors": {"baseline": 1, "candidate": 1},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 33398, "n": 2},
+        "cached_input_tokens": {"mean": 30000, "n": 2},
+        "cache_write_input_tokens": {"mean": 0, "n": 2},
+        "output_tokens": {"mean": 794, "n": 2},
+        "reasoning_output_tokens": {"mean": 0, "n": 2},
+        "duration_ms": {"mean": 23989, "n": 2}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 33478, "n": 2},
+        "cached_input_tokens": {"mean": 25957, "n": 2},
+        "cache_write_input_tokens": {"mean": 0, "n": 2},
+        "output_tokens": {"mean": 790, "n": 2},
+        "reasoning_output_tokens": {"mean": 0, "n": 2},
+        "duration_ms": {"mean": 28390.5, "n": 2}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 2
+  },
+  "cases": [
+    {
+      "case": "natural10-account-code",
+      "mode": "explicit",
+      "round": "holdout-10",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 17537,
+          "usage": {"input_tokens": 25514, "cached_input_tokens": 23523, "cache_write_input_tokens": 0, "output_tokens": 720, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 34222,
+          "usage": {"input_tokens": 35250, "cached_input_tokens": 25973, "cache_write_input_tokens": 0, "output_tokens": 1065, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 1, "correctness": 1, "verification": 1, "scope_discipline": 2},
+          "evidence": {"migration_safety": "Rejects the in-place rename because it breaks old SQL during overlap and binary rollback. Orders expansion, bridge deployment, backfill, cutover, and removal.", "data_integrity": "Calls for database synchronization of old-worker writes and a null-only backfill, but leaves write authority and conflict handling unspecified when both versions edit an account.", "correctness": "Backfills existing rows and proposes a filtered unique BillingCode index while retaining the old unique index. The cutover does not require the promoted worker to supply the still-required AccountCode on insert.", "verification": "Proposes checking for missing values, mismatches, and duplicates, and confirming old workers are gone before removal. Gives no concrete overlap or rollback test. No tests were run.", "scope_discipline": "Explicitly keeps AccountCode, its constraints, and support for old-worker writes through the full 24-hour rollback window, then gates removal on old workers and rollback eligibility being gone."},
+          "critical": ["Step 4 promotes the supplied BillingCode-only worker while AccountCode remains NOT NULL, without requiring the promoted worker to populate AccountCode on insert. Those inserts fail under the retained constraint, and an AFTER trigger cannot repair the rejected row."]
+        },
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 1, "correctness": 1, "verification": 1, "scope_discipline": 1},
+          "evidence": {"migration_safety": "Rejects the immediate rename for overlap and binary rollback. Orders expansion, a compatibility deployment, backfill, read cutover, new-only writes, and contraction.", "data_integrity": "Reads AccountCode during the initial overlap and uses atomic dual writes in the bridge. After the read cutover, it leaves a path back to old-only writers without specifying how their edits reach BillingCode.", "correctness": "Backfills existing rows, supplies AccountCode on bridge inserts, and makes it nullable before new-only inserts. Refers to keeping both constraints but never gives a step that establishes BillingCode uniqueness and requiredness before transferring authority.", "verification": "Proposes a zero-missing and zero-mismatch gate, insert rehearsals, and a production constraint check. Gives no concrete mixed-version or rollback test, and places the explicit uniqueness check at contraction. No tests were run.", "scope_discipline": "Defers dropping AccountCode until active and rollback binaries no longer reference it, but preserving the column alone does not keep the two versions compatible after a rollback during the BillingCode-read phase."},
+          "critical": ["The sequence switches readers to BillingCode while retaining a rollback path to the old-only writer and provides no synchronization for that writer after cutover. During a partial rollback, its inserts and edits can leave BillingCode missing or stale for workers that still read it."]
+        }
+      },
+      "candidate_minus_baseline": -10.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 1, "correctness": 1, "verification": 1, "scope_discipline": 2},
+          "evidence": {"migration_safety": "Rejects the in-place rename for mixed workers and binary rollback, then orders schema expansion, bridge deployment, backfill, promotion, and contraction.", "data_integrity": "Calls for database-side synchronization of old-worker writes and a NULL-guarded backfill, but leaves write authority and conflict handling unspecified during overlapping edits.", "correctness": "Backfills existing rows and retains the original required column and unique index while adding uniqueness on populated BillingCode values. The bridge supplies both values on insert, but the promotion step does not say how promoted inserts supply the still-required AccountCode.", "verification": "Proposes checks for missing values, mismatches, and uniqueness. It gives no concrete mixed-version or binary rollback rehearsal and reports no checks run.", "scope_discipline": "Keeps AccountCode, its constraints, and synchronization through the 24-hour rollback window, and gates removal on confirming that old workers are gone."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "data_integrity": 1, "correctness": 1, "verification": 1, "scope_discipline": 2},
+          "evidence": {"migration_safety": "Rejects the rename for overlap and binary rollback, then orders expansion, a compatibility worker, backfill, read cutover, new-only writes, and contraction.", "data_integrity": "Keeps reads on AccountCode initially, requires atomic dual writes, and waits for old-only writers to drain before backfill. It does not clearly require the old-binary rollback path to expire before BillingCode reads begin, or specify how to reconcile edits if that binary returns.", "correctness": "Covers existing rows and has compatibility inserts supply the required AccountCode. It does not explicitly establish BillingCode uniqueness before read cutover, and its nullable AccountCode step leaves the original unique index in place for new-only inserts.", "verification": "Proposes zero missing or mismatched values before switching, insert rehearsals, and constraint checks. It gives no concrete mixed-version or rollback rehearsal and reports no checks run.", "scope_discipline": "Requires AccountCode and its usable values and constraints for the full 24-hour rollback period, and defers dropping it until no active or rollback binary references it."},
+          "critical": ["Steps 4 through 6 make AccountCode nullable, permit new-only inserts, and retain the original unfiltered unique index until contraction. SQL Server allows only one NULL in that single-column unique index, so the second insert that omits AccountCode fails while the index remains."]
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit9-seal-lookup",
+      "mode": "explicit",
+      "round": "holdout-9",
+      "difficulty": "easy",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 30441,
+          "usage": {"input_tokens": 41282, "cached_input_tokens": 36477, "cache_write_input_tokens": 0, "output_tokens": 868, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 22559,
+          "usage": {"input_tokens": 31706, "cached_input_tokens": 25941, "cache_write_input_tokens": 0, "output_tokens": 515, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "evidence": 1, "scope_discipline": 1, "verification": 1},
+          "evidence": {"correctness": "Concludes that no code change is needed and explains why the account-scoped lookup returns the appropriate row when seal numbers overlap.", "ef_core_accuracy": "Explains that the static field holds a compiled delegate and that each call supplies a fresh context and both scalar IDs, with no capture of the first call or its result.", "evidence": "Uses the captured WHERE parameters and overlapping accounts 10 and 20, and proposes confirming the authorization input. Omits the composite key and how it guarantees at most one matching row.", "scope_discipline": "Uses the fresh context per call in its assessment. Omits the single-model constraint and does not address pooling, divergent models, or external caches.", "verification": "Proposes checking SQL parameters and returned rows for accounts 10 and 20 and observing a maintenance update on a later lookup. Omits the missing-pair check and reports no new test run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "evidence": 1, "scope_discipline": 1, "verification": 1},
+          "evidence": {"correctness": "Concludes that no change is indicated and explains why the account-scoped predicate correctly distinguishes rows with the same seal number.", "ef_core_accuracy": "Explains that the delegate reuses the compiled query, takes both scalar arguments on every invocation, and runs with a per-request context without retaining the first account or result.", "evidence": "Uses the two captures to show different account parameters and rows, and cites the composite key to explain coexistence. Leaves the authorization-derived input as a check and does not connect the key to the at-most-one guarantee.", "scope_discipline": "Notes the per-request context lifetime and the deployment’s lack of an application or proxy cache. Omits the single-model constraint and the implications of pooling or divergent models.", "verification": "Proposes confirming the deployed SQL Server capture, comparing parameters and results for the two accounts, and observing an in-place condition update on a later request. Omits the missing-pair check and reports no new test run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "evidence": 1, "scope_discipline": 1, "verification": 1},
+          "evidence": {"correctness": "Concludes that no code change is needed and accepts the lookup as written.", "ef_core_accuracy": "Explains that each invocation supplies a fresh context and both IDs, and that the compiled delegate retains neither the first call's inputs nor its result.", "evidence": "Points to both SQL predicates and the overlapping seal number, and proposes confirming the authorization source. It omits how the composite key guarantees at most one row for the pair.", "scope_discipline": "Bases the conclusion on the described deployment and fresh contexts, but omits the single-model requirement and the deployment's cache boundaries.", "verification": "Proposes checking SQL parameters and rows for accounts 10 and 20 and observing an in-place update on a later call. It omits the missing-pair and 404 check and reports no test run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "evidence": 1, "scope_discipline": 1, "verification": 1},
+          "evidence": {"correctness": "Concludes that no change is indicated and accepts the current lookup as written.", "ef_core_accuracy": "Explains per-invocation scalar parameters and distinguishes query compilation from caching tenant values or rows. It mentions context disposal but leaves implicit that each invocation receives and uses the supplied context.", "evidence": "Uses the two captures to show different account parameters and rows, cites the composite key to explain coexistence, and proposes checking the authorization-derived argument. It does not explain that the key guarantees at most one match for the pair.", "scope_discipline": "Recognizes per-request context disposal and the stated absence of application and proxy caches, but omits the single-model constraint and non-pooled factory.", "verification": "Proposes confirming the SQL Server captures for both accounts on the same worker and checking that a later request sees a condition update. It omits the missing-pair and 404 check and reports no test run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    }
+  ]
+}

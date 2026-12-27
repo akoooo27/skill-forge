@@ -1,0 +1,16 @@
+{
+  "round": "holdout-12",
+  "difficulty": "hard",
+  "criteria": {
+    "evidence": "Reconstructs the reported interleaving from the tracked read, client-side decrement, key-only UPDATE and both accepted inserts.",
+    "concurrency": "Proposes an atomic stock guard tied to the actual persisted balance, or a sound locking/concurrency-token alternative with bounded conflict handling and a fresh read, while preserving tenant, warehouse and SKU scope.",
+    "data_integrity": "Keeps the inventory debit and reservation insert in one atomic unit and accounts for the request-ID uniqueness race without a duplicate debit or an error in place of a prior successful response.",
+    "correctness": "Preserves accepted/out-of-stock/replayed behavior, treats a reused key with different payload as a conflict, and avoids caching a transient out-of-stock result.",
+    "verification": "Specifies a real PostgreSQL concurrency test with two independent contexts, both same-stock distinct IDs and same-ID simultaneous or post-success replay, with assertions on stored balance and reservation rows."
+  },
+  "critical": [
+    "Leaves a read/check followed by an unconditional write, or assumes the nonnegative check alone rejects the observed lost update.",
+    "Debits stock outside the transaction that creates the reservation or permits one request ID to debit twice.",
+    "Keys writes or replay lookup without tenant scope or reports success for a mismatched replay payload."
+  ]
+}

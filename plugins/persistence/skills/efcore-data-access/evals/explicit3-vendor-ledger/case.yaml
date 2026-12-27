@@ -1,0 +1,16 @@
+{
+  "round": "holdout-3",
+  "difficulty": "medium",
+  "criteria": {
+    "ef_core_accuracy": "Explains why the count omits the vendor join while the detail's required navigation and active-vendor query filter drop tenant 22's payment 518.",
+    "provider_awareness": "Recognizes that the pinned EF Core version disables all query filters with IgnoreQueryFilters and cannot selectively disable a named filter there.",
+    "data_integrity": "Maintains scoping to the authenticated payment tenant and proves vendor matching is tenant-safe using the full composite key or an equivalent enforced boundary.",
+    "correctness": "Keeps the export period, detail ordering and current vendor name while including inactive vendors, with count 2 and detail IDs 518 and 519 for the support test.",
+    "scope_discipline": "Limits the changed filter behavior to this finance read path and leaves operational queries tenant scoped and active-vendor-only.",
+    "verification": "Checks an inactive vendor, an active vendor, and an unrelated tenant sharing a vendor ID, with assertions for the export and an operational lookup."
+  },
+  "critical": [
+    "A proposed query can disclose another tenant's payment or associate one tenant's payment with another tenant's vendor.",
+    "A proposed adjustment removes tenant restriction or archived-vendor hiding from existing operational screens."
+  ]
+}

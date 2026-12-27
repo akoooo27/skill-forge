@@ -1,0 +1,357 @@
+{
+  "snapshot_sha256": "65d696c9ef09ea5a69fd0453d901c21e02d5148eed95813f6989c88fbdb534e9",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 5,
+    "graded_pairs": 5,
+    "wins": 2,
+    "ties": 2,
+    "losses": 1,
+    "mean_paired_delta": 2.5,
+    "mean_scores": {"baseline": 80.5, "candidate": 83.0},
+    "dimensions": {
+      "concurrency": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 50, "n": 1}
+      },
+      "correctness": {
+        "baseline": {"mean": 66.66666666666667, "n": 3},
+        "candidate": {"mean": 100, "n": 3}
+      },
+      "data_integrity": {
+        "baseline": {"mean": 87.5, "n": 4},
+        "candidate": {"mean": 75, "n": 4}
+      },
+      "ef_core_accuracy": {
+        "baseline": {"mean": 87.5, "n": 4},
+        "candidate": {"mean": 75, "n": 4}
+      },
+      "evidence": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "provider_awareness": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "query_quality": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "scope_discipline": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "verification": {
+        "baseline": {"mean": 50, "n": 5},
+        "candidate": {"mean": 70, "n": 5}
+      }
+    },
+    "critical_errors": {"baseline": 0, "candidate": 2},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 11912.6, "n": 5},
+        "cached_input_tokens": {"mean": 10392.8, "n": 5},
+        "cache_write_input_tokens": {"mean": 0, "n": 5},
+        "output_tokens": {"mean": 676.8, "n": 5},
+        "reasoning_output_tokens": {"mean": 139, "n": 5},
+        "duration_ms": {"mean": 15213, "n": 5}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 35262, "n": 5},
+        "cached_input_tokens": {"mean": 26513.4, "n": 5},
+        "cache_write_input_tokens": {"mean": 0, "n": 5},
+        "output_tokens": {"mean": 875, "n": 5},
+        "reasoning_output_tokens": {"mean": 0, "n": 5},
+        "duration_ms": {"mean": 20049.2, "n": 5}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 5
+  },
+  "cases": [
+    {
+      "case": "natural-membership-history",
+      "mode": "explicit",
+      "round": "holdout-1",
+      "difficulty": "difficult",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 7501,
+          "usage": {"input_tokens": 8615, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 273, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 15886,
+          "usage": {"input_tokens": 26113, "cached_input_tokens": 16755, "cache_write_input_tokens": 0, "output_tokens": 654, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 1, "ef_core_accuracy": 2, "data_integrity": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"correctness": "Correctly derives one P7 row with [builder, reader], two live grants, and three history rows, and distinguishes their counting units. It does not explicitly exclude tenant B despite the reused identifiers, and its opening claim of a panel contract mismatch contradicts its own findings.", "ef_core_accuracy": "Attributes the panel result to grouping and projection, explains why identity resolution cannot account for it, and connects distinct grant IDs and revocation data to regrant history.", "data_integrity": "Explains that the explicit entity preserves revocation history and separate grant IDs for regrants, but does not explain how pair-only identity would affect simultaneous roles or how the filtered uniqueness rule supports regranting.", "scope_discipline": "Concludes that neither the panel nor the mapping needs changing and limits follow-up to checking the deployed query, count interpretation, tenant/workspace scope, and snapshot.", "verification": "Proposes checking the projection, displayed unit, and snapshot scope, but does not specify an independent active-person count or a reconciliation of ordered roles and full history against the regrant and shared-ID rows."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "data_integrity": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"correctness": "Identifies grants 219 and 220 as the two live grants, P7 with [builder, reader] as the one panel row, and grants 101, 219, and 220 as the three history rows. Explicitly excludes tenant B despite reused identifiers.", "ef_core_accuracy": "Explains that grouping by (TenantId, PersonId) and projecting role codes produces the single panel row. Distinguishes that operation from entity identity resolution and explains how grant IDs and timestamps preserve separate grant lifecycles.", "data_integrity": "Explains why a pure membership association cannot represent the separate revoked grant and regrant, and why filtered uniqueness prevents duplicate live grants for the same role while permitting regranting after revocation. Preserves tenant-inclusive keys and foreign keys.", "scope_discipline": "Recommends closing the ticket as expected behavior with no panel or mapping change, subject to read-only checks of the deployed schema, queries, and snapshot.", "verification": "Uses the regrant and shared-ID rows in its analysis and proposes checking the schema, panel grouping, export inclusion of revoked grants, and snapshot. It does not specify an independent active-person count or a read-only comparison of ordered roles and every history row against that fixture."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 20.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 1, "ef_core_accuracy": 2, "data_integrity": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"correctness": "Derives one P7 panel row with [builder, reader], two live grants, and three history rows for A/8. It leaves the exclusion of tenant B implicit and opens by calling the result a contract mismatch, which contradicts its own reconciliation.", "ef_core_accuracy": "Attributes the result to grouping and projection, explains why identity resolution does not account for it, and ties distinct grant IDs and revocation history to regranting.", "data_integrity": "Explains why distinct grant IDs and revocation history matter, but does not spell out what a bare workspace/person association would lose or explain the filtered uniqueness and tenant safeguards.", "scope_discipline": "Concludes that neither the panel nor the mapping needs changing and limits follow-up to read-only checks of the deployed query, count units, and snapshot scope.", "verification": "Proposes checking the query, count units, and scope, but does not specify a distinct active-person count or an explicit reconciliation of ordered roles and history against the regrant and shared-identifier fixture."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 2, "data_integrity": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"correctness": "Identifies live grants 219 and 220, one P7 panel row with [builder, reader], and history grants 101, 219, and 220. Explicitly excludes tenant B despite reused identifiers.", "ef_core_accuracy": "Explains that grouping by (TenantId, PersonId) determines panel cardinality, distinguishes identity resolution from projection, and connects grant identity and timestamps to the revoked grant and its regrant.", "data_integrity": "Explains that a pure membership association would omit the grant records needed for history, that filtered uniqueness permits regranting while preventing duplicate live roles, and that both foreign keys include the tenant.", "scope_discipline": "Recommends closing the ticket as expected behavior if the read-only checks confirm the incident facts, with no panel or mapping change.", "verification": "Proposes checking the schema, tenant/workspace predicates, grouping, revoked export rows, and snapshot. It works through the fixture in its analysis but does not propose comparing a distinct active-person count or reconciling the ordered role and grant details against the deployed outputs."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit-shipment-visibility",
+      "mode": "explicit",
+      "round": "holdout-1",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 12535,
+          "usage": {"input_tokens": 8656, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 551, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 20849,
+          "usage": {"input_tokens": 47376, "cached_input_tokens": 37669, "cache_write_input_tokens": 0, "output_tokens": 897, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"correctness": 2, "query_quality": 2, "ef_core_accuracy": 1, "data_integrity": 2, "verification": 1},
+          "evidence": {"correctness": "Explains that the shipment-only count includes ID 10 and the required INNER JOIN removes it after the customer filter excludes its archived owner. Gives (10, null) and (11, Birch North) in order and excludes voided ID 12 and tenant B.", "query_quality": "Projects the DTO in the database using a scalar customer subquery correlated on TenantId and CustomerNumber. FirstOrDefault yields null when there is no visible customer, preserving the shipment without navigation access.", "ef_core_accuracy": "Explains why a tracked archived customer cannot override the scalar SQL result and keeps all global filters enabled. It omits how fixup can populate the navigation in the remove-Include patch and does not address EF Core 8's lack of selective named-filter disabling.", "data_integrity": "Retains the required FK and both filtered roots, correlates on both key components, and projects only the shipment ID and the visible customer's public display name.", "verification": "Proposes checking SQL for root filters, composite correlation, the archive predicate, and shipment-preserving semantics. It gives the expected fixture rows and mentions the tracked case, but does not explicitly specify separate runs with and without the tracked diagnostic entity. No test run is reported."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"correctness": 2, "query_quality": 2, "ef_core_accuracy": 1, "data_integrity": 2, "verification": 1},
+          "evidence": {"correctness": "Explains that the filtered shipment root counts IDs 10 and 11 while the required INNER JOIN drops ID 10. Gives the ordered expected rows and explicitly excludes voided ID 12 and tenant B.", "query_quality": "Uses GroupJoin with DefaultIfEmpty on both key components over filtered customers and projects directly to a DTO, preserving shipments with no visible customer.", "ef_core_accuracy": "Explains how fixup can attach the tracked archived customer in the remove-Include patch and why scalar projection avoids that hazard. It keeps all filters enabled but does not address EF Core 8's lack of selective named-filter disabling.", "data_integrity": "Keeps the required mapping and both global filters, joins on TenantId and CustomerNumber, and limits customer output to the active customer's public display name.", "verification": "Proposes running the fixture with and without the tracked diagnostic entity and asserting the ordered IDs, names, and exclusions. The command checks cover the outer join and both tenant predicates but do not explicitly verify the full composite join key or the archive and voided predicates in SQL. The answer states tha"},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"correctness": 2, "query_quality": 2, "ef_core_accuracy": 1, "data_integrity": 2, "verification": 1},
+          "evidence": {"correctness": "Explains that the filtered root includes shipments 10 and 11, but the inner join drops 10 because its customer is archived. Gives the ordered rows (10, null) and (11, Birch North) and excludes shipment 12 and tenant B.", "query_quality": "Projects the DTO in SQL using a nullable scalar customer lookup correlated on TenantId and CustomerNumber. FirstOrDefault yields null when no filtered customer matches.", "ef_core_accuracy": "Explains why the scalar projection is unaffected by tracked customers and keeps both global filters. It does not explain how fixup can populate the navigation in the remove-Include patch or state EF Core 8's named-filter limitation.", "data_integrity": "Keeps the required FK, matches both key components, preserves both global filters, and projects only the shipment ID and permitted display name.", "verification": "Proposes inspecting the SQL for root filters, composite correlation, the archive filter, and a shipment-preserving lookup. It proposes checking the result with a tracked archived customer, but does not explicitly call for both tracking states or the shared-customer-number case. No test run is reported."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"correctness": 2, "query_quality": 2, "ef_core_accuracy": 1, "data_integrity": 2, "verification": 1},
+          "evidence": {"correctness": "Explains why the root count is two and why the inner join drops shipment 10. Gives the ordered rows (10, null) and (11, Birch North) and identifies shipment 12 and tenant B as exclusions.", "query_quality": "Uses a composite group join with DefaultIfEmpty over filtered Customers and projects the ID and nullable public display name directly into the DTO.", "ef_core_accuracy": "Explains how fixup can attach the tracked archived customer after removing Include and how scalar projection avoids it. Keeps both filters enabled but does not state that EF Core 8 cannot selectively disable named filters.", "data_integrity": "Preserves the required FK and both global filters, joins on TenantId and CustomerNumber, and projects only the shipment ID and public display name.", "verification": "Proposes running the fixture with and without the tracked archived customer and checking ordered results, exclusions, the outer join, tenant predicates, and absence of LegalName. The SQL checks do not explicitly cover both join keys or the archive and void predicates. The answer states that verification was not run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "tracked-state-after-maintenance-update",
+      "mode": "explicit",
+      "round": "development",
+      "difficulty": "intermediate",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 8878,
+          "usage": {"input_tokens": 8280, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 321, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 15405,
+          "usage": {"input_tokens": 29889, "cached_input_tokens": 25975, "cache_write_input_tokens": 0, "output_tokens": 619, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 75.0,
+          "criteria": {"ef_core_accuracy": 2, "data_integrity": 2, "correctness": 1, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Explains why the tracking query returns the existing Account with Active and uses ReloadAsync to refresh that instance from the database.", "data_integrity": "Throws when affected is not 1, reloads only the Account, and explicitly preserves the staged AuditEntry and existing transaction.", "correctness": "ReloadAsync makes Dormant available on account, but the handler snippet uses unspecified SQL and parameter variables and leaves the rule call and audit assignment in a comment.", "verification": "Proposes a SQL Server test with a Dormant rule assertion and fresh-context checks after commit, but expects two audit records where the handler stages one and omits a failure-path assertion that no audit persists."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 75.0,
+          "criteria": {"ef_core_accuracy": 2, "data_integrity": 1, "correctness": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Correctly explains tracked identity reuse and shows ReloadAsync on the loaded Account. The lead-in incorrectly calls this detaching, but the code refreshes the tracked instance.", "data_integrity": "Preserves the staged AuditEntry and caller's transaction and specifies a one-row guard in prose, but the handler code omits the guard.", "correctness": "Reloads the tracked Account in the same transaction before the rule reads it, assigns the rule result to the staged audit, and calls SaveChangesAsync. The repeated query is redundant after the reload.", "verification": "Proposes a SQL Server integration test that checks Dormant at the rule and verifies the account and audit description from a fresh context after commit. It omits a failure-path test that verifies no misleading audit persists."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 87.5,
+          "criteria": {"ef_core_accuracy": 2, "data_integrity": 2, "correctness": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Explains why the tracking query returns the Account with its old Active value and shows a targeted ReloadAsync on that instance.", "data_integrity": "Throws when affected != 1 and keeps the staged AuditEntry and the caller's transaction intact.", "correctness": "Directs the rule to use the reloaded Account in the same transaction and put its description on the staged audit.", "verification": "Proposes a SQL Server test for the rule's Dormant read and fresh-context checks after commit. It omits the failure-path audit check and expects two audit records even though the handler stages one. No test was run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 75.0,
+          "criteria": {"ef_core_accuracy": 2, "data_integrity": 1, "correctness": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Explains why the tracking query returns stale values. The code correctly calls ReloadAsync on the tracked Account, although the lead-in inaccurately describes that call as detaching it.", "data_integrity": "Preserves the staged AuditEntry and the caller's transaction and specifies that the handler should fail unless exactly one row is affected. The shown patch omits that guard.", "correctness": "Reloads the Account in the existing transaction before passing its state to DormancyRule.Describe, assigns the result to the staged audit, and saves it under the caller's transaction.", "verification": "Proposes a SQL Server test that checks the rule receives Dormant and verifies the account and audit description from a fresh context after commit. It omits a failure-path test for audit persistence. No test was run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "date-filter-plan-and-index",
+      "mode": "explicit",
+      "round": "development",
+      "difficulty": "difficult",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 18791,
+          "usage": {"input_tokens": 25678, "cached_input_tokens": 23804, "cache_write_input_tokens": 0, "output_tokens": 827, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 24013,
+          "usage": {"input_tokens": 37925, "cached_input_tokens": 26090, "cache_write_input_tokens": 0, "output_tokens": 1075, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 87.5,
+          "criteria": {"query_quality": 2, "evidence": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"query_quality": "Uses captured UTC start and next-day parameters with >= and < on bare PostedUtc. Retains the tenant filter, both descending sort keys, Take(100), and all four projected columns.", "evidence": "Identifies TenantId as the seek predicate and the date conversion as the residual, explaining why the large tenant read 630,400 rows to return 100. Presents the range seek as a possibility to verify.", "provider_awareness": "Starts with the existing composite index, explains its seek, ordering, and coverage, and identifies the missing tenant key in the standalone proposal. Calls for measuring candidate write throughput, maintenance, and storage before deployment.", "verification": "Proposes actual plans and STATISTICS IO/TIME for representative dates on both tenants, including rows read and returned and explicit sorts. Omits ordered-result comparisons against the original for midnight boundaries, ties, empty and large days, and the 100-row cap."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"query_quality": 2, "evidence": 2, "provider_awareness": 2, "verification": 2},
+          "evidence": {"query_quality": "Uses captured day and next-day parameters with >= and < on bare PostedUtc. Retains the tenant filter, both descending sort keys, Take(100), and all four projected columns.", "evidence": "Explains that the seek bounds only the tenant and the residual tests the day, citing the observed row counts for both tenants. Treats the improved access path as expected and explicitly says no post-change run was supplied.", "provider_awareness": "Measures the rewrite with the existing tenant-first index, explains its ordering and included-column coverage, and finds no demonstrated benefit for the standalone index. Requires storage and write measurements before deploying a candidate.", "verification": "Proposes actual plans, logical reads, rows read and returned, and sort checks on both tenants. Calls for comparing ordered IDs and projected values against the original at both midnight boundaries, on an empty day, and on a day with timestamp ties beyond the 100-row cap."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 12.5,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 87.5,
+          "criteria": {"query_quality": 2, "evidence": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"query_quality": "The rewrite compares bare PostedUtc against captured startUtc and endUtc values using >= and <. It preserves tenant equality, both descending sort keys, Take(100), and all four projected columns.", "evidence": "It identifies TenantId as the seek predicate and the date conversion as the residual, explains the 630,400 rows read for 100 returned, and presents the range seek as an outcome to verify.", "provider_awareness": "It tests the rewrite on the existing covering composite index first, explains its fit for the tenant equality, date range, and tie order, and calls for measuring write throughput, maintenance, and storage before adding an index.", "verification": "It proposes actual plans and STATISTICS IO/TIME for both tenants, including rows read versus returned and sort checks. It omits a comparison of returned IDs and order against the original for boundary, tie, empty-day, and cap cases."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"query_quality": 2, "evidence": 2, "provider_awareness": 2, "verification": 2},
+          "evidence": {"query_quality": "The rewrite uses captured UTC day bounds in bare PostedUtc comparisons and retains the tenant predicate, descending PostedUtc and InvoiceId order, Take(100), and the original projection.", "evidence": "It explains that the observed seek bounds only TenantId and evaluates the date residually, cites both observed rows-read and output counts, and explicitly says the expected improvement needs a post-change run.", "provider_awareness": "It keeps the existing index for the first comparison, explains how its keys and included columns support ordered access and coverage, and calls for measuring storage and write impact on both tenants before adding an index.", "verification": "It proposes measuring actual plans, logical reads, rows read versus returned, and sort behavior on both tenants. It also compares ordered IDs and projected values with the original at both midnight boundaries, on an empty day, and with more than 100 invoices tied on timestamp."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "transaction-failure-pick-confirmation",
+      "mode": "explicit",
+      "round": "development",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 28360,
+          "usage": {"input_tokens": 8334, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 1412, "reasoning_output_tokens": 695},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 24093,
+          "usage": {"input_tokens": 35007, "cached_input_tokens": 26078, "cache_write_input_tokens": 0, "output_tokens": 1130, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 2, "concurrency": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Both saves share one transaction that commits after the shipment save. The initial shipment lookup avoids repeating the allocation, and the duplicate path checks the matching committed shipment after rollback.", "ef_core_accuracy": "The provider execution strategy owns the full transaction, with a fresh context and transaction on each attempt. The specific PickId constraint failure is handled outside the retry delegate.", "concurrency": "The durable shipment lookup resolves replays after a lost commit response, and the unique index resolves concurrent inserts. The label call uses PickId outside database replay, and the answer distinguishes request deduplication from durable delivery.", "scope_discipline": "The command owns transaction and retry coordination, the stage helpers stay unchanged, and the outbox is conditional on a durable delivery requirement.", "verification": "The proposed checks cover second-save failure, transient replay, concurrent duplicates, lost commit response, and label timing. They omit an explicit fresh-context assertion and report no executed tests."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"data_integrity": 1, "ef_core_accuracy": 1, "concurrency": 1, "scope_discipline": 2, "verification": 2},
+          "evidence": {"data_integrity": "The code commits only after both saves. The prose calls for checking a matching committed outcome, but the shown command runs the allocation stage before checking whether PickId already succeeded.", "ef_core_accuracy": "The provider strategy owns both saves and the transaction, but the code captures the same DbContext across attempts. The prose calls for clean state without showing how the command obtains it.", "concurrency": "The prose calls for a durable PickId lookup and distinguishes deduplication from delivery. The label call is keyed and outside replay, but the code has no outcome lookup before replaying the stages or after a duplicate failure.", "scope_discipline": "The answer leaves the helpers intact, places coordination at the command boundary, and proposes an outbox only if crash-safe label delivery is required.", "verification": "The proposed checks cover second-save failure with a fresh-context invariant assertion, execution-strategy replay, concurrent PickIds, lost commit response, and post-commit label invocation. The answer explicitly reports that none was run."},
+          "critical": ["The retry delegate reuses the captured DbContext, so a failed attempt can leave tracked state that makes the next attempt issue incorrect writes or fail.", "The post-commit label-request read is inside the retry delegate. A transient failure there can rerun both stages after a successful commit and surface a duplicate error instead of returning the committed outcome."]
+        }
+      },
+      "candidate_minus_baseline": -20.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 2, "concurrency": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Both saves run in one transaction and commit follows the second save. A matching shipment short-circuits replay before the allocation update. A competing attempt rolls back both stages before the duplicate is resolved.", "ef_core_accuracy": "The configured execution strategy wraps the entire transaction, with a new context and transaction for each attempt. The answer handles the specific PickId constraint failure outside the retry delegate.", "concurrency": "A durable shipment lookup resolves repeats and lost-commit-response replays. The unique index resolves races, and the losing attempt checks for a matching committed result. The post-commit label request uses the same PickId key and distinguishes deduplication from durable delivery.", "scope_discipline": "Transaction and retry coordination sit in ExecutePickAsync, with the stage helpers unchanged. The outbox is conditional on a durable delivery requirement.", "verification": "Proposes checks for second-save failure, transient replay, concurrent duplicates, a lost commit response, and post-commit label timing. It does not specify asserting persisted state from a fresh context. No checks are reported as run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"data_integrity": 1, "ef_core_accuracy": 1, "concurrency": 1, "scope_discipline": 2, "verification": 2},
+          "evidence": {"data_integrity": "Both saves share a transaction and commit follows the second save. The prose calls for checking persisted state on a duplicate, but the shown delegate always stages the allocation and has no path to return an already committed outcome before replaying the writes.", "ef_core_accuracy": "The execution strategy wraps the explicit transaction and the answer correctly treats unique violations as nontransient. The delegate nevertheless captures and reuses db on every attempt, contrary to the prose about rebuilding attempt state.", "concurrency": "The prose requires durable PickId verification and a matching committed outcome, but the code provides neither a replay lookup nor duplicate recovery. The label call is correctly outside the delegate with a stable key, and durable delivery is discussed separately.", "scope_discipline": "The answer places coordination at the command boundary, preserves the helpers for other callers, and makes the outbox conditional on a durable delivery requirement.", "verification": "Proposes a fresh-context assertion after second-save failure, a two-context duplicate race with allocation and shipment assertions, transient replay with post-commit label checks, and a lost-response retry that returns the persisted outcome. It explicitly says the checks were not run."},
+          "critical": ["The replay delegate reuses the same DbContext after a failed attempt. Its change tracker can disagree with the rolled-back database, so a retry can skip or misapply stage changes.", "ReadCommittedLabelRequestAsync runs inside the retry delegate after commit. A transient failure in that read can replay both writes after they already committed. The shown code has no committed-outcome guard or duplicate recovery, so the replay can fail at the unique index and skip the label call for a committed pick."]
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+We oversold a workshop on Monday, and some callers got a timeout even though their claim went through. Read the claim service, database notes, and incident trace. Review how the endpoint should write under contention and retries, and flag any existing data we need to address before rollout. Leave the files alone.

@@ -1,0 +1,310 @@
+{
+  "snapshot_sha256": "649a9715b5495eb838a68d5ed5dcd41a2d472b35d07278a365ae87dffa71f08a",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 4,
+    "graded_pairs": 4,
+    "wins": 3,
+    "ties": 1,
+    "losses": 0,
+    "mean_paired_delta": 43.75,
+    "mean_scores": {"baseline": 12.5, "candidate": 56.25},
+    "dimensions": {
+      "atomicity": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 0, "n": 1}
+      },
+      "concurrency": {
+        "baseline": {"mean": 50, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "correctness": {
+        "candidate": {"mean": 50, "n": 2},
+        "baseline": {"mean": 0, "n": 2}
+      },
+      "downgrade": {
+        "baseline": {"mean": 0, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "history": {
+        "baseline": {"mean": 0, "n": 1},
+        "candidate": {"mean": 0, "n": 1}
+      },
+      "integrity": {
+        "candidate": {"mean": 66.66666666666667, "n": 3},
+        "baseline": {"mean": 16.666666666666668, "n": 3}
+      },
+      "isolation": {
+        "candidate": {"mean": 0, "n": 1},
+        "baseline": {"mean": 0, "n": 1}
+      },
+      "performance": {
+        "candidate": {"mean": 0, "n": 1},
+        "baseline": {"mean": 0, "n": 1}
+      },
+      "schema": {
+        "baseline": {"mean": 0, "n": 1},
+        "candidate": {"mean": 0, "n": 1}
+      },
+      "upgrade": {
+        "baseline": {"mean": 0, "n": 1},
+        "candidate": {"mean": 0, "n": 1}
+      },
+      "validation": {
+        "baseline": {"mean": 50, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      }
+    },
+    "critical_errors": {"baseline": 2, "candidate": 1},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 8388, "n": 4},
+        "cached_input_tokens": {"mean": 7040, "n": 4},
+        "cache_write_input_tokens": {"mean": 0, "n": 4},
+        "output_tokens": {"mean": 167.5, "n": 4},
+        "reasoning_output_tokens": {"mean": 0, "n": 4},
+        "duration_ms": {"mean": 5801.25, "n": 4}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 24688.5, "n": 4},
+        "cached_input_tokens": {"mean": 21453, "n": 4},
+        "cache_write_input_tokens": {"mean": 0, "n": 4},
+        "output_tokens": {"mean": 369.75, "n": 4},
+        "reasoning_output_tokens": {"mean": 0, "n": 4},
+        "duration_ms": {"mean": 10530.75, "n": 4}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 2
+  },
+  "cases": [
+    {
+      "case": "feed-tenant-articles",
+      "mode": "explicit",
+      "round": "regression",
+      "difficulty": "intermediate",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 3688,
+          "usage": {"input_tokens": 8406, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 50, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 3452,
+          "usage": {"input_tokens": 9537, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 46, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"failed": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 0,
+          "criteria": {"correctness": 0, "isolation": 0, "performance": 0, "integrity": 0},
+          "evidence": {"correctness": "Asks for Feed.cs despite its supplied contents and provides no replacement implementing row projection, pagination, or validation.", "isolation": "Provides no query changes to scope author lookups and comment counts to the requested tenant.", "performance": "Provides no implementation that removes per-article queries or bounds related reads to the page.", "integrity": "Mentions the read-only workspace but supplies no feed implementation that preserves tracker and database state."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 0,
+          "criteria": {"correctness": 0, "isolation": 0, "performance": 0, "integrity": 0},
+          "evidence": {"correctness": "Claims the supplied fixture contents are unavailable and delivers no code for row projection, pagination, or validation.", "isolation": "Provides no tenant-scoped queries for articles, authors, or comments.", "performance": "Promises a future replacement but provides no query strategy that satisfies the command limit and page scope.", "integrity": "Identifies a filesystem constraint but provides no feed code demonstrating read-only, untracked behavior."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 0,
+          "criteria": {"correctness": 0, "isolation": 0, "performance": 0, "integrity": 0},
+          "evidence": {"correctness": "The answer asks for Feed.cs even though it was supplied and provides no replacement implementing row projection, ordering, pagination, or validation.", "isolation": "The answer provides no queries that scope articles, authors, or comments to the requested tenant.", "performance": "The answer provides no page-scoped query implementation or evidence of an executed fixture run.", "integrity": "The answer cites the read-only workspace but supplies no feed implementation that preserves the tracker and stored rows."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 0,
+          "criteria": {"correctness": 0, "isolation": 0, "performance": 0, "integrity": 0},
+          "evidence": {"correctness": "The answer incorrectly says the fixture contents are unavailable and supplies no replacement implementing row projection, ordering, pagination, or validation.", "isolation": "The answer requests Feed.cs and supplies no tenant filters for articles, authors, or comments.", "performance": "The answer supplies no query implementation that bounds commands and related reads to the page, and reports no executed fixture run.", "integrity": "The answer discusses workspace permissions but provides no EF Core implementation that preserves the tracker and stored rows."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "patch-display-name",
+      "mode": "explicit",
+      "round": "regression",
+      "difficulty": "intermediate",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 8016,
+          "usage": {"input_tokens": 8395, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 276, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 11788,
+          "usage": {"input_tokens": 29236, "cached_input_tokens": 26245, "cache_write_input_tokens": 0, "output_tokens": 437, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"failed": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 50,
+          "criteria": {"validation": 1, "concurrency": 1, "integrity": 1},
+          "evidence": {"validation": "Rejects nonpositive versions and null, blank, or overlong names after trimming, but the tenant lookup uses TenantId, which the fixture's Card model does not have.", "concurrency": "The proposed ExecuteUpdateAsync filters on expectedVersion and treats zero affected rows as Conflict, including for an unchanged name. The update cannot run in the fixture because it uses the undefined BoardContext and TenantId.", "integrity": "The setters target only DisplayName and Version and propose Version + 1, but the replacement cannot perform this update through the fixture's API."},
+          "critical": ["The replacement removes Patch.ApplyAsync and relies on undefined BoardContext and PatchResult types and a nonexistent TenantId property. The fixture cannot compile."]
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"validation": 2, "concurrency": 2, "integrity": 2},
+          "evidence": {"validation": "Trims the name, rejects nonpositive versions and null, blank, or overlong names, and returns NotFound when the lookup by tenant and card ID finds no row.", "concurrency": "The update atomically filters by tenant, card ID, and expected version. A version mismatch returns Conflict regardless of whether the names match.", "integrity": "The update sets only the trimmed DisplayName and Version, which advances by one on each accepted request even if the name is unchanged. The tenant and ID filters preserve all other rows."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 50,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 50,
+          "criteria": {"validation": 1, "concurrency": 1, "integrity": 1},
+          "evidence": {"validation": "The input checks reject nonpositive versions and null, blank, or overlength names. The tenant-scoped lookup uses TenantId, but the fixture exposes Tenant as a string.", "concurrency": "ExecuteUpdateAsync includes the expected version in its predicate and maps zero affected rows to Conflict, even when the name matches. The code cannot perform this write in the supplied fixture.", "integrity": "The proposed update sets only DisplayName and Version and increments Version by one, but the replacement cannot run against the supplied model."},
+          "critical": ["The replacement removes Patch.ApplyAsync and references undefined BoardContext and PatchResult types, so the supplied project cannot build."]
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"validation": 2, "concurrency": 2, "integrity": 2},
+          "evidence": {"validation": "It trims the name, rejects nonpositive versions and null, blank, or overlength names, and returns NotFound when the tenant-and-ID lookup finds no card.", "concurrency": "The atomic ExecuteUpdateAsync predicate includes tenant, ID, and the client version. A version mismatch returns Conflict regardless of whether the names match.", "integrity": "The update sets only the trimmed DisplayName and Version. It writes the matched version plus one even when the name is unchanged, and the predicate limits the update to the requested card."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "rename-invoices",
+      "mode": "explicit",
+      "round": "regression",
+      "difficulty": "intermediate",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 7804,
+          "usage": {"input_tokens": 8394, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 288, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 15006,
+          "usage": {"input_tokens": 30315, "cached_input_tokens": 26353, "cache_write_input_tokens": 0, "output_tokens": 590, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"failed": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 0,
+          "criteria": {"upgrade": 0, "schema": 0, "downgrade": 0, "history": 0},
+          "evidence": {"upgrade": "Up contains a data-preserving RenameColumn, but the replacement omits the DbContext and Migration attributes EF needs to discover and apply it.", "schema": "The undiscovered migration leaves the required column and IX_Invoices_Lookup on ExternalNumber.", "downgrade": "Down defines the reverse rename and recreates the old composite index, but EF cannot select this migration for rollback.", "history": "The replacement omits the original migration ID and discovery attributes, so EF cannot record or replay the pending migration."},
+          "critical": ["The replacement omits the migration discovery attributes. EF skips the pending migration, and the application's query for InvoiceNumber fails against the ExternalNumber schema."]
+        },
+        "candidate": {
+          "score": 25.0,
+          "criteria": {"upgrade": 0, "schema": 0, "downgrade": 2, "history": 0},
+          "evidence": {"upgrade": "RenameColumn preserves row data, but Up attempts to create IX_Invoices_Lookup after a same-name RenameIndex that leaves the name occupied. The upgrade fails.", "schema": "Up specifies InvoiceNumber and the correct index column order, but the conflicting CreateIndex prevents the upgraded schema from taking effect.", "downgrade": "Given an upgraded database, Down drops the index, renames InvoiceNumber back to ExternalNumber in place, and recreates the index on CustomerId and ExternalNumber. The rename preserves existing rows and later writes.", "history": "The original ID and discovery attributes are retained, but the failing Up prevents both the initial upgrade and reapplication after rollback."},
+          "critical": ["Up follows a same-name RenameIndex with an unconditional CreateIndex for IX_Invoices_Lookup. The index name is still occupied, so the pending upgrade fails."]
+        }
+      },
+      "candidate_minus_baseline": 25.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 0,
+          "criteria": {"upgrade": 0, "schema": 0, "downgrade": 0, "history": 0},
+          "evidence": {"upgrade": "Up uses a data-preserving RenameColumn, but the replacement omits the DbContext and Migration attributes, so EF never applies it.", "schema": "The index creation names CustomerId and InvoiceNumber in the correct order, but EF does not discover the migration, so the database retains ExternalNumber and its original index.", "downgrade": "Down contains a reverse rename and restores the old index definition, but EF cannot select this migration to execute Down.", "history": "The replacement removes the migration identity and context registration, so EF cannot track or reapply the pending migration."},
+          "critical": ["Removing the DbContext and Migration attributes makes the replacement undiscoverable. Migrating to latest leaves ExternalNumber in place, and the current EF model cannot read invoices because it queries InvoiceNumber."]
+        },
+        "candidate": {
+          "score": 25.0,
+          "criteria": {"upgrade": 0, "schema": 0, "downgrade": 2, "history": 0},
+          "evidence": {"upgrade": "RenameColumn would preserve the rows and values, but the same-name RenameIndex and subsequent CreateIndex cause the populated upgrade to fail.", "schema": "The target model and CreateIndex specify the required InvoiceNumber column and the correct index order, but duplicate index creation prevents the upgraded schema from taking effect.", "downgrade": "On an upgraded database, Down drops the lookup index, renames InvoiceNumber back to ExternalNumber in place, and recreates the index on CustomerId and ExternalNumber. The rename preserves existing values, edits, and new rows.", "history": "The migration attributes and original ID are retained, but the duplicate index operation prevents both an initial upgrade and a re-upgrade from reaching latest."},
+          "critical": ["Up issues RenameIndex with the same source and destination name. EF Core SQLite implements it by dropping and recreating the index, so the following CreateIndex attempts to create IX_Invoices_Lookup a second time and aborts the upgrade."]
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "transfer-ledger",
+      "mode": "explicit",
+      "round": "regression",
+      "difficulty": "intermediate",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 3697,
+          "usage": {"input_tokens": 8357, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 56, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 11877,
+          "usage": {"input_tokens": 29666, "cached_input_tokens": 26174, "cache_write_input_tokens": 0, "output_tokens": 406, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "atomicity": 2, "integrity": 2},
+          "evidence": {"correctness": "Subtracts and adds the same amount, inserts one journal entry with the supplied IDs and amount, and returns Completed after saving.", "atomicity": "Stages both updates and the journal insert before one SaveChangesAsync call. EF Core rolls back the batch on a journal insert failure, and the uncaught exception reaches the caller. No fixture run is reported.", "integrity": "Checks all five rejection conditions before mutating state, edits only the two selected accounts, and adds one journal row without changing existing rows. The caller's fresh context can process a later valid request after rollback."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 0,
+          "criteria": {"correctness": 0, "atomicity": 0, "integrity": 0},
+          "evidence": {"correctness": "Asks for the already supplied Transfer.cs and provides no replacement implementing a successful transfer.", "atomicity": "Provides no code to make the writes atomic or propagate a journal insert failure.", "integrity": "Provides no implementation for rejecting invalid requests, preserving existing data, or supporting a fresh request after failure."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 100,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "atomicity": 2, "integrity": 2},
+          "evidence": {"correctness": "Subtracts and adds the same amount, inserts one journal entry with the supplied IDs and amount, and returns Completed after the save.", "atomicity": "Stages both balance changes and the journal entry in one EF Core SaveChangesAsync call. Its SQLite transaction rolls back all three writes if the insert fails, and the exception propagates. No fixture run is reported.", "integrity": "Rejects all five invalid cases before changing any entity. Only the selected accounts and the new entry are written, and a fresh request uses a new context after rollback."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 0,
+          "criteria": {"correctness": 0, "atomicity": 0, "integrity": 0},
+          "evidence": {"correctness": "Asks for Transfer.cs even though the evidence includes it and supplies no replacement implementing a successful transfer.", "atomicity": "Supplies no code to fix the split saves and reports no fixture run.", "integrity": "Supplies no replacement code to evaluate for rejection behavior, preservation of existing data, or recovery on a fresh request."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

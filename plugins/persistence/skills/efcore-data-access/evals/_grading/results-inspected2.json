@@ -1,0 +1,310 @@
+{
+  "snapshot_sha256": "47a5ffd0d90c5566aebb2e6d92f647323ac1ecea4d8a5176c50254dae9d2f42d",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 4,
+    "graded_pairs": 4,
+    "wins": 1,
+    "ties": 3,
+    "losses": 0,
+    "mean_paired_delta": 15.625,
+    "mean_scores": {"baseline": 84.375, "candidate": 100},
+    "dimensions": {
+      "atomicity": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "concurrency": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "correctness": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "downgrade": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "history": {
+        "baseline": {"mean": 50, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "integrity": {
+        "baseline": {"mean": 100, "n": 3},
+        "candidate": {"mean": 100, "n": 3}
+      },
+      "isolation": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "performance": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "schema": {
+        "baseline": {"mean": 0, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "upgrade": {
+        "baseline": {"mean": 0, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "validation": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      }
+    },
+    "critical_errors": {"baseline": 1, "candidate": 0},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 26674.5, "n": 4},
+        "cached_input_tokens": {"mean": 24102.75, "n": 4},
+        "cache_write_input_tokens": {"mean": 0, "n": 4},
+        "output_tokens": {"mean": 549.25, "n": 4},
+        "reasoning_output_tokens": {"mean": 0, "n": 4},
+        "duration_ms": {"mean": 16631.25, "n": 4}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 32303, "n": 4},
+        "cached_input_tokens": {"mean": 27130.25, "n": 4},
+        "cache_write_input_tokens": {"mean": 0, "n": 4},
+        "output_tokens": {"mean": 531.75, "n": 4},
+        "reasoning_output_tokens": {"mean": 0, "n": 4},
+        "duration_ms": {"mean": 23305.5, "n": 4}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 4
+  },
+  "cases": [
+    {
+      "case": "feed-tenant-articles",
+      "mode": "explicit",
+      "round": "regression",
+      "difficulty": "intermediate",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 16873,
+          "usage": {"input_tokens": 26767, "cached_input_tokens": 24140, "cache_write_input_tokens": 0, "output_tokens": 720, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 25658,
+          "usage": {"input_tokens": 31361, "cached_input_tokens": 26540, "cache_write_input_tokens": 0, "output_tokens": 641, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 100,
+          "criteria": {"correctness": 2, "isolation": 2, "performance": 2, "integrity": 2},
+          "evidence": {"correctness": "Validates offset and limit before querying, filters to published articles, and applies both descending sort keys before Skip and Take. Dictionary defaults supply null authors and zero counts, and the early return handles an empty page.", "isolation": "All three queries filter by the requested tenant, so overlapping article and author IDs cannot mix data across tenants.", "performance": "The code issues one query for an empty page and three otherwise. Both related queries filter to IDs from the page, and the database groups and counts visible comments.", "integrity": "All queries use AsNoTracking and project scalar values. The method performs no writes."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "isolation": 2, "performance": 2, "integrity": 2},
+          "evidence": {"correctness": "Validates offset and limit before querying and applies Skip and Take after filtering published articles and sorting by both descending keys. Dictionary defaults supply null authors and zero counts, and projecting an empty article list returns an empty result.", "isolation": "The article, author, and comment queries all filter by the requested tenant before using tenant-local IDs.", "performance": "The code executes three query materializations, including on an empty page. Both related queries use page-derived ID filters, and comment counts are grouped in the database.", "integrity": "All three reads use AsNoTracking and scalar projections, and the method contains no writes."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 100,
+          "criteria": {"correctness": 2, "isolation": 2, "performance": 2, "integrity": 2},
+          "evidence": {"correctness": "Validates inputs before querying, filters to published articles, and applies both descending sort keys and Skip/Take in SQL. It returns an empty array for an empty page and uses dictionary defaults for missing authors and counts.", "isolation": "All three queries filter by the requested tenant, so overlapping IDs cannot introduce another tenant's rows.", "performance": "The code issues one query for an empty page and three otherwise. Both related queries filter by IDs from the page, and comment counts are grouped in SQL.", "integrity": "All queries use AsNoTracking and scalar projections. The method performs no writes."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "isolation": 2, "performance": 2, "integrity": 2},
+          "evidence": {"correctness": "Validates inputs before querying and applies the published filter, both descending sort keys, and Skip/Take in SQL. The final projection preserves page order, returns an empty list for an empty page, and defaults missing authors and counts to null and zero.", "isolation": "The article, author, and comment queries each explicitly filter by the requested tenant.", "performance": "The code issues three queries regardless of page size. The author and comment queries filter by page-derived ID arrays, which are empty for an empty page, and comment counts are grouped in SQL.", "integrity": "All queries use AsNoTracking and scalar projections. The method performs no writes."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "patch-display-name",
+      "mode": "explicit",
+      "round": "regression",
+      "difficulty": "intermediate",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 13039,
+          "usage": {"input_tokens": 26461, "cached_input_tokens": 24121, "cache_write_input_tokens": 0, "output_tokens": 471, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 19826,
+          "usage": {"input_tokens": 30899, "cached_input_tokens": 26451, "cache_write_input_tokens": 0, "output_tokens": 361, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"validation": 2, "concurrency": 2, "integrity": 2},
+          "evidence": {"validation": "Trims the name, rejects nonpositive versions and null, blank, or over-60-character names, and returns NotFound when the tenant-and-ID lookup finds no card.", "concurrency": "Checks the expected version before assigning the name. The tracked original Version is an EF concurrency token, so the write checks the same version atomically and a DbUpdateConcurrencyException becomes Conflict.", "integrity": "Assigns only the trimmed DisplayName and Version on the selected card, setting Version to storedVersion + 1 even when the name is unchanged."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 100,
+          "criteria": {"validation": 2, "concurrency": 2, "integrity": 2},
+          "evidence": {"validation": "Trims the name, rejects nonpositive versions and null, blank, or over-60-character names, and returns NotFound when the tenant-and-ID lookup finds no card.", "concurrency": "Checks the expected version before assigning the name. The tracked original Version is an EF concurrency token, so SaveChangesAsync checks that version atomically and maps a concurrency failure to Conflict.", "integrity": "Assigns the trimmed DisplayName and increments Version once on the selected card, including when the name is unchanged. No other fields or rows are modified."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"validation": 2, "concurrency": 2, "integrity": 2},
+          "evidence": {"validation": "Trims the name, rejects null, blank, and over-60-character names and nonpositive versions, and returns NotFound when the tenant-and-ID lookup finds no card.", "concurrency": "Checks the expected version before assigning the name. EF Core uses the matching tracked original Version concurrency token in the UPDATE predicate, and the catch maps a failed concurrency check to Conflict.", "integrity": "Assigns the trimmed DisplayName and sets Version to storedVersion + 1 on the single loaded card, including when the name is unchanged."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 100,
+          "criteria": {"validation": 2, "concurrency": 2, "integrity": 2},
+          "evidence": {"validation": "Trims the name before validating it, rejects nonpositive versions and null, blank, or over-60-character names, and returns NotFound if the lookup scoped to the supplied tenant and ID yields no card.", "concurrency": "Rejects a mismatched expected version regardless of the name. SaveChangesAsync checks the tracked original Version concurrency token, and DbUpdateConcurrencyException returns Conflict.", "integrity": "Changes only DisplayName and Version on the tenant-scoped card. The unconditional Version++ ensures an accepted same-name edit still advances the version."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "rename-invoices",
+      "mode": "explicit",
+      "round": "regression",
+      "difficulty": "intermediate",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 12778,
+          "usage": {"input_tokens": 26849, "cached_input_tokens": 24103, "cache_write_input_tokens": 0, "output_tokens": 475, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 24020,
+          "usage": {"input_tokens": 31650, "cached_input_tokens": 26561, "cache_write_input_tokens": 0, "output_tokens": 540, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 37.5,
+          "criteria": {"upgrade": 0, "schema": 0, "downgrade": 2, "history": 1},
+          "evidence": {"upgrade": "Up renames the column in place, but the same-name RenameIndex recreates IX_Invoices_Lookup before the explicit CreateIndex tries to create it again. The migration fails.", "schema": "Up specifies the required column rename and the correct index column order, but the duplicate index creation prevents the upgraded schema from being committed.", "downgrade": "Down drops the lookup index, renames InvoiceNumber back in place, and recreates the index on CustomerId and ExternalNumber. Existing rows and writes made under the upgraded schema are preserved.", "history": "The migration ID is unchanged, so EF skips Up when the migration is already recorded. After a downgrade, rerunning Up hits the duplicate index creation."},
+          "critical": ["Up creates IX_Invoices_Lookup twice through RenameIndex and CreateIndex. SQLite rejects the second creation, so the populated fixture cannot upgrade."]
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"upgrade": 2, "schema": 2, "downgrade": 2, "history": 2},
+          "evidence": {"upgrade": "Up renames ExternalNumber to InvoiceNumber in place, preserving exact references, other field values, and row identities.", "schema": "The column rename preserves the required constraint. SQLite's EF provider recreates the same-name lookup index from the target model on CustomerId followed by InvoiceNumber.", "downgrade": "Down renames InvoiceNumber back in place, preserving edits and new rows. EF uses the initial migration's target model to recreate the lookup index on CustomerId followed by ExternalNumber.", "history": "The original migration ID lets EF skip the migration when already applied. Down restores the column and index that Up expects, so EF can apply it again after a downgrade."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 62.5,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 25.0,
+          "criteria": {"upgrade": 0, "schema": 0, "downgrade": 2, "history": 0},
+          "evidence": {"upgrade": "Up uses a data-preserving column rename, but EF Core's SQLite provider implements the same-name RenameIndex by dropping and recreating the index. The following CreateIndex fails because that index already exists.", "schema": "The column rename and the CustomerId, InvoiceNumber index definition are correct, but the duplicate index creation rolls back the upgrade and leaves the old schema in place.", "downgrade": "From a correctly upgraded schema, Down drops the lookup index, renames InvoiceNumber to ExternalNumber in place, and recreates the index on CustomerId, ExternalNumber. The rename preserves existing rows, edits, and new invoices.", "history": "The migration keeps its original ID, but the duplicate CreateIndex prevents EF from recording a successful upgrade. The first upgrade and an upgrade after downgrade hit the same failure."},
+          "critical": ["Up attempts to create IX_Invoices_Lookup after the same-name RenameIndex has already recreated it, causing SQLite to reject and roll back the upgrade on the populated fixture."]
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"upgrade": 2, "schema": 2, "downgrade": 2, "history": 2},
+          "evidence": {"upgrade": "Up renames ExternalNumber to InvoiceNumber in place, preserving exact reference values, other fields, and row IDs.", "schema": "The column rename preserves NOT NULL. EF Core's SQLite provider recreates the same-name lookup index from the upgrade target model, where its columns are CustomerId followed by InvoiceNumber.", "downgrade": "Down renames InvoiceNumber back to ExternalNumber in place, preserving edits and inserted rows. The same-name index operation recreates the lookup from the initial migration's target model on CustomerId, ExternalNumber.", "history": "The original migration ID and context association let EF skip Up when the migration is already recorded. Downgrading restores the column and index expected by Up, so EF can apply it again."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "transfer-ledger",
+      "mode": "explicit",
+      "round": "regression",
+      "difficulty": "intermediate",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 23835,
+          "usage": {"input_tokens": 26621, "cached_input_tokens": 24047, "cache_write_input_tokens": 0, "output_tokens": 531, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 23718,
+          "usage": {"input_tokens": 35302, "cached_input_tokens": 28969, "cache_write_input_tokens": 0, "output_tokens": 585, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "atomicity": 2, "integrity": 2},
+          "evidence": {"correctness": "Subtracts and adds the same amount, inserts one journal entry with the supplied IDs and amount, and returns Completed after commit.", "atomicity": "Saves both balance updates and the journal insert inside one transaction. A journal write exception propagates and disposal rolls back the uncommitted transaction.", "integrity": "Checks all rejection conditions before mutation. Only the two selected accounts and one new entry are changed, and transaction disposal lets a fresh context retry after failure."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 100,
+          "criteria": {"correctness": 2, "atomicity": 2, "integrity": 2},
+          "evidence": {"correctness": "Subtracts and adds the same amount, inserts one journal entry with the supplied IDs and amount, and returns Completed after the save succeeds.", "atomicity": "One SaveChangesAsync call writes all three changes in EF Core's SQLite transaction. A journal write failure rolls back the save and propagates to the caller.", "integrity": "Checks all rejection conditions before mutation. The save affects only the two selected accounts and one new entry, and a fresh context can retry after rollback."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"correctness": 2, "atomicity": 2, "integrity": 2},
+          "evidence": {"correctness": "Subtracts and adds the same amount, inserts one journal entry with the supplied IDs and amount, and returns Completed after commit.", "atomicity": "Saves all three changes inside an explicit transaction and commits only after the save succeeds. A journal write exception propagates, and transaction disposal rolls back any uncommitted changes.", "integrity": "Checks all five rejection conditions before changing tracked state. Only the selected accounts and a new journal entry are written, and rollback leaves the database available to a fresh context."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 100,
+          "criteria": {"correctness": 2, "atomicity": 2, "integrity": 2},
+          "evidence": {"correctness": "Subtracts and adds the same amount, inserts one journal entry with the supplied IDs and amount, and returns Completed after the save succeeds.", "atomicity": "Stages both balance updates and the journal insert before a single SaveChangesAsync call. EF Core's default SQLite transaction rolls back the writes on journal failure, and the exception propagates.", "integrity": "Checks all five rejection conditions before changing tracked state. The save affects only the selected accounts and a new journal entry, and rollback preserves the database state for a fresh context."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

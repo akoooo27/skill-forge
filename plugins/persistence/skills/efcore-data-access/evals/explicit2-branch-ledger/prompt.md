@@ -1,0 +1,1 @@
+Review this ledger model against the deployed schema. Explain the support reproduction and specify the model and query changes that would honor the existing identity and relationship rules. The schema and partner write interface are fixed for this release. Use the included evidence and do not edit or execute the project.

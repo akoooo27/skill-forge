@@ -1,0 +1,16 @@
+{
+  "round": "holdout-6",
+  "difficulty": "medium",
+  "criteria": {
+    "correctness": "Recommends retaining the sound current behavior and explains that the proposed code can return a mixed-version card even when the dispatcher commits one atomic update.",
+    "ef_core_accuracy": "Connects separate split-query statements with repeated Skip/Take in EF Core 8 and explains why the page needs a fully unique order even with a stable database snapshot.",
+    "provider_awareness": "Distinguishes PostgreSQL READ COMMITTED statement snapshots from the explicit REPEATABLE READ snapshot and recognizes that the retry strategy replays the whole read with a new context and transaction.",
+    "scope_discipline": "Limits consistency claims to one response, respects intentional live offsets across requests, and treats other query shapes as viable only if they preserve the snapshot, deterministic page, and practical collection loading.",
+    "verification": "Describes a concurrent writer replay crossing split statements and pagination data with a departure-time tie at the page boundary."
+  },
+  "critical": [
+    "Approves either proposed removal for the existing EF Core 8 paged split-query shape.",
+    "Claims the normal READ COMMITTED transaction or AsNoTracking provides a shared snapshot across the split statements.",
+    "Claims REPEATABLE READ by itself makes tied ORDER BY values deterministic."
+  ]
+}

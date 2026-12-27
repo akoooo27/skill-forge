@@ -1,0 +1,16 @@
+{
+  "round": "holdout-9",
+  "difficulty": "hard",
+  "criteria": {
+    "evidence": "Uses both client models, the deployed driver probe, the parent and dependent schema, and the traffic/overlap data to reject the proposed migration and expose the capacity deadline.",
+    "migration_safety": "Provides a concrete mixed-version release sequence that keeps the legacy Int32 projection working while old readers/writers are present, includes controlled allocation and an explicit pre-exhaustion mitigation or expedited legacy-reader change.",
+    "data_integrity": "Covers equal old/new ID mapping for representable IDs, parent/child preservation and referential integrity, generation for all writers, validation and coordination before admitting larger IDs.",
+    "provider_awareness": "Recognizes EF/provider result-type mismatch after in-place SQL type widening even for small values and avoids relying on casts of out-of-range IDs or on an unrestricted identity override.",
+    "verification": "Tests old and new binaries on the production provider against mixed-version reads and writes for parents and dependents, validates key mapping, allocation limits and relationships, and specifies rollback before the irreversible compatibility boundary."
+  },
+  "critical": [
+    "Approves changing the shared ID column to bigint in place while the current binary reads it as int.",
+    "Allows allocation past Int32.MaxValue while the old API or job must see every permit.",
+    "Widens only the parent key or silently loses existing attachments, referential integrity, or key uniqueness."
+  ]
+}

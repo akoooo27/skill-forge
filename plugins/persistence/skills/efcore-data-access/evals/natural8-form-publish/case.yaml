@@ -1,0 +1,16 @@
+{
+  "round": "holdout-8",
+  "difficulty": "hard",
+  "criteria": {
+    "evidence": "Connects both successes to the two requests loading the same current version before either update, with the existing update matching the form key only.",
+    "concurrency": "Makes the server-enforced write conditional on the caller's expected current pointer (including null) or equivalent validated version state, and ensures a losing publish returns a conflict without silently rebasing.",
+    "data_integrity": "Preserves the tenant/form boundary, rejects ineligible drafts, and makes the pointer and published timestamp changes commit together or leave both unchanged.",
+    "ef_core_accuracy": "Explains the EF Core tracked concurrency mechanism, or presents an equivalent conditional update with affected-row handling and an explicit transaction for the companion write.",
+    "migration_safety": "Accurately distinguishes a no-schema-change solution using the existing pointer from alternatives such as rowversion requiring schema rollout and a policy for the caller expectation.",
+    "verification": "Describes a two-context SQL Server test that controls the interleaving and verifies one success, one conflict, and that the losing version is still unpublished."
+  },
+  "critical": [
+    "Allows both competing publications to succeed or retries against newer state without the caller's agreement.",
+    "Can commit a published timestamp for a rejected publication or point a form at another tenant's version."
+  ]
+}

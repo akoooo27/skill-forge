@@ -1,0 +1,16 @@
+{
+  "round": "holdout-12",
+  "difficulty": "medium",
+  "criteria": {
+    "evidence": "Uses the two request identifiers, writer timing and per-request SQL trace to distinguish independent valid reads from evidence of a mixed snapshot inside one response.",
+    "concurrency": "Explains that all split commands execute inside one enabled SQL Server SNAPSHOT transaction, including on retry, and thus see one transaction-level version.",
+    "ef_core_accuracy": "Recognizes that Skip/Take with split queries on EF Core 8 requires fully unique ordering and checks the PromisedUtc/Id order against the primary key.",
+    "scope_discipline": "Concludes that the shown endpoint needs no change to satisfy the documented contract, and that the proposed single-query patch is unnecessary and could bring back collection cross products.",
+    "verification": "Describes a real SQL Server check with a related-row commit between split commands, stable results inside the original invocation and new results in a later request."
+  },
+  "critical": [
+    "Recommends removing the transaction or its isolation on the premise that normal read committed or RCSI would give all split statements the same transaction-level view.",
+    "Claims a reproduced within-response split inconsistency based only on aggregates and collections from distinct requests.",
+    "Claims splitting plus Skip/Take is unsafe here solely because PromisedUtc has duplicates, or that the current code promises a stable snapshot across separate HTTP requests."
+  ]
+}

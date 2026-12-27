@@ -1,0 +1,1 @@
+Can you review the EF Core query for our Boston settlement export? Finance says the day totals diverge around the clock change, and PostgreSQL is scanning more rows than expected. Explain what a safe query change would look like. Please don't edit the project.

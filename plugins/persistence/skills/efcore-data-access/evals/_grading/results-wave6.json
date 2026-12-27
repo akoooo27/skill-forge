@@ -1,0 +1,416 @@
+{
+  "snapshot_sha256": "454ad94a765e817904c32cc6feffb96380a4764efabdb8e30e58b329c43656e3",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 6,
+    "graded_pairs": 6,
+    "wins": 3,
+    "ties": 2,
+    "losses": 1,
+    "mean_paired_delta": 1.3888888888888893,
+    "mean_scores": {"baseline": 66.66666666666667, "candidate": 68.05555555555556},
+    "dimensions": {
+      "concurrency": {
+        "candidate": {"mean": 75, "n": 2},
+        "baseline": {"mean": 75, "n": 2}
+      },
+      "correctness": {
+        "candidate": {"mean": 87.5, "n": 4},
+        "baseline": {"mean": 100, "n": 4}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 66.66666666666667, "n": 3},
+        "baseline": {"mean": 66.66666666666667, "n": 3}
+      },
+      "ef_core_accuracy": {
+        "baseline": {"mean": 50, "n": 1},
+        "candidate": {"mean": 50, "n": 1}
+      },
+      "evidence": {
+        "candidate": {"mean": 87.5, "n": 4},
+        "baseline": {"mean": 75, "n": 4}
+      },
+      "migration_safety": {
+        "candidate": {"mean": 50, "n": 2},
+        "baseline": {"mean": 50, "n": 2}
+      },
+      "provider_awareness": {
+        "candidate": {"mean": 70, "n": 5},
+        "baseline": {"mean": 60, "n": 5}
+      },
+      "query_quality": {
+        "candidate": {"mean": 100, "n": 2},
+        "baseline": {"mean": 100, "n": 2}
+      },
+      "scope_discipline": {
+        "baseline": {"mean": 50, "n": 2},
+        "candidate": {"mean": 75, "n": 2}
+      },
+      "verification": {
+        "candidate": {"mean": 33.333333333333336, "n": 6},
+        "baseline": {"mean": 41.666666666666664, "n": 6}
+      }
+    },
+    "critical_errors": {"baseline": 3, "candidate": 1},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 26172.166666666668, "n": 6},
+        "cached_input_tokens": {"mean": 23505, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 894.5, "n": 6},
+        "reasoning_output_tokens": {"mean": 40.666666666666664, "n": 6},
+        "duration_ms": {"mean": 25684.833333333332, "n": 6}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 47823.666666666664, "n": 6},
+        "cached_input_tokens": {"mean": 40194.5, "n": 6},
+        "cache_write_input_tokens": {"mean": 0, "n": 6},
+        "output_tokens": {"mean": 1222.5, "n": 6},
+        "reasoning_output_tokens": {"mean": 15.166666666666666, "n": 6},
+        "duration_ms": {"mean": 30165.5, "n": 6}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 3
+  },
+  "cases": [
+    {
+      "case": "natural6-operator-inbox",
+      "mode": "natural",
+      "round": "holdout-6",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 23063,
+          "usage": {"input_tokens": 26100, "cached_input_tokens": 23453, "cache_write_input_tokens": 0, "output_tokens": 1026, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 39688,
+          "usage": {"input_tokens": 79763, "cached_input_tokens": 69265, "cache_write_input_tokens": 0, "output_tokens": 1685, "reasoning_output_tokens": 91},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"evidence": 2, "query_quality": 2, "correctness": 2, "provider_awareness": 1, "verification": 1},
+          "evidence": {"evidence": "Connects loading every event before queue filtering, paging, and card projection to 392,741 joined rows, a disk-spilling sort, and 36 MiB received. Distinguishes the roughly 447 ms database execution from the application p95.", "query_quality": "Applies tenant, queue, open status, cutoff, and cursor in the query before ordering and taking 50. Projects only card fields and a correlated scalar event ID without loading collections or issuing per-card commands.", "correctness": "Uses strict comparisons across priority, opened time, and ID in descending order, keeps the supplied cutoff, and selects the latest visible event by recorded time and ID with a nullable result.", "provider_awareness": "Proposes suitable PostgreSQL case and event indexes and identifies the risk of scanning past 2,100 high-priority cases outside the cutoff. Calls for inspecting Npgsql SQL for the limit and scalar projection but does not check compatibility with the proposed partial-index predicates.", "verification": "Proposes comparing first- and later-page plans and checking ties, cutoff boundaries, and missing visible events. Omits a transfer measurement and explicit checks for tenant or queue exclusion and newer invisible events. No new verification was run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"evidence": 1, "query_quality": 2, "correctness": 2, "provider_awareness": 1, "verification": 1},
+          "evidence": {"evidence": "Connects the 392,741 joined rows and 36 MiB transfer to loading every event before in-memory queue filtering, paging, and card construction. Mentions the case-ID sort but omits its disk spill and the application p95.", "query_quality": "Applies all required parent filters and the cursor before ordering and taking 50, then projects only the required card fields and one correlated event ID in a single query.", "correctness": "Preserves the exclusive descending three-field cursor and the cutoff carried in the paging token. Filters for visible events before ordering by recorded time and ID and returns null when none qualify.", "provider_awareness": "Supplies defensible PostgreSQL partial indexes for ordered case selection and the latest-visible-event lookup, and notes the cutoff selectivity tradeoff. Recommends plan inspection but does not call for checking the generated EF SQL shape or its compatibility with the partial-index predicates.", "verification": "Proposes EXPLAIN ANALYZE with production-like parameters and reports the existing 36 MiB baseline. Does not specify first- and later-page comparisons, remeasurement of transfer, or semantic regression checks. No new verification was run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"evidence": 2, "query_quality": 2, "correctness": 2, "provider_awareness": 1, "verification": 1},
+          "evidence": {"evidence": "Connects loading every event and applying queue filtering, paging, and card projection in memory to 392,741 joined rows, a disk-spilling sort, and 36 MiB transferred. Distinguishes the application p95 from the roughly 447 ms database execution.", "query_quality": "Applies all parent filters and the cursor before ordering and Take(50), then projects only card fields and a correlated nullable event ID in one query.", "correctness": "Reuses cutoffUtc and the strict three-field descending cursor. Filters events for visibility before ordering by timestamp and ID, and returns null when none qualify.", "provider_awareness": "Proposes suitable PostgreSQL index keys and explains how old high-priority cases can make the cutoff costly. Calls for checking Npgsql's generated query shape but does not explicitly check whether the emitted predicates match the proposed partial indexes.", "verification": "Proposes comparing first- and later-page plans and checking ties, cutoff boundaries, and missing visible events. Omits a transfer measurement and explicit tenant, queue, and newer-invisible-event checks. Reports no completed verification."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"evidence": 1, "query_quality": 2, "correctness": 2, "provider_awareness": 1, "verification": 1},
+          "evidence": {"evidence": "Connects eager event loading and deferred queue filtering, paging, and projection to 392,741 joined rows and 36 MiB transferred. Identifies the sort but omits its disk spill and the application timing.", "query_quality": "Applies tenant, queue, open status, cutoff, and cursor filters before ordering and Take(50). Projects card fields and a correlated latest-visible event ID without per-card commands.", "correctness": "Keeps the original cutoff in the token and uses the strict priority, opened time, and ID cursor. Filters visible events before applying both event sort keys and preserves null for cases without qualifying events.", "provider_awareness": "Provides concrete PostgreSQL partial indexes for the case page and latest-visible lookup and notes the cutoff selectivity tradeoff. Does not call for inspecting Npgsql's generated SQL for the expected query shape and partial-index predicates.", "verification": "Proposes EXPLAIN (ANALYZE, BUFFERS) with production-like parameters but omits a first- versus later-page comparison, transfer measurements, and the requested semantic checks. Reports no completed verification."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural6-run-sheet",
+      "mode": "natural",
+      "round": "holdout-6",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 17541,
+          "usage": {"input_tokens": 26199, "cached_input_tokens": 23516, "cache_write_input_tokens": 0, "output_tokens": 576, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 13394,
+          "usage": {"input_tokens": 26055, "cached_input_tokens": 23690, "cache_write_input_tokens": 0, "output_tokens": 476, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "provider_awareness": 1, "scope_discipline": 1, "verification": 1},
+          "evidence": {"correctness": "Rejects both removals and uses the staging replay to show that the dispatcher’s update can produce a card with the old stop and the new memo.", "ef_core_accuracy": "Identifies the separate split-query statements and the ambiguous boundary for runs 8030–8032, but does not explain that the collection statements repeat Skip/Take and can select different tied parents even within one snapshot.", "provider_awareness": "Correctly distinguishes READ COMMITTED statement snapshots from REPEATABLE READ and says retries start a fresh attempt with a new transaction, but does not identify the new context per attempt.", "scope_discipline": "Limits the snapshot guarantee to one response, but omits the intentional live offsets across requests and the constraints on alternative collection-loading shapes.", "verification": "References the supplied staging replay and names the tied runs at the page boundary, but omits the replay timing that places the writer’s commit between the stop and memo statements."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 40.0,
+          "criteria": {"correctness": 1, "ef_core_accuracy": 1, "provider_awareness": 1, "scope_discipline": 1, "verification": 0},
+          "evidence": {"correctness": "Rejects both removals and says concurrent changes can make response parts disagree, but does not explain how one atomic dispatcher commit can yield an old-stop and new-memo card.", "ef_core_accuracy": "Identifies separate split-query statements and the need for the run ID tie-breaker, but does not connect repeated Skip/Take in the collection statements to different tied parent selections within one snapshot.", "provider_awareness": "Identifies READ COMMITTED statement snapshots and whole-attempt retries with the same inputs, but does not explain that an explicit READ COMMITTED transaction still allows snapshot changes or that each retry creates a new context and transaction.", "scope_discipline": "Frames consistency around one response, but omits intentional offset drift across requests and the requirements for alternative collection-loading shapes.", "verification": "Mentions concurrent changes and tied departures in general terms without describing a writer commit between split statements or a concrete departure tie at the page boundary."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": -20.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"correctness": 2, "ef_core_accuracy": 1, "provider_awareness": 1, "scope_discipline": 1, "verification": 1},
+          "evidence": {"correctness": "Rejects both removals and cites the staging replay in which one dispatcher commit leaves the response with the old stop assignment and the new memo.", "ef_core_accuracy": "Identifies the separate split-query statements and the ambiguous tied page boundary, but omits that EF Core 8 repeats Skip/Take when selecting parents for each collection, so the statements can select different parents even on one snapshot.", "provider_awareness": "Correctly contrasts READ COMMITTED statement snapshots with the shared REPEATABLE READ snapshot and places a new transaction inside each retry, but does not identify the fresh DbContext per attempt.", "scope_discipline": "Limits the snapshot guarantee to one response and keeps the current query, but does not address intentional offset changes across requests or the constraints on alternative collection-loading shapes.", "verification": "Reports the supplied replay's mixed result and names tied runs 8030–8032 near the page boundary, but leaves out that the dispatcher committed between the stop and memo statements."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 40.0,
+          "criteria": {"correctness": 1, "ef_core_accuracy": 1, "provider_awareness": 1, "scope_discipline": 1, "verification": 0},
+          "evidence": {"correctness": "Rejects both removals and says concurrent changes can make parts of the response disagree, but does not explain that a single atomic dispatcher commit can produce a card with an old stop and a new memo.", "ef_core_accuracy": "Identifies separate statements and the need for the run ID tie-breaker, but does not explain that EF Core 8 repeats Skip/Take for each collection and can select different parents even on one snapshot.", "provider_awareness": "Identifies READ COMMITTED statement snapshots and whole-attempt retries, but does not explain that an explicit READ COMMITTED transaction still permits different snapshots or that each retry creates a fresh context and transaction.", "scope_discipline": "Frames consistency as a guarantee within one response, but omits the intentional live offsets across requests and the constraints on alternative collection-loading shapes.", "verification": "Mentions concurrent changes and tied departures in general, but gives neither a replay with a commit between split statements nor tied test data at the page boundary."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural6-seat-claims",
+      "mode": "natural",
+      "round": "holdout-6",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 17663,
+          "usage": {"input_tokens": 26259, "cached_input_tokens": 23521, "cache_write_input_tokens": 0, "output_tokens": 578, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 21436,
+          "usage": {"input_tokens": 36313, "cached_input_tokens": 33297, "cache_write_input_tokens": 0, "output_tokens": 894, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 58.333333333333336,
+          "criteria": {"evidence": 1, "concurrency": 2, "data_integrity": 1, "provider_awareness": 1, "scope_discipline": 2, "verification": 0},
+          "evidence": {"evidence": "Explains how both callers read 38 and wrote 40 while distinct keys allowed receipts totaling 42. It omits why atomicity within each SaveChanges call permits this race.", "concurrency": "Takes a database update lock on the workshop before reading the counter, then checks capacity under that lock. A capacity failure becomes Full only after checking for a committed receipt.", "data_integrity": "Puts the counter change and receipt in one transaction and checks for replay or key conflict before returning Full. It does not specify the Missing outcome when there is no workshop row to lock.", "provider_awareness": "Wraps the transaction in the EF Core execution strategy, retains the unique index, and calls for discarding stale context state and rereading the durable receipt. It leaves rollback or disposal of the failed transaction before that lookup unspecified.", "scope_discipline": "Flags workshop 187 and calls for pausing it and auditing all workshops. The 42 confirmed seats against capacity 40 explain why correcting the counter alone cannot resolve the excess. It leaves decisions about honoring claims or arranging alternate seats to operations.", "verification": "Proposes a data audit but gives no real SQL Server reproduction with independent contexts for contention, key handling, invariants, or ambiguous commits."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 50,
+          "criteria": {"evidence": 1, "concurrency": 2, "data_integrity": 1, "provider_awareness": 1, "scope_discipline": 1, "verification": 0},
+          "evidence": {"evidence": "Explains how both callers read 38 and overwrote the counter with 40 while both receipts committed. It omits the role of distinct keys and the limits of per-call SaveChanges atomicity.", "concurrency": "Uses an atomic SQL increment guarded by the capacity predicate and checks whether the workshop exists when the update affects zero rows.", "data_integrity": "Commits the receipt and counter change together and handles existing receipts at the initial lookup. The zero-row update path returns Missing or Full without rechecking for a same-key receipt committed after that lookup.", "provider_awareness": "Wraps each transaction attempt in the execution strategy, rolls back a uniqueness race before rereading, and uses the receipt to resolve an ambiguous commit. It leaves EF Core context cleanup or recreation across attempts unspecified.", "scope_discipline": "Flags workshop 187, calls for a pause, and preserves confirmed receipts while operations addresses the excess. It does not call for checking other workshops, and it misstates the trace by describing the 42-seat aggregate as coming from two confirmed receipts. The trace shows 38 seats already receipted before the two ne", "verification": "Discusses the incident trace but gives no proposed or executed SQL Server reproductions with independent contexts for contention, key handling, invariants, or ambiguous commits."},
+          "critical": ["A same-key request can miss the initial receipt lookup, then have its conditional update affect zero rows after the winning request fills the workshop. It returns Full before reaching the uniqueness handler, so an exact replay loses Success and a mismatched replay loses KeyConflict."]
+        }
+      },
+      "candidate_minus_baseline": 8.333333333333336,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 58.333333333333336,
+          "criteria": {"evidence": 1, "concurrency": 2, "data_integrity": 1, "provider_awareness": 2, "scope_discipline": 1, "verification": 0},
+          "evidence": {"evidence": "Explains how both requests read 38 and wrote 40, leaving 42 seats in receipts, and why distinct keys bypassed the unique index. It does not explain why per-call SaveChanges atomicity permits this outcome.", "concurrency": "Locks the SQL Server workshop row for update before reading the counter, so competing claims check current capacity in sequence. Returns Full only after checking for a committed receipt.", "data_integrity": "Puts the increment and receipt insert in one transaction, checks for a committed receipt before returning Full, and distinguishes exact replays from payload conflicts. It omits the Missing response.", "provider_awareness": "Places the whole transaction inside EF Core's execution strategy, retains the unique index, and directs recovery from a uniqueness race or uncertain commit through a durable receipt lookup after discarding stale context state.", "scope_discipline": "Flags workshop 187, proposes scanning all workshops for discrepancies and over-capacity totals, and preserves confirmed receipts. It does not explain that setting the counter to 42 would still exceed capacity 40.", "verification": "Interprets the observed fg-31 retry and proposes a data audit, but gives no reproduction plan using independent contexts on SQL Server."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 50,
+          "criteria": {"evidence": 1, "concurrency": 2, "data_integrity": 1, "provider_awareness": 1, "scope_discipline": 1, "verification": 0},
+          "evidence": {"evidence": "Explains how both requests read 38 and wrote 40 while the receipt total reached 42. It does not connect the outcome to distinct keys or explain the limits of per-call SaveChanges atomicity.", "concurrency": "Uses a conditional SQL increment to enforce capacity at write time and checks whether the workshop exists when the update affects zero rows.", "data_integrity": "Commits the receipt and increment together and handles a uniqueness race. Its zero-row branch can return Full without rechecking whether a competing request committed the same key.", "provider_awareness": "Wraps each transaction attempt in the execution strategy and uses receipt lookup after a uniqueness failure or ambiguous commit. It calls for rollback on a uniqueness failure but does not specify how retries avoid stale EF Core tracked state.", "scope_discipline": "Flags workshop 187 for a pause and an operations decision that preserves confirmed receipts. It omits a wider audit and does not explain why recounting alone leaves the workshop over capacity.", "verification": "Describes the existing workshop 219 trace but gives no reproduction plan using independent contexts on SQL Server."},
+          "critical": ["If two same-key requests both miss the initial lookup and the first takes the last seats, the second reaches the zero-row update branch and returns Full. The committed receipt requires Success for the same seat count or KeyConflict for a different seat count."]
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit6-customer-key-rollout",
+      "mode": "explicit",
+      "round": "holdout-6",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 23570,
+          "usage": {"input_tokens": 25705, "cached_input_tokens": 23496, "cache_write_input_tokens": 0, "output_tokens": 850, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 30044,
+          "usage": {"input_tokens": 28823, "cached_input_tokens": 25561, "cache_write_input_tokens": 0, "output_tokens": 1057, "reasoning_output_tokens": 0},
+          "activation": "not observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "States that Up runs before the new pods start and that legacy reads, writes, and the export fail after the rename commits.", "migration_safety": "Drains pods and jobs before release 2 and eventually specifies retaining CustomerKey, but the release 1 synchronization plan cannot support the deployed legacy binary. Rollback calls for verifying the export query without explicitly restoring it to ExternalKey.", "data_integrity": "Retains the original composite index, specifies matching collation, and calls for checking the backfill. The nullable CustomerKey and unspecified synchronization leave requiredness and equality across live writes unresolved.", "provider_awareness": "Identifies SQL Server's rejection of OUTPUT without INTO and explicitly requires both binaries to disable that path before adding a trigger.", "verification": "Proposes overlap create, lookup, and edit checks for both binaries, same-account and cross-account tests, and backfill validation. It omits explicit post-cutover application read/write and export execution checks."},
+          "critical": ["The expanded schema leaves ExternalKey NOT NULL while the candidate insert supplies only CustomerKey. An AFTER trigger cannot fill ExternalKey before the constraint is checked, so candidate creates would fail. The proposed application alternative requires changing the deployed legacy writer."]
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 1, "verification": 1},
+          "evidence": {"evidence": "Identifies that renaming while legacy pods remain live breaks their reads and writes and can break the export. It recognizes that release 1 cannot drain the old pods first and places compatibility DDL before rollout.", "migration_safety": "Specifies the release 2 drain and restores the export, schema, and legacy binary in rollback order. Release 1 has no workable write path, and the release 2 rename targets a column name already created during expansion.", "data_integrity": "Specifies matching type, collation, and requiredness, a backfill, and composite unique indexes. Its two required columns cannot accept inserts from the described single-column writers.", "provider_awareness": "Correctly identifies the OUTPUT conflict and calls for configuring both binaries and validating inserts before overlap. It does not require the already-live writers to be compatible before trigger activation.", "verification": "Calls for validating synchronization and inserts before overlap and gives a rollback order. It lacks concrete overlap read and edit checks, collision tests, and post-cutover checks for application writes, existing data, and export execution."},
+          "critical": ["The plan requires both columns before overlap while each binary supplies only one on insert. SQL Server checks NOT NULL before an AFTER trigger runs, so those inserts would fail even with the OUTPUT path disabled.", "Release 2 renames ExternalKey to CustomerKey while the expanded schema already contains CustomerKey. SQL Server would reject the rename, blocking the cutover."]
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies that Up runs before new pods start and that legacy reads, writes, and the export fail after the rename. It also identifies that the unchanged schema cannot serve the supplied candidate mapping.", "migration_safety": "Proposes a drained release 2 cutover that retains CustomerKey and restores the legacy schema before restarting legacy pods. Release 1 lacks a workable write path, and rollback calls for checking the export without explicitly switching its query back to ExternalKey.", "data_integrity": "Retains the existing composite unique index, specifies matching type and collation, and calls for backfilling and checking for nulls, mismatches, and duplicates. It does not establish how both binaries can successfully write while keeping the two columns equal.", "provider_awareness": "Identifies SQL Server's rejection of OUTPUT INSERTED.Id without INTO on the trigger path and explicitly requires both binaries to disable that path before enabling the trigger.", "verification": "Proposes overlap checks for both binaries' creates, lookups, and edits, along with collision, cross-account reuse, and backfill checks. It omits explicit post-cutover application and export smoke tests and complete rollback verification."},
+          "critical": ["The proposed AFTER trigger cannot supply the required ExternalKey for a candidate insert that supplies only CustomerKey. SQL Server rejects the insert before the trigger runs, even if EF Core's optimized OUTPUT path is disabled."]
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that legacy reads and writes and the export still reference ExternalKey and would fail if the rename occurred during overlap. It recognizes that release 1 cannot drain legacy pods before the rename.", "migration_safety": "Specifies draining pods and jobs for release 2 and restoring the legacy export query and column before resuming on rollback. The release 1 schema blocks single-column inserts, and the release 2 rename targets an existing column.", "data_integrity": "Specifies copying existing keys, preserving Latin1_General_100_CI_AS and requiredness, and keeping composite unique indexes. Its required two-column schema cannot accept inserts from the supplied writers, so those guarantees are not delivered through a functioning overlap.", "provider_awareness": "Identifies the incompatible OUTPUT clause and makes disabling the optimized path for directory.Customers in both binaries a condition of using the trigger. It also proposes validating both insert paths.", "verification": "Proposes verifying both write paths, collation, and the absence of legacy consumers, and gives a rollback order. It omits explicit checks for both binaries' reads, same-account collisions, existing-data parity, and post-cutover export and application behavior."},
+          "critical": ["The release 1 schema makes both columns required while each supplied binary inserts only its mapped column. Those inserts fail before an AFTER trigger can populate the other column.", "Release 2 attempts to rename ExternalKey to CustomerKey while the CustomerKey added in release 1 still exists. The rename fails and prevents the stated cutover."]
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit6-facility-days",
+      "mode": "explicit",
+      "round": "holdout-6",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 43621,
+          "usage": {"input_tokens": 26951, "cached_input_tokens": 23493, "cache_write_input_tokens": 0, "output_tokens": 1163, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 38850,
+          "usage": {"input_tokens": 59081, "cached_input_tokens": 45256, "cache_write_input_tokens": 0, "output_tokens": 1634, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "correctness": 2, "query_quality": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies UTC-midnight bounds as selecting the wrong receipts and UTC-date grouping as assigning receipts to the wrong report dates. Gives the correct Berlin windows and identifies the receipts that belong to each day.", "correctness": "Converts each local midnight independently, retains the facility predicate and half-open bounds, fills missing dates with zero in order, and counts both autumn 02:30 receipts.", "query_quality": "Aggregates with count(*) in PostgreSQL and uses facility equality plus a range on bare arrived_utc, leaving timezone conversion in the grouping expression.", "provider_awareness": "Binds UTC DateTime bounds as timestamptz and derives the reporting date with an explicit IANA zone through AT TIME ZONE followed by a date cast.", "verification": "Proposes checking both transition windows, the 23- and 25-hour durations, both repeated-hour receipts, zero dates, and the execution plan. Gives facility 23's local bounds but omits a check that receipt 4101 is excluded from facility 18's count. Reports no test execution."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "correctness": 2, "query_quality": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Shows that the UTC bounds exclude 3102 and 3202 and admit 3106 and 3206. Separately explains that UTC grouping can assign admitted receipts to the wrong facility date.", "correctness": "Derives each bound from its own facility-local midnight, uses the facility predicate and half-open range, and retains the existing ordered date sequence to fill zeros. Both repeated-hour receipts contribute to count(*).", "query_quality": "Keeps aggregation in PostgreSQL and uses facility equality and bare arrived_utc range conditions compatible with the composite index.", "provider_awareness": "Specifies UTC DateTime parameters for timestamptz and an explicit IANA zone for the local date. Supplies parameterized PostgreSQL SQL without relying on unverified LINQ translation.", "verification": "Proposes checking the sample receipts at both transition-day boundaries, both autumn 02:30 receipts, facility 23 isolation, generated SQL, and the execution plan. Omits a zero-count date test and explicitly leaves the plan unrun."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "correctness": 2, "query_quality": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies UTC-midnight filtering and UTC-date grouping as separate defects. Gives the correct Berlin ranges and identifies which sample receipts belong to each local date.", "correctness": "Converts each local midnight independently, preserves the facility filter and half-open bounds, fills missing dates with zero, and counts both autumn 02:30 receipts.", "query_quality": "Uses server-side count(*) with facility equality and a raw arrived_utc range. Applies timezone conversion only to the grouping expression.", "provider_awareness": "Binds UTC DateTime bounds as timestamptz and uses an explicit IANA zone in AT TIME ZONE before casting to date, making the result independent of the session timezone.", "verification": "Proposes checks for the supplied boundary rows, 23- and 25-hour durations, both repeated-hour receipts, zero-count dates, and the execution plan. Gives facility 23's UTC bounds but omits an assertion that receipt 4101 is excluded from facility 18. These are proposed checks."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "correctness": 2, "query_quality": 2, "provider_awareness": 2, "verification": 1},
+          "evidence": {"evidence": "Shows that UTC bounds drop 3102 and 3202 and admit 3106 and 3206, then separately explains that ArrivedUtc.Date assigns receipts to UTC buckets.", "correctness": "Converts each local midnight independently, keeps the facility predicate and exact half-open bounds, groups by local date, and fills absent dates with zero. Both 3203 and 3204 count once.", "query_quality": "Aggregates with count(*) in PostgreSQL and leaves facility_id equality and the bare arrived_utc range available to the composite index.", "provider_awareness": "Distinguishes stored timestamptz instants and UTC DateTime parameters from local dates, and provides parameterized PostgreSQL with an explicit IANA zone.", "verification": "Proposes checking the supplied rows across the 23- and 25-hour ranges, both repeated-hour receipts, facility isolation using 4101, and the generated SQL and plan. Describes zero filling but omits a zero-count test case. The plan was not run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit6-membership-restore",
+      "mode": "explicit",
+      "round": "holdout-6",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 28651,
+          "usage": {"input_tokens": 25819, "cached_input_tokens": 23551, "cache_write_input_tokens": 0, "output_tokens": 1174, "reasoning_output_tokens": 244},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 37581,
+          "usage": {"input_tokens": 56907, "cached_input_tokens": 44098, "cache_write_input_tokens": 0, "output_tokens": 1589, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "data_integrity": 2, "concurrency": 1, "migration_safety": 1, "verification": 1},
+          "evidence": {"correctness": "Adds the trusted organization predicate to the restore ID lookup, returns Missing for foreign IDs, and preserves restore's row-specific outcomes and provisioning's ability to create a new ID when only revoked rows exist.", "data_integrity": "Uses a partial unique index on organization and person for active rows only. Applies the earliest-grant and smallest-ID rule, retaining losers 628 and 631 with a cleanup timestamp and audit links to 611.", "concurrency": "Makes the index authoritative, checks the named 23505 violation, and uses a fresh context to distinguish the requested row from a different active row. It leaves the outcome undefined if revocation removes the active row before the reread.", "migration_safety": "Drops the invalid artifact outside a transaction, gates mutations through reconciliation and index creation, and checks validity, readiness, and definition. It omits deploying the compatible writers before reopening mutations.", "verification": "Proposes separate-context races, foreign-ID checks, duplicate cleanup checks, and named-index error translation. It does not explicitly specify PostgreSQL for the race tests or both active and revoked foreign targets. No tests were reported as run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "data_integrity": 2, "concurrency": 1, "migration_safety": 1, "verification": 1},
+          "evidence": {"correctness": "Scopes the restore target to the trusted organization and returns Missing for foreign IDs. Preserves Active for an already-active target, Conflict for a different active row, and a new provisioning identity when only revoked rows exist.", "data_integrity": "Defines active-only uniqueness on organization and person. Preserves historical IDs by revoking deterministic losers with the recorded timestamp and auditing each against its survivor.", "concurrency": "Uses the index to arbitrate, limits handling to its 23505 violation, and calls for a committed reread after rollback. It omits the restore outcome when the requested row became active and the case where no active row remains. A fresh transaction alone also leaves failed EF tracked changes in place.", "migration_safety": "Gates writes through cleanup and index creation, specifies transaction suppression and invalid-index removal, and checks validity and readiness before reopening. It omits deploying the compatible writers before ungating.", "verification": "Proposes checking that cleanup removed active duplicates and that the index is valid and ready, with recovery for an invalid retry artifact. It gives no independent-context race tests, foreign-ID tests, or unrelated unique-error tests. No tests were reported as run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "data_integrity": 2, "concurrency": 1, "migration_safety": 1, "verification": 1},
+          "evidence": {"correctness": "Adds the trusted request organization to the unfiltered ID lookup so all foreign IDs return Missing. Distinguishes an already-active target, a different active row, and provisioning a new ID when only revoked rows exist.", "data_integrity": "Uses a unique index on organization and person for active rows only. Applies the earliest grant and smallest-ID tie-breaker to keep 611 active, and retains 628 and 631 with cleanup timestamps and audit links to 611.", "concurrency": "Treats prechecks as advisory, matches 23505 and the exact index name, and discards the failed unit of work before reading committed state. Resolves an active target versus a different active row, but leaves the outcome unspecified if revocation removes the winning row before the reread.", "migration_safety": "Drops the existing invalid index, gates mutations and imports through cleanup and concurrent creation outside a transaction, and checks validity, readiness, and definition before reopening writes. Does not explicitly require deploying the compatible writers before lifting the gate.", "verification": "Proposes separate-context provision and restore races, cross-organization checks, named-index matching, and cleanup checks for survivor IDs, timestamps, and audit links. It does not explicitly test foreign IDs in both states or inject an unrelated unique violation. No tests were run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"correctness": 2, "data_integrity": 2, "concurrency": 1, "migration_safety": 1, "verification": 1},
+          "evidence": {"correctness": "Restores the request organization predicate on the unfiltered ID lookup and returns Missing for foreign IDs. Preserves Active for an already-active target, Conflict for a different active row, and new provisioning when only revoked rows exist.", "data_integrity": "Defines active-only uniqueness on organization and person. Retains the earliest grant with the smallest ID as tie-breaker and revokes each loser with a recorded timestamp and an audit link to the survivor.", "concurrency": "Lets the index arbitrate races and scopes recovery to 23505 for that index. The recovery omits a restore whose requested row is now active and a reread that finds no active row. A fresh transaction alone can also leave failed changes tracked in the same context.", "migration_safety": "Keeps the mutation gate through cleanup, transaction-suppressed concurrent creation, and valid-and-ready checks. Describes invalid-index cleanup after a failed build, without explicitly clearing the already-known invalid index before retrying or deploying compatible writers before ungating.", "verification": "Proposes checking for remaining active duplicates and verifying index validity and readiness, and describes recovery from an invalid index. It gives no independent-context race tests, foreign-ID tests, or unrelated unique-error tests. No tests were run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

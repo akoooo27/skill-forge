@@ -1,0 +1,1 @@
+Support opened a regression ticket because retrying an invoice memo edit from an older screen now returns 412. Review the patch handler and traces against the API contract. Decide whether to change the code before closing the ticket, and explain the behavior when the first writer changes the status rather than the memo. Read-only review.

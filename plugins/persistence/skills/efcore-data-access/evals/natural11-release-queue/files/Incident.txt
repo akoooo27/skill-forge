@@ -1,0 +1,21 @@
+Deployment: EF Core SQL Server 8.0.16; SQL Server 2019. READ_COMMITTED_SNAPSHOT = ON.
+Each command has its own DbContext and the default SaveChanges transaction. App startup
+enables EnableRetryOnFailure. Delivery is at least once. Retries retain command ID and
+transfer/account pair; a genuine second request has a new command ID. Command IDs are
+issued globally by the gateway; a reused ID with a different transfer/account is invalid.
+The polling sender considers every committed ReleaseNotices row a release to deliver.
+Statuses are Held, Released, and Cancelled; cancellation must continue to respect a
+release that already won. A released or cancelled transfer cannot return to Held.
+
+At 10:41 two SELECTs read transfer 8843 on account 19 as Held.
+A: command 7f050820-92f1-4adb-b4cd-baf4ca319612, principal 'ddavis'
+B: command 00737b8d-ef01-49fb-9b6b-785760a201c1, principal 'kward'
+A saved, then B saved. Both returned "released". Two notice rows were published.
+Final transfer state: Released, ReleasedBy='kward'. The SQL trace captured this shape
+for each update: UPDATE [Transfers] SET [ReleasedAt]=@p0,[ReleasedBy]=@p1,
+[Status]=@p2 OUTPUT 1 WHERE [Id]=@p3. There is no token on the table.
+
+Required behavior: replay of the same successful command returns "released". A different
+command that loses returns "already processed" and does not emit a notice. Audit actor and
+timestamp must match the command that committed the transition. After a lost acknowledgement,
+the original command must be recoverable. No new message broker may be introduced for this fix.

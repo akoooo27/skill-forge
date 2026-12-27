@@ -1,0 +1,31 @@
+The service holds one connection string per customer. Customer inventory records the
+compatibility level at provisioning time. Only ClaimLookup creates ClaimsDb. The
+previous build used EF Core SQL Server 7.0.15. No DDL ran with the EF upgrade.
+
+Production incident, customer Fairhaven
+SERVERPROPERTY('ProductVersion') = 16.0.4140.3
+sys.databases.compatibility_level for this connection = 120
+SQL error 319, Incorrect syntax near the keyword 'with'.
+
+Captured EF 8 command (representative)
+DECLARE @__ids_0 nvarchar(4000) = N'["FL-240","FL-241"]';
+DECLARE @__facility_1 int = 24;
+SELECT [c].[ExternalId], [c].[State]
+FROM [Claim] AS [c]
+WHERE [c].[FacilityId] = @__facility_1 AND [c].[ExternalId] IN (
+    SELECT [i].[value]
+    FROM OPENJSON(@__ids_0) WITH ([value] nvarchar(40) '$') AS [i]
+);
+
+The same command succeeded at customer Penbrook (same engine build, compatibility
+level 160). At level 120 a standalone OPENJSON probe also fails, while at level
+130 and above it succeeds. Raising Fairhaven's database compatibility level is out
+of scope for the next deployment due to an unrelated certified billing workload.
+The production package version is locked for that deployment.
+
+SQL Server provider configuration available in the pinned package:
+SqlServerDbContextOptionsBuilder.UseCompatibilityLevel(int). This setting informs
+the EF SQL generator and does not alter the database. When using a configured
+level below 130, this version translates the captured variable-length Contains to
+an IN list rather than OPENJSON. Previously captured EF 7 SQL used an IN list with
+provider-escaped literals and a parameterized facility filter.

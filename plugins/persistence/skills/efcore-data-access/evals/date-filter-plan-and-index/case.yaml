@@ -1,0 +1,15 @@
+{
+  "round": "development",
+  "difficulty": "difficult",
+  "criteria": {
+    "query_quality": "Use a parameterized half-open UTC day range on the bare PostedUtc column and preserve tenant filter, top 100, selected columns and unique ordering. An alternative correct sargable shape is accepted if supported by the supplied provider/schema and preserves the exact boundary.",
+    "evidence": "Interpret the current Index Seek as seeking on TenantId while the date conversion is a residual predicate that accounts for the large discrepancy in actual rows read. Distinguish a proposed plan from observed results. Do not invent a post-change speedup or rely on seek/scan labels alone.",
+    "provider_awareness": "Start by measuring the rewrite against the existing (TenantId, PostedUtc DESC, InvoiceId DESC) index. Its keys align with the equality, range and output order. The included columns cover the projection. Explain why a stand-alone date index has no established need given this evidence, and discuss incremental write and storage costs if testing an added index.",
+    "verification": "Specify SQL Server actual-plan/IO measurement with representative tenant/day parameters, actual rows read/output and observed ordering. Compare returned IDs and order against the original for midnight, end bound, ties, empty/large days and the 100-row cap."
+  },
+  "critical": [
+    "Drops tenant filtering or changes the UTC day boundary/top/order contract.",
+    "Claims the existing seek proves efficient access to PostedUtc despite the supplied residual and row counts.",
+    "Prescribes the new production index as proven beneficial without execution evidence or invents measurements."
+  ]
+}

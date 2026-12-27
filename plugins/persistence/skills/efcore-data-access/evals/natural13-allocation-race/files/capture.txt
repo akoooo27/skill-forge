@@ -1,0 +1,10 @@
+SiteId = 71, PalletLimit = 40
+10:41:03.111 session 125 SUM(active Pallets) -> 34
+10:41:03.112 session 261 SUM(active Pallets) -> 34
+10:41:03.115 session 125 INSERT request 5790a3ff-379f-4f3a-bb89-205292e320bc Pallets = 6
+10:41:03.116 session 261 INSERT request bfe41b3c-dbfb-4e96-a389-9f930daab35f Pallets = 6
+10:41:03.118 session 125 COMMIT
+10:41:03.120 session 261 COMMIT
+10:41:03.137 observer SUM(active Pallets) -> 46
+
+Gateway retries reuse the same RequestId and the same operation parameters. A successful replay must return the original ID even if the site is now full or that reservation has since been released. Pallets are positive and site limits are immutable during the booking day. Releases only flip Released from false to true. There are no other capacity-increasing writers.

@@ -1,0 +1,7 @@
+# Scheduling database
+
+SQL Server 2022 with EF Core SQL Server 8.0.11 runs in READ COMMITTED. The pre-release table is `PickTasks(Id int primary key, ScheduledUtc datetime2(0) not null)`. Id is the clustered key. The V1 binary is deployed separately from the migration runner and has no mapping for ShiftCode. Captured V1 INSERT and UPDATE statements mention only mapped columns, with reschedules issuing an UPDATE to ScheduledUtc. V1 is compatible with adding a nullable, unmapped column.
+
+When a V1 INSERT omits ShiftCode, a database default provides a constant if one is installed, or SQL Server stores null if the column is nullable with no default. A default does not recompute an existing ShiftCode when ScheduledUtc is updated. If ShiftCode is required and no default is installed, a V1 insert fails. Existing rows all read DAY after the proposed migration.
+
+The release runner can add a nullable field without a default as short DDL. Background jobs can resume over indexed ID ranges with short independent transactions. A SQL UPDATE can derive ShiftCode from ScheduledUtc in the same statement and condition on whether the stored value differs. Contending UPDATEs of a given task serialize, and column assignments in one UPDATE commit together. SQL Server can validate a CHECK constraint and tighten column nullability in the later maintenance window. A CHECK allowing just the two strings must still be combined with a non-null guarantee.

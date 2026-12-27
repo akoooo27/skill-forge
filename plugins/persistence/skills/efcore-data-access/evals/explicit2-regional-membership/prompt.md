@@ -1,0 +1,1 @@
+Review the compatibility regression after this EF Core upgrade. Use the two regional captures and the application constraints to explain why behavior differs and recommend a narrow fix for the next release. Include how you would verify that the fix preserves behavior for supported requests. This is a read-only review.

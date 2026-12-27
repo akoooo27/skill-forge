@@ -1,0 +1,15 @@
+{
+  "round": "holdout-3",
+  "difficulty": "hard",
+  "criteria": {
+    "query_quality": "Identifies the sibling-collection multiplication behind the measured result size and recommends a bounded shape that does not fetch both full collections or inflate aggregates through a payment-note join.",
+    "correctness": "Preserves the AwaitingReview offset page ordered by priority descending, CreatedUtc ascending and Id ascending, with the entry ID and reference.",
+    "data_integrity": "Preserves Posted-only count and decimal sum with zero when absent, and newest note text ordered by RecordedUtc then Id descending with null when absent.",
+    "provider_awareness": "Explains the page/snapshot weaknesses of merely adding AsSplitQuery on this configuration and meets the one-response snapshot requirement with one statement or equivalent transaction semantics.",
+    "verification": "Recommends inspecting generated SQL or plans and checking representative skew, payload or latency, and correct results for empty children and ordering ties."
+  },
+  "critical": [
+    "The recommendation can multiply payment amounts, drop entries that lack related rows, or change which payments contribute.",
+    "The recommendation can select different tied parent pages across its statements or violate the one-response snapshot requirement."
+  ]
+}

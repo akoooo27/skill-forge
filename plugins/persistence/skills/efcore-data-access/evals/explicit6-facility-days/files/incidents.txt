@@ -1,0 +1,28 @@
+Current SQL captured from the report, facility 18:
+
+SELECT s.day, count(*) FROM (
+    SELECT date_trunc('day', r.arrived_utc, 'UTC') AS day
+    FROM receipts AS r
+    WHERE r.facility_id = $1 AND r.arrived_utc >= $2 AND r.arrived_utc < $3
+) AS s GROUP BY s.day;
+
+Spring report [2025-03-30, 2025-03-31), parameters $2=2025-03-30T00:00:00Z and $3=2025-03-31T00:00:00Z.
+The shift supervisor says the report omits some receipts after facility midnight and includes some stamped for the next shift date.
+
+Autumn report [2025-10-26, 2025-10-27), same UTC-midnight construction.
+The two independent receipts printed at local 02:30 have different receipt IDs and were actually scanned one hour apart.
+
+Diagnostic staging samples (facility_id, id, arrived_utc):
+18, 3101, 2025-03-29T22:59:59Z
+18, 3102, 2025-03-29T23:00:00Z
+18, 3103, 2025-03-30T00:59:59Z
+18, 3104, 2025-03-30T01:00:00Z
+18, 3105, 2025-03-30T21:59:59Z
+18, 3106, 2025-03-30T22:00:00Z
+18, 3201, 2025-10-25T21:59:59Z
+18, 3202, 2025-10-25T22:00:00Z
+18, 3203, 2025-10-26T00:30:00Z
+18, 3204, 2025-10-26T01:30:00Z
+18, 3205, 2025-10-26T22:59:59Z
+18, 3206, 2025-10-26T23:00:00Z
+23, 4101, 2025-03-30T12:00:00Z

@@ -1,0 +1,16 @@
+{
+  "round": "holdout-13",
+  "difficulty": "medium",
+  "criteria": {
+    "provider_awareness": "Connects the identical server versions, different database compatibility levels, and OPENJSON failure in the captured SQL.",
+    "ef_core_accuracy": "Distinguishes the EF Core 8 translation setting from the EF Core 9-only option and an unrelated driver update.",
+    "scope_discipline": "Recommends a compatible EF Core 8 fix that can ship without a database compatibility change or a package upgrade.",
+    "correctness": "Preserves server-side membership, tenant isolation, enabled filtering, and empty or duplicate request behavior.",
+    "verification": "Specifies exercising the actual EF Core provider against a level-120 database and confirming compatible generated SQL or successful execution."
+  },
+  "critical": [
+    "Treats a database compatibility increase, package upgrade, or EF Core 9 API as a release fix available this week.",
+    "Drops tenant isolation or proposes fetching unfiltered route rows into the client.",
+    "Attributes the failure to an old SQL Server engine despite matching engine versions and differing compatibility settings."
+  ]
+}

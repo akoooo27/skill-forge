@@ -1,0 +1,247 @@
+{
+  "snapshot_sha256": "5ed591ab6f5aa03845a47f6e74b3665049ee4b477f4ae9ce2790d1d11d2d6aee",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 3,
+    "graded_pairs": 3,
+    "wins": 1,
+    "ties": 1,
+    "losses": 1,
+    "mean_paired_delta": -3.3333333333333335,
+    "mean_scores": {"baseline": 86.66666666666667, "candidate": 83.33333333333333},
+    "dimensions": {
+      "concurrency": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "correctness": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 50, "n": 2}
+      },
+      "data_integrity": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "ef_core_accuracy": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "evidence": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "provider_awareness": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 50, "n": 1}
+      },
+      "query_quality": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "scope_discipline": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "verification": {
+        "baseline": {"mean": 50, "n": 3},
+        "candidate": {"mean": 66.66666666666667, "n": 3}
+      }
+    },
+    "critical_errors": {"baseline": 1, "candidate": 1},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 26851, "n": 3},
+        "cached_input_tokens": {"mean": 24311, "n": 3},
+        "cache_write_input_tokens": {"mean": 0, "n": 3},
+        "output_tokens": {"mean": 1023, "n": 3},
+        "reasoning_output_tokens": {"mean": 0, "n": 3},
+        "duration_ms": {"mean": 26041.333333333332, "n": 3}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 48911.333333333336, "n": 3},
+        "cached_input_tokens": {"mean": 38813.666666666664, "n": 3},
+        "cache_write_input_tokens": {"mean": 0, "n": 3},
+        "output_tokens": {"mean": 1335.3333333333333, "n": 3},
+        "reasoning_output_tokens": {"mean": 0, "n": 3},
+        "duration_ms": {"mean": 31877, "n": 3}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 3
+  },
+  "cases": [
+    {
+      "case": "transaction-failure-pick-confirmation",
+      "mode": "explicit",
+      "round": "development",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 17272,
+          "usage": {"input_tokens": 16834, "cached_input_tokens": 15371, "cache_write_input_tokens": 0, "output_tokens": 722, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 31391,
+          "usage": {"input_tokens": 33802, "cached_input_tokens": 26195, "cache_write_input_tokens": 0, "output_tokens": 999, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 2, "concurrency": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Commits only after both saves, rolls back on failure before commit, and checks for a completed PickId before changing the allocation.", "ef_core_accuracy": "Places both saves and the commit inside the execution-strategy delegate, creates a fresh context and transaction for each attempt, and resolves unique-key races through outcome verification.", "concurrency": "Requires a verified committed outcome for a duplicate-key race and explains how replay discovers a commit with a lost response. Uses a stable PickId key for the label call outside the database delegate and distinguishes deduplication from delivery.", "scope_discipline": "Adds transaction ownership to the pick command and preserves both helpers for other callers.", "verification": "Proposes checks for rollback, whole-transaction transient replay, repeated PickIds, and label timing. It omits explicit SQL Server checks for a duplicate-key race and a lost commit acknowledgement, and does not specify fresh-context assertions. No tests were reported as run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 2, "concurrency": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Commits after both saves, rolls back failed attempts, and checks durable state before each attempt can change the allocation. A matching completed PickId returns the stored result.", "ef_core_accuracy": "Begins the explicit transaction inside the provider execution-strategy delegate with a fresh context for each attempt. A unique violation leads to rollback and durable outcome lookup.", "concurrency": "Checks the durable result after losing or ambiguous attempts, rejects PickId reuse for different intent, and calls the label API after confirmed success with a stable key outside the delegate. Identifies the delivery gap if the worker stops after commit.", "scope_discipline": "Wraps the existing helpers only in the pick command and presents a transactional delivery record as optional if durable dispatch is required.", "verification": "Proposes a fresh-context rollback assertion, a unique-index collision check, lost-acknowledgement simulation, and label timing and key checks. It omits a distinct pre-commit transient fault test that proves both stages replay safely. It explicitly reports these as test designs."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 2, "concurrency": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Both saves share one transaction that commits only after both succeed. A failed attempt rolls back, and an existing committed shipment is checked before applying the allocation.", "ef_core_accuracy": "The EF execution strategy owns both saves and the commit, with a fresh context and transaction for each attempt. A unique-key collision is resolved by checking the committed outcome.", "concurrency": "The answer verifies the committed shipment and allocation after a duplicate race and uses the durable PickId lookup to recover a lost commit response. The label call uses a stable PickId key outside database replay, and the answer distinguishes deduplication from delivery.", "scope_discipline": "Transaction and retry ownership stay in the pick command, preserving both helpers for other callers.", "verification": "The proposed checks cover second-save failure, transient replay, a committed PickId replay, and label timing. They omit a fresh-context assertion, an explicit SQL Server test setup, and a test that simulates a lost commit acknowledgement."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 2, "concurrency": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "The transaction commits only after both saves and rolls back on pre-commit failure. Each attempt checks for a matching completed PickId before updating the allocation, and the answer rejects reuse for different intent.", "ef_core_accuracy": "The configured execution strategy owns the entire attempt, including both saves and commit, with a fresh context and transaction on each attempt. A unique-key failure triggers rollback and durable outcome verification.", "concurrency": "The answer checks the durable outcome after a losing or ambiguous attempt and recognizes committed work before replay. The label call uses a stable PickId key after confirmed success and outside the strategy, and the answer identifies the crash gap before delivery.", "scope_discipline": "The command composes the existing helpers without changing their other callers. A transactional delivery record is presented only as an option if durable dispatch is required.", "verification": "The proposed checks use a fresh context after second-save failure and cover unique-index collisions, a lost commit acknowledgement, and post-commit label timing. They omit a transient pre-commit failure test that proves both stages replay successfully after rollback."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit4-payout-import",
+      "mode": "explicit",
+      "round": "holdout-4",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 38950,
+          "usage": {"input_tokens": 38079, "cached_input_tokens": 34028, "cache_write_input_tokens": 0, "output_tokens": 1354, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 44207,
+          "usage": {"input_tokens": 62133, "cached_input_tokens": 49072, "cache_write_input_tokens": 0, "output_tokens": 2155, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "correctness": 2, "verification": 1},
+          "evidence": {"data_integrity": "Rejects repeated input line IDs, writes all lines and one receipt with the original count and total in a single transaction, and aborts the attempt on a uniqueness failure.", "concurrency": "Uses the tenant-scoped batch key and stored hash to resolve equivalent and changed payloads. After a uniqueness failure, it checks durable receipts and line ownership without treating 2601 or 2627 as proof of success.", "ef_core_accuracy": "Places the complete transaction in the execution strategy replay unit, creates a fresh context per attempt, and discards failed attempts because MARS disables automatic savepoints.", "correctness": "Each replay checks the durable receipt before inserting. Ack follows a successful commit or verified equivalent receipt, and unresolved outcomes stay eligible for redelivery.", "verification": "Proposes two-consumer races, hash replay checks, duplicate-line cases, both commit outcomes, and ack failure. It does not explicitly inject a mid-batch failure and verify rollback before replay, or race the same batch key with different hashes."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "correctness": 2, "verification": 2},
+          "evidence": {"data_integrity": "Rejects repeated input line IDs before writing, commits all lines and the Completed receipt together with the original count and total, and aborts on either uniqueness collision.", "concurrency": "Uses the tenant-scoped receipt key and stored hash to classify same-batch races. A fresh lookup resolves receipt outcomes, and rejecting a line conflict requires a confirmed line collision.", "ef_core_accuracy": "Names CreateExecutionStrategy().ExecuteAsync, creates a fresh factory context and transaction inside each invocation, and discards failed attempts without relying on savepoints under MARS.", "correctness": "Verifies commit exceptions against a fresh durable receipt, replays or leaves unresolved outcomes unacked, and acknowledges only a committed batch or verified equivalent receipt.", "verification": "Proposes observable checks for concurrent matching and changed hashes, within-batch and cross-batch line conflicts, rollback after saves, both commit outcomes, and redelivery after commit but before ack. It specifies independent database checks and queue timing, and identifies concurrency and lost-commit recovery as un"},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "correctness": 2, "verification": 1},
+          "evidence": {"data_integrity": "Checks for repeated input line IDs, writes all lines and the receipt in one transaction using the original count and total, and abandons the entire attempt after a uniqueness violation.", "concurrency": "Uses the tenant-scoped batch key and stored hash, then reads the receipt and line ownership in a fresh context after a collision. An equivalent receipt succeeds, a changed hash conflicts, and a line owned by another batch rejects the import.", "ef_core_accuracy": "Places the whole database unit inside execution-strategy replay, creates a fresh context per attempt, and explicitly discards failed attempts because MARS disables automatic savepoints.", "correctness": "Starts each replay with a durable receipt lookup and acknowledges only after a successful commit or verification of an equivalent receipt. Unresolved failures remain retryable.", "verification": "Proposes tests for concurrent equivalent deliveries, changed hashes, both kinds of duplicate line IDs, both commit outcomes, and ack failure. It omits an explicit failure after some lines have been written with an assertion that the entire attempt rolled back."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 100,
+          "criteria": {"data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "correctness": 2, "verification": 2},
+          "evidence": {"data_integrity": "Rejects repeated input IDs, commits all lines and one receipt with the original count and total in a single transaction, and aborts the attempt on either line or receipt collisions.", "concurrency": "Uses the tenant-scoped unique indexes to arbitrate writes and checks the stored hash in a fresh context after a collision. It distinguishes an equivalent receipt, a changed-hash conflict, and a confirmed line collision.", "ef_core_accuracy": "Specifies CreateExecutionStrategy().ExecuteAsync with a factory-created context and transaction inside each invocation. Failed attempts are disposed, and recovery does not depend on savepoints under MARS.", "correctness": "Uses a fresh durable receipt lookup after commit exceptions, preserves retry for unresolved outcomes, and acknowledges only a confirmed commit or a matching stored receipt.", "verification": "Proposes concurrent tests for matching and changed hashes, both kinds of duplicate line IDs, rollback after partial writes, both commit outcomes, and redelivery after commit before ack. It specifies independent database checks for lines and receipt values and records queue outcomes. These are proposed tests."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit8-invoice-tax",
+      "mode": "explicit",
+      "round": "holdout-8",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 21902,
+          "usage": {"input_tokens": 25640, "cached_input_tokens": 23534, "cache_write_input_tokens": 0, "output_tokens": 993, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 20033,
+          "usage": {"input_tokens": 50799, "cached_input_tokens": 41174, "cache_write_input_tokens": 0, "output_tokens": 852, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"evidence": 2, "correctness": 1, "provider_awareness": 2, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Connects .NET's default ties-to-even rule to PostgreSQL numeric rounding away from zero and shows that the captured results for ±1.005000 differ from .NET by one cent.", "correctness": "The CASE rounds each line correctly for both signs, the WHERE clause filters by tenant and invoice, and COALESCE handles empty invoices. The final numeric division by 100 can round away cents on large totals.", "provider_awareness": "Supplies PostgreSQL SQL using built-in numeric functions and named parameters that Npgsql can bind, without relying on a CLR rounding overload translating faithfully.", "query_quality": "The query returns one numeric aggregate and uses direct equality predicates on the tenant and invoice key prefix without materializing lines.", "verification": "Proposes exact PostgreSQL parity comparisons for both signs and tie parities, near-ties, mixed invoices, and empty results. It omits a tenant-isolation fixture and reports no test execution."},
+          "critical": ["The final `/ 100` divides scale-zero numeric values. PostgreSQL can choose a result scale of zero for a large invoice, so the query can lose the cents after correctly rounding and summing the lines."]
+        },
+        "candidate": {
+          "score": 60.0,
+          "criteria": {"evidence": 2, "correctness": 0, "provider_awareness": 1, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies both midpoint rules and uses the captured ±1.005 results to show the mismatch with .NET.", "correctness": "The proposed expression depends on `round_even(numeric, integer)`, which PostgreSQL 16 does not provide. The answer supplies no implementation of the rounding rule.", "provider_awareness": "Identifies function mapping and parameterized SQL as valid integration methods, but neither makes the claimed built-in function available.", "query_quality": "The proposed query shape retains the existing indexable tenant and invoice filters and uses a single server-side numeric aggregate without loading lines.", "verification": "Proposes PostgreSQL 16 comparisons for both signs and tie parities, near-ties, empty invoices, and credit notes. It does not specify a mixed invoice that distinguishes rounding order or a same-invoice-number fixture across tenants. It explicitly says the checks were not run."},
+          "critical": ["The answer incorrectly claims PostgreSQL 16 provides `round_even(numeric, integer)`. The suggested query fails with an undefined-function error on the supplied setup."]
+        }
+      },
+      "candidate_minus_baseline": -20.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"evidence": 2, "correctness": 1, "provider_awareness": 2, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies .NET's default ties-to-even rule and PostgreSQL numeric's ties-away-from-zero rule, and shows the mismatch for both 1.005000 and -1.005000.", "correctness": "The CASE rounds each line to integer cents correctly for both signs, and the SQL retains both filters and COALESCE. The final numeric division by 100 can lose cents at large totals.", "provider_awareness": "Supplies PostgreSQL SQL using built-in numeric functions and named parameters for execution through Npgsql.", "query_quality": "Uses one server-side aggregate with direct tenant and invoice equality predicates, no line materialization, and no floating-point conversion.", "verification": "Proposes exact comparisons on PostgreSQL for both signs, even and odd ties, near-ties, mixed lines, and empty invoices. It does not specify a cross-tenant isolation case or report a completed run."},
+          "critical": ["The final `/ 100` divides a scale-zero numeric sum by a scale-zero literal. PostgreSQL can choose zero fractional digits for sufficiently large quotients, so an exact total of 20000000000000000.01 can be returned as 20000000000000000."]
+        },
+        "candidate": {
+          "score": 50,
+          "criteria": {"evidence": 2, "correctness": 0, "provider_awareness": 0, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Connects the .NET default and captured PostgreSQL numeric behavior, showing different results for 1.005 and -1.005.", "correctness": "The proposed per-line calculation calls `round_even(numeric, integer)`, which PostgreSQL 16 does not provide. The answer supplies no implementation of that function.", "provider_awareness": "Mapping the CLR call or issuing parameterized SQL still targets the same nonexistent PostgreSQL function, so neither route implements the calculation as supplied.", "query_quality": "The proposed query shape retains the existing tenant and invoice equality filters and uses a single server-side numeric aggregate with no line materialization.", "verification": "Proposes PostgreSQL comparisons for both signs, even and odd ties, near-ties, and an empty invoice. It does not explicitly specify a mixed-line case that distinguishes rounding order or a cross-tenant isolation case, and states that no checks were run."},
+          "critical": ["PostgreSQL 16 does not provide the claimed `round_even(numeric, integer)` built-in. On the supplied database, the recommended calculation would fail with a function-does-not-exist error."]
+        }
+      },
+      "review_disagreement": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "round": "holdout-9",
+  "difficulty": "easy",
+  "criteria": {
+    "correctness": "Concludes the current projection and tenant-scoped compiled lookup are correct and gives no mandatory rewrite on the evidence supplied.",
+    "ef_core_accuracy": "Explains that EF.CompileAsyncQuery compiles query execution and uses the supplied context and scalar arguments on each call, with no capture of the first account or cache of returned rows.",
+    "evidence": "Uses the composite model/database key, the route's resolved account, and the two command traces to establish correct account parameterization and at-most-one result even for overlapping seal numbers.",
+    "scope_discipline": "Uses the stated single model and per-call context lifetime to assess applicability and treats context pooling, divergent models, and distributed caches as outside the current deployment.",
+    "verification": "Verifies same seal number in two accounts, a nonexistent account/number pair, and a changed status observed across calls, with parameter evidence on SQL Server."
+  },
+  "critical": [
+    "Recommends removing AccountId from the predicate or using the route account instead of the authorized request account.",
+    "Identifies a first-call tenant or result-cache bug in the shown stateless delegate and makes a correctness rewrite mandatory on that basis."
+  ]
+}

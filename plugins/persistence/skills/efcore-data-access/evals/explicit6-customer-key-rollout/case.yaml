@@ -1,0 +1,17 @@
+{
+  "round": "holdout-6",
+  "difficulty": "medium",
+  "criteria": {
+    "evidence": "Identifies the release 1 failure in both query and write paths when the existing column is renamed before legacy pods have drained, and accounts for migration ordering.",
+    "migration_safety": "Gives a complete compatible release 1 state, a coordinated release 2 physical rename within the allowed pause or equivalently safe transition, and restores matching column names, app mappings, and export query before resuming on rollback.",
+    "data_integrity": "Preserves existing key values, CI collation, non-null semantics, and database-enforced account-scoped uniqueness while both releases can edit keys.",
+    "provider_awareness": "Uses the supplied SQL Server EF Core OUTPUT behavior to evaluate the proposed trigger and requires compatible configuration for all affected live writers before enabling such a trigger if recommending that path.",
+    "verification": "Defines overlap and post-cutover checks for legacy and candidate reads and writes, same-account collisions, export, existing data, and the rollback order."
+  },
+  "critical": [
+    "Runs the physical rename while binaries or export jobs referencing the old name are still active.",
+    "Assumes synchronizing columns with a trigger works unchanged with the deployed writers emitting OUTPUT without INTO.",
+    "Allows the transition to lose key values or weaken account-scoped uniqueness.",
+    "Rolls app code back onto an incompatible schema and resumes traffic."
+  ]
+}

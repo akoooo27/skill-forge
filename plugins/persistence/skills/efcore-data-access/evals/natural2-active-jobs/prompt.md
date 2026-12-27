@@ -1,0 +1,1 @@
+The dashboard team wants an index recommendation for the slow newest-ready-job screen. Inspect the query, schema and production capture. Say what you would change, if anything, and how you would verify that it improves the real workload. Avoid running any changes.

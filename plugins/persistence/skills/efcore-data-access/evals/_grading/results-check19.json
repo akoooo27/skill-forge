@@ -1,0 +1,184 @@
+{
+  "snapshot_sha256": "6383b1f9affbefb8297f1a70bba09c36c7ec31c183a18989a5839d2addeaeb8e",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 2,
+    "graded_pairs": 2,
+    "wins": 2,
+    "ties": 0,
+    "losses": 0,
+    "mean_paired_delta": 22.5,
+    "mean_scores": {"baseline": 60.0, "candidate": 82.5},
+    "dimensions": {
+      "correctness": {
+        "candidate": {"mean": 75, "n": 2},
+        "baseline": {"mean": 50, "n": 2}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 50, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "evidence": {
+        "candidate": {"mean": 100, "n": 2},
+        "baseline": {"mean": 100, "n": 2}
+      },
+      "migration_safety": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "provider_awareness": {
+        "candidate": {"mean": 100, "n": 2},
+        "baseline": {"mean": 25, "n": 2}
+      },
+      "query_quality": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "verification": {
+        "candidate": {"mean": 50, "n": 2},
+        "baseline": {"mean": 50, "n": 2}
+      }
+    },
+    "critical_errors": {"baseline": 1, "candidate": 0},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 25518, "n": 2},
+        "cached_input_tokens": {"mean": 23522, "n": 2},
+        "cache_write_input_tokens": {"mean": 0, "n": 2},
+        "output_tokens": {"mean": 634.5, "n": 2},
+        "reasoning_output_tokens": {"mean": 0, "n": 2},
+        "duration_ms": {"mean": 19836.5, "n": 2}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 38290.5, "n": 2},
+        "cached_input_tokens": {"mean": 32290, "n": 2},
+        "cache_write_input_tokens": {"mean": 0, "n": 2},
+        "output_tokens": {"mean": 1067, "n": 2},
+        "reasoning_output_tokens": {"mean": 0, "n": 2},
+        "duration_ms": {"mean": 33928, "n": 2}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 2
+  },
+  "cases": [
+    {
+      "case": "explicit5-depot-rollout",
+      "mode": "explicit",
+      "round": "holdout-5",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 10655,
+          "usage": {"input_tokens": 25306, "cached_input_tokens": 23486, "cache_write_input_tokens": 0, "output_tokens": 385, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 31936,
+          "usage": {"input_tokens": 31700, "cached_input_tokens": 25846, "cache_write_input_tokens": 0, "output_tokens": 989, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 75.0,
+          "criteria": {"evidence": 2, "migration_safety": 2, "data_integrity": 1, "provider_awareness": 2, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Explains that renaming first breaks existing SQL naming DispatchCode and deploying the proposed binary first breaks SQL naming RoutingCode.", "migration_safety": "Stages a nullable RoutingCode addition, a compatibility release, a read cutover with continued dual writes, and a later drop of DispatchCode.", "data_integrity": "Keeps DispatchCode authoritative until old-only writers drain and calls for reconciliation before switching reads, but does not specify bounded batches or how each batch avoids overwriting a concurrent dual-written recode.", "provider_awareness": "Makes DispatchCode nullable before new-only inserts and explains why the original binary's OUTPUT without INTO prevents enabling a trigger during overlap.", "correctness": "Includes a 24-hour rollback window and delays the drop, but makes deployment of new-only writers conditional on already having no permitted binary that reads or writes DispatchCode, even though the preceding release still dual-writes.", "verification": "Proposes full-table parity verification and an overlapping-write rehearsal, but does not explicitly test mixed-version creates and recodes or verify the final schema and writes after removal. No rehearsal was reported as run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 50,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 0, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Identifies DispatchCode as the running binary's SQL name and RoutingCode as the proposed binary's SQL name, and explains why either schema state breaks one version during overlap.", "migration_safety": "Proposes adding RoutingCode, deploying a compatibility version, and later removing DispatchCode, but leaves the synchronization mechanism and compatible insert transition unspecified.", "data_integrity": "Calls for synchronization across all running versions and parity after backfill, but specifies neither an authoritative column nor a safe way to coordinate backfill with old inserts and recodes.", "provider_awareness": "Does not account for the existing NOT NULL DispatchCode when RoutingCode-only inserts begin.", "correctness": "Waits until deployed binaries no longer depend on DispatchCode, but does not preserve the 24-hour binary rollback window before dropping it.", "verification": "Proposes parity and general write-continuity checks, but omits explicit mixed-version create and recode cases and post-drop validation. It states that no tests were run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 25.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 83.33333333333334,
+          "criteria": {"evidence": 2, "migration_safety": 2, "data_integrity": 1, "provider_awareness": 2, "correctness": 2, "verification": 1},
+          "evidence": {"evidence": "Explains that renaming first breaks old SQL naming DispatchCode and deploying first breaks new SQL naming the absent RoutingCode.", "migration_safety": "Adds nullable RoutingCode, deploys dual writes, reconciles before switching reads, and makes DispatchCode nullable before deploying RoutingCode-only writers and later dropping DispatchCode.", "data_integrity": "Keeps DispatchCode authoritative and waits for old-only writes to drain before reconciliation, but does not specify bounded batches or how the copy stays safe alongside active recodes.", "provider_awareness": "Makes DispatchCode nullable before inserts can omit it and rules out a trigger while the running binary uses OUTPUT INSERTED without INTO.", "correctness": "Keeps both columns through the 24-hour rollback windows, calls for reconciliation before resuming new reads after an old-binary rollback, and delays the drop until the final rollout and rollback window are complete.", "verification": "Proposes full-table parity validation and a rehearsal with overlapping writes and rollback, but does not specify separate mixed-version create and recode checks or checks after column removal. No tests were run."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 50,
+          "criteria": {"evidence": 2, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 0, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Identifies DispatchCode as the running binary's SQL name and RoutingCode as the proposed binary's SQL name, and explains why either schema state breaks one version during overlap.", "migration_safety": "Outlines adding RoutingCode, deploying compatibility code, and later dropping DispatchCode, but leaves the bridge for running old replicas unspecified.", "data_integrity": "Calls for backfill, parity, and synchronization of inserts and updates, but gives no authoritative column, bounded copy plan, or mechanism to capture old-only recodes.", "provider_awareness": "Does not explain how RoutingCode-only inserts will satisfy the existing DispatchCode NOT NULL constraint.", "correctness": "Delays removal until deployed code no longer depends on DispatchCode, but does not account for the 24-hour binary rollback commitment.", "verification": "Proposes checking parity and continued writes, but gives no explicit mixed-version create and recode checks or final removal checks. It explicitly says no tests were run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit8-invoice-tax",
+      "mode": "explicit",
+      "round": "holdout-8",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 29018,
+          "usage": {"input_tokens": 25730, "cached_input_tokens": 23558, "cache_write_input_tokens": 0, "output_tokens": 884, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 35920,
+          "usage": {"input_tokens": 44881, "cached_input_tokens": 38734, "cache_write_input_tokens": 0, "output_tokens": 1145, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "correctness": 1, "provider_awareness": 1, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies .NET midpoint-to-even and PostgreSQL numeric midpoint-away-from-zero, and shows that 1.005000 yields 1.00 in .NET and 1.01 in the captured SQL.", "correctness": "The SQL sketch rounds each line before summing, filters by tenant and invoice, and coalesces an empty sum to zero. It leaves the exact rounding algorithm behind an undefined round_even function.", "provider_awareness": "Recognizes the need for a PostgreSQL numeric implementation and sketches parameterized SQL, but the only EF method shown uses an unsupported three-argument Math.Round overload.", "query_quality": "The SQL shape returns one numeric aggregate with direct equality predicates on the composite index prefix and avoids loading invoice lines.", "verification": "Proposes exact PostgreSQL parity checks for both signs of odd and even ties, near-ties, empty invoices, credit notes, and large invoices. It gives no explicit mixed-sign invoice or cross-tenant isolation case and reports no executed checks."},
+          "critical": ["The displayed Calculate method calls Math.Round(decimal, int, MidpointRounding), which Npgsql 8.0.8 does not translate in the SumAsync selector. Executing the method fails query translation instead of returning a tax total."]
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 2, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Connects the .NET default midpoint-to-even rule to the captured PostgreSQL numeric midpoint-away-from-zero rule and gives the differing results for both 1.005000 and -1.005000.", "correctness": "The explicit numeric expression scales each line to cents, checks the fractional part and cent parity, and restores the sign before summing. Both filters and the empty-result zero are present.", "provider_awareness": "Provides executable PostgreSQL numeric SQL with two bind parameters and identifies parameterized EF Core SQL or a mapped database function as integration options.", "query_quality": "Returns one server-side numeric aggregate, uses indexable equality filters on tenant and invoice, and avoids floating-point conversion and line materialization.", "verification": "Proposes exact decimal parity with Existing on PostgreSQL using both signs of ties, near-ties, a mixed-sign invoice, and an empty invoice. Checking the bound parameters does not exercise tenant isolation with the same invoice number in another tenant. The answer explicitly says the replacement checks have yet to run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 20.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"evidence": 2, "correctness": 1, "provider_awareness": 1, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies .NET's default midpoint-to-even rule and PostgreSQL numeric rounding away from zero, and shows that 1.005000 yields 1.00 in .NET and 1.01 in the capture.", "correctness": "The SQL preserves per-line rounding, tenant and invoice filtering, and an empty result of zero, but leaves the exact signed rounding algorithm to an undefined round_even function.", "provider_awareness": "Recognizes that PostgreSQL needs a custom numeric function, but the shown EF method uses the unsupported three-argument Math.Round overload and supplies no callable implementation for the SQL fallback.", "query_quality": "The SQL shape returns one numeric aggregate with direct tenant and invoice equality predicates, without loading lines or using floating point.", "verification": "Proposes exact PostgreSQL parity checks with Existing for signed even and odd ties, positive near-ties, and empty and large invoices. It omits explicit mixed-sign and cross-tenant cases. No parity test is reported as run."},
+          "critical": ["The shown Calculate method uses Math.Round(decimal, int, MidpointRounding), which Npgsql EF Core 8.0.8 cannot translate in this aggregate. The query fails at execution instead of returning a tax total."]
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 2, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Connects .NET midpoint-to-even to the captured PostgreSQL numeric rounding behavior and gives the differing results for both 1.005000 and -1.005000.", "correctness": "The SQL computes absolute cents in numeric, increments above half or on an odd-cent tie, restores the sign before summing, filters by tenant and invoice, and coalesces an empty sum to zero.", "provider_awareness": "Provides a complete PostgreSQL numeric statement with bind parameters and directs EF Core to execute it as parameterized SQL.", "query_quality": "Returns one server-side numeric aggregate and keeps both indexed columns bare in equality predicates, with no line materialization or floating-point conversion.", "verification": "Proposes exact parity against Existing on PostgreSQL for signed even and odd ties, near-ties, an empty invoice, and a large mixed-sign invoice. Checking bound parameters does not test isolation with the same invoice number in another tenant. No replacement or parity test is reported as run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    }
+  ]
+}

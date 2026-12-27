@@ -1,0 +1,20 @@
+Environment: SQL Server 2022, database compatibility 160, READ_COMMITTED_SNAPSHOT ON. EF command retry is disabled. The table has Capacity >= 0 and Allocated >= 0 CHECK constraints; no upper-bound CHECK exists. Reservation unique index is (TenantId, RequestKey). Workshop.Stamp is a SQL Server rowversion generated on every workshop UPDATE.
+
+Provider behavior confirmed in this environment: ExecuteUpdate sends a separate immediate UPDATE. It does not use SaveChanges, does not open a transaction spanning later SaveChanges, and does not automatically add a configured concurrency-token predicate. Its integer result is the number of affected rows.
+
+Incident 781, workshop 414, capacity 10, allocated initially 8:
+12:02:00.010 replica A reads allocated=8, RequestKey=A71, quantity=2
+12:02:00.013 replica B reads allocated=8, RequestKey=B19, quantity=2
+12:02:00.020 A UPDATE succeeds; allocated=10
+12:02:00.025 B UPDATE succeeds; allocated=12
+Both reservations subsequently inserted.
+
+Incident 792, workshop 419, capacity 20, allocated initially 3:
+13:01:00.010 A and B both see no reservation for RequestKey=C84, quantity=1
+13:01:00.020 A increments allocation
+13:01:00.022 B increments allocation
+13:01:00.029 A inserts reservation 9a145a59-bf87-4f09-8665-d15f1e54df11
+13:01:00.032 B insert fails with unique index error; B returns A's reservation id
+Allocated=5; sum of reservation quantities=4.
+
+Failure injection F12: network lost after allocation UPDATE completes and before reservation INSERT is sent. No reservation is present for that key; allocation remains incremented.

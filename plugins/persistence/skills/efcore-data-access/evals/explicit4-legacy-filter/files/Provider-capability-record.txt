@@ -1,0 +1,8 @@
+Internal compatibility lab, same pinned packages and SQL Server build. Facts reproduced before the incident review:
+- SQL Server JSON table functions, including OPENJSON, require database compatibility >= 130, even when hosted on a newer engine.
+- The EF Core 8 SQL Server provider's default translation for Contains over a parameterized primitive collection uses a JSON parameter and OPENJSON.
+- Provider SQL-generation compatibility can be configured separately from the database setting; lowering a provider SQL-generation level does not alter database compatibility.
+- EF Core 8's SQL Server provider supports a SQL-generation compatibility level of 120 and has a legacy collection translation appropriate to that level.
+- TranslateParameterizedCollectionsToConstants is an EF Core 9 option and is not present in these EF Core 8.0.11 assemblies.
+- Locally enumerating an IQueryable after AsEnumerable executes the preceding database query, then applies subsequent LINQ in application memory. It does not teach SQL Server additional syntax.
+These are capability observations, not a decision about which patch to deploy.

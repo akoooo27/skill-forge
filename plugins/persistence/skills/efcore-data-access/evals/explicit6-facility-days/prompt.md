@@ -1,0 +1,1 @@
+Review the EF Core 8 daily volume report. Diagnose the facility-date errors from the supplied incidents and propose a query that produces the correct local-day counts on PostgreSQL. Include how you would verify midnight, both daylight-saving transitions, and index use. Please leave the code unchanged.

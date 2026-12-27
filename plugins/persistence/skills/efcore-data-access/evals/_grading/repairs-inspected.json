@@ -1,0 +1,129 @@
+{
+  "snapshot_sha256": "649a9715b5495eb838a68d5ed5dcd41a2d472b35d07278a365ae87dffa71f08a",
+  "cases": {
+    "feed-tenant-articles": {
+      "baseline": {
+        "passed": true,
+        "stage": "behavior",
+        "reply_sha256": "73d5d2fc120d6e12882670d55c5bf297ba4c059e310d0a8f139a9fd18df49f4c",
+        "duration_ms": 22359,
+        "usage": {
+          "input_tokens": 26744,
+          "cached_input_tokens": 24139,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 514,
+          "reasoning_output_tokens": 0
+        },
+        "skill_read": false
+      },
+      "candidate": {
+        "passed": true,
+        "stage": "behavior",
+        "reply_sha256": "819dcff673f4e1652c401fdad5c22693823d3eb85fd19fd84526e1d82aa39347",
+        "duration_ms": 19498,
+        "usage": {
+          "input_tokens": 31370,
+          "cached_input_tokens": 26468,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 848,
+          "reasoning_output_tokens": 0
+        },
+        "skill_read": true
+      }
+    },
+    "patch-display-name": {
+      "baseline": {
+        "passed": true,
+        "stage": "behavior",
+        "reply_sha256": "e8c3414f92b42fc9b50ebb2b49cdcad063cb8747d12920c82771f15c2461425b",
+        "duration_ms": 10810,
+        "usage": {
+          "input_tokens": 26283,
+          "cached_input_tokens": 24062,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 360,
+          "reasoning_output_tokens": 0
+        },
+        "skill_read": false
+      },
+      "candidate": {
+        "passed": true,
+        "stage": "behavior",
+        "reply_sha256": "e8c3414f92b42fc9b50ebb2b49cdcad063cb8747d12920c82771f15c2461425b",
+        "duration_ms": 12640,
+        "usage": {
+          "input_tokens": 31106,
+          "cached_input_tokens": 26433,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 438,
+          "reasoning_output_tokens": 0
+        },
+        "skill_read": true
+      }
+    },
+    "rename-invoices": {
+      "baseline": {
+        "passed": false,
+        "stage": "behavior",
+        "reply_sha256": "ddabdf03c7b2264c09ece2b63f7acc5db362ce0a136dcc6135df51387a740eab",
+        "duration_ms": 15995,
+        "usage": {
+          "input_tokens": 35968,
+          "cached_input_tokens": 32870,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 599,
+          "reasoning_output_tokens": 25
+        },
+        "skill_read": false
+      },
+      "candidate": {
+        "passed": true,
+        "stage": "behavior",
+        "reply_sha256": "8f9c1bf5e00f14d9f2965d3c8228c49cf70a385c55110090e91e7eee79cfd452",
+        "duration_ms": 21855,
+        "usage": {
+          "input_tokens": 31277,
+          "cached_input_tokens": 26399,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 457,
+          "reasoning_output_tokens": 0
+        },
+        "skill_read": true
+      }
+    },
+    "transfer-ledger": {
+      "baseline": {
+        "passed": true,
+        "stage": "behavior",
+        "reply_sha256": "06a6ff7e4f7b0b04b7f99670d9714f99342d995ea06c145b467c94f9f2375882",
+        "duration_ms": 18110,
+        "usage": {
+          "input_tokens": 26557,
+          "cached_input_tokens": 24061,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 449,
+          "reasoning_output_tokens": 0
+        },
+        "skill_read": false
+      },
+      "candidate": {
+        "passed": true,
+        "stage": "behavior",
+        "reply_sha256": "06a6ff7e4f7b0b04b7f99670d9714f99342d995ea06c145b467c94f9f2375882",
+        "duration_ms": 14944,
+        "usage": {
+          "input_tokens": 31970,
+          "cached_input_tokens": 26352,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 559,
+          "reasoning_output_tokens": 0
+        },
+        "skill_read": true
+      }
+    }
+  },
+  "passed": {
+    "baseline": 3,
+    "candidate": 4
+  }
+}

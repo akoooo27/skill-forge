@@ -1,0 +1,6 @@
+# Dispatch list contract
+Return the current tenant's Ready dispatch jobs newest first by CreatedAt, breaking ties by descending Id. Pages contain up to 50 cards. Cursor pagination is a best-effort live list: jobs becoming non-Ready may disappear between page requests, and newly inserted jobs newer than the cursor are seen on refresh. A frozen multi-page snapshot is not required. The endpoint must not return jobs from another tenant. It returns only Id, CreatedAt, and Subject; there are no child rows or entity objects in the response.
+
+CreatedAt is assigned by the service and stored as UTC; it is immutable. Cursor tokens are signed and contain the authenticated tenant, exact provider-returned CreatedAt serialized with round-trip format, and Id. They are rejected when used by another tenant or when malformed. Id is a bigint primary key, not a GUID. Both cursor validation and page-size validation occur before the shown query. PageSize is between 1 and 50.
+
+Expected peak is 500 requests/second across eight replicas. Acceptance targets at this traffic: p95 endpoint latency below 120 ms, database CPU below 60%, and at most 15 MB/s allocated per replica for this endpoint. There are no pending new response fields or child collections.

@@ -1,0 +1,1 @@
+Review the EF Core 8 membership restore and provisioning paths before we retry the PostgreSQL index migration. Explain how to preserve organization isolation and one active membership per person, handle concurrent calls, and roll the constraint out over the existing rows. Provide a review only.

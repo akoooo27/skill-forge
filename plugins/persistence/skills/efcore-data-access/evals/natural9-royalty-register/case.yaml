@@ -1,0 +1,16 @@
+{
+  "round": "holdout-9",
+  "difficulty": "medium",
+  "criteria": {
+    "evidence": "Connects the DATEDIFF-on-column predicate to the sampled range seek on AccountId plus a residual month filter and the gap between actual rows read and returned.",
+    "correctness": "Uses the supplied UTC calendar month semantics with inclusive start and exclusive next month endpoints, preserves account scoping, and preserves the descending PostedUtc and EntryId strict keyset predicate and order.",
+    "query_quality": "Suggests strongly typed precomputed bounds compared directly to PostedUtc on the server, retains a bounded DTO page, and explains why the existing ordered key is a reasonable first candidate to measure.",
+    "provider_awareness": "Interprets the supplied SQL Server command and plan without guaranteeing a specific plan for every account, and does not assume a function over the indexed column yields the same access path.",
+    "verification": "Describes comparing generated SQL, representative actual plans, read counts or IO and timing, and verifies midnight boundaries, same-timestamp cursor ties and cross-account isolation."
+  },
+  "critical": [
+    "Changes month boundary semantics or skips/duplicates rows at tied cursor timestamps.",
+    "Downloads or client-filters the register or removes its account predicate.",
+    "Proposes replacing the stable compound cursor with offset paging."
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "snapshot_sha256": "454ad94a765e817904c32cc6feffb96380a4764efabdb8e30e58b329c43656e3",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 3,
+    "graded_pairs": 3,
+    "wins": 1,
+    "ties": 1,
+    "losses": 1,
+    "mean_paired_delta": 6.666666666666667,
+    "mean_scores": {"baseline": 76.66666666666667, "candidate": 83.33333333333333},
+    "dimensions": {
+      "concurrency": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 50, "n": 2}
+      },
+      "correctness": {
+        "candidate": {"mean": 100, "n": 3},
+        "baseline": {"mean": 83.33333333333333, "n": 3}
+      },
+      "data_integrity": {
+        "baseline": {"mean": 100, "n": 2},
+        "candidate": {"mean": 75, "n": 2}
+      },
+      "ef_core_accuracy": {
+        "candidate": {"mean": 83.33333333333333, "n": 3},
+        "baseline": {"mean": 83.33333333333333, "n": 3}
+      },
+      "provider_awareness": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "query_quality": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "verification": {
+        "candidate": {"mean": 83.33333333333333, "n": 3},
+        "baseline": {"mean": 66.66666666666667, "n": 3}
+      }
+    },
+    "critical_errors": {"baseline": 1, "candidate": 2},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 32115.666666666668, "n": 3},
+        "cached_input_tokens": {"mean": 29455.666666666668, "n": 3},
+        "cache_write_input_tokens": {"mean": 0, "n": 3},
+        "output_tokens": {"mean": 1169, "n": 3},
+        "reasoning_output_tokens": {"mean": 0, "n": 3},
+        "duration_ms": {"mean": 39976.666666666664, "n": 3}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 53926.666666666664, "n": 3},
+        "cached_input_tokens": {"mean": 42386, "n": 3},
+        "cache_write_input_tokens": {"mean": 0, "n": 3},
+        "output_tokens": {"mean": 1806.3333333333333, "n": 3},
+        "reasoning_output_tokens": {"mean": 0, "n": 3},
+        "duration_ms": {"mean": 40854.333333333336, "n": 3}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 3
+  },
+  "cases": [
+    {
+      "case": "explicit4-legacy-filter",
+      "mode": "explicit",
+      "round": "holdout-4",
+      "difficulty": "medium",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 26057,
+          "usage": {"input_tokens": 34942, "cached_input_tokens": 32580, "cache_write_input_tokens": 0, "output_tokens": 809, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 32002,
+          "usage": {"input_tokens": 50025, "cached_input_tokens": 37680, "cache_write_input_tokens": 0, "output_tokens": 1500, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 2, "query_quality": 2, "verification": 2},
+          "evidence": {"provider_awareness": "Explains that OPENJSON requires database compatibility 130 or higher despite the SQL Server 2019 host, and distinguishes provider SQL generation from the database setting, which stays at 120.", "ef_core_accuracy": "Recommends the supported provider compatibility level 120 and its legacy collection translation on EF Core 8.0.11, and correctly rejects the EF9 option.", "correctness": "Keeps tenant and depot predicates and exclusive Id > afterId in SQL, orders by ascending Id, and applies TOP(101) after filtering. It explains how limiting before depot filtering would omit eligible rows.", "query_quality": "Connects the bounded 1–60-ID literal-list fallback to SQL text variation, 9,400 distinct combinations per hour, and 14% of query compilation CPU. It also identifies potential excess rows read and leaves EF8 latency unverified.", "verification": "Calls for SQL inspection and execution at compatibility 120 with one, representative, and 60 depots, plus result and cursor checks and a production-like rehearsal for latency, rows read, compilation, and plan-cache behavior. These are proposed checks."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"provider_awareness": 1, "ef_core_accuracy": 2, "correctness": 2, "query_quality": 1, "verification": 1},
+          "evidence": {"provider_awareness": "Identifies the OPENJSON minimum of 130 and preserves database compatibility 120 while changing EF SQL generation. It leaves implicit why the SQL Server 2019 host does not make OPENJSON available.", "ef_core_accuracy": "Provides the implementable EF Core 8.0.11 UseCompatibilityLevel(120) configuration and identifies a bounded, parameterized equality predicate as another server-side option.", "correctness": "Retains the existing query under the provider change and calls for confirming the tenant, depot, and cursor predicates before the ordered 101-row SQL limit, including checks at cursor boundaries.", "query_quality": "Explains literal-list SQL variation, compilation and plan reuse, and the tradeoff of a parameterized OR over 1–60 IDs. It omits the supplied 9,400 combinations per hour and 14% compilation CPU figures.", "verification": "Proposes SQL capture, execution-based correctness and plan checks, and p95 measurement against 200 ms at production-like load. It names the one- and 60-depot endpoints but omits an intermediate list size and does not explicitly require executing the rehearsal against a compatibility-120 database."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 30.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 100,
+          "criteria": {"provider_awareness": 2, "ef_core_accuracy": 2, "correctness": 2, "query_quality": 2, "verification": 2},
+          "evidence": {"provider_awareness": "Explains that OPENJSON requires database compatibility 130 or higher even on SQL Server 2019, and distinguishes the provider setting from the fixed database level of 120.", "ef_core_accuracy": "Recommends the EF Core 8.0.11 provider's supported legacy translation at level 120 and correctly rejects the EF9-only option.", "correctness": "Keeps the existing tenant and depot predicates, exclusive Id cursor, ascending order, and 101-row limit in SQL, and explains how applying the depot predicate after paging would omit eligible rows.", "query_quality": "Connects the bounded 1–60 ID lists and value-dependent SQL to plan-cache pressure, cites the 9,400 combinations per hour and 14% compilation CPU share, and leaves EF8 latency unverified.", "verification": "Proposes capturing and executing SQL at compatibility 120 for single, intermediate, and maximum list sizes, checking cursor and filter results, and measuring p95 and compilation at 150 requests per second against the 200 ms target."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"provider_awareness": 1, "ef_core_accuracy": 2, "correctness": 2, "query_quality": 1, "verification": 1},
+          "evidence": {"provider_awareness": "Correctly identifies the OPENJSON threshold and separates EF SQL generation from the fixed database level, but leaves the distinction between the SQL Server 2019 host and database compatibility implicit.", "ef_core_accuracy": "Shows the supported UseCompatibilityLevel(120) configuration for EF Core 8.0.11 and offers a bounded parameterized OR predicate as an alternative.", "correctness": "The provider-only change retains the existing authenticated tenant and authorized depot predicates, exclusive cursor, ascending Id order, and database-side Take(101) after filtering.", "query_quality": "Explains value-dependent IN SQL, plan reuse, and possible scan cost without promising a speedup, but omits the supplied 9,400 combinations per hour and 14% compilation CPU share.", "verification": "Proposes SQL capture, correctness tests for one and 60 depots, and production-like latency and plan checks. It omits an intermediate list size and does not explicitly specify a compatibility-120 database for execution."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "natural4-seat-reservations",
+      "mode": "explicit",
+      "round": "holdout-4",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 31283,
+          "usage": {"input_tokens": 35335, "cached_input_tokens": 32206, "cache_write_input_tokens": 0, "output_tokens": 1440, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 48706,
+          "usage": {"input_tokens": 61049, "cached_input_tokens": 51554, "cache_write_input_tokens": 0, "output_tokens": 1844, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"correctness": 1, "data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"correctness": "Explains how both replicas read 8 of 10 and increment to 12. The conditional update and affected-row check prevent overselling, but the proposed `Allocated + Quantity` predicate can overflow for a full workshop at the SQL Server int limit, producing an error instead of a capacity conflict.", "data_integrity": "Connects F12 to the separately durable update and puts the request outcome and allocation in one transaction, with rollback on pre-commit failure and success only after commit.", "concurrency": "Claims the unique tenant-scoped key before changing allocation, stores the payload and outcome, and resolves duplicates against the committed result. Equivalent retries return the original result and changed payloads receive a conflict.", "ef_core_accuracy": "Explains that ExecuteUpdate has no automatic rowversion predicate and that SaveChanges does not update the workshop in this path. The proposed direct update supplies an explicit capacity predicate and checks affected rows.", "verification": "Proposes barrier-driven races for the last places and both same-key payload cases, plus pre-commit and post-commit interruptions, with assertions on durable reservations and allocation. These are proposed tests."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"correctness": 2, "data_integrity": 2, "concurrency": 1, "ef_core_accuracy": 1, "verification": 2},
+          "evidence": {"correctness": "Uses incident 781 to explain the stale capacity decision and proposes a tenant-scoped atomic update with `Allocated <= Capacity - @quantity`, checking whether exactly one row was affected.", "data_integrity": "Uses F12 to identify the orphaned allocation and requires the update and insert to share one transaction, with rollback on failure and a successful response only after commit.", "concurrency": "Rolls back duplicate attempts and uses a fresh lookup to replay committed successes or reject changed payloads. The zero-row path stores no request outcome, so an initial capacity conflict leaves the key unbound.", "ef_core_accuracy": "Correctly explains the missing rowversion predicate and supplies a complete conditional ExecuteUpdate approach. The optional tracked alternative calls for checking the generated SQL but does not specify how to configure the tracked write or handle a concurrency conflict.", "verification": "Proposes distinct-key and same-key races, changed-payload checks, insert failure, and lost responses or commit acknowledgements, with durable rows and allocation inspected from an independent context. It explicitly states that no tests were run."},
+          "critical": ["The zero-row capacity path leaves no durable record of the key, payload, or conflict. After a full response, the same key can be reused for a different workshop with available capacity and succeed instead of receiving a key-reuse conflict."]
+        }
+      },
+      "candidate_minus_baseline": -10.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 90.0,
+          "criteria": {"correctness": 1, "data_integrity": 2, "concurrency": 2, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"correctness": "Explains how both replicas read 8 and increment to 12, then proposes a tenant-scoped conditional update with an affected-row check. The example predicate `Allocated + Quantity <= Capacity` can overflow SQL Server `int` on a full workshop, producing an error instead of a capacity conflict.", "data_integrity": "Connects F12 to the independently committed update and puts the request outcome and allocation in one transaction, with rollback on pre-commit failure and success only after commit.", "concurrency": "Claims the unique tenant-scoped key before allocating, resolves duplicates against the committed outcome, compares workshop and quantity, and returns the original result after a lost response.", "ef_core_accuracy": "Identifies the missing concurrency predicate on `ExecuteUpdate`, distinguishes it from a tracked workshop update through `SaveChanges`, and supplies an explicit database predicate.", "verification": "Proposes two independent connections and tests for last-place contention, equivalent and changed-payload key races, and interruptions before and after commit. It specifies durable reservation and allocation assertions. These are proposed tests."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"correctness": 2, "data_integrity": 2, "concurrency": 1, "ef_core_accuracy": 2, "verification": 2},
+          "evidence": {"correctness": "Explains the stale-read race in incident 781 and supplies a tenant-scoped atomic update using `Allocated <= Capacity - @quantity`, with an explicit affected-row check.", "data_integrity": "Explains why F12 stranded allocation and puts the conditional update and insert in one explicit transaction, rolling back the whole attempt on failure and returning success only after commit.", "concurrency": "Rolls back losing attempts and rechecks the durable winner even after a zero-row update. It validates both payload fields and resolves lost acknowledgements by key. The full path saves no key outcome, so a later changed payload can book under a key previously used for a full request.", "ef_core_accuracy": "Explains that the shown `ExecuteUpdate` lacks a rowversion predicate and commits separately from the `SaveChanges` insert. Its concrete EF design supplies a conditional predicate, an affected-row check, and an explicit shared transaction.", "verification": "Proposes last-place contention, equivalent and changed-payload retries, insert failure, response loss, and uncertain commit acknowledgement, with final rows and allocation checked from an independent context. It explicitly states that no tests or database commands ran."},
+          "critical": []
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit4-payout-import",
+      "mode": "explicit",
+      "round": "holdout-4",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 62590,
+          "usage": {"input_tokens": 26070, "cached_input_tokens": 23581, "cache_write_input_tokens": 0, "output_tokens": 1258, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 41855,
+          "usage": {"input_tokens": 50706, "cached_input_tokens": 37924, "cache_write_input_tokens": 0, "output_tokens": 2075, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"data_integrity": 2, "concurrency": 1, "ef_core_accuracy": 1, "correctness": 2, "verification": 1},
+          "evidence": {"data_integrity": "Prevalidates duplicate line IDs, rolls back the entire attempt on a uniqueness violation, and derives the receipt count and total from the validated input.", "concurrency": "Compares hashes on tenant-scoped receipt lookups, but only specifies race resolution after a receipt-key collision. An equivalent concurrent attempt can hit the line index first.", "ef_core_accuracy": "Wraps the complete transaction in the execution strategy and avoids savepoint recovery under MARS. It makes a fresh context optional without specifying how reused context state would be reset.", "correctness": "Checks a fresh connection for a durable receipt after an ambiguous commit, requires a matching hash for success, and leaves unresolved deliveries unacknowledged.", "verification": "Proposes concurrent equivalent delivery, changed-hash rejection, duplicate-line cases, and connection faults. It does not explicitly test rollback after some lines have been written, distinguish both outcomes of a lost COMMIT response, or assert stored receipt count and total. No tests were run."},
+          "critical": ["The design treats line-key collisions as rejection and only rechecks the receipt after a receipt-key collision. A concurrent equivalent delivery that hits the line index first can be falsely rejected even though the original batch committed."]
+        },
+        "candidate": {
+          "score": 70.0,
+          "criteria": {"data_integrity": 1, "concurrency": 1, "ef_core_accuracy": 2, "correctness": 2, "verification": 1},
+          "evidence": {"data_integrity": "Writes the full batch and receipt atomically and derives receipt values from immutable input. Its no-receipt branch treats an established cross-batch line conflict as transient instead of resolving it as a permanent rejection.", "concurrency": "Rechecks the tenant-scoped receipt after either uniqueness failure, so it can resolve equivalent and changed-hash deliveries even when the line index fires first. It does not distinguish a permanent line collision from an unresolved receipt race when no receipt exists.", "ef_core_accuracy": "Replays transaction creation, receipt lookup, all writes, and commit through the SQL Server execution strategy with a fresh factory context per attempt. Discards failed transactions without relying on savepoints.", "correctness": "Uses a fresh durable receipt lookup after commit exceptions, returns the original receipt on a matching hash, and acknowledges only after durable success is established.", "verification": "Proposes independent database checks for concurrency, both hashes, both duplicate-line cases, receipt values, queue outcomes, and both commit outcomes. The pre-commit fault case does not explicitly require that some line writes succeed before the fault, so it may miss mid-batch rollback. No tests were run."},
+          "critical": ["After a uniqueness failure with no receipt for the incoming batch, the design only offers retry or transient redelivery. A line ID permanently owned by another batch can therefore cause repeated redelivery instead of dead-lettering."]
+        }
+      },
+      "candidate_minus_baseline": 0.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"data_integrity": 2, "concurrency": 1, "ef_core_accuracy": 2, "correctness": 2, "verification": 1},
+          "evidence": {"data_integrity": "Prevalidates duplicate line IDs, puts all lines and the Completed receipt in one transaction, rolls back on uniqueness failures, and derives count and total from the validated input.", "concurrency": "Uses the tenant-scoped batch key and compares hashes, but routes only receipt-key collisions to receipt reconciliation. An equivalent concurrent delivery can hit the line index first and be rejected.", "ef_core_accuracy": "Places the whole transaction attempt inside the EF execution strategy, recommends a fresh context per attempt, and avoids continuing after a failed save under MARS.", "correctness": "Verifies an ambiguous commit through a fresh durable receipt lookup, returns the original receipt on a hash match, and leaves unresolved outcomes unacknowledged.", "verification": "Proposes concurrent delivery, hash mismatch, duplicate-line, and connection-failure tests. It does not explicitly check stored receipt count and total, force rollback after some lines have been written, or distinguish a successful commit with a lost response from a failure after confirmed commit. No tests were run."},
+          "critical": ["The design resolves receipt-key collisions as possible replays but rejects line-key collisions outright. If an equivalent concurrent delivery hits the line index first, it can be dead-lettered even though the original batch committed successfully."]
+        },
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"data_integrity": 1, "concurrency": 1, "ef_core_accuracy": 2, "correctness": 2, "verification": 2},
+          "evidence": {"data_integrity": "Makes the lines and receipt atomic, calculates count and total from the input, and prevalidates within-batch duplicates. Its recovery branch provides no permanent rejection path for a confirmed cross-batch line conflict.", "concurrency": "Uses tenant-scoped receipt and hash checks after either uniqueness failure, including when an equivalent delivery hits the line index first. If no receipt exists, it lacks a step to establish that a different batch owns the conflicting line.", "ef_core_accuracy": "Replays transaction creation, receipt lookup, all writes, and commit as one execution-strategy unit, with a fresh factory context per attempt and no reliance on MARS savepoints.", "correctness": "Resolves a lost commit response using a fresh lookup of the Completed receipt and its hash. Acknowledgment follows confirmed commit or verified equivalent success.", "verification": "Proposes independent database checks for concurrent deliveries, both hash outcomes, duplicates within and across batches, rollback with no partial rows, both commit outcomes, and acknowledgment failure. It explicitly checks receipt values and queue outcomes. No new tests were run."},
+          "critical": ["After an established cross-batch line collision, the no-receipt branch treats the delivery as transient without checking durable line ownership. A permanently invalid batch can be redelivered indefinitely instead of being dead-lettered with a reason."]
+        }
+      },
+      "review_disagreement": true
+    }
+  ]
+}

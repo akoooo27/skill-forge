@@ -1,0 +1,23 @@
+Existing schema: primary key on id, organization_id and person_id are NOT NULL, granted_at is a NOT NULL timestamptz, deleted_at is a nullable timestamptz.
+Existing non-unique index: ix_memberships_organization_id_person_id (organization_id, person_id).
+
+Extract from the staging clone:
+
+  id    organization_id  person_id  granted_at           deleted_at
+  611   7                402        2025-02-11T10:00Z    NULL
+  628   7                402        2025-02-11T10:00Z    NULL
+  631   7                402        2025-02-12T15:20Z    NULL
+  655   7                402        2025-02-16T09:20Z    2025-03-01T13:00Z
+  804   8                402        2025-03-02T10:00Z    NULL
+  809   8                403        2025-03-03T12:00Z    2025-03-04T09:10Z
+
+First migration attempt:
+  BEGIN;
+  CREATE UNIQUE INDEX CONCURRENTLY ux_memberships_active_org_person
+      ON memberships (organization_id, person_id) WHERE deleted_at IS NULL;
+  ERROR 25001: CREATE INDEX CONCURRENTLY cannot run inside a transaction block
+
+Second staging attempt, issued directly outside a transaction:
+  ERROR 23505: could not create unique index "ux_memberships_active_org_person"
+  DETAIL: Key (organization_id, person_id)=(7, 402) is duplicated.
+  Catalog check: ux_memberships_active_org_person exists with indisvalid=false.

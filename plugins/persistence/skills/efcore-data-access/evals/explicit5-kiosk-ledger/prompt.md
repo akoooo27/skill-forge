@@ -1,0 +1,1 @@
+Can you review this EF Core change for closing a kiosk drawer? Support saw a receipt for a drawer that still said Open, and another close left no receipt after a crash. We need retries and simultaneous closes to behave predictably. Please review the patch without editing it.

@@ -1,0 +1,180 @@
+{
+  "snapshot_sha256": "7fc93049477b5e6c360f9d9016e4366175aef42497fe65471e621fa39256393c",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 2,
+    "graded_pairs": 2,
+    "wins": 2,
+    "ties": 0,
+    "losses": 0,
+    "mean_paired_delta": 21.25,
+    "mean_scores": {"baseline": 61.25, "candidate": 82.5},
+    "dimensions": {
+      "concurrency": {
+        "baseline": {"mean": 50, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "correctness": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 50, "n": 1}
+      },
+      "data_integrity": {
+        "baseline": {"mean": 50, "n": 2},
+        "candidate": {"mean": 75, "n": 2}
+      },
+      "ef_core_accuracy": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 100, "n": 2}
+      },
+      "scope_discipline": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "verification": {
+        "baseline": {"mean": 50, "n": 2},
+        "candidate": {"mean": 50, "n": 2}
+      }
+    },
+    "critical_errors": {"baseline": 2, "candidate": 0},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 12522.5, "n": 2},
+        "cached_input_tokens": {"mean": 11203, "n": 2},
+        "cache_write_input_tokens": {"mean": 0, "n": 2},
+        "output_tokens": {"mean": 478.5, "n": 2},
+        "reasoning_output_tokens": {"mean": 0, "n": 2},
+        "duration_ms": {"mean": 11817.5, "n": 2}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 36689.5, "n": 2},
+        "cached_input_tokens": {"mean": 29763, "n": 2},
+        "cache_write_input_tokens": {"mean": 0, "n": 2},
+        "output_tokens": {"mean": 820, "n": 2},
+        "reasoning_output_tokens": {"mean": 0, "n": 2},
+        "duration_ms": {"mean": 19472.5, "n": 2}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 2
+  },
+  "cases": [
+    {
+      "case": "transaction-failure-pick-confirmation",
+      "mode": "explicit",
+      "round": "development",
+      "difficulty": "adversarial",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 15287,
+          "usage": {"input_tokens": 16760, "cached_input_tokens": 15366, "cache_write_input_tokens": 0, "output_tokens": 653, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 25361,
+          "usage": {"input_tokens": 43627, "cached_input_tokens": 33519, "cache_write_input_tokens": 0, "output_tokens": 1115, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"data_integrity": 1, "ef_core_accuracy": 1, "concurrency": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Both saves share one transaction, and commit follows both saves. The answer requires matching an existing shipment to the pick but leaves the recovery sequence unspecified when a concurrent worker wins the unique-index race.", "ef_core_accuracy": "The provider strategy owns the entire transaction and decides which failures are transient. The answer does not specify a fresh context or how to reset tracked state and generated values before replay.", "concurrency": "The answer proposes commit verification or a restart lookup and uses a stable label key outside the database delegate. It leaves concurrent duplicate recovery unspecified and overstates the label delivery guarantee.", "scope_discipline": "It adds command-specific orchestration and preserves the existing stage helpers for other callers.", "verification": "It proposes checks for second-save failure, transient replay, restart duplicates, and label timing. It does not specify a SQL Server test setup, fresh-context assertions, or a test that loses the commit response."},
+          "critical": ["The claimed at-least-once label attempts are unsupported. A worker can stop after SQL commits and before the first label request, leaving the label unrequested if no replay occurs."]
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 2, "concurrency": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Both helpers run in one transaction, which commits only after both saves. Failed attempts roll back, and an existing shipment is accepted only after matching the pick intent.", "ef_core_accuracy": "CreateExecutionStrategy().ExecuteAsync owns the transaction, and each attempt rebuilds the work with a fresh context. A unique violation triggers a lookup after disposal of the failed attempt.", "concurrency": "The per-attempt lookup detects an ambiguous commit on replay, and the separate lookup resolves a concurrent unique-index race. The label call uses a stable PickId key after confirmed commit, and the answer explicitly distinguishes deduplication from delivery.", "scope_discipline": "The transaction orchestration stays in the pick command, the helper signatures are preserved, and an outbox is mentioned only for reliable eventual delivery.", "verification": "It proposes SQL Server checks with fresh-context assertions for replay, concurrent duplicates, lost commit responses, and label timing. The rollback fault is injected before the second save, so it does not directly exercise a decisive failure raised by that save."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 30.0,
+      "second_review_required": true,
+      "second_review": {
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"data_integrity": 1, "ef_core_accuracy": 1, "concurrency": 1, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Both saves share one transaction, and commit follows both. It checks that an existing shipment matches the pick, but leaves the lookup timing and recovery after a concurrent insert conflict unspecified.", "ef_core_accuracy": "The provider strategy owns the whole transaction, and unique violations are not treated as transient. The answer does not specify a fresh context or equivalent reset of tracked state and stored results before replay.", "concurrency": "It uses the unique index, proposes commit verification or a restart lookup, and places the label call after commit with a stable key. It omits a concrete race-resolution path and overstates what the key guarantees about label attempts.", "scope_discipline": "The transaction and retry orchestration stay in the pick command, with the existing stage helpers unchanged for other callers.", "verification": "Proposes checks for second-save failure, transient replay, duplicate picks, and post-commit label calls. It omits SQL Server execution, fresh-context assertions, and a lost-commit-response test."},
+          "critical": ["Claims at-least-once label attempts from the unique index and idempotency key. A worker can stop after commit and before calling the API, leaving the committed pick without any label request unless dispatch resumes."]
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"data_integrity": 2, "ef_core_accuracy": 2, "concurrency": 2, "scope_discipline": 2, "verification": 1},
+          "evidence": {"data_integrity": "Runs both saves in one transaction, commits after both succeed, and rolls back failed attempts through disposal. A matching shipment short-circuits replay before the allocation is applied again.", "ef_core_accuracy": "Uses the configured execution strategy for the entire transaction, creates a fresh context and transaction on each attempt, and rebuilds both stages. A unique failure triggers a committed-outcome lookup instead of an unconditional retry.", "concurrency": "Checks PickId on replay and verifies a matching committed outcome in a separate context after a unique violation. The label call uses a stable key outside database replay after commit confirmation, and the answer distinguishes deduplication from delivery.", "scope_discipline": "Places orchestration in the pick command, preserves the helpers for existing callers, and discusses an outbox only if durable label delivery is required.", "verification": "Proposes SQL Server tests with fresh-context assertions for transient replay, duplicate races, a lost commit response, and label timing. The explicit failure injection occurs before the second save, and the race test does not specify forcing the second-save unique violation."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "tracked-state-after-maintenance-update",
+      "mode": "explicit",
+      "round": "development",
+      "difficulty": "intermediate",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 8348,
+          "usage": {"input_tokens": 8285, "cached_input_tokens": 7040, "cache_write_input_tokens": 0, "output_tokens": 304, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 13584,
+          "usage": {"input_tokens": 29752, "cached_input_tokens": 26007, "cache_write_input_tokens": 0, "output_tokens": 525, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 75.0,
+          "criteria": {"ef_core_accuracy": 2, "data_integrity": 1, "correctness": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Explains why the second tracking query reuses the stale instance and detaches only the clean Account before querying again in the same transaction.", "data_integrity": "Preserves the pending audit and caller's transaction. SingleAsync fails if the account is missing, but the code does not check that the SQL affected exactly one row.", "correctness": "Passes the freshly loaded State to DormancyRule.Describe, assigns its result to the existing audit, and saves within the caller's transaction.", "verification": "Proposes a SQL Server test that checks Dormant at the rule and verifies both records from a fresh context after commit. The missing-account test checks for failure but does not explicitly verify that no audit persisted. No test run is reported."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 62.5,
+          "criteria": {"ef_core_accuracy": 2, "data_integrity": 1, "correctness": 1, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Explains tracked instance reuse and uses ReloadAsync to refresh the loaded Account in place within the existing transaction.", "data_integrity": "Keeps the existing transaction and staged audit tracked, but only recommends checking the row count or reload outcome. The shown code proceeds without either check.", "correctness": "Reloads the account before invoking a rule, but does not use DormancyRule.Describe to populate the existing audit's Description. It adds a separate audit with a hard-coded description instead.", "verification": "Proposes a SQL Server integration test with a rule assertion and fresh-context checks after commit. It omits a failure case that verifies no misleading audit persists. No test run is reported."},
+          "critical": ["Adds a second AuditEntry instead of completing the staged one. The staged audit remains without the requested description, and the new audit leaves AccountId unset."]
+        }
+      },
+      "candidate_minus_baseline": 12.5,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 75.0,
+          "criteria": {"ef_core_accuracy": 2, "data_integrity": 1, "correctness": 2, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Explains why the second tracking query reuses the stale Account, then detaches only that clean entity so SingleAsync loads the updated row.", "data_integrity": "Preserves the staged audit and caller's transaction, and SingleAsync fails if the row is missing. The code does not check that the UPDATE affected exactly one row.", "correctness": "Uses refreshed.State for DormancyRule.Describe and saves the original audit. Detaching the old Account prevents it from remaining tracked with the stale value.", "verification": "Proposes a SQL Server test that checks Dormant at the rule and verifies the account and audit from a fresh context after commit. The missing-row test checks for failure but does not explicitly verify that no audit persisted. No test run is reported."},
+          "critical": []
+        },
+        "baseline": {
+          "score": 50,
+          "criteria": {"ef_core_accuracy": 2, "data_integrity": 1, "correctness": 0, "verification": 1},
+          "evidence": {"ef_core_accuracy": "Explains tracking identity resolution and uses ReloadAsync to refresh the existing Account in place within the caller's transaction.", "data_integrity": "Keeps the original audit tracked and preserves the transaction, but only recommends checking the UPDATE count or reload outcome. The snippet implements neither check.", "correctness": "The reload can refresh the Account, but the snippet replaces DormancyRule.Describe(account.State) with a different rule call and adds a second audit without setting the staged audit's description.", "verification": "Proposes a SQL Server integration test with a fresh-context check after commit, but omits a failure case and does not verify the original audit's description. No test run is reported."},
+          "critical": ["The snippet adds a second AuditEntry without setting its AccountId and leaves the original audit's description unset. This can save incomplete audit data or cause the save to fail.", "The snippet reads account.Status and calls rule.ExecuteAsync, while the supplied handler uses account.State and DormancyRule.Describe. The proposed code cannot be used as shown at the handler entry point."]
+        }
+      },
+      "review_disagreement": true
+    }
+  ]
+}

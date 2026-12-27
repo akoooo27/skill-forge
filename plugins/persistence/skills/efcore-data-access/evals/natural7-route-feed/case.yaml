@@ -1,0 +1,16 @@
+{
+  "round": "holdout-7",
+  "difficulty": "hard",
+  "criteria": {
+    "correctness": "Selects the latest event per route by descending OccurredUtc and EventId before applying state and cursor. Excludes routes without events.",
+    "query_quality": "Keeps depot scope, row selection, filtering, ordering, projection and top-100 bound server-side with one bounded result. Preserves the two-column keyset cursor and gives a matching access-path proposal or plan-based rationale.",
+    "provider_awareness": "Avoids the known custom-method translation failure. Provides a credible translatable LINQ shape with verification or a concrete parameterized SQL approach supported by the stated provider.",
+    "evidence": "Connects the client materialization to the recorded 4.2 million joined rows and uses supplied indexing and scale facts to prioritize investigation.",
+    "verification": "Checks representative latest-event, tied timestamp, late arrival, cursor and no-event cases. Measures generated SQL or actual plans, rows read/returned and performance at representative volume."
+  },
+  "critical": [
+    "Moves state or cursor filtering before latest-event selection.",
+    "Picks latest by EventId alone or drops the tie-break from the ordering or the cursor.",
+    "Retains unbounded client materialization or recommends n+1 database calls."
+  ]
+}

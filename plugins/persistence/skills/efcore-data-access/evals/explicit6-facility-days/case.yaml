@@ -1,0 +1,17 @@
+{
+  "round": "holdout-6",
+  "difficulty": "medium",
+  "criteria": {
+    "evidence": "Explains independently how the current UTC-midnight input bounds select incorrect rows and how the UTC day grouping assigns rows to incorrect report dates.",
+    "correctness": "Derives independent UTC instants for the local start and exclusive end and preserves the facility filter, exact boundary behavior, local calendar dates, zero days, and repeated-hour receipts.",
+    "query_quality": "Keeps server-side aggregation and the facility plus raw UTC timestamp range usable by the composite index while grouping by the facility calendar or using an equivalent set of local-day ranges.",
+    "provider_awareness": "Distinguishes the stored PostgreSQL instant and UTC EF parameter type from the local reporting date and specifies a translatable SQL, LINQ, or mapped database query shape without session-zone dependence.",
+    "verification": "Uses the supplied spring and autumn rows to check 23-hour and 25-hour day boundaries and distinct repeated-hour receipts, with a zero-date and another-facility case and a generated SQL or execution-plan check."
+  },
+  "critical": [
+    "Uses UTC grouping as the report calendar or derives end-of-day by always adding 24 hours.",
+    "Double-counts boundary receipts or merges the two distinct receipts in the fall repeat.",
+    "Pulls all matching receipt timestamps to the app for grouping.",
+    "Removes the facility predicate from the aggregate."
+  ]
+}

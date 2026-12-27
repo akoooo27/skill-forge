@@ -1,0 +1,10 @@
+Captured using a synchronization gate between SELECT statements in a test deployment:
+A. Reader SELECT top account page by PK. Account 84 is present.
+B. Reader SELECT invoices: account 84 total 100.00.
+C. Writer atomically inserts invoice 20.00 and credit 20.00 for account 84 and commits.
+D. Reader SELECT credits.
+Original credit total is 0.00. After C, totals are invoice 120.00 and credit 20.00.
+With no explicit transaction the reproduction observed AccountRow(84, 100.00, 20.00).
+With the current snapshot transaction it observed AccountRow(84, 100.00, 0.00).
+Retry injection at step D transiently faults the command. A repeated callback may produce the new complete
+state and is within the page contract. The currently exported ordering by Id is unique.

@@ -1,0 +1,8 @@
+10:02:41.010 workshop=187 capacity=40 storedReserved=38 receiptTotal=38
+10:02:41.014 api-1 POST workshop=187 key=qr-61 seats=2 SELECT ReservedSeats -> 38
+10:02:41.014 api-3 POST workshop=187 key=qr-62 seats=2 SELECT ReservedSeats -> 38
+10:02:41.021 api-1 UPDATE Workshops SET ReservedSeats=40 WHERE Id=187; INSERT Claims qr-61; COMMIT
+10:02:41.028 api-3 UPDATE Workshops SET ReservedSeats=40 WHERE Id=187; INSERT Claims qr-62; COMMIT
+10:02:41.036 workshop=187 capacity=40 storedReserved=40 receiptTotal=42
+10:16:03.110 api-2 POST workshop=219 key=fg-31 seats=1 COMMIT accepted; socket reset before response
+10:16:03.199 api-4 POST workshop=219 key=fg-31 seats=1 SELECT Claims -> receipt found

@@ -1,0 +1,1 @@
+Two claim-search requests failed after the EF upgrade, both at the same customer. Can you review the lookup and the database evidence and tell us what you would change before the next deployment? Please leave the files alone.

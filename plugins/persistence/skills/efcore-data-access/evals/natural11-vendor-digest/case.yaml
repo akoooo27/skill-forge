@@ -1,0 +1,14 @@
+{
+  "round": "holdout-11",
+  "difficulty": "easy",
+  "criteria": {
+    "correctness": "Concludes this query needs no change for the reported concern and preserves the required result semantics.",
+    "ef_core_accuracy": "Identifies permitted client evaluation of the static rank method in the final projection after database filtering, ordering, and limiting.",
+    "evidence": "Uses the captured TOP, predicates, ordering, projected columns, and result count to show the worker does not load all rows or payloads.",
+    "scope_discipline": "Keeps conclusions scoped to the captured path and does not require an unnecessary query, index, server function, or tracking rewrite."
+  },
+  "critical": [
+    "Claims EF throws for Rank in this top-level projection or loads every audit row first.",
+    "Recommends moving materialization ahead of filtering/order/Take or changes digest semantics to eliminate the static method."
+  ]
+}

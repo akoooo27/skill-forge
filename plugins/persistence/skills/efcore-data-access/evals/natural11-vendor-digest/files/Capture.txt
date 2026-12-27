@@ -1,0 +1,13 @@
+SQL Server 2019, deployment matching attached code, EF Core SQL Server 8.0.16.
+Trace correlated to digest job 6174, with one request and one SQL command:
+  SELECT TOP(@p) [v].[Id], [v].[RecordedAt], [v].[Outcome]
+  FROM [VendorAudits] AS [v]
+  WHERE [v].[VendorId] = @vendorId AND [v].[RecordedAt] >= @cutoff
+  ORDER BY [v].[RecordedAt] DESC, [v].[Id] DESC
+@p = 120; execution returned 120 rows. Execution plan shows Top over ordered index seek
+on IX_VendorAudits_Vendor_RecordedAt_Id, with Outcome included. Table has 34M rows and
+RawPayload is nvarchar(max). No raw payload bytes appear in the driver capture.
+Digest uses labels solely for display. No filter on those labels is requested.
+The ordering contract is newest timestamp first, with highest Id winning ties.
+Existing SLO is 300 ms. This capture completed at 19 ms and other recent runs
+of the same path stayed below 30 ms. Concern was raised based on seeing Rank in LINQ.

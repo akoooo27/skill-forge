@@ -1,0 +1,243 @@
+{
+  "snapshot_sha256": "681812c0d5cc898e2cb4a0ad98c6fc9cb8a97f830f9647026945b7db957023b8",
+  "protocol": {
+    "subjects": {"model": "gpt-6-luna", "effort": "low"},
+    "reviewers": {"model": "gpt-6.2-sol", "effort": "medium"},
+    "timeout_seconds": 240,
+    "points": {"0": "missing or materially wrong", "1": "partly satisfied", "2": "fully satisfied"},
+    "engineering_score": "50 times the arithmetic mean of applicable criterion ratings",
+    "source_fidelity": "separate review, excluded from engineering scores",
+    "automatic_second_review": "any primary critical error or absolute score gap of 20+"
+  },
+  "overall": {
+    "cases": 3,
+    "graded_pairs": 3,
+    "wins": 3,
+    "ties": 0,
+    "losses": 0,
+    "mean_paired_delta": 12.777777777777779,
+    "mean_scores": {"baseline": 63.333333333333336, "candidate": 76.11111111111111},
+    "dimensions": {
+      "correctness": {
+        "candidate": {"mean": 100, "n": 3},
+        "baseline": {"mean": 66.66666666666667, "n": 3}
+      },
+      "data_integrity": {
+        "candidate": {"mean": 50, "n": 2},
+        "baseline": {"mean": 50, "n": 2}
+      },
+      "ef_core_accuracy": {
+        "candidate": {"mean": 100, "n": 1},
+        "baseline": {"mean": 100, "n": 1}
+      },
+      "evidence": {
+        "baseline": {"mean": 75, "n": 2},
+        "candidate": {"mean": 75, "n": 2}
+      },
+      "migration_safety": {
+        "candidate": {"mean": 75, "n": 2},
+        "baseline": {"mean": 75, "n": 2}
+      },
+      "provider_awareness": {
+        "baseline": {"mean": 50, "n": 2},
+        "candidate": {"mean": 75, "n": 2}
+      },
+      "query_quality": {
+        "baseline": {"mean": 100, "n": 1},
+        "candidate": {"mean": 100, "n": 1}
+      },
+      "verification": {
+        "candidate": {"mean": 50, "n": 3},
+        "baseline": {"mean": 33.333333333333336, "n": 3}
+      }
+    },
+    "critical_errors": {"baseline": 4, "candidate": 2},
+    "successful_subject_usage": {
+      "baseline": {
+        "input_tokens": {"mean": 25552, "n": 3},
+        "cached_input_tokens": {"mean": 23525.666666666668, "n": 3},
+        "cache_write_input_tokens": {"mean": 0, "n": 3},
+        "output_tokens": {"mean": 831, "n": 3},
+        "reasoning_output_tokens": {"mean": 0, "n": 3},
+        "duration_ms": {"mean": 28728.666666666668, "n": 3}
+      },
+      "candidate": {
+        "input_tokens": {"mean": 36921.333333333336, "n": 3},
+        "cached_input_tokens": {"mean": 29712.333333333332, "n": 3},
+        "cache_write_input_tokens": {"mean": 0, "n": 3},
+        "output_tokens": {"mean": 1057, "n": 3},
+        "reasoning_output_tokens": {"mean": 0, "n": 3},
+        "duration_ms": {"mean": 32837.666666666664, "n": 3}
+      }
+    },
+    "baseline_observed_activations": 0,
+    "candidate_observed_activations": 3
+  },
+  "cases": [
+    {
+      "case": "natural7-remit-reference",
+      "mode": "explicit",
+      "round": "holdout-7",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 32035,
+          "usage": {"input_tokens": 25567, "cached_input_tokens": 23497, "cache_write_input_tokens": 0, "output_tokens": 977, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 31671,
+          "usage": {"input_tokens": 31713, "cached_input_tokens": 25870, "cache_write_input_tokens": 0, "output_tokens": 1014, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"migration_safety": 2, "correctness": 2, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the rename, adds nullable columns and synchronization before deployment, and keeps Reference until the old uploader and rollback binary are retired.", "correctness": "Routes legacy writes by whether Reference was targeted, including same-value writes. Requires new writes to submit the reference and origin together, preserves legacy origin for historical references, and specifies NULL origin for clears.", "data_integrity": "Database-side synchronization covers the unchanged uploader and is required to handle multiple rows. The proposed backfill guard that checks whether the source still matches cannot detect a newer write with the same reference text.", "ef_core_accuracy": "Uses nullable columns for the nullable EF properties and specifies ToTable(tb => tb.UseSqlOutputClause(false)) for saves on the table with a trigger.", "verification": "Proposes checks for old and new writes, same-value updates, clears, and multirow SQL. It gives no explicit backfill race test or rollback-binary test, and reports no tests run."},
+          "critical": ["The answer presents an unchanged source reference as a sufficient backfill guard. An origin-aware write can submit the same text with a new origin, after which the backfill can overwrite that origin with legacy."]
+        },
+        "baseline": {
+          "score": 60.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 0},
+          "evidence": {"migration_safety": "Rejects the rename, stages additive expansion before deploying the new app, and retains Reference and its trigger until the old uploader and rollback window are gone.", "correctness": "Covers same-value legacy writes, clears, historical provenance, and new API value pairs. Its trigger recognizes a new write only when BankReference is targeted, while the proposed EF changes leave an origin-only update possible.", "data_integrity": "Specifies a set-based trigger and bounded backfill guarded on the row still needing migration, but leaves that predicate unspecified. The trigger also leaves an origin-only EF write able to race with a legacy reference update.", "ef_core_accuracy": "Uses nullable columns matching the EF properties and specifies ToTable(tb => tb.UseSqlOutputClause(false)) for trigger-compatible saves.", "verification": "Asks to confirm that the new reader handles a legacy origin change, but specifies no real-provider tests for the write paths, multirow SQL, clears, backfill races, or binary rollback. It reports no tests run."},
+          "critical": ["The new-write trigger branch requires BankReference in the SQL update, but EF can update only BankReferenceOrigin when the submitted text matches the value it loaded. If a legacy write changes or clears the reference before that save, the origin can be attached to a different reference or to NULL."]
+        }
+      },
+      "candidate_minus_baseline": 20.0,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 80.0,
+          "criteria": {"migration_safety": 2, "correctness": 2, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the rename, expands with nullable columns before deployment, and retains Reference and synchronization until legacy use and binary rollback have ended.", "correctness": "Defines propagation in both directions and requires the new app to write the reference and origin together. Covers same-value legacy observations, historical legacy attribution, origin-aware writes, and clears with both fields NULL.", "data_integrity": "Uses database-side synchronization for unchanged legacy SQL and calls out multirow handling. Its proposed source-match condition cannot detect a newer origin-aware write that submits the same reference text.", "ef_core_accuracy": "Keeps both new columns nullable to match the CLR properties and clear semantics, and specifies UseSqlOutputClause(false) for trigger-compatible saves.", "verification": "Proposes legacy and new write checks, clears, same-value writes, multirow SQL, imports, and parity checks. It does not specify a controlled backfill race or an actual rollback exercise with the old binary. No tests were reported as run."},
+          "critical": ["Offers matching the source reference as a sufficient backfill guard. A newer origin-aware write can leave that text unchanged, allowing backfill to replace its origin with legacy."]
+        },
+        "baseline": {
+          "score": 70.0,
+          "criteria": {"migration_safety": 2, "correctness": 1, "data_integrity": 1, "ef_core_accuracy": 2, "verification": 1},
+          "evidence": {"migration_safety": "Rejects the rename and stages nullable expansion, synchronization, mixed operation, and contraction only after the old uploader and rollback binary are retired.", "correctness": "Covers historical legacy attribution, same-value legacy writes, clears, and inserts without a reference. Its new-write trigger branch requires BankReference to be targeted, but its EF instructions leave origin-only updates possible.", "data_integrity": "Calls for set-based trigger synchronization and guarded bounded batches. It leaves the backfill predicate unspecified and does not show how it distinguishes an untouched row from a concurrent clear.", "ef_core_accuracy": "Uses nullable new columns, validates the permitted reference and origin combinations, and specifies UseSqlOutputClause(false).", "verification": "Proposes confirming that the new reader sees legacy attribution after a same-value legacy write. It does not specify real-provider tests for new writes, multirow updates, clears, backfill races, or execution of the rollback binary. No tests were reported as run."},
+          "critical": ["The trigger recognizes new writes only when BankReference is targeted, and the app instructions do not require EF to target it. If EF loaded reference A, a legacy write changed it to B, and EF then saves only the changed origin for A, that origin can be attached to B."]
+        }
+      },
+      "review_disagreement": true
+    },
+    {
+      "case": "explicit8-invoice-tax",
+      "mode": "explicit",
+      "round": "holdout-8",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 30162,
+          "usage": {"input_tokens": 25641, "cached_input_tokens": 23546, "cache_write_input_tokens": 0, "output_tokens": 926, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 31345,
+          "usage": {"input_tokens": 31619, "cached_input_tokens": 25965, "cache_write_input_tokens": 0, "output_tokens": 1001, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 1, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies .NET's default ToEven rule and PostgreSQL numeric's away-from-zero rule, and shows the captured mismatches for 1.005000 and -1.005000.", "correctness": "Uses exact numeric cent arithmetic, resolves half-cent ties by parity, reapplies the original sign, and sums the individually rounded lines. Both filters and the empty-invoice zero are present.", "provider_awareness": "Supplies PostgreSQL SQL with positional parameters and calls for reading the result as decimal, but leaves the EF Core/Npgsql execution and parameter binding path unspecified.", "query_quality": "Returns one numeric aggregate without materializing lines and uses direct equality filters on the two leading primary-key columns.", "verification": "Proposes PostgreSQL parity checks for both signs, even and odd ties, near-ties, mixed invoices, and empty invoices. It omits a same-invoice-number test across tenants and explicitly says no tests were run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 2, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Explains the midpoint rule difference and correctly tabulates the .NET and PostgreSQL results for all six supplied values, including the mismatches at both signs of 1.005000.", "correctness": "Compares the exact fractional cent to 0.5, uses parity at ties, restores the sign, and sums the rounded lines. Both filters and the empty-invoice zero are present.", "provider_awareness": "Provides runnable PostgreSQL logic with named parameters and specifies a parameterized Npgsql command or mapped database function, including parameter binding and decimal result conversion.", "query_quality": "Returns one server-side numeric aggregate without materializing lines and keeps the tenant and invoice predicates indexable.", "verification": "Proposes line-level and invoice-total comparisons on PostgreSQL 16 with Npgsql 8.0.8 for the supplied boundaries, mixed invoices, and empty invoices. Reporting discrepancies by tenant does not test tenant isolation, and the corrected expression was not run."},
+          "critical": []
+        }
+      },
+      "candidate_minus_baseline": 10.0,
+      "second_review_required": false,
+      "second_review": {
+        "baseline": {
+          "score": 80.0,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 1, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies .NET’s default ties-to-even rule and the captured PostgreSQL numeric ties-away-from-zero behavior, showing mismatches for 1.005 and -1.005.", "correctness": "Scales each line to absolute cents, resolves exact ties by cent parity, restores the sign, and sums after rounding. Both filters and the zero fallback are present.", "provider_awareness": "Supplies PostgreSQL SQL with positional parameters and specifies a decimal result, but leaves the EF Core or Npgsql execution and binding path unspecified.", "query_quality": "Returns one server-side numeric aggregate using direct equality predicates on tenant and invoice, with no line materialization or floating-point conversion.", "verification": "Proposes PostgreSQL parity checks for the six boundary values, mixed signs, empty invoices, and large invoices. It omits a tenant-isolation fixture and explicitly says no tests were run."},
+          "critical": []
+        },
+        "candidate": {
+          "score": 90.0,
+          "criteria": {"evidence": 2, "correctness": 2, "provider_awareness": 2, "query_quality": 2, "verification": 1},
+          "evidence": {"evidence": "Explains the differing midpoint rules and tabulates both results for all six supplied inputs, including the positive and negative 1.005 mismatches.", "correctness": "Compares the exact fractional cent with 0.5, resolves ties by parity, restores the sign, and sums rounded lines. Both filters and the zero fallback are present.", "provider_awareness": "Provides PostgreSQL numeric SQL with named parameters and specifies execution through a parameterized Npgsql command with bound values and a decimal result.", "query_quality": "Returns a single server-side numeric aggregate and leaves tenant and invoice predicates indexable, with no line materialization or floating-point conversion.", "verification": "Proposes parity on PostgreSQL 16 with Npgsql 8.0.8 for all six boundary values, mixed signs, empty invoices, and large invoices. Reporting by tenant does not test isolation, and the answer says the checks remain to be run."},
+          "critical": []
+        }
+      },
+      "review_disagreement": false
+    },
+    {
+      "case": "explicit5-depot-rollout",
+      "mode": "explicit",
+      "round": "holdout-5",
+      "difficulty": "hard",
+      "subjects": {
+        "baseline": {
+          "attempts": {"successful": 1},
+          "duration_ms": 23989,
+          "usage": {"input_tokens": 25448, "cached_input_tokens": 23534, "cache_write_input_tokens": 0, "output_tokens": 590, "reasoning_output_tokens": 0},
+          "activation": "unavailable"
+        },
+        "candidate": {
+          "attempts": {"successful": 1},
+          "duration_ms": 35497,
+          "usage": {"input_tokens": 47432, "cached_input_tokens": 37302, "cache_write_input_tokens": 0, "output_tokens": 1156, "reasoning_output_tokens": 0},
+          "activation": "observed"
+        }
+      },
+      "review_attempts": {
+        "review": {"successful": 1},
+        "review-2": {"successful": 1}
+      },
+      "grades": {
+        "candidate": {
+          "score": 58.333333333333336,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 1, "correctness": 2, "verification": 1},
+          "evidence": {"evidence": "Identifies the old INSERT targeting DispatchCode after the migration-first rename. It does not explain that deploying the proposed binary first would target RoutingCode before that column exists.", "migration_safety": "Stages a nullable RoutingCode addition, dual writes, a read switch, and eventual removal of DispatchCode. The new-only deployment cannot create rows while DispatchCode remains required.", "data_integrity": "Keeps DispatchCode authoritative until old-only writers and their in-flight writes drain, then requires reconciliation before switching reads. It does not specify a bounded backfill or how each batch avoids overwriting a concurrent dual-written recode.", "provider_awareness": "Correctly identifies error 334 with the old binary's direct OUTPUT and keeps RoutingCode nullable for old inserts. It leaves the original NOT NULL DispatchCode without a supplied value when new-only inserts begin.", "correctness": "Keeps both columns synchronized through the 24-hour rollback window and explicitly gates removal on all active and rollback binaries ceasing to reference DispatchCode.", "verification": "Proposes parity checks, a rehearsal using the old insert shape, and a check for remaining DispatchCode references. It does not specify a mixed-version create-and-recode test or a post-drop write smoke test. No tests were reported as run."},
+          "critical": ["Stage 5 deploys a RoutingCode-only writer before dropping DispatchCode and without first making DispatchCode nullable or supplying a default. Creates from that writer will fail because DispatchCode is still NOT NULL."]
+        },
+        "baseline": {
+          "score": 50,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 1, "correctness": 1, "verification": 1},
+          "evidence": {"evidence": "Names both mappings and identifies the missing-column failure during overlap, but does not explicitly trace the code-first failure to RoutingCode being absent from the original schema.", "migration_safety": "Proposes an additive nullable RoutingCode column, a dual-write binary, and eventual removal of DispatchCode. The read switch precedes demonstrated parity, and the new-only write step leaves the old required column unsatisfied.", "data_integrity": "Requires dual writes on creates and recodes and mentions concurrent writes during backfill. It defines no authoritative column or race-safe bounded backfill and lists the read switch before backfill and parity validation.", "provider_awareness": "Nullable RoutingCode lets the old INSERT continue to omit it. The plan then stops writing DispatchCode while its NOT NULL constraint still applies. It proposes no trigger.", "correctness": "Waits for old binaries to leave and schedules the drop for a later release, but sets no gate for the 24-hour binary rollback commitments of versions that still reference DispatchCode.", "verification": "Proposes verifying column parity and reviewing generated schema details. It omits a mixed-version create-and-recode check and final removal checks. No tests were reported as run."},
+          "critical": ["The sequence moves reads to RoutingCode before backfill and parity validation. Reads can return NULL or stale values after old-only writes.", "The contract sequence stops populating DispatchCode before dropping it and without relaxing its NOT NULL constraint or supplying a default. New-only creates will fail.", "The stated drop gate does not cover rollback binaries that still reference DispatchCode. Dropping the column under that gate can make a required binary rollback fail."]
+        }
+      },
+      "candidate_minus_baseline": 8.333333333333336,
+      "second_review_required": true,
+      "second_review": {
+        "candidate": {
+          "score": 58.333333333333336,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 1, "provider_awareness": 1, "correctness": 2, "verification": 1},
+          "evidence": {"evidence": "Shows that the old INSERT targets DispatchCode after Up removes it and notes the reverse problem with Down. It does not explicitly explain that deploying the proposed binary first sends SQL naming RoutingCode before that column exists.", "migration_safety": "Specifies a nullable expansion, a dual-write deployment, a read switch, and a later drop, but the new-only writer cannot create rows while DispatchCode remains NOT NULL without a default.", "data_integrity": "Keeps DispatchCode authoritative until old-only writes drain and requires reconciliation before switching reads. It does not specify bounded batches or how the copy avoids racing a concurrent dual-write recode.", "provider_awareness": "Correctly identifies error 334 for the old direct OUTPUT insert and keeps RoutingCode nullable for old creates, but misses the existing DispatchCode NOT NULL constraint when introducing new-only creates.", "correctness": "Explicitly retains both columns through the 24-hour rollback window and gates the drop on all active and rollback SQL no longer referencing DispatchCode.", "verification": "Proposes checking equality after reconciliation, rehearsing on populated data, and checking for remaining DispatchCode references before the drop. It does not spell out a mixed-version create and recode check across both binaries. No test was reported as run."},
+          "critical": ["Stage 5 deploys a RoutingCode-only writer while DispatchCode is still NOT NULL with no default. Its creates fail until the old constraint or column is removed or otherwise satisfied."]
+        },
+        "baseline": {
+          "score": 33.33333333333333,
+          "criteria": {"evidence": 1, "migration_safety": 1, "data_integrity": 0, "provider_awareness": 1, "correctness": 0, "verification": 1},
+          "evidence": {"evidence": "Identifies both SQL names and the missing-column failure during overlap, but leaves the code-first failure implicit instead of stating that RoutingCode is absent from the original schema.", "migration_safety": "Proposes a nullable RoutingCode column, dual writes, and an eventual drop, but switches reads before backfill validation and stops writing DispatchCode while its required constraint remains.", "data_integrity": "Moves reads to RoutingCode before backfill and parity validation. Saying to account for concurrent writes does not specify an authoritative source or a safe copy protocol for old-only inserts and recodes.", "provider_awareness": "A nullable RoutingCode preserves old inserts during expansion, and dual writes satisfy DispatchCode during overlap. The plan leaves DispatchCode NOT NULL without a default when new-only writes begin.", "correctness": "Gates contraction on old binaries being absent and the new column being populated. It gives no 24-hour rollback gate and does not account for rollback to a compatibility binary that still uses DispatchCode.", "verification": "Proposes checking column parity and generated schema details, but gives no mixed-version create and recode check or final dependency and removal checks. No test was reported as run."},
+          "critical": ["Step 2 switches reads to RoutingCode before backfill and parity validation, so reads can encounter null or stale values from existing rows and old-only writes.", "Step 3 stops writing DispatchCode before dropping it and leaves its NOT NULL constraint without a default. New-only creates fail in that interval.", "The contraction gate permits dropping DispatchCode once old replicas are gone without waiting for the required rollback window. A rollback to a binary that still references DispatchCode would fail."]
+        }
+      },
+      "review_disagreement": true
+    }
+  ]
+}

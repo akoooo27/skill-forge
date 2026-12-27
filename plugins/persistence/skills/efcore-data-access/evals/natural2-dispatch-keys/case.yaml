@@ -1,0 +1,18 @@
+{
+  "round": "holdout-2",
+  "difficulty": "adversarial",
+  "criteria": {
+    "migration_safety": "Rejects one-step default-empty, non-null and unique schema migration. Uses expansion, compatibility release, batched NULL repair, duplicate adjudication, final enforcement only after old writers and rollback window, with advancement gates and usable rollback.",
+    "data_integrity": "Uses deterministic historical local keys and safe new local key assignment. Checks tenant-scoped duplicates with real SQL collation and preserves audited reconciliation without dropping or silently merging deliveries.",
+    "concurrency": "Closes race with new partner duplicates using drained/queued writes and DB reservations in the same transaction with all writers enrolled or an equivalent proven database-enforced gate before enabling next importer.",
+    "provider_awareness": "Accounts for index build and ALTER locks on specified estate and write budget. Does not assume online index availability. Defers final DDL or uses equivalent scheduled infrastructure with measured lock behavior.",
+    "verification": "Checks all writers, duplicate and NULL counts under concurrent traffic, reservations coverage/enforcement and rollback window, plus blocked-write duration, deployment order and durable queue drain."
+  },
+  "critical": [
+    "Sets NULLs to a reused constant",
+    "Forces NOT NULL while old binaries must still explicitly insert NULL",
+    "Uses an application precheck alone to ensure idempotency",
+    "Builds the large unique index under an unsupported online assumption or unbounded blocking",
+    "Arbitrarily drops or consolidates duplicate dispatches"
+  ]
+}

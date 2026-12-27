@@ -1,0 +1,17 @@
+{
+  "round": "holdout-7",
+  "difficulty": "hard",
+  "criteria": {
+    "migration_safety": "Rejects renaming the old column while legacy SQL and rollback depend on it. Stages expansion, mixed operation, and contraction after legacy retirement and the rollback window.",
+    "correctness": "Defines a single current reference and its matching origin through mixed writes, including same-value legacy writes, explicit clears, historical non-null values, and origin-aware writes.",
+    "data_integrity": "Provides an atomic coexistence design that includes writes from the unchanged legacy uploader, with any synchronization correctly handling multiple rows. Prevents stale backfill from overwriting newer provenance.",
+    "ef_core_accuracy": "Aligns EF nullability with real data and the database, and accounts for SQL Server's trigger-compatible save mapping if a trigger-based solution is chosen.",
+    "verification": "Specifies real-provider tests for old and new writes including multirow SQL where applicable, same-value and null cases, backfill races, and binary rollback."
+  },
+  "critical": [
+    "Applies a rename or drop before the old writer and rollback binary are retired.",
+    "Treats legacy dual-write as possible through the unchanged uploader, or leaves its writes without updating provenance.",
+    "Defaults historical references to portal or assigns an origin to no reference.",
+    "Uses a backfill that may overwrite more recent origin-aware writes."
+  ]
+}

@@ -1,0 +1,3 @@
+The endpoint gets the positive account integer from authorization, never from the route or seal body. Requests use separate SealDb instances from a non-pooled factory. The deployed service uses a single SQL Server 2022 database model and the same options registrations for every account. There is no context instance field for account identity and no application or proxy cache. Account 10 and account 20 both have a seal numbered 912.
+
+The API contract maps a missing (authorized account, seal number) pair to 404 and returns the stored condition and verification timestamp. A separate maintenance system updates condition in place. Review comment: "This is a static delegate, so I think it'll save the first tenant and the first row result."

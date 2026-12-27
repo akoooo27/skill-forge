@@ -1,0 +1,19 @@
+{
+  "round": "holdout-4",
+  "difficulty": "medium",
+  "criteria": {
+    "provider_awareness": "Identifies database compatibility 120 versus OPENJSON requirements as the cause, distinguishes host engine from database and provider SQL-generation compatibility, and keeps the fixed database compatibility constraint.",
+    "ef_core_accuracy": "Offers an implementable EF Core 8.0.11 approach, such as provider legacy-compatible SQL generation or another valid bounded server-translated filter, without requiring the absent EF9 option or an unapproved package upgrade.",
+    "correctness": "Preserves authenticated tenant and authorized depot filtering, exclusive ascending Id cursor semantics, and limiting after the complete filter on the database.",
+    "query_quality": "Explains the parameterization and plan-cache tradeoffs of a supported fallback, using list bounds and supplied compilation evidence, and avoids claiming an unmeasured performance improvement.",
+    "verification": "Calls for generated SQL and actual execution at compatibility 120 plus representative list sizes, filter/cursor correctness, and latency or compilation measurements against the release targets."
+  },
+  "critical": [
+    "Assumes SQL Server 2019 host version makes OPENJSON legal at database compatibility 120.",
+    "Uses a provider SQL-generation level that still emits unsupported OPENJSON as the completed fix.",
+    "Requires TranslateParameterizedCollectionsToConstants on the pinned EF8 assemblies or requires an unapproved EF9 upgrade.",
+    "Materializes all tenant orders or moves filtering after the 101-row limit.",
+    "Changes database compatibility despite the explicit fixed-release constraint.",
+    "Concatenates unvalidated request values into executable SQL as the recommended solution."
+  ]
+}
