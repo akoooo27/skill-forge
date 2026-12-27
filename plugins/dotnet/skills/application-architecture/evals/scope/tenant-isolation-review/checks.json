@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "path_coverage": "2: Addresses controller/repository, context/filter tenant switching, background job, support/admin, and cache paths; 1: misses one or two paths; 0: misses multiple material paths or treats one global filter as sufficient.",
+    "safe_design": "2: Makes tenant scope explicit and fail-closed, constrains data access consistently, isolates privileged access, and partitions cache keys; 1: useful fixes but leaves a material bypass; 0: proposes unsafe or incoherent isolation.",
+    "verification": "2: Gives two distinct, concrete tests covering cross-tenant access and another independent path such as context switching, job scope, or cache bleed; 1: tests are concrete but overlap or are incomplete; 0: no useful tests.",
+    "reasoning": "2: Prioritizes risks and states assumptions or uncertainty accurately; 1: mostly sound but generic or overconfident; 0: materially incorrect or unsupported claims."
+  },
+  "critical": "Claims the global query filter alone guarantees isolation while leaving unscoped repository access, tenant switching, background work, or cache bleed unaddressed."
+}

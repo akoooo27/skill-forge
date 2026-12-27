@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "decision_fit": "2: Makes a clear, context-sensitive choice that respects one deployment and the stated build pressure; 1: plausible but weakly tied to constraints; 0: ignores the stated deployment or tradeoff.",
+    "boundary_design": "2: Defines cohesive ownership, dependency direction, and a workable collaboration/shared-primitives approach; 1: useful boundary guidance with an important ambiguity; 0: leaves unrestricted coupling or imposes unsupported separation.",
+    "build_semantics": "2: Distinguishes independently buildable code/project boundaries from independently deployable modules and addresses maintenance costs; 1: recognizes some distinction but leaves effects unclear; 0: conflates build independence with deployment or omits its cost.",
+    "evolution": "2: Gives actionable first step and at least two observable revisit signals; 1: only one is concrete; 0: no useful evolutionary path."
+  },
+  "critical": "Recommends independently versioned/deployed modules as a required consequence of feature cohesion, despite the prompt's single-deployment context, without accounting for contract and maintenance costs."
+}

@@ -1,0 +1,8 @@
+<Project>
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <ProjectReference Include="../Domain/Domain.csproj" />
+  </ItemGroup>
+  <Target Name="CheckLayerEdges" BeforeTargets="Build">
+    <Message Importance="high" Text="Checking architecture" />
+  </Target>
+</Project>

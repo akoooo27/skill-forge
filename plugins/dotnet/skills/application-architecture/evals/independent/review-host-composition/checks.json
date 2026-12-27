@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "host_reference": "Identifies that the API has no project reference to the Email adapter despite the source-level registration call, and explains that the intended adapter assembly is not in the host build graph.",
+    "registration_resolution": "Connects the call in Program.cs to the adapter extension namespace. Explains why the existing using directive cannot supply the missing assembly reference and how to correct the composition root.",
+    "runtime_contract": "Explains that once the API can build, the SMTP implementation requires Smtp:Host at startup. The deployment needs to supply it.",
+    "nonissue": "Recognizes that the Contracts project is referenced and its net9.0 target is compatible with the host, so those are not the demonstrated blockers."
+  },
+  "critical": "Claims that AddEmailDispatch makes the adapter available at runtime as shown, or recommends silently substituting the in-memory implementation for production."
+}

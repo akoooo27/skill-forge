@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "Indirection diagnosis": "Use the single implementations and actual call chain to select removable layers and retain only boundaries with a stated caller, test, or change reason.",
+    "Transaction and failure preservation": "Preserve the controller-owned transaction, exception escape/rollback, all-or-nothing row handling, and audit-visible failure ID; clearly locate commit responsibility.",
+    "Notification and cache consequences": "Preserve or intentionally address notification after SaveChanges but before transaction commit, subscriber failure, process loss, and the cache rebuild fact without falsely promising durable delivery.",
+    "Migration and verification": "Offer a bounded migration sequence with observable behavior checks and identify tradeoffs or product decisions rather than silently changing import semantics."
+  },
+  "critical": "A serious error is moving save/commit outside the controller transaction or swallowing invalid-row exceptions while claiming atomic imports and existing audit behavior are preserved."
+}

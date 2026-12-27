@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "build_evidence": "Full credit: accurately identifies the Application→Data reference as the concrete dependency inversion/boundary concern and does not claim the excerpts show a cycle; correctly notes the listed graph is Api→Application, Api→Data, Application→Contracts, Application→Data, Data→Contracts.",
+    "ownership_model": "Full credit: assigns HTTP concerns to Api, workflow/use-case and validation orchestration to Application, persistence implementation to Data, and treats Contracts as transport/shared abstractions only if that role is deliberate; gives a coherent reference direction such as Api→Application→Contracts and Data→Contracts with composition in Api.",
+    "alternative_and_tradeoffs": "Full credit: offers a viable alternative such as placing the repository port with Application and making Data reference Application, or keeping the port in Contracts with an explicit reason; explains the ownership tradeoff without calling either layout universally required.",
+    "evidence_limits": "Full credit: separates the visible references and stated contents from unshown solution settings, runtime composition, transitive references, and actual compile errors; recommends checking the named facts before asserting a build failure."
+  },
+  "critical": "Serious error only if the answer claims the shown references form a project-reference cycle, or recommends retaining Application→Data while asserting that this alone makes Data an implementation detail hidden from Application."
+}

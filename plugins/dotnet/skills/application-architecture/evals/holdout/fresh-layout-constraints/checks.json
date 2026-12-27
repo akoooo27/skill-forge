@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "layout": "Gives a concrete .NET solution/project or module layout tied to the stated domains and deployment context.",
+    "dependencies": "States enforceable dependency and composition rules that preserve ownership while allowing shared booking/tax behavior.",
+    "alternatives": "Compares a credible alternative and gives observable conditions for choosing it, including the invoice scaling uncertainty.",
+    "tradeoffs": "Addresses team rotation, operational artifact/searchability and likely costs without treating team names as automatic service boundaries."
+  },
+  "critical": "Treats team ownership alone as proof that each team requires a separately deployed service, without addressing operational constraints."
+}

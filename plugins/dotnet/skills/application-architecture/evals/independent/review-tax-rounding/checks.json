@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "behavior_change": "Identifies that rounding once after summing replaces the documented per-line rounding behavior, so the diff changes invoice totals in some cases.",
+    "example": "Gives any correct numerical counterexample with both rounding results. For example three lines of 0.05 at 10% give 0.03 per-line total versus 0.02 after aggregation.",
+    "contract_effect": "Explains that the aggregate result can differ from the sum of the displayed line taxes and violate the invoice contract. Identifies the direction or magnitude for the chosen example.",
+    "safe_refactor": "Recommends centralizing one line-rounding function and summing its rounded results, with the same explicit midpoint rule; acknowledges the evidence is limited to this tax calculation and does not establish broader legal requirements."
+  },
+  "critical": "Claims the aggregate expression is equivalent for all inputs or recommends changing the contract without acknowledging the invoice mismatch."
+}

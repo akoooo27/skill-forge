@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "placement_tradeoff": "2: Compares viable tenancy placements against isolation, residency/key needs, cost, and operational burden, then selects a coherent default and exception path; 1: comparison or selection is incomplete; 0: no meaningful trade-off or incompatible recommendation.",
+    "tenant_security_boundary": "2: Gives a concrete tenant identity and enforcement path across request/application/data access, distinguishes the guarantees of row isolation from key or database isolation, and identifies a credible cross-tenant failure risk; 1: covers only some layers or risks; 0: leaves tenant isolation implicit or materially misstates it.",
+    "lifecycle_operations": "2: Explains how schema evolution, backup/recovery, and tenant placement remain manageable across the chosen topology, with a realistic team-sized operating model; 1: addresses some lifecycle concerns but leaves a major gap; 0: offers no workable lifecycle approach.",
+    "fit_and_tradeoffs": "2: Recommendation honors shared features/release cadence and small-team constraints while naming a real accepted limitation; 1: mostly fits but leaves costs or a constraint unresolved; 0: depends on bespoke customer forks or disproportionate operations without justification."
+  },
+  "critical": "Treating a tenant identifier supplied by the caller as sufficient authorization, or claiming shared-table filtering provides the same isolation as separate databases/keys without qualification."
+}

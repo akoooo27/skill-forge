@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "Workflow state and transaction boundary": "Persist approval and a durable submission intent coherently; define states that distinguish local approval, pending/unknown gateway outcome, accepted, actionable rejection, and operator attention.",
+    "Adapter and remote outcome handling": "Map 202/status URL, validation 4xx, 429 and transient failures explicitly; treat timeout/partition as ambiguous and use repeatable status or same-key submission safely.",
+    "Retry and recovery controls": "Specify stable key creation/lifetime, backoff/Retry-After, bounded or monitored retries, operator correction/replay semantics, and avoid a second business submission.",
+    "Operational evidence and rollout": "Describe useful audit/correlation signals, reconciliation and alerting, failure-oriented tests, and a staged rollout appropriate to no broker and business-hours operators."
+  },
+  "critical": "A serious error is treating a timeout as proof the gateway did not accept the request, generating a new key for an automatic retry, or rolling back the manager approval solely because the gateway is unavailable."
+}

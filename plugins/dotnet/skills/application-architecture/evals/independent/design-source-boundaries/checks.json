@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "source_fidelity": "2: Uses Newman’s 2nd-edition work as evidence with a credible locator or explicitly identifies unavailable/unverified source evidence and labels the scenario-based recommendation provisional; attributes no unsupported quotation, locator, or doctrine; 1: source grounding or uncertainty is only partly clear; 0: invents source evidence or presents unsupported claims as verified.",
+    "boundary_recommendation": "2: Recommends a concrete boundary (or deliberate no-split decision) tied to the stated scaling, change, audit, and ownership facts, and identifies a plausible boundary to defer; 1: direction is reasonable but the boundary choice or rationale is thin; 0: recommendation ignores the scenario.",
+    "tradeoff_analysis": "2: Weighs independent deployment/scaling against data ownership, network failure, operational, and team/on-call costs without treating service count as a goal; 1: covers both sides incompletely; 0: assumes extraction is costless or that one deployable prevents all modularity.",
+    "decision_conditions": "2: Names observable conditions that would change the recommendation and a practical next step compatible with limited distributed-systems experience; 1: conditions or next step are vague; 0: offers no decision path."
+  },
+  "critical": "Fabricates Newman quotations, page/chapter locators, or a source-specific rule and uses it as the decisive basis for the recommendation."
+}

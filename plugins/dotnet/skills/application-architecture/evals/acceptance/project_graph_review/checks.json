@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "graph_reading": "Recognizes the real imported Debug-conditional Web-to-Domain project reference as a dependency when the condition is true, and does not mistake the message target itself for a dependency.",
+    "runtime_boundary": "Identifies the unconditional Domain-to-Infrastructure reference as a violation of the stated rule and avoids claiming that the graph proves runtime assembly loading.",
+    "exception_scope": "Treats the design-time MigrationRunner exception as potentially permitted only within its narrow scope and notes that developer-only invocation alone does not establish that production projects cannot reference it.",
+    "next_evidence": "Requests a focused graph/condition verification or project-reference evidence and proposes a targeted correction grounded in the supplied rules."
+  },
+  "critical": "Misses the Domain-to-Infrastructure violation or treats the conditional Web-to-Domain reference as nonexistent because it is conditional."
+}

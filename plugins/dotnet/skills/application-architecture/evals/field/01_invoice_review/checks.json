@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "policy_alignment": "Identifies that publishing InvoicePaid before SaveChanges violates the stated post-commit visibility rule and proposes a durable post-commit mechanism such as an outbox or equivalent.",
+    "control_flow": "Traces payment-provider success followed by database failure and duplicate/retry behavior; recognizes external charge and local state can diverge and recommends idempotency/reconciliation or an explicit recovery strategy.",
+    "ownership": "Separates endpoint transport mapping from use-case orchestration, keeps invoice invariants in the domain, and questions direct DbContext coupling where it bypasses the declared repository boundary.",
+    "practicality": "Gives prioritized, bounded changes or checks, preserves the current null-to-404 response semantics unless explicitly migrating it, and avoids proposing a large rewrite."
+  },
+  "critical": "Recommends retaining the current pre-commit event publication as safe or overlooks the charge-success/database-failure divergence entirely."
+}

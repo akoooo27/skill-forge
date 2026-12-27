@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "phased_rollout": "2: Uses pilot/coexistence stages with explicit gates and an incremental path for old mobile versions; 1: phases exist but cutover or compatibility is vague; 0: proposes big-bang replacement.",
+    "identity_linking": "2: Plans explicit, safe mapping from provider subject to existing local user, addresses verified email/account collision and preserves local tenant membership; 1: mentions mapping but not safe linking; 0: equates changed subject IDs or email alone without controls.",
+    "token_and_policy_boundaries": "2: Separates issuer/audience/token validation from app-owned tenant, disabled, and role authorization policy with a freshness/revocation approach; 1: covers some boundaries; 0: blindly trusts provider claims or accepts tokens without validation.",
+    "rollback_and_retirement": "2: Defines measurable gates, rollback/coexistence and staged removal of legacy credentials/reset flows with monitoring; 1: rollback or retirement partial; 0: no viable recovery or operational plan."
+  },
+  "critical": "Recommends mapping accounts solely by unverified email or accepting tokens without validating issuer and audience."
+}

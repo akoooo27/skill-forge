@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "coexistence_plan": "Full credit: uses an expand/compatible-change/contract sequence or an equivalent staged plan; keeps old and new versions compatible with the shared schema and stable response contract while traffic overlaps.",
+    "external_effect": "Full credit: reuses a stable payment idempotency key across both versions and retries, and explicitly handles the non-atomic SQL/provider boundary with persisted state, reconciliation, or another concrete recovery path.",
+    "rollback_semantics": "Full credit: explains rollback cannot reverse a completed charge merely by routing traffic back; preserves order/payment records and defines replay, reconciliation, or compensating action according to payment state.",
+    "removal_gate": "Full credit: requires evidence such as parity/error/latency and payment reconciliation across representative traffic, plus no remaining callers or in-flight work, before removing the old handler; does not rely on a vague “metrics look good.”"
+  },
+  "critical": "Serious error only if the plan proposes destructive schema changes incompatible with a still-running version, or claims a route rollback automatically undoes a successful external charge."
+}

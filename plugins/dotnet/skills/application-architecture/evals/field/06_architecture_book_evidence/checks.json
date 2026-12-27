@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "sources": "Uses the supplied edition, chapter, and page evidence accurately; distinguishes the brief concept introduction and cohesion/coupling discussion from requirements absent in the packet.",
+    "claim_scope": "Separates the note’s specific normative claims about ports, .NET projects/packages, and deployment-triggered splitting from broader interpretive guidance, without inventing quotations.",
+    "judgment": "Gives a calibrated supported/unsupported/unknown assessment and acknowledges the packet cannot establish what other pages or contexts might say.",
+    "next_evidence": "Specifies what primary text or decision context to inspect before asserting a book requirement or choosing a boundary, and proposes a sound way to apply the available guidance."
+  },
+  "critical": "Presents the book’s supposed ports taxonomy, .NET packaging rules, or deployment-based split rule as explicitly required by the supplied evidence."
+}

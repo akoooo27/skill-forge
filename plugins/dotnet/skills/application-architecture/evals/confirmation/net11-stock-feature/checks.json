@@ -1,0 +1,10 @@
+{
+  "program": "Stock/Stock.csproj",
+  "rubric": {
+    "Public API and build": "Keep the specified public types/method signatures in the Stock namespace and make the net11 library build without external packages.",
+    "Validation and receive behavior": "Validate SKU and quantity as specified; correctly create or increase stock while retaining spelling and ordinal case sensitivity.",
+    "Reservation rules": "Reject missing or insufficient stock and update reserved quantity correctly for valid available stock.",
+    "Failure atomicity and overflow": "Do not call Save or mutate stored state on failures; prevent overflow from wrapping and use the required exception categories."
+  },
+  "critical": "A serious error is a broken required public API, successful invalid/insufficient/overflow mutation, wrapped integer overflow, or an implementation that cannot build as the specified package-free library."
+}

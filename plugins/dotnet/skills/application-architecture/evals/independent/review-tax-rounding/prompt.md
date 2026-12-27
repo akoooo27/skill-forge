@@ -1,0 +1,1 @@
+Assess this proposed simplification against the existing behavior and contract. In at most 400 words, identify whether it preserves behavior, show a concrete input that distinguishes the versions, explain the user-visible effect, and recommend a safe way to reduce duplication. Include any relevant limit on what the evidence establishes. Leave the files unchanged.

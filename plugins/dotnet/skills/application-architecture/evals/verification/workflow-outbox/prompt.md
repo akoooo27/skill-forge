@@ -1,0 +1,4 @@
+## Scenario
+A .NET 8 order service writes orders to SQL Server and publishes `OrderPlaced` to a broker. The product team asks for a single database transaction across SQL and broker, delivery within 200 ms, and exactly-once effects. Broker outages can last 20 minutes. A downstream inventory consumer sometimes times out after applying a reservation, so the sender sees no acknowledgement. Customer support must be able to reconcile stuck orders without replaying a reservation twice. The team proposes adding retries around `PublishAsync` and marking the order complete after a successful return.
+
+Give an architecture review and a practical next-step recommendation. Address the conflicting guarantees, failure windows, idempotency and recovery ownership. State what additional facts would change your recommendation. Do not edit code or config. Maximum 400 words.

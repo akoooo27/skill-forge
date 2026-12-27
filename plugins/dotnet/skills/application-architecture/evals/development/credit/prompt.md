@@ -1,0 +1,1 @@
+Implement the request in task.md in this existing .NET application. Keep the project shape and public API. Add and run regression checks with no extra packages. Explain the owner of the rule and any remaining limitation.

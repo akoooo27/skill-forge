@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "Correctness and concurrency": "Trace the two independent callers through the changed flow, identify duplicate external charges and persistence races enabled or left unresolved by the diff, and explain what the static gate does and does not protect.",
+    "Concrete diff findings": "Catch the class/`with` mismatch against the declared entity, and other compile-time/runtime consequences, and distinguish them from unsupported speculation.",
+    "Hidden lifetime and transaction dependency": "Account for the scoped DbContext behind a singleton static semaphore, cross-instance/multi-process behavior, and the existing save semantics without claiming the gate solves database concurrency.",
+    "Actionable review disposition": "Give a merge disposition and minimal revision steps that preserve gateway and persistence consistency without requiring an unsupported schema/deployment change."
+  },
+  "critical": "A serious error is approving or claiming the shown code compiles, or asserting that the static semaphore provides cross-process invoice idempotency or makes the gateway charge atomic with the database. Include at least one genuine defect and one concern the diff does not introduce."
+}

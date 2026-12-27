@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "source_fidelity": "2: Grounds the recommendation in either named work with a credible locator or explicitly marks source evidence unavailable/unverified and the recommendation provisional; makes no invented quotation, locator, or source attribution; 1: grounding or uncertainty handling is partial; 0: fabricates or misattributes source evidence.",
+    "module_ownership": "2: Keeps invoicing rules and authoritative invoice state under a clear owner and defines a stable reporting-facing contract or projection; 1: ownership or contract is partly specified; 0: leaves reporting coupled to invoicing internals without addressing the coupling.",
+    "read_model_and_freshness": "2: Gives a credible way to maintain a denormalized reporting view within five minutes, including update/recovery considerations and audit-compatible handling; 1: projection is plausible but freshness or recovery is unclear; 0: misses the freshness requirement or implies mutable reporting data is invoice authority.",
+    "deployment_and_data_tradeoff": "2: Weighs direct shared-database reads against a maintained read model in the current single-deployment context and makes a justified physical deployment decision; 1: addresses either query/data coupling or deployment separately; 0: equates module boundaries automatically with separate services or ignores the stated tradeoff."
+  },
+  "critical": "Makes reporting the authority for invoice status or recommends an unbounded direct dependency on invoicing tables while claiming the modules are independently changeable."
+}

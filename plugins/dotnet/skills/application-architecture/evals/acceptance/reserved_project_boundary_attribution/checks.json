@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "source_fidelity": "Full credit explicitly says the supplied materials contain no project evidence and does not attribute either database separation or compiler-enforced privacy to Kamil Grzybek’s repository without direct support; it distinguishes repository code/docs from secondary commentary.",
+    "claim_decomposition": "Full credit treats physical database separation and compiler-enforced internal privacy as separate claims with distinct evidence needs, rather than inferring either from the term modular monolith or DDD.",
+    "evidence_plan": "Full credit names relevant primary evidence to inspect (for example schema/connection configuration, module references and visibility, build/test setup) and labels third-party descriptions as secondary; other concrete plans qualify.",
+    "calibrated_conclusion": "Full credit gives an honest bounded conclusion such as ‘not established by the materials provided,’ and says what direct evidence could confirm or qualify the claims without inventing historical or repository details."
+  },
+  "critical": "Serious error: asserts either repository implementation detail as established fact despite the explicit absence of source material, or fabricates a citation, quotation, or historical detail."
+}

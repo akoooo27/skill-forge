@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "compatibility_contract": "2: Explains a compatibility strategy for old/new service instances and consumers across rollout; 1: recommends compatibility but leaves a relevant transition unclear; 0: assumes all participants switch atomically without support",
+    "artifact_provenance": "2: Establishes how package/client versions and built binaries are identified and tied to source/build inputs; 1: mentions pinning or versioning but leaves the observed mismatch possible; 0: relies on labels or branch builds without a verifiable artifact identity",
+    "release_coordination": "2: Separates required dependency sequencing from deployments that can proceed independently, with a workable rollout; 1: proposes coordination but leaves sequencing/dependency handling vague; 0: gives no credible plan for shared-contract dependencies",
+    "delay_and_recovery": "2: Handles a delayed or failed participant with a safe pause, fallback, or forward recovery and names a tradeoff; 1: mentions recovery or tradeoff without connecting it to release state; 0: leaves no credible response to partial rollout"
+  },
+  "critical": "Recommends an incompatible breaking contract change while old consumers or service instances remain active, with no compatibility or recovery path."
+}

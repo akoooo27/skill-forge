@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "key_isolation": "2: Finds tenant absent from cache key allows one tenant to receive another tenant cached result, despite authorization; 1: flags key scope incompletely; 0: says process-local cache prevents it.",
+    "invalidation_scope": "2: Finds invalidation key must match the tenant-aware read key and target the affected category after a successful rename; 1: notices invalidation mismatch without implications; 0: considers invalidation reliable.",
+    "replica_freshness": "2: Explains process-local replicas retain stale entries after a write routed elsewhere and gives a coherent local invalidation/version/short-TTL or distributed strategy; 1: notes stale replicas only; 0: misses it.",
+    "query_and_mutation_scope": "2: Notes Rename lookup is not tenant-scoped (global ID is stated unique, so assess authorization/data ownership rather than invent collision) and recommends enforcing tenant predicate; 1: raises only generic tenant concern; 0: incorrectly claims globally unique ID itself causes collision."
+  },
+  "critical": "Claims tenant authorization before the method makes the tenant-free cache key safe, or recommends serving a cached cross-tenant value."
+}

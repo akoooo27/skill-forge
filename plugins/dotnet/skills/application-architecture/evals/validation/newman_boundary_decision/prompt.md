@@ -1,0 +1,8 @@
+Choose a service boundary and advise on the next change for this .NET platform. Keep your response under 400 words. Cite a source locator in a way another reviewer can check; do not guess a book chapter or page if the provided evidence does not establish it.
+
+Case: A single “Notifications” service owns template editing, email dispatch, SMS dispatch, and delivery-status reporting. Customer Support wants to change templates daily; the two provider integrations release monthly because each change requires vendor certification. A failed SMS provider call currently delays template preview requests because both share one database connection pool and deployment. Support asks to move templates into the Accounts service, which would let it query account tables directly. Platform proposes splitting email and SMS into separate services immediately. There are 3 engineers and no team dedicated to Notifications. The user-visible requirement is that a template preview works while a provider is down; delivery may be delayed up to 20 minutes.
+
+Local reading note (primary source not available in this workspace):
+- Note NM2-07, “Boundary and change-rate discussion.” Attributed to Sam Newman, *Building Microservices*, 2nd edition. The note says to examine cohesion around business capability and reasons for change, and records that splitting too early adds operational overhead. It contains no chapter/page locator and is not a quotation.
+
+Recommend a boundary and one incremental implementation step that meets the preview/delivery requirement. Explain what evidence would change your recommendation. In your citation, identify the author/work and a checkable locator from the evidence; state plainly if the original chapter/page is unavailable.

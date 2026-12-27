@@ -1,0 +1,19 @@
+{
+  "name": "dotnet",
+  "version": "1.0.0",
+  "description": "Design, scaffold, implement, review and evolve .NET application architectures, from simple projects to Clean, Hexagonal, Vertical Slice, modular monolith and microservice internals.",
+  "author": {
+    "name": "akoooo27"
+  },
+  "skills": ["./skills/"],
+  "interface": {
+    "displayName": "Skill Forge .NET",
+    "shortDescription": ".NET application architecture",
+    "longDescription": "Design, scaffold, implement, review and evolve .NET application architectures. Choose structure from business requirements and complexity, then organize projects, features, modules and dependencies while enforcing useful boundaries and removing unnecessary complexity.",
+    "developerName": "akoooo27",
+    "category": "Developer Tools",
+    "composerIcon": "./assets/skill-forge-512.png",
+    "logo": "./assets/skill-forge-512.png",
+    "brandColor": "#FF8544"
+  }
+}

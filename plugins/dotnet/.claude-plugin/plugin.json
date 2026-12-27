@@ -1,0 +1,12 @@
+{
+  "name": "dotnet",
+  "version": "1.0.0",
+  "description": "Design, scaffold, implement, review and evolve .NET application architectures, from simple projects to Clean, Hexagonal, Vertical Slice, modular monolith and microservice internals.",
+  "author": {
+    "name": "akoooo27"
+  },
+  "icon": "./assets/skill-forge-512.png",
+  "skills": [
+    "./skills/"
+  ]
+}

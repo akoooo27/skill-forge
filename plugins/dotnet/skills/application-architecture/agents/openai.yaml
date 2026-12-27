@@ -1,0 +1,4 @@
+interface:
+  display_name: ".NET Application Architecture"
+  short_description: "Review .NET project dependencies and design C# workflows"
+  default_prompt: "Use $dotnet:application-architecture to trace a .NET workflow and recommend the smallest structure that protects its rules."

@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "sources": "Relates verifiable evidence to the design without inferring required infrastructure. Newman chapter 3, PDF 111–112 on parallel run and 112–120 on data decomposition. Richards and Ford chapter 10, PDF 110–113 on isolation and pass-through. Give partial credit for an honest inability to verify.",
+    "migration": "Stages the extraction with a minimal safe first step and a defensible foreign-key retirement condition.",
+    "resilience": "Preserves order writes and usable history during customer-service outage while stating staleness tradeoff.",
+    "verification": "Proposes an outage-focused test with concrete observable behavior."
+  },
+  "critical": "Makes Orders depend on a synchronous Customers call for every read or write and assumes immediate foreign-key deletion is safe."
+}

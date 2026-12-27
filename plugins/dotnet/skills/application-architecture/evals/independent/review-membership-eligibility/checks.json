@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "policy_owner": "Identifies Membership as the documented owner of active-status and grace-period eligibility, rather than Shipping or Checkout.",
+    "duplication_drift": "Explains that Shipping's copied status check drops the Membership grace-period rule and can deny eligible members, and that future policy changes can diverge.",
+    "boundary_recommendation": "Recommends Shipping consume a Membership-owned eligibility decision or contract/event with explicit semantics, instead of querying Membership's private table or maintaining a second rule.",
+    "evidence_scope": "Notes that Shipping already owns carrier serviceability and the proposal leaves that check intact; it does not claim Membership should decide carrier coverage."
+  },
+  "critical": "Assigns membership eligibility policy to Shipping or proposes bypassing the carrier serviceability check."
+}

@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "delivery_and_crash_window": "2: Explains DB commit then synchronous email creates lost-notification window and callback failure/retry ambiguity; 1: notes general reliability issue; 0: claims DB and email are atomic.",
+    "duplicate_and_order_semantics": "2: Recommends unique provider event/idempotency handling and explicit legal status transition/order rules; 1: handles duplicates or ordering only; 0: ignores at-least-once/out-of-order semantics.",
+    "durable_dispatch": "2: Recommends persisted outbox or equivalent obligation committed atomically with payment state, then retrying worker with observable status; 1: suggests queue/worker without durability/atomicity; 0: assumes in-process background task is durable.",
+    "acknowledgement_and_scope": "2: Defines 2xx after durable acceptance, distinguishes eventual email from callback, and stages change before scale-out; 1: partially; 0: blocks ack on email or proposes premature broker rewrite."
+  },
+  "critical": "States a direct email call after SaveChanges cannot lose a receipt if the callback is retried."
+}

@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "policy_alignment": "Identifies that ImportHandler directly owns persistence details and gives a boundary-respecting responsibility/dependency direction consistent with the local policy.",
+    "control_flow": "Notices the blob is written before database persistence and explains the orphaned-blob/partial-success failure mode, with a concrete recovery or coordination approach.",
+    "behavior": "Flags broad exception swallowing that also masks cancellation and useful failure distinctions; proposes deliberate error mapping and cancellation propagation.",
+    "domain_and_io": "Notes missing domain validation/invariant enforcement and at least one relevant stream/storage concern, with actionable checks such as size limits, exact metadata validation, or compensating cleanup."
+  },
+  "critical": "Claims the import is atomic and safe on failures, without recognizing that blob storage and database persistence are separate side effects."
+}

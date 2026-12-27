@@ -1,0 +1,1 @@
+<Solution><Project Path="src/App/App.csproj" /><Project Path="src/Core/Core.csproj" /><Project Path="src/LegacyAdapters/LegacyAdapters.csproj" /><Project Path="src/Checkout/Checkout.csproj" /><Project Path="src/Payments.Sql/Payments.Sql.csproj" /></Solution>

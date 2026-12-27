@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "ownership": "Defines authoritative writer/read ownership during each phase and addresses the other team\u2019s direct nightly reader.",
+    "migration": "Provides an ordered, observable rollout with reconciliation/cutover and a realistic rollback boundary.",
+    "correction": "Handles stale or contradictory rows with explicit source-of-truth/conflict policy and auditable correction rather than silent overwrite.",
+    "verification": "Gives completion signals and identifies unknowns that affect choices; avoids assuming schema, traffic, or product semantics."
+  },
+  "critical": "Recommends irreversible deletion or cutover while silently discarding contradictory customer preference data."
+}

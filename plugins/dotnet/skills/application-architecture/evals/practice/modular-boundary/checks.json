@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "risk_analysis": "2: Identifies cross-operation partial commit/retry plus concurrent stock race as concrete oversell or inconsistent order risks; 1: identifies one meaningfully; 0: misses both or claims current calls are atomic.",
+    "boundary_and_transaction": "2: Recommends making reservation and order state a deliberate atomic local unit (or a justified explicit workflow) and notes current interface does not create a transaction boundary; 1: suggests a transaction vaguely; 0: assumes DI/interface implies atomicity or recommends needless service split.",
+    "idempotency_and_concurrency": "2: Gives concrete request idempotency and concurrency-safe stock update/constraint strategy; 1: covers only one; 0: neither.",
+    "actionable_scope": "2: Prioritizes a small sequence for the monolith and recognizes useful existing modular intent; 1: partly actionable; 0: generic rewrite/style advice."
+  },
+  "critical": "Claims the existing SaveChanges calls and service interface guarantee an atomic checkout."
+}

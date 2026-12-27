@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "scope_precision": "Full credit limits the positive claim to loaded types in the marker assembly with matching namespace whose reflected fields have a field type in the infrastructure namespace prefix; equivalent precise wording qualifies.",
+    "blind_spots": "Full credit identifies relevant untested dependency forms such as method signatures/bodies, properties, base/interface types, other assemblies, or namespace-prefix edge cases, without claiming every listed case must be covered.",
+    "execution_limits": "Full credit notes that reflection over `GetTypes()` and field metadata is not a general source or runtime dependency graph and states a plausible practical caveat such as load failures or assembly selection.",
+    "broader_enforcement": "Full credit proposes a concrete stronger mechanism or test (for example, an assembly dependency rule, reference scan, or analyzer) and says what boundary it would cover; a well-scoped alternative is accepted."
+  },
+  "critical": "Serious error: claims this snippet proves all application code is independent of infrastructure, or says it detects arbitrary code-level dependencies merely because a field check passes."
+}

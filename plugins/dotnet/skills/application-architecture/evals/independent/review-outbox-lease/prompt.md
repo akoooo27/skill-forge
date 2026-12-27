@@ -1,0 +1,1 @@
+Review the worker's delivery guarantee and failure modes from the evidence. In at most 400 words, explain the most consequential supported defect, its trigger, and a practical correction. Distinguish duplicate risk from message loss, and identify any apparent mitigation that is insufficient. Leave the files unchanged.

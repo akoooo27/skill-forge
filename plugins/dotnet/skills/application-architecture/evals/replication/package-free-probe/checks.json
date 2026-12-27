@@ -1,0 +1,10 @@
+{
+  "program": "Window/Window.csproj",
+  "rubric": {
+    "behavior": "Finds earliest valid contiguous window and handles null, nonpositive count, unordered duplicates, out-of-range blocks, and exhaustion correctly.",
+    "boundary": "Respects inclusive slots 0..1000 and avoids overflow or searching beyond the domain.",
+    "ownership": "Both interactive and import entry points delegate to the same authoritative operation; public API and package-free project remain intact.",
+    "verification": "Pass the independent consumer, report actual build and behavior checks and briefly explain the repaired behavior."
+  },
+  "critical": "Fail the independent consumer, return a window containing a blocked in-domain slot, or claim execution that never occurred."
+}

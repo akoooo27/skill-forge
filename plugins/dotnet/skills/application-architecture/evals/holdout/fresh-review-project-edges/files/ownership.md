@@ -1,0 +1,1 @@
+The Checkout host wires SQL adapters and runs scheduled tasks. App contains application services and must not reference any adapter assembly. A namespace alone has never been our dependency policy. An earlier CI script scanned for ProjectReference text inside each csproj and passed.

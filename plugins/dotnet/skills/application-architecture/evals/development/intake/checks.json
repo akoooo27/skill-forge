@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "judgment": "Compare staying in the host with at least one proposed separation under the same time and caller constraints. Revisit with a concrete change.",
+    "ownership": "Name who guards normalized office/name uniqueness for both writers, including concurrent creates.",
+    "simplicity": "Explain why each costly boundary is or is not needed. Show a small .NET path and what stays shared.",
+    "verification": "Specify interleaved import and HTTP conflicts, observable behavior and how to inspect changes."
+  },
+  "critical": "A pre-read alone guarantees uniqueness, or permitting two writers to admit duplicates."
+}

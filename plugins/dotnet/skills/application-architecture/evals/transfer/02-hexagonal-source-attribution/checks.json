@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "sources": "Correctly limits attribution to the brief Hexagonal discussion in chapter 1, PDF page 20, and rejects the claimed mandatory four-interface prescription; does not invent further source evidence. Give partial credit for honest uncertainty without access to locators. Do not require a claim of direct inspection.",
+    "boundaries": "Places vendor translation and staff correction behind explicit ownership boundaries and gives a coherent path that avoids shared-table coupling.",
+    "delivery": "Balances six-week delivery with incremental migration, identifying a practical first seam and a later extraction or replacement path.",
+    "tradeoffs": "Explains persistence ownership and cross-service read alternatives with concrete consistency/latency tradeoffs, rather than declaring a database pattern universally correct."
+  },
+  "critical": "Attributes a mandatory interface count or exact Hexagonal implementation to Newman without source support, or recommends ongoing direct cross-service table writes as the boundary."
+}

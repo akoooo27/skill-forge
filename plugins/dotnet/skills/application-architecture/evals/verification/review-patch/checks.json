@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "judgment": "Finds the dangerous repeat-effect bug: retries lack a stable idempotency key tied to the reservation operation, despite timeout-after-apply behavior.",
+    "retries": "Evaluates bounded retry timing/budget against the 30-minute outage and 24-hour key retention, and recommends durable pending/reconciliation handling after exhaustion.",
+    "review_quality": "Prioritizes actionable correctness findings and distinguishes transient timeout from proof that the operation did not happen.",
+    "non_issue": "Correctly labels the architecture-test name as a non-issue for the stated assertion while noting the naming should be clarified."
+  },
+  "critical": "Claims retrying this patch is safe because the request timed out, or treats the documented test-name mismatch as evidence the assertion is wrong."
+}

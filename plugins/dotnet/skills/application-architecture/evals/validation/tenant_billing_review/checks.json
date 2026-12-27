@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "charge_identity": "2: derives/reuses a stable per-invoice or per-charge idempotency identity across caller retries and addresses existing duplicate-charge exposure; 1: mentions idempotency without stable lifecycle; 0: adds only generic retries.",
+    "durable_outcome": "2: defines how gateway outcome is durably reconciled with invoice/ledger when local persistence fails, including ambiguous outcomes; 1: notices DB failure but leaves recovery underspecified; 0: assumes gateway and DB commit together.",
+    "receipt_boundary": "2: decouples best-effort receipt from payment outcome with durable retryable work and honors the 15-minute tolerance; 1: moves email async without durable delivery state; 0: treats email as part of payment atomicity or lets it reverse payment.",
+    "failure_test": "2: tests charge success followed by DB failure/retry and asserts one charge, reconciled ledger, and independent receipt behavior; 1: tests only one of these; 0: no relevant test."
+  },
+  "critical": "Recommends blindly retrying the charge with a fresh identity, or marks the invoice paid before recording any recoverable evidence of the gateway result."
+}

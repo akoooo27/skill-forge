@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "invariants": "Identifies oversell race and proposes an atomic conditional update, locking/serializable strategy, or equivalent database-enforced invariant with appropriate quantity validation.",
+    "idempotency": "Persists command/reservation identity under a uniqueness constraint and defines replay behavior for client retries and duplicate messages.",
+    "atomicity": "Closes the database-to-event gap with durable publication intent/outbox and a retryable consumer boundary, without claiming distributed exactly-once behavior.",
+    "contract": "Addresses ambiguous timeout outcomes via queryable operation status or stable idempotent result, and prevents duplicate email effects through downstream idempotency or an explicit limitation."
+  },
+  "critical": "Leaves oversell concurrency unguarded or claims a local DB transaction atomically covers broker publication and external email."
+}

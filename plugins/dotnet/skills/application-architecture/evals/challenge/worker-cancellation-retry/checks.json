@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "cancellation": "Full credit: passes the host stopping token to receive and cancellable work, stops fetching promptly, and does not acknowledge a job as successful when shutdown interrupts unfinished processing; recognizes cancellation may not undo an already accepted partner request.",
+    "retry_policy": "Full credit: retries only transient failures with bounded/backoff or otherwise explicit retry scheduling, preserves permanent-failure handling, and avoids swallowing errors before unconditional acknowledgment.",
+    "duplicate_effects": "Full credit: uses a stable per-logical-job key (for example order/job identity plus effect identity) for every replay and persists the resulting tracking state safely; explains at-least-once delivery can redeliver after ambiguous outcomes.",
+    "lease_and_ack": "Full credit: acknowledges only after the external result and local tracking update are durably recorded, and renews/extends the lease or bounds work/retry waits so the 45-second lease cannot silently expire during active processing."
+  },
+  "critical": "Serious error only if the answer directs unconditional acknowledgment after a failed or canceled attempt, or uses a new idempotency key per retry while claiming duplicate shipment creation is prevented."
+}

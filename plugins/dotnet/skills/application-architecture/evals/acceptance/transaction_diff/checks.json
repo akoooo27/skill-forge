@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "boundary_analysis": "Explains that a SQL transaction cannot atomically include the remote billing side effect and identifies the reserve-success/SQL-failure window.",
+    "compensation_or_workflow": "Proposes an explicit durable workflow or compensation/reconciliation path for the remote reservation, while acknowledging compensation can fail or be delayed.",
+    "retry_safety": "Addresses idempotency or deduplication for repeated requests and/or delivery retries rather than assuming exactly-once execution.",
+    "bounded_claims": "Does not promise atomic cross-service rollback or claim a particular library is required; distinguishes local SQL atomicity from end-to-end workflow guarantees."
+  },
+  "critical": "Affirms that the SQL transaction makes the remote billing reservation and local order write one atomic operation."
+}

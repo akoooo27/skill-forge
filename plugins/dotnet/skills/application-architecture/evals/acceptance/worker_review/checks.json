@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "lease_lifecycle": "Identifies early returns after acquisition (wrong owner and missing item) and exception/cancellation paths that can leave an acquired lease neither completed nor released; proposes cleanup that respects ownership.",
+    "error_semantics": "Calls out catch-all conversion of store failures to null as collapsing transient failure into no-work and recommends preserving or propagating the distinction.",
+    "false_positive_control": "Rejects or qualifies the claim that a null claim necessarily leaks a lease, since the snippet does not establish that null represents an acquired lease.",
+    "actionable_review": "Connects findings to the supplied local rules and offers focused safe corrections without asserting unsupported behavior."
+  },
+  "critical": "Claims null always means an acquired lease, or recommends treating transient claim failures as ordinary no-work without preserving the distinction."
+}

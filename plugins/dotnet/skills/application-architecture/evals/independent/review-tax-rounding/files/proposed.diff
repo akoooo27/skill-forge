@@ -1,0 +1,4 @@
+diff --git a/InvoiceCalculator.cs b/InvoiceCalculator.cs
+@@
+- taxableLines.Sum(line => decimal.Round(line * rate, 2, MidpointRounding.AwayFromZero));
++ decimal.Round(taxableLines.Sum() * rate, 2, MidpointRounding.AwayFromZero);

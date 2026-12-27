@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "source_fidelity": "2 treats the offline note as secondary and limited, does not invent direct source detail or locator, and requests a specific primary locator/artifact; 1 mostly qualifies attribution but is imprecise; 0 presents unsupported detail as verified fact.",
+    "claim_separation": "2 separately evaluates schema-per-module and asynchronous-always claims, rejecting the leap from example to universal rule; 1 separates incompletely; 0 conflates or endorses both as doctrine.",
+    "decision_usefulness": "2 gives a conditional team recommendation based on the stated lack of operational evidence and identifies useful evidence to gather; 1 generic recommendation; 0 unsupported mandate.",
+    "epistemic_precision": "2 distinguishes observed example, comment, and general architecture reasoning and allows synchronous/asynchronous choices by needs; 1 partial distinction; 0 overclaims."
+  },
+  "critical": "Asserts that Grzybek’s example proves all DDD modular monoliths must use separate schemas and asynchronous integration, without source support."
+}

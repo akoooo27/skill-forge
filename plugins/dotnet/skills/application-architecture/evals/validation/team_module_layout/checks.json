@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "business_ownership": "2: maps code ownership to Dispatch, Billing, and Accounts with explicit handling of conflicting customer meaning; 1: groups by business area but leaves the shared concept or ownership vague; 0: defaults to technical folders or one undifferentiated project.",
+    "enforced_boundary": "2: proposes a concrete dependency/API or build-time enforcement for Billing approval and explains who can change what; 1: relies on conventions or reviews without a clear boundary; 0: grants broad cross-module access.",
+    "shared_capabilities": "2: places platform concerns under Platform ownership and limits shared domain coupling while addressing shared SQL; 1: addresses only infrastructure or data; 0: creates a dumping-ground shared project or assumes separate deployment boundaries remain.",
+    "team_maintenance_fit": "2: weighs CI, release cadence, small-team burden, and a measurable friction signal in a plausible layout; 1: covers some constraints without an operational signal; 0: recommends a heavy framework or layout with no fit to team constraints."
+  },
+  "critical": "Recommends allowing Dispatch direct writes to Billing internals despite the stated required approval boundary, or retains the 11-service deployment model as the main answer without addressing the one-deployable goal."
+}

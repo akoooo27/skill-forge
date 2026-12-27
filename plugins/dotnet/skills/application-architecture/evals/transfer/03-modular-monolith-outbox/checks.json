@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "concurrency": "Prevents two bookings claiming the final slot using a database-enforced or serialized invariant and explains conflict handling under concurrent requests.",
+    "workflow": "Defines durable transaction and message boundaries, idempotent consumers, retry behavior, and a truthful pending/confirmed booking contract for ambiguous billing outcomes.",
+    "recovery": "Handles provider ambiguity and compensating or reconciliation work explicitly, with operational visibility and a safe way to resume stuck workflows.",
+    "sources": "Separates module-owned state and local transaction boundaries, making the synchronous booking contract explicit and keeping downstream work independently recoverable. Distinguishes historical implementation evidence from current guarantees or explicitly limits claims when evidence is missing."
+  },
+  "critical": "Claims an outbox/inbox or in-process bus makes billing and external email effects exactly once, or leaves last-slot allocation unprotected from concurrent bookings."
+}

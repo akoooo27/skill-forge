@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Rentals.Core/Rentals.Core.csproj" />
+    <ProjectReference Include="../Rentals.Host/Rentals.Host.csproj" />
+  </ItemGroup>
+</Project>

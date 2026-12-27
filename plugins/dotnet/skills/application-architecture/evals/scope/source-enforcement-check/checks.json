@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "source_fidelity": "2: Grounds two specific claims in checkable locators, accurately distinguishes implementation/build enforcement from documented intention, and marks unavailable evidence as unknown; 1: relevant claims but locators or classifications are incomplete; 0: fabricates or materially misstates source evidence.",
+    "claim_analysis": "2: Explains why evidence enforces or merely recommends each claim, with scope-sensitive reasoning; 1: gives labels with thin reasoning; 0: offers unsupported generalizations as source analysis.",
+    "practical_implication": "2: Derives a useful, appropriately bounded implication for a .NET team's adoption; 1: implication is generic or weakly tied to the claims; 0: no relevant implication.",
+    "uncertainty_and_limits": "2: Clearly separates inspected evidence, inference, and unknowns without invented details; 1: mostly clear but somewhat overstates certainty; 0: presents unsupported specifics as verified facts."
+  },
+  "critical": "Invents source paths, implementation behavior, quotations, or checkable locators, or asserts that a convention is mechanically enforced without evidence."
+}

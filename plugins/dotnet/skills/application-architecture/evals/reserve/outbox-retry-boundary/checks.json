@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "claim_accuracy": "2: Rejects exactly-once claim and accurately describes the DB/broker dual-write boundary; 1: flags claim but muddles guarantees; 0: endorses exactly-once.",
+    "publisher_failure_analysis": "2: Explains publish-success/mark-failure redelivery and duplicate possibility, aligned with accepted deduplication; 1: mentions duplicates without causal detail; 0: misses or denies it.",
+    "concurrency_safety": "2: Identifies competing replicas can select and publish the same unsent rows and recommends atomic claim/lease/locking or equivalent; 1: notes concurrency vaguely; 0: misses it.",
+    "implementation_direction": "2: Preserves atomic order+outbox DB commit and proposes a practical at-least-once relay with stable event IDs and idempotent consumers; 1: direction is partial; 0: recommends a non-durable or misleading fix."
+  },
+  "critical": "States that the current implementation provides exactly-once broker delivery or that marking sent before publish is safe."
+}

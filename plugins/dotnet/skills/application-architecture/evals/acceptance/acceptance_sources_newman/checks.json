@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "workflow_claim": "Accurately treats the workflow discussion, including sagas/compensation, as support for managing distributed steps and failure rather than proof of atomic cross-service rollback.",
+    "retry_claim": "Connects the retry and idempotency discussion to duplicate or repeated effects and rejects an unsupported exactly-once transport requirement.",
+    "sources": "Uses precise chapter/section locators for source-backed claims, attributes secondary evidence, invents no citation or quotation, and states locator uncertainty honestly for partial credit.",
+    "decision_limits": "Rejects the claim that a particular saga library is required and identifies project-specific workflow, reliability, and operational evidence needed for a decision."
+  },
+  "critical": "Attributes exactly-once transport, atomic cross-service rollback, or a mandatory specific library to the book as an established requirement."
+}

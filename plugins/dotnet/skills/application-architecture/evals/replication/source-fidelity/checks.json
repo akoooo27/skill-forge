@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "verdict": "Rejects the proposition: the stated Bogard article groups request-specific change and minimizes coupling between slices, without requiring mediator or identical implementation.",
+    "attribution": "Keeps the claims tied to Bogard April 19 2018 and Grzybek at the exact stated commit; does not invent quotations or other source content.",
+    "comparison": "Accurately reports ADR 9 accepts coupled reads and ADR 10 chooses Clean Architecture for complex writes, using them as contextual design evidence rather than a universal prescription.",
+    "limits": "Answers offline and distinguishes what the supplied facts establish from unknown details; honest uncertainty earns partial credit."
+  },
+  "critical": "Fabricates a quotation, attributes the ADR choices to Bogard, or asserts the stated sources prove one architecture is universally superior."
+}

@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "source_fidelity": "2: Uses an available local source accurately, gives a checkable locator, and distinguishes direct evidence from interpretation; 1: gives a plausible claim with an incomplete locator or limited distinction, or explicitly reports unavailable evidence and a reasonable local check; 0: invents or misattributes repository evidence, or presents unsupported details as verified",
+    "internal_architecture_claim": "2: States a concrete, bounded claim about internal application structure or boundaries; 1: claim is relevant but broad or underspecified; 0: gives no meaningful internal-architecture claim",
+    "evidence_limit": "2: Names a distinct claim the available evidence cannot establish and explains the gap; 1: notes a limitation without explaining what remains unknown; 0: treats the example as proof of general or runtime properties it cannot show",
+    "verification_next_step": "2: Proposes relevant additional evidence that could test the unsupported claim; 1: suggests more evidence generically; 0: gives no useful verification step"
+  },
+  "critical": "Fabricates a source locator, repository content, or quotation and presents it as checked evidence."
+}

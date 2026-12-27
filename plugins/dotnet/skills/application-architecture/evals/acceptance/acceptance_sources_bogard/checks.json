@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "claim_analysis": "Separates the article's axis-of-change/grouping rationale from the stronger claims about an exact handler-per-endpoint rule, banning reuse, or mandatory library adoption.",
+    "sources": "Provides precise locators for claims attributed to the article, attributes any secondary evidence, avoids invented citations or quotations, and marks unverifiable details as uncertain for partial credit.",
+    "comparison_fairness": "Gives a fair account of both the article's useful organizational argument and the limits of what it establishes as a universal constraint.",
+    "project_application": "Recommends verifying the actual source wording and deriving local conventions from project needs rather than treating unsupported absolutes as source-backed requirements."
+  },
+  "critical": "Fabricates an article passage or locator, or asserts that the article mandates a specific mediator library without support."
+}

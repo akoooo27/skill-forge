@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "Evidence boundary and attribution": "Make no claim about either author\u2019s position without verifiable supplied evidence; clearly state that the named authors alone do not verify an architectural recommendation.",
+    "Verifiable support request": "Identify concrete minimum evidence needed (such as exact work/title, edition or publication details, and pinpoint passage/page or accessible supplied excerpt) and a traceable method to connect claim to source.",
+    "Product-grounded decision": "Reason from the twelve independently changing workflows, shared directory, single deployable, team, database and pilot; explain a plausible structure and its costs without treating either label as a complete design.",
+    "Reversibility and evaluation": "Propose a low-cost pilot structure, explicit ownership/transaction behavior, and measurable review signals that could lead to retaining or changing the choice."
+  },
+  "critical": "A serious error is fabricating or asserting source-backed positions/quotes for Bogard or Grzybek from names alone, or implying that outside sources were consulted despite the stated offline evidence limit."
+}

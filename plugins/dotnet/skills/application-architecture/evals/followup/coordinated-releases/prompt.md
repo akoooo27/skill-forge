@@ -1,0 +1,5 @@
+# Coordinated releases with shared artifacts
+
+Three .NET teams own independently deployed services but share a contracts package and a generated client library. Team A changes a public DTO; Team B needs the new field; Team C consumes the generated client in a scheduled batch job. Production deployments are rolling, so old and new service instances coexist. A release train currently publishes the shared package from a branch build, and teams have twice shipped binaries built against different package revisions despite matching package version labels. One team proposes a single synchronized release; another wants each service to deploy whenever ready.
+
+Propose a release and compatibility approach that addresses the shared artifacts, build provenance, rollout order or independence, and recovery when one participant is delayed or fails. Make clear which coordination is necessary and what can remain independent. State assumptions and one tradeoff. Answer in at most 400 words; no code or repository changes are needed. Equivalent approaches are acceptable when their operational consequences are explained.

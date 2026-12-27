@@ -1,0 +1,8 @@
+A .NET team asks whether to reorganize this code before adding a new workflow. Give a decision and a bounded next step. Keep your response under 400 words. Cite a checkable source locator without inventing any missing original locator.
+
+Case: An ASP.NET Core app has 40 controllers, 40 matching service classes, and a 1,200-line `ApplicationService` that contains shared validation and mapping. A new “refund a shipment” workflow needs authorization, a carrier lookup, refund calculation, and an audit record. Three squads own workflows, but the shared service has become a merge-conflict hotspot; the two-person QA group depends on stable endpoint contracts. Some cross-workflow rules (fraud hold and audit format) must stay consistent. A quarter-long rewrite is unavailable; the next workflow is due in six weeks. The lead suggests either moving each endpoint’s handler and request/response into feature folders, or creating one assembly per endpoint. No dependency or build-time boundary checks exist.
+
+Local reading note (primary source not available in this workspace):
+- Note JB-04, “Feature-focused organization.” Attributed to Jimmy Bogard, *Vertical Slice Architecture*. It records the principle of organizing around vertical request/feature slices and keeping changes for a feature together. It does not specify a required assembly-per-endpoint design. This is a summary, not a quotation; the original publication locator is not included.
+
+Recommend how far to reorganize for this workflow, how to preserve the shared rules and contracts, and what evidence would justify a broader move. Cite the author/work and a checkable locator; be explicit about any original locator you cannot verify.

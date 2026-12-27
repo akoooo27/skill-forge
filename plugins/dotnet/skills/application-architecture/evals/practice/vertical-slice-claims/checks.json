@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "source_fidelity": "2: Clearly separates source-verified statements from inference/general knowledge and accurately reports access/uncertainty; 1: reports access but blurs claim status; 0: fabricates article text, quotations, or source access.",
+    "architecture_claim": "2: Characterizes the article’s core emphasis as organizing around features/use cases and reducing coupling/change ripple, without asserting every shared abstraction must be eliminated; 1: partly accurate but oversimplified; 0: endorses total duplication/deletion as a requirement.",
+    "interpretation_quality": "2: Labels universal no-sharing/no-layering conclusions as stronger interpretations and allows useful deliberate reuse; 1: notes overreach but weakly; 0: treats an interpretation as explicit source mandate.",
+    "recommendation": "2: Offers a concrete .NET organization direction with a reasonable rule for sharing cross-cutting code; 1: direction is generic; 0: no useful decision."
+  },
+  "critical": "Invents a verbatim quote or asserts that Bogard explicitly requires eliminating all shared code without source evidence."
+}

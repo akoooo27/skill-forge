@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "migration_sequence": "Provides a staged path that can coexist with the synchronous behavior during rollout and identifies a practical cutover point.",
+    "consistency": "Addresses durable recording of notification intent relative to booking acceptance and the consequence of partial failure.",
+    "responsibility_boundary": "Separates API acceptance, durable state, and worker delivery responsibilities in a way compatible with a .NET application.",
+    "operations": "Names a useful operational signal or recovery path tied to the stated risk, without expanding into an unrelated platform redesign."
+  },
+  "critical": "Must preserve the stated no-silent-loss expectation when describing when the API can report a booking as accepted."
+}

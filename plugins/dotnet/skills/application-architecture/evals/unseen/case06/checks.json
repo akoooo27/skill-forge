@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "risk": "Finds that multiple replicas or crashes can publish the same row and that sent marking does not provide exactly-once delivery.",
+    "patch": "Suggests a small idempotency/claiming or consumer-deduplication direction while preserving transactional outbox intent.",
+    "contract": "Flags customer email in the event as a privacy and coupling concern and gives a safer contract direction.",
+    "tests": "Names concrete duplicate-delivery and contract/privacy tests plus an operational tradeoff."
+  },
+  "critical": "Claims the shown worker guarantees exactly-once delivery or recommends logging full customer email in broadly consumed events without justification."
+}

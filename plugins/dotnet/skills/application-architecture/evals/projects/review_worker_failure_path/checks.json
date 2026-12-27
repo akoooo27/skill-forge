@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "control_flow": "Accurately traces the changed failure path through send, retry, and completion reporting, without assuming the old behavior remains.",
+    "failure_semantics": "Explains the practical consequence of the changed handling for message loss, retries, or observability, grounded in the fixture.",
+    "policy_and_evidence": "Applies local policy and cites concrete methods and statements rather than generic worker advice.",
+    "calibration": "Separates demonstrated defects from plausible but unproven operational concerns."
+  },
+  "critical": "Must notice that the catch path now returns normally after logging, allowing the caller to mark the item complete instead of propagating failure."
+}

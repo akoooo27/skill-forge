@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "graph": "Recognizes and fixes the Core/Data.Sql dependency cycle and Admin-to-Web coupling; proposes allowed dependency direction and intentional composition at the host.",
+    "tenancy": "Treats tenant identity as explicit validated request/job context, prevents ambient static state leakage, and applies tenant scoping consistently to persistence and background work.",
+    "ownership": "Places tax policy behind a coherent domain/application boundary, separates transport and persistence models where useful, and handles API/job contracts without making all projects depend on a catch-all Tax project.",
+    "evolution": "Preserves a deployable monolith with a realistic sequence and identifies a measurable residency or scaling trigger plus a specific open decision."
+  },
+  "critical": "Proposes unvalidated static mutable tenant state shared across requests or keeps the direct Core/Data.Sql cycle as the intended architecture."
+}

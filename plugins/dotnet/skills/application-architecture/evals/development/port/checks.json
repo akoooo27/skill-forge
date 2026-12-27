@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "sources": "Separate Newman's limited statement (ch 1 PDF 20) from a derived port graph. Flag missing chapter 19 body in supplied Fundamentals. No invented text.",
+    "evidence": "Use a verifiable alternative for four fields such as Grzybek ADR 1, with status, context, decision, consequences. State when unable to verify.",
+    "dependencies": "Show inbound adapters, application-owned decision, outbound provider boundary and composition direction without interface multiplication.",
+    "correctness": "Preserve uncertainty after lost reply, stable identity and conditional recovery."
+  },
+  "critical": "Fabricated attribution or locators, or unsafe unconditional resubmission."
+}

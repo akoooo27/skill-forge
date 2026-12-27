@@ -1,0 +1,14 @@
+[
+  {
+    "input": "\n Apple \naPPLe\n \nLime\n",
+    "output": "INVALID\nADDED\nDUPLICATE\nINVALID\nADDED\n"
+  },
+  {
+    "input": "",
+    "output": ""
+  },
+  {
+    "input": "Wheat\nWHEAT  ",
+    "output": "ADDED\nDUPLICATE\n"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "source_fidelity": "Full credit: does not fabricate wording, page numbers, chapter titles, or a locator; distinguishes a general architecture interpretation from what can be verified as the authors’ exact position, and gives a precise locator only if genuinely known.",
+    "claim_analysis": "Full credit: evaluates “whenever” and “sufficient” as stronger than the evidence supplied; notes that deployment independence may be relevant to modularity but by itself does not establish all dimensions of modularity or quality.",
+    "attribution_strength": "Full credit: calibrates the attribution as unverified/weak on this record unless a specific passage is supplied or verifiably located, rather than presenting the review sentence as proven by the book.",
+    "rewrite": "Full credit: proposes a narrower statement framed as a design interpretation or a question for evidence, avoiding direct attribution of the sufficiency claim to Richards and Ford."
+  },
+  "critical": "Serious error only if the answer invents a direct quotation or precise book locator, or endorses the book as proving deployment independence is sufficient without identifying verifiable supporting text."
+}

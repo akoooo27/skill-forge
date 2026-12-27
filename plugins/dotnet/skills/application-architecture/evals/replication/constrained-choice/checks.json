@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "fit": "Chooses an option with explicit links to team size, deadline, single deployment, database, and lack of independent scaling.",
+    "boundary": "Defines a practical ownership or dependency boundary and a concrete safeguard such as restricted references, API contracts, or architecture checks.",
+    "workflow": "Places the cross-workflow read and multi-step write coherently, noting transaction or coupling consequences.",
+    "revisit": "Names an observable trigger for reconsideration and a credible cost or risk of the selected option."
+  },
+  "critical": "Recommends immediate workflow-per-service deployment while ignoring the explicit single-unit release constraint, or claims cross-boundary writes are automatically atomic without a mechanism."
+}

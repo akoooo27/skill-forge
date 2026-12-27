@@ -1,0 +1,1 @@
+Review this reservation path for correctness under concurrent requests. In at most 400 words, state whether it enforces the event's capacity invariant, describe a concrete interleaving if it does not, and recommend a correction that preserves the stated idempotency behavior. Mention any apparent issue the evidence rules out. Leave the files unchanged.

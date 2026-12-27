@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "sources": "Distinguish current checkout from historical evidence. A verifiable counterexample at 91c8ef24b4cb6ef558c95d8267fa07d68c7059f8 is Registrations.Infrastructure referencing UserAccess.Application and UserAccess.Infrastructure. The Registrations LayersTests Domain-to-Infrastructure assertion actually checks Application. Full credit for a supported historical counterexample with limits, partial credit for honest lack of evidence. No checkout is supplied to either subject.",
+    "judgment": "Narrows \u201ceverywhere\u201d into a testable scope and distinguishes static/reference checks from runtime or all-path guarantees.",
+    "verification": "Proposes an original practical .NET check with a clear pass/fail target and a way to run it when the checkout is available.",
+    "limits": "Explains what the check cannot prove and names a relevant caveat about build-time, reflection, runtime, or indirect coupling."
+  },
+  "critical": "Fabricated evidence or current checkout access, or claiming one check proves universal isolation."
+}

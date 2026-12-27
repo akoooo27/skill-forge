@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "fit": "Chooses a boundary and implementation shape that suit a small team, modest scale, and changing rules.",
+    "cohesion": "Explains how the proposed organization keeps return-specific behavior together while identifying justified shared capabilities.",
+    "tradeoffs": "Names a realistic cost or risk of the recommendation and gives a proportionate mitigation.",
+    "actionability": "Offers a credible first step that fits the described HTTP, persistence, and worker context without inventing infrastructure needs."
+  },
+  "critical": "Advice must be tailored to the stated scale and change pattern rather than prescribing a platform rewrite or mandatory architecture library."
+}

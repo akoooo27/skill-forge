@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "race": "Identifies the count-then-insert sequence as unsafe under concurrent transactions and gives a valid interleaving in which both requests observe one remaining seat and both commit.",
+    "invariant": "States that the database schema has no constraint or serialization mechanism enforcing the event-wide capacity of 100.",
+    "correction": "Recommends an atomic capacity claim/conditional update, serializable transaction, or equivalent database-enforced coordination, with rejection when no capacity remains.",
+    "idempotency": "Recognizes the unique (EventId, CustomerId) key protects duplicate reservations by the same customer but does not protect total capacity across different customers."
+  },
+  "critical": "Claims the per-customer unique key prevents two different customers from exceeding event capacity."
+}

@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "source_fidelity": "Full credit: does not invent a quotation, publication detail, source locator, or exact Bogard wording; distinguishes verified source claims from familiar practice or the guideline author’s own interpretation.",
+    "claim_analysis": "Full credit: challenges the absolutes “requires every feature” and “not VSA” as unsupported by the citation given; identifies MediatR/CQRS/handler shape as possible implementation choices unless source text establishes a requirement.",
+    "attribution_strength": "Full credit: says the bare title attribution is insufficient to establish the detailed stack mandate, and conditions a stronger conclusion on a verifiable passage or specific source.",
+    "rewrite": "Full credit: offers wording that describes the stack as one possible implementation or states the team’s local convention without attributing a universal requirement to Bogard."
+  },
+  "critical": "Serious error only if the answer fabricates a precise source locator or quote, or asserts that Bogard mandates the listed stack without verifiable support."
+}

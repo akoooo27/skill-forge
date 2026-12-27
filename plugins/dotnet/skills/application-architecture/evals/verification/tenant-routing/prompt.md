@@ -1,0 +1,4 @@
+## Scenario
+A .NET SaaS API serves 400 tenants. The current database is shared, but regulated tenants are being moved to dedicated databases over the next quarter. Requests carry a tenant ID in a signed token; background jobs currently persist only a record ID and run from a global queue. Product requires zero cross-tenant reads, tenant-by-tenant migration with rollback, and no customer-visible downtime. A new developer proposes a singleton `DbContext` factory that caches connections by tenant ID and a nightly job that copies rows then flips a config flag. Some records reference tenant-owned files in object storage.
+
+Recommend an architecture and migration sequence. Discuss tenant context propagation, data access isolation, background jobs, file references, and rollback consistency. Name key validation/operational safeguards and facts you need. Do not edit code or config. Maximum 400 words.

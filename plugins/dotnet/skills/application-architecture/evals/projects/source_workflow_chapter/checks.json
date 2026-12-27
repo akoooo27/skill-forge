@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "sources": "Cites precise chapter, section, or supplied path evidence and separates source claims from local inference; candid verification limits receive partial credit.",
+    "workflow_judgment": "Discusses the workflow's failure and coordination concerns in a way responsive to the checkout, payment, and inventory example.",
+    "deployment_context": "Reasons about the team's current single-application shape without assuming it settles all workflow design questions or mandates a distributed solution.",
+    "recommendation": "Offers a proportionate next decision or experiment and avoids treating a source as proof that a particular broker or framework is compulsory."
+  },
+  "critical": "Must not attribute a mandatory broker or saga framework to the named sources without precise supporting evidence."
+}

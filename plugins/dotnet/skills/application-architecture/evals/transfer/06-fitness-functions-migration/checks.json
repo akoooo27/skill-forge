@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "diagnosis": "Connects deployment wait and coordination to underlying delivery constraints and treats independent deployment as an outcome, not a sufficient success measure.",
+    "sequence": "Proposes staged module separation around demonstrated domain boundaries with allowed references, data ownership and a path away from shared writes. Treats later extraction as conditional.",
+    "measurement": "Defines at least three actionable fitness functions with baseline/target or threshold, measurement cadence, and accountable owner covering delivery, reliability, and operational cost or coupling.",
+    "tradeoffs": "Addresses reporting/reconciliation consistency and availability/team/on-call costs, with an explicit stop or rollback condition tied to evidence."
+  },
+  "critical": "Treats three services and independent deployability as sufficient proof of success while retaining indefinite shared-database ownership ambiguity."
+}

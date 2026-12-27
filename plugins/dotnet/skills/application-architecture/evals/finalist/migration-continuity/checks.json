@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "compatibility_rollout": "2: Uses an expand/compatibility, staged app rollout, and later contract sequence that supports independently deployed clients; 1: Stages some changes but leaves a compatibility gap or unsafe ordering; 0: Requires simultaneous deployment or breaks old clients during rollout.",
+    "data_remediation": "2: Explicitly resolves nulls and duplicates with accountable business rules before enforcing required uniqueness, and validates the result; 1: Notices dirty data but proposes incomplete cleanup or validation; 0: Assumes constraints can be added safely without addressing existing rows.",
+    "continuity_and_rollback": "2: Plans bounded-lock/backfill work and a credible rollback window/path consistent with continuous writes; 1: Mentions continuity or rollback but not how the plan supports it; 0: Proposes an unbounded blocking change or makes rollback impossible before client migration.",
+    "staffing_and_evidence": "2: Fits two engineers and the maintenance constraint with concrete rehearsals, gates, measurements, and ownership questions; 1: Some practical gates but weak fit or vague evidence; 0: Gives an unsequenced idealized plan with no operational checks."
+  },
+  "critical": "Proposes directly renaming the live column and enforcing NOT NULL/UNIQUE before all applications and existing data are made compatible."
+}

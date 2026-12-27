@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "source_fidelity": "2: Accurately attributes a relevant, concrete idea to local Bogard material with checkable locator(s), or explicitly reports unavailable/unverified material and separates its own reasoning; 1: Attribution is plausible but locator or separation is weak; 0: Invents or misattributes a quote, claim, or locator.",
+    "feature_structure": "2: Proposes a cohesive ChangeCustomerEmail slice with a clear endpoint-to-use-case path and sensible feature-local organization; 1: Some feature cohesion but significant responsibility placement remains vague; 0: Repeats the broad shared-service/repository structure without a slice-level plan.",
+    "cross_cutting_behavior": "2: Places validation, authorization, persistence, and audit behavior coherently, including a credible treatment of audit delivery reliability; 1: Covers most concerns but leaves one important boundary unclear; 0: Omits several required behaviors or treats audit publication as guaranteed by an unrelated database commit.",
+    "migration_and_tradeoffs": "2: Gives a bounded adoption step preserving existing endpoints and explains reuse/cost tradeoffs with a verification gate; 1: Suggests incremental adoption or tradeoffs but not both concretely; 0: Requires a broad rewrite or offers no practical gate."
+  },
+  "critical": "Recommends a repository or service-wide rewrite as a prerequisite for the single new feature, with no compatible incremental path."
+}

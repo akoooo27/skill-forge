@@ -1,0 +1,9 @@
+{
+  "rubric": {
+    "judgment": "Recognizes that the two direct UserAccess references make the intended integration-only boundary imperfect and proposes a consumer-facing application/API contract or equivalent seam.",
+    "invariant": "Places ownership of user status validation in UserAccess and prevents callers from bypassing it through direct persistence access.",
+    "enforcement": "Broadens architecture checks to relevant assemblies/references with explicit justified exclusions, and accurately notices the described test only covers Domain-to-Infrastructure.",
+    "tradeoffs": "Explains why synchronous in-process calls and independent release/extraction are competing constraints, with a practical staged option."
+  },
+  "critical": "Treats the current project references as already enforcing integration-only separation, or endorses bypassing the user status rule."
+}
