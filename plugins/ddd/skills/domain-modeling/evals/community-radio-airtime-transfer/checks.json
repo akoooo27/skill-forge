@@ -1,0 +1,11 @@
+{
+  "cohort": "blind11",
+  "mode": "refactor",
+  "dimensions": {
+    "valid_amount_and_scope": "Checks a positive whole-minute amount and both volunteers' membership in the same applicable season.",
+    "contention_control": "Checks and consumes the authoritative sender balance under concurrency control so parallel transfers cannot overspend.",
+    "atomic_movement": "Commits balance effects and the transfer record together or derives both balances from a single atomic transfer record.",
+    "transfer_history": "Records both parties and the original transferred amount independently of their subsequent balances."
+  },
+  "critical": "Concurrent requests can drive a balance below zero, or a write failure can leave a debit without its matching credit."
+}

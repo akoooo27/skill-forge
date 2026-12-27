@@ -1,0 +1,11 @@
+{
+  "cohort": "blind27",
+  "mode": "discover",
+  "dimensions": {
+    "vocabulary": "Separates a physical depot intake scan from approval of evidence of delivery, using provisional names that operators could validate.",
+    "event_relationship": "Accounts for bypass, delay, and dispute without asserting that the milestones always coexist or occur in a fixed order.",
+    "authority_boundaries": "Identifies dispatch and accounts as sources for their respective facts and involves the customer team in choosing public language.",
+    "discovery_questions": "Asks what customers need to know and who may approve alternate evidence or correct a published status."
+  },
+  "critical": "Treats a depot intake scan as sufficient authority to invoice."
+}

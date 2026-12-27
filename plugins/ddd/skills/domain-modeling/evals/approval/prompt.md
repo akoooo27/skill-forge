@@ -1,0 +1,1 @@
+Review this procurement refactor. Before: if (total > 5000m && !signed) return NeedsApproval; after: if (!signed && total >= 5000m) throw new ApprovalRequired();. Other cases return Accepted. Only improve structure. Keep caller behavior.

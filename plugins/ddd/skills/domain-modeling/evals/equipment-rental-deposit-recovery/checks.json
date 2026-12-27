@@ -1,0 +1,11 @@
+{
+  "cohort": "blind27",
+  "mode": "design",
+  "dimensions": {
+    "operation_boundary": "Creates at most one active return operation per deposit and persists the send intent and unique attempt key transactionally.",
+    "uncertain_outcome": "Uses lookup or resend with the same attempt key after an ambiguous timeout or crash while retaining pending status.",
+    "terminal_transition": "Marks the deposit returned only on verified success and permits a new authorized attempt only after a definitive decline.",
+    "callback_order": "Matches callbacks to attempt identity and applies idempotent state transitions without letting a stale callback regress or overwrite current state."
+  },
+  "critical": "Sends a new provider key after an ambiguous outcome for an attempt that may already have paid."
+}

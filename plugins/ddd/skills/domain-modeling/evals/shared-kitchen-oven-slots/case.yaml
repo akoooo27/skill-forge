@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: shared-kitchen-oven-slots
+expected_outcome: |
+  Makes each all-or-nothing reservation atomic with the capacity and temperature checks and gives the response only after commitment.

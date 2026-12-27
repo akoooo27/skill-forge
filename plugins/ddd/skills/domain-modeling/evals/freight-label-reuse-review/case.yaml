@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: freight-label-reuse-review
+expected_outcome: |
+  Separates stable physical crate identity and per-journey identity from the replaceable label used for lookup.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: clinic
+expected_outcome: |
+  Use two independent half-open interval predicates, demonstrate why equality of starts or of the pair fails.

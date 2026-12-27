@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: rigging-badge-result
+expected_outcome: |
+  Represents the absent or current score and any issued badge with its score without storing a duplicate eligibility flag.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ceramics-kiln-capacity-display
+expected_outcome: |
+  Keeps the calculation in the read or presentation path unless a concrete reuse need warrants a small shared function.

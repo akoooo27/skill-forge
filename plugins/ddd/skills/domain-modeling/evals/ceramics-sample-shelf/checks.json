@@ -1,0 +1,11 @@
+{
+  "cohort": "blind18",
+  "mode": "design",
+  "dimensions": {
+    "model_shape": "Uses one current sample record or equivalent with tile code, glaze label and shelf location.",
+    "uniqueness": "Enforces uniqueness for current tile codes while allowing reuse after removal.",
+    "operations": "Covers lookup, addition, correction and removal, including validation of the allowed locations.",
+    "restraint": "Treats the location list as fixed allowed values and avoids inventing unrelated lifecycle or infrastructure."
+  },
+  "critical": "Makes tile codes permanently reserved even after removal, contradicting an explicit requirement."
+}

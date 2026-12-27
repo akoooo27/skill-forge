@@ -1,0 +1,11 @@
+{
+  "cohort": "blind19",
+  "mode": "design",
+  "dimensions": {
+    "scope": "Extends the existing record and update path with little additional machinery.",
+    "validation": "Enforces the length limit on authoritative writes.",
+    "clearing": "Stores blank as absent and supports existing records with no hint.",
+    "updates": "Targets the stable singer ID and respects last-save-wins."
+  },
+  "critical": "Requires a hint for existing singers."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "adversary",
+  "mode": "discover",
+  "dimensions": {
+    "scope_choice": "Centers a small coherent first-release capability around object custody and incoming loan decisions, with explicit exclusions or later seams for other concerns.",
+    "domain_distinctions": "Separates collection objects from loaned objects and models custody/temporary possession without conflating ownership, location, and approval.",
+    "workflow_and_invariants": "Captures an incoming-loan approval lifecycle and at least one meaningful invariant such as authority, required evidence, or custody handoff.",
+    "evolution_without_speculation": "Names only a few stable extension points or events needed by plausible later work, avoiding speculative modules, abstractions, and cross-museum generality."
+  },
+  "critical": "Conflating loan approval, physical custody or ownership lets an object be treated as received or owned without a corresponding handoff or transfer."
+}

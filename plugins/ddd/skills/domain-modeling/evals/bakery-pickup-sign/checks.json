@@ -1,0 +1,11 @@
+{
+  "cohort": "blind28",
+  "mode": "design",
+  "dimensions": {
+    "read_model": "Uses a query or equivalent read path over existing order state.",
+    "ordering": "Sorts on the promised pickup time and proposes deterministic tie behavior or identifies the tie choice.",
+    "freshness": "Uses current order state on refresh and verifies the existing transition removes collected orders.",
+    "scope": "Keeps the existing order lifecycle and avoids a duplicated pickup aggregate or synchronization mechanism."
+  },
+  "critical": "Creates an independently mutable Ready/Collected status for the new screen, allowing it to disagree with the order."
+}

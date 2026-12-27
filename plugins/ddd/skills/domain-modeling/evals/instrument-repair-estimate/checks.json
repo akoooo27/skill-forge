@@ -1,0 +1,11 @@
+{
+  "cohort": "blind18",
+  "mode": "review",
+  "dimensions": {
+    "revision_binding": "Uses distinct revision identity and binds approval to the exact revision presented to the customer.",
+    "stale_command": "Rejects stale approval for a superseded revision or prevents it from authorizing current work.",
+    "audit": "Retains approvals with revision identifiers and timestamps when a later revision is made.",
+    "start_guard": "Requires approval of the current revision at start and freezes the estimate afterward."
+  },
+  "critical": "Allows an approval of a prior revision to authorize starting work on a newer revision."
+}

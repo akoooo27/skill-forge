@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: flood-map-cleared
+expected_outcome: |
+  Distinguishes debris removal, structural approval, travel restrictions, and dispatch routing as different facts or decisions.

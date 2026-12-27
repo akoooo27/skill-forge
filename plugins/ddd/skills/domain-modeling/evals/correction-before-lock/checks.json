@@ -1,0 +1,11 @@
+{
+  "cohort": "novel",
+  "mode": "discover",
+  "dimensions": {
+    "lock_ambiguity": "Frames both expressed lock interpretations as unresolved policy choices and gives a concrete timeline where they result in different outcomes.",
+    "correction_scope": "Surfaces whether file replacement and attribution changes follow the same rule and uses specific before-or-after-lock examples to make the difference decidable.",
+    "simultaneous_events": "Asks policy owners to decide at least one edge where correction and locking straddle or coincide with the chosen boundary and distinguishes submission time from processing time where relevant.",
+    "decision_record": "Provides a compact set of decisions and observable outcomes suitable for policy owners to confirm, with any proposed default clearly marked as provisional."
+  },
+  "critical": "Presents one disputed lock interpretation as settled policy and recommends enforcing it without a decision from policy owners."
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: waterfront-berth-hold-race
+expected_outcome: |
+  Uses the existing Berth Week inventory row or equivalent atomic boundary for holds, cancellation, and confirmation, with at most one booking.

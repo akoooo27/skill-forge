@@ -1,0 +1,11 @@
+{
+  "cohort": "blind18",
+  "mode": "discover",
+  "dimensions": {
+    "time_facts": "Separates booked end, recording end and teardown or room handback as independently captured facts.",
+    "billing_questions": "Surfaces whether grace is a threshold or deductible and which elapsed interval is rounded into blocks.",
+    "boundary_probes": "Provides concrete tests for the grace boundary and just past it plus an example that crosses midnight.",
+    "policy_resolution": "Identifies who must settle conflicting practice and leaves unresolved billing behavior provisional."
+  },
+  "critical": "Selects and presents a definitive billing formula as settled despite the stated invoice conflict."
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: costume-hire-refund-recovery
+expected_outcome: |
+  Persists or deterministically derives a stable per-refund key tied to the eligible return and ensures workers agree on the recorded amount and key.

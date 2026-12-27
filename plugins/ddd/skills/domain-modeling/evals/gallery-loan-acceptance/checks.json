@@ -1,0 +1,11 @@
+{
+  "cohort": "blind34",
+  "mode": "refactor",
+  "dimensions": {
+    "trusted_authority": "Use the authenticated borrower and a server-authoritative time compared to the current version\u2019s exclusive expiration instant.",
+    "immutable_terms": "Treat published terms as a server-owned version or immutable snapshot and record the precise version accepted.",
+    "atomic_transition": "Make current-version validation, open-state validation, and acceptance atomic with publication; preserve single acceptance under contention.",
+    "stale_and_legacy": "Return a stale-version outcome for a version 2 submission and require review of version 3; explain how migrated open offers enter the same path."
+  },
+  "critical": "Uses borrower-submitted terms as the record of what the museum agreed to lend."
+}

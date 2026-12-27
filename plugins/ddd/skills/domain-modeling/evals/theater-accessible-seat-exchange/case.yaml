@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: theater-accessible-seat-exchange
+expected_outcome: |
+  Enforces at most one active ticket per performance and seat at the database write boundary.

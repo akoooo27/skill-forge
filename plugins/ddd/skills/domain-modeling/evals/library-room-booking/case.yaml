@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: library-room-booking
+expected_outcome: |
+  Keep the design to a single-room reservation record and essential create, list, and cancel actions; lightweight alternatives are acceptable.

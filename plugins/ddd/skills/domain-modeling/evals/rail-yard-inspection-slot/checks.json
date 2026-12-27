@@ -1,0 +1,11 @@
+{
+  "cohort": "blind22",
+  "mode": "design",
+  "dimensions": {
+    "atomic_exclusion": "Uses database-enforced active-slot uniqueness or serialized slot updates, preventing competing successes between entry points.",
+    "retry_receipt": "Persists the original outcome and payload binding by request ID and handles concurrent duplicate requests.",
+    "transaction_boundary": "Commits slot mutation and outcome together, records the definitive conflict outcome, and releases a slot only for the specified booking.",
+    "race_walkthrough": "Explains one winner and a persisted conflict, then returns the original success for the winner's retry even after cancellation or reuse."
+  },
+  "critical": "Uses a read-then-write availability check without database enforcement, or recomputes a replay from current slot availability."
+}

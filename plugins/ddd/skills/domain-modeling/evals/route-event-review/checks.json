@@ -1,0 +1,11 @@
+{
+  "cohort": "unseen",
+  "mode": "review",
+  "dimensions": {
+    "terminal_state": "Notice that unconditional status replacement can move a completed or cancelled route back to a nonterminal state; guarded transitions or equivalent are acceptable.",
+    "retry_handling": "Notice that retries can duplicate or conflict with event handling and use the unique event ID as an idempotency boundary or propose an equivalent safe approach.",
+    "audit_time": "Notice that the event occurrence time is discarded in favor of processing time and recommend retaining the supplied occurrence time.",
+    "atomicity_and_fix": "Recommend a proportionate transactional or otherwise atomic approach so event recording and permitted route mutation do not diverge; alternatives with equivalent guarantees are acceptable."
+  },
+  "critical": "Recommends accepting a later event that changes a completed or cancelled route's status, contrary to the explicit terminal-state rule."
+}

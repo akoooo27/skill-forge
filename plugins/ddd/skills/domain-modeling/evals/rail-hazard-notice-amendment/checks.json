@@ -1,0 +1,11 @@
+{
+  "cohort": "extension",
+  "mode": "review",
+  "dimensions": {
+    "amendment_authority": "Bases amendment authority on on-duty corridor assignment rather than original authorship.",
+    "revision_and_identity": "Keeps corridor and notice number stable, preserves prior published content and identifies the current published revision.",
+    "acknowledgment_history": "Associates crew acknowledgments with the exact revision and retains them across amendments.",
+    "concurrent_acknowledgment": "Explains how a late revision 1 acknowledgment can be recorded without counting as acknowledgment of revision 2."
+  },
+  "critical": "Reports a crew as acknowledging the current revision after the crew acknowledged only the prior revision."
+}

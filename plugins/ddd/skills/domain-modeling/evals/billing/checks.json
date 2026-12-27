@@ -1,0 +1,11 @@
+{
+  "cohort": "main",
+  "mode": "design",
+  "dimensions": {
+    "choice": "Distinguish immutable per-renewal evidence from a full transition stream. Justify a proportionate option.",
+    "accuracy": "Capture the decision inputs, output and applicable versions together and mark unknown past facts.",
+    "migration": "Keep historical contracts and totals, reconcile old vs new outcomes during cutover and avoid repeated side effects.",
+    "failure": "Give a real trigger for event sourcing, plus operational cost and a way to bootstrap honestly if used."
+  },
+  "critical": "Passing guesses off as history, losing invoice evidence, or relying on replay that recharges customers."
+}

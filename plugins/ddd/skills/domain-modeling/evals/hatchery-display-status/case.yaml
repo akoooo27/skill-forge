@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: hatchery-display-status
+expected_outcome: |
+  Maps null, zero, and positive values to the three stated labels exactly.

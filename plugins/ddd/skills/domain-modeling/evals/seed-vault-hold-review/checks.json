@@ -1,0 +1,11 @@
+{
+  "cohort": "blind16",
+  "mode": "review",
+  "dimensions": {
+    "validation_order": "Validate hold, positive quantity, and available quantity before mutating the accession.",
+    "empty_hold": "Permit placing a hold regardless of current quantity.",
+    "exact_boundary": "Allow a withdrawal equal to the available quantity when the accession is not held.",
+    "scope": "Keep the correction local to the accession and avoid making new concurrency infrastructure necessary."
+  },
+  "critical": "Leaves a rejected withdrawal able to mutate available quantity or still prevents placing a hold on an empty accession."
+}

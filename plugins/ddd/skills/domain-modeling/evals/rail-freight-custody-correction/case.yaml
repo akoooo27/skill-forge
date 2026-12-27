@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: rail-freight-custody-correction
+expected_outcome: |
+  Protect custody transitions and assign per-unit sequences in the same authoritative transaction, resolving races at submission.

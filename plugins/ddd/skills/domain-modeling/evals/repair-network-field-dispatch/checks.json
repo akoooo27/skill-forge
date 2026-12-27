@@ -1,0 +1,11 @@
+{
+  "cohort": "blind30",
+  "mode": "design",
+  "dimensions": {
+    "assignment": "Claims one active attempt for the repair request transactionally, so competing dispatcher writes cannot pick two active technicians.",
+    "durable_intent": "Persists the technician, pending state, stable key, and recoverable dispatch intent before calling the external service.",
+    "reconciliation": "Recovers the prior attempt by status lookup or idempotent retry with the same key and records the authoritative outcome without issuing another logical stop.",
+    "display_reassign": "Distinguishes pending from confirmed and permits reassignment with a new key only after a terminal authoritative absence."
+  },
+  "critical": "Treats timeout or an inconclusive lookup as permission to assign a new technician or issue a new routing key."
+}

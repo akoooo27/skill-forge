@@ -17,9 +17,8 @@ The [README](../README.md) covers everyday use. This page covers everything else
   command per skill.
 - **Explicit versions.** Both tools key their plugin cache on `version`, so a change reaches other machines
   only after you bump it. Keep the two manifests of a plugin on the same number.
-- **The Codex manifest adds an `interface` block** (display name, short description, icon, brand color). It is
-  the only Codex-specific extra, and it is what shows the logo in Codex. Icons live in each plugin's own
-  `assets/`, because both tools copy only the plugin folder when they install it.
+- **The Codex manifest adds an `interface` block** (display name, short description, icon, brand color).
+  Icons live in each plugin's own `assets/`, because both tools copy only the plugin folder at install time.
 
 ## Claude Code
 
@@ -96,3 +95,17 @@ For a single session, if `codex features list` shows `omit_skill_descriptions`, 
 
 GitHub doesn't let you set the social preview through its API. Go to the repo's **Settings → General →
 Social preview** and upload [`assets/social-preview.png`](../assets/social-preview.png) (1280×640).
+
+## Domain modeling
+
+Use [domain-modeling](../plugins/ddd/skills/domain-modeling/SKILL.md) for ownership of business decisions, transitions and invariants. Use [system-design](../plugins/architecture/skills/system-design/SKILL.md) for deployment, capacity and operational trade-offs. Both can inform a boundary change. The [evaluation guide](../plugins/ddd/skills/domain-modeling/evals/_grading/README.md) covers isolated comparisons and executable checks. The skill runs without the evaluation tools or source PDFs.
+
+### Automatic selection in Codex
+
+Install and enable `ddd`, then start a fresh Codex session. The [skill metadata](../plugins/ddd/skills/domain-modeling/agents/openai.yaml) allows implicit invocation without a prompt hook, Python or project instructions. Try asking “A paid invoice still allows a caller to edit quantities through its line objects. How do we make the business rule impossible to bypass?” Check the activity log for a read of `domain-modeling/SKILL.md`.
+
+**On Luna at low effort, use `$ddd:domain-modeling` to load the guide.** In an installed-plugin check with Codex CLI 0.180.0, Luna skipped the guide on all four relevant [core prompts](../plugins/ddd/skills/domain-modeling/evals/_grading/activation.json). Astra (the CLI default in this check) and Sol at medium effort each opened it on all four. All three skipped it on the four controls.
+
+Codex CLI [lists skill names and paths by default](https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli) starting with 0.176.0. To include descriptions for one session without changing saved settings, run `codex --disable omit_skill_descriptions`. Luna still skipped the guide on all four relevant prompts with descriptions visible.
+
+To check registration from a repository checkout without calling a model, follow the [installed catalog check](../plugins/ddd/skills/domain-modeling/evals/_grading/README.md#installed-catalog-check). To load the skill explicitly in Claude Code, use `/ddd:domain-modeling`.

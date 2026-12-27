@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: kiln_batch_traceability
+expected_outcome: |
+  Distinguishes customer order quantities from production batch/rack identity and preserves traceability from shipped tiles to the relevant firing and materials.

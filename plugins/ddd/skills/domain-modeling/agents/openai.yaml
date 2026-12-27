@@ -1,0 +1,5 @@
+interface:
+  display_name: "Domain Modeling"
+  short_description: "Discover business rules and protect them in code"
+policy:
+  allow_implicit_invocation: true

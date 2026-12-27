@@ -1,0 +1,11 @@
+{
+  "cohort": "blind30",
+  "mode": "design",
+  "dimensions": {
+    "scope": "Uses a small read-side calculation without persisting the label or creating inspection workflows, schedulers, or policy layers.",
+    "date_rule": "Accepts two date-only values including an optional valid-through date and uses inclusive expiry semantics.",
+    "authority": "Derives a display label from the registry record without coupling it to dispatch authorization or editing inspection data.",
+    "verification": "Checks absent date, before the date, exactly on the date, and the next day."
+  },
+  "critical": "Treats the valid-through day as expired or uses the label to authorize dispatch."
+}

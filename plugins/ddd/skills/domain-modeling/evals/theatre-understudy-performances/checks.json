@@ -1,0 +1,11 @@
+{
+  "cohort": "blind22",
+  "mode": "refactor",
+  "dimensions": {
+    "performance_identity": "Represents an assignment using a dated performance, role, and actor, and reads public casting by performance.",
+    "interval_model": "Uses scheduled intervals on a comparable timeline and the correct half-open overlap rule, allowing back-to-back calls.",
+    "invariant_scope": "Checks overlap across every assignment for that actor including other productions, with imports using the same enforcement point.",
+    "examples": "Includes a permitted non-overlap or touching boundary and a rejected overlap across distinct performances or productions."
+  },
+  "critical": "Checks conflicts only within one cast or one production, allowing the same actor to be scheduled on overlapping stages."
+}

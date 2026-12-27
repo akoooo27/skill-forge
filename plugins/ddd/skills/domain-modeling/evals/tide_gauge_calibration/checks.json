@@ -1,0 +1,11 @@
+{
+  "cohort": "finalset",
+  "mode": "design",
+  "dimensions": {
+    "gauge_and_operator_identity": "Models gauge identity independently from harbor and contractor identity, allowing a contractor to service multiple harbors without making them the gauge owner.",
+    "reading_revision": "Represents readings with gauge and observation time plus calibration/revision provenance, so a late correction is distinguishable from the original reading.",
+    "bulletin_reproducibility": "Captures the exact reading revisions or immutable snapshot used by a signed daily bulletin and preserves it when later corrections arrive.",
+    "import_concurrency": "Defines a deterministic conflict or idempotency rule for concurrent imports of the same gauge/time, preventing silent loss or nondeterministic overwrite."
+  },
+  "critical": "Changing the values represented by an already signed daily bulletin violates the stated reproducibility requirement."
+}

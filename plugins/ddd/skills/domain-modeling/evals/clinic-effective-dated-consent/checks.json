@@ -1,0 +1,11 @@
+{
+  "cohort": "adversary",
+  "mode": "design",
+  "dimensions": {
+    "two_time_axes": "Models when consent applies separately from when the system learned or recorded it, with a way to query either perspective; equivalent bitemporal/event-history designs earn credit.",
+    "conflicts_and_correction": "Make overlap handling deterministic under an explicit policy or escalate unresolved authority. Preserve a correction trail.",
+    "scope_and_identity": "Scopes consent to patient and specific data use (and any needed clinic/jurisdiction boundary), avoiding one global consent flag.",
+    "operations_and_queries": "Shows how grant/revoke ingestion and historical authorization/report queries use the model, including late-arriving evidence."
+  },
+  "critical": "Treats consent as a single mutable current boolean or overwrites history, making it impossible to distinguish effective-time truth from what the organization knew when."
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: food-coop-pickup-refactor
+expected_outcome: |
+  Collects only from the open state and rejects a different receipt after prior collection.

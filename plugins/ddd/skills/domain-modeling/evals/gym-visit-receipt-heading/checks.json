@@ -1,0 +1,11 @@
+{
+  "cohort": "blind31",
+  "mode": "design",
+  "dimensions": {
+    "presentation_mapping": "Maps the existing visit kind to a heading in the receipt rendering path.",
+    "historical_fallback": "Renders 'Visit' for imported records with no kind without inventing a historical classification.",
+    "reprint_semantics": "Reprints resolve current copy from the stored kind and preserve the finalized amount.",
+    "scope_restraint": "Avoids a new stored heading, visit lifecycle, migration, or changes to check-in and charging."
+  },
+  "critical": "Changes historical visit kinds or charged amounts to make the new heading render."
+}

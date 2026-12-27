@@ -1,0 +1,11 @@
+{
+  "cohort": "blind14",
+  "mode": "discover",
+  "dimensions": {
+    "ownership": "Asks who receives the returned credit after transfer and spending.",
+    "expiry": "Asks how cross-quarter refunds affect the original and receiving quarters or expiry.",
+    "provenance": "Preserves enough booking and transfer information to apply either answer without guessing.",
+    "scenarios": "Supplies representative transfer-cancel and cross-quarter examples with explicitly unresolved expected outcomes."
+  },
+  "critical": "Presents a specific refund owner or beneficiary quarter as established policy."
+}

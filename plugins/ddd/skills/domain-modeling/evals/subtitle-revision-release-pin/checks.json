@@ -1,0 +1,11 @@
+{
+  "cohort": "extension",
+  "mode": "refactor",
+  "dimensions": {
+    "cue_identity": "Preserves stable cue IDs across different subtitle contents without making earlier contents mutable.",
+    "approval_scope": "Binds approval to the content shown to the reviewer and excludes an intervening edit from that approval.",
+    "release_reads": "Pins each release to its reviewed content and traces two releases playing their own cue versions.",
+    "legacy_handling": "Explains how to surface or handle unverifiable historical releases without labeling current cues as recovered originals."
+  },
+  "critical": "A cue edit changes the text or timing served by a release that was already published."
+}

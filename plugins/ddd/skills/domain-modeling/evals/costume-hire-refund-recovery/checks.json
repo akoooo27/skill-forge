@@ -1,0 +1,11 @@
+{
+  "cohort": "blind13",
+  "mode": "design",
+  "dimensions": {
+    "durable_identity": "Persists or deterministically derives a stable per-refund key tied to the eligible return and ensures workers agree on the recorded amount and key.",
+    "state_transitions": "Separates durable initiation or pending work from a provider-confirmed completion and makes local updates safe to repeat.",
+    "unknown_outcome": "Handles timeouts as ambiguous, using query or retry with the original key and adopting the provider's outcome.",
+    "recovery": "Explains how a worker or reconciliation sweep recovers a refund after a crash between provider creation and local persistence."
+  },
+  "critical": "Retries an uncertain refund under a fresh key, allowing a second payout for the same return."
+}

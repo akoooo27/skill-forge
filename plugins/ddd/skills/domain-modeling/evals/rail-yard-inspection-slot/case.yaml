@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: rail-yard-inspection-slot
+expected_outcome: |
+  Uses database-enforced active-slot uniqueness or serialized slot updates, preventing competing successes between entry points.

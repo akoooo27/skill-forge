@@ -1,0 +1,11 @@
+{
+  "cohort": "blind22",
+  "mode": "design",
+  "dimensions": {
+    "scope_restraint": "Keeps the solution to a stateless calculation and thin CLI, retaining only data needed for the calculation.",
+    "unit_correctness": "Converts milliliters to liters and represents the result precisely to three decimal places, for example with integer thousandths or decimal arithmetic.",
+    "input_contract": "Checks whole-number inputs and each inclusive range and preserves the requested field-specific CLI failure behavior.",
+    "example_checks": "Gives a numerically correct scaling or boundary check and an invalid input check with an expected result."
+  },
+  "critical": "Uses milliliters directly as liters or rounds away required fractional milligrams."
+}

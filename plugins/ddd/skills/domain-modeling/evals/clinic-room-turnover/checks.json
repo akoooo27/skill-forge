@@ -1,0 +1,11 @@
+{
+  "cohort": "independent",
+  "mode": "design",
+  "dimensions": {
+    "readiness_states": "Defines readiness from the stated end, cleaning, and equipment facts.",
+    "reservation_guard": "Explains the condition that permits reserving a room.",
+    "invariant": "Gives a concrete rule preventing an invalid room or reservation state.",
+    "practical_scope": "Keeps the model and operations proportionate to one clinic."
+  },
+  "critical": "Treating a room as ready before cleaning is recorded violates the stated readiness promise."
+}

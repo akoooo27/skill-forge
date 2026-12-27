@@ -1,0 +1,11 @@
+{
+  "cohort": "blind17",
+  "mode": "refactor",
+  "dimensions": {
+    "input_bounds": "Rejects nonpositive and oversize cuts.",
+    "tail_rule": "Accepts exact depletion and rejects positive remnants below that reel's minimum.",
+    "mutation_order": "Completes validation before changing the reel or the job.",
+    "traceability": "Stores source reel identity on the accepted cut alongside its length."
+  },
+  "critical": "Subtracts from reel stock before deciding to reject the cut."
+}

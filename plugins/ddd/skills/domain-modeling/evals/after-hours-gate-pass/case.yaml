@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: after-hours-gate-pass
+expected_outcome: |
+  Makes approved work awaiting issuance recoverable if processing stops before or during the vendor call.

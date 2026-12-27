@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: textile-lot-release
+expected_outcome: |
+  Separates lab test evidence, signed quality disposition, and the ambiguous legacy field rather than modeling them as one status.

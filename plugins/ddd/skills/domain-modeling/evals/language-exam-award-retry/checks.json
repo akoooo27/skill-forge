@@ -1,0 +1,11 @@
+{
+  "cohort": "blind11",
+  "mode": "review",
+  "dimensions": {
+    "attempt_scope": "Explains why the candidate flag wrongly suppresses awards on different attempts and keys each award to its attempt.",
+    "finalized_pass": "Checks a finalized passing outcome before issuing and avoids using an editable score as the award decision.",
+    "stable_external_key": "Uses the same per-attempt issuer key across simultaneous executions and retries after an ambiguous outcome.",
+    "durable_reference": "Records or recovers the certificate identifier for the attempt despite a failure between issuing and local persistence."
+  },
+  "critical": "Concurrent or retried processing can issue two certificates for the same passing attempt, or an unfinalized attempt can receive a certificate."
+}

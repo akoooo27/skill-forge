@@ -1,0 +1,11 @@
+{
+  "cohort": "independent",
+  "mode": "refactor",
+  "dimensions": {
+    "maintenance_guard": "Rejects checkout of tools marked under maintenance.",
+    "active_loan_count": "Counts active rather than all historical loans toward the limit.",
+    "concurrency_control": "Explains protection against competing checkouts or loan-limit races.",
+    "domain_operation": "Presents a cohesive checkout operation with clear success and failure behavior."
+  },
+  "critical": "Permits checkout of a tool currently under maintenance, violating the explicit rule."
+}

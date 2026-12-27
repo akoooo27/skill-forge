@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: recording-session-overtime
+expected_outcome: |
+  Separates booked end, recording end and teardown or room handback as independently captured facts.

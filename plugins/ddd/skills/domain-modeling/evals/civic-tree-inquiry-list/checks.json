@@ -1,0 +1,11 @@
+{
+  "cohort": "blind26",
+  "mode": "design",
+  "dimensions": {
+    "small_model": "Uses a single inquiry record as the central model and does not invent a tree registry, assignment system, or inquiry lifecycle.",
+    "allowed_repeats": "Allows distinct inquiries to share an address and category and uses an independent identifier.",
+    "direct_validation": "Requires the address and a valid category while allowing a missing note, with straightforward create and edit handling.",
+    "correction_visibility": "Shows saved corrections in the staff list and applies category filters to the corrected value."
+  },
+  "critical": "Rejects or merges inquiries solely because they share an address and category."
+}

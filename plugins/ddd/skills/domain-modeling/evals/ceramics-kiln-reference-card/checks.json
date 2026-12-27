@@ -1,0 +1,11 @@
+{
+  "cohort": "validation",
+  "mode": "design",
+  "dimensions": {
+    "catalog_scope": "Extends existing catalog search and maintenance with a proportionate design that matches the requested reference use.",
+    "clay_identity": "Uses maker and a discriminating product or inventory identifier to bind a card to a specific clay despite duplicate names.",
+    "source_handling": "Keeps verifiable attribution for each displayed ID and gives a straightforward way to correct or clear stale entries.",
+    "rollout_checks": "Tests same-name products and discontinued stock with missing cards, including useful lookup behavior without an unsupported ID."
+  },
+  "critical": "Fails if a guessed, inherited, or same-name product's ID can appear as the verified manufacturer ID for a clay."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "extension",
+  "mode": "design",
+  "dimensions": {
+    "minimal_facts": "Represents the absent or current score and any issued badge with its score without storing a duplicate eligibility flag.",
+    "score_validation": "Accepts only whole scores from 0 through 100 and treats 80 as eligible.",
+    "display_labels": "Derives the three exact labels for assessed and unassessed candidates without a badge.",
+    "issuance_snapshot": "Checks the current score at issuance, blocks issuance after the drop to 79, and preserves the issued badge\u2019s recorded score."
+  },
+  "critical": "Issues a badge at 79 using an earlier passing score."
+}

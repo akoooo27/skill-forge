@@ -1,0 +1,11 @@
+{
+  "cohort": "blind26",
+  "mode": "design",
+  "dimensions": {
+    "direct_mapping": "Maps the three programs to fixed application text without a new persistence or rules subsystem.",
+    "current_record": "Uses the saved program at each print so corrected programs produce their corresponding labels.",
+    "unknown_handling": "Exposes an unknown imported value to the operator and blocks label printing until it is resolved.",
+    "focused_boundary": "Keeps selection and printing simple and does not add print history, versioned texts, or editor workflows."
+  },
+  "critical": "Prints any valid handling label for an unknown imported program by falling back to a default."
+}

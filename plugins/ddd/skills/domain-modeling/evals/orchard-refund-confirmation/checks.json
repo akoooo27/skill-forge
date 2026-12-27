@@ -1,0 +1,11 @@
+{
+  "cohort": "blind32",
+  "mode": "design",
+  "dimensions": {
+    "intent": "Persist a unique refund intent for the canceled booking with fixed amount and stable provider key before any external call.",
+    "concurrency": "Use database uniqueness or an equivalent atomic claim so concurrent triggers share the one intent and provider operation.",
+    "recovery": "Use the stored key for status polling and any resend after unknown status, make local updates idempotent, and show eventual confirmation after the specified crash.",
+    "states": "Expose pending or unresolved separately from confirmed success and definitive failure, without a fresh automatic attempt after failure."
+  },
+  "critical": "Retries an ambiguous outcome with a new provider key or displays Refunded before provider confirmation."
+}

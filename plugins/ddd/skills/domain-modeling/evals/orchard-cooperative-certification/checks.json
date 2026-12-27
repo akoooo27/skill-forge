@@ -1,0 +1,11 @@
+{
+  "cohort": "blind29",
+  "mode": "discover",
+  "dimensions": {
+    "terminology": "Separates internal check results, certificate coverage, and customer contract approval.",
+    "evidence_authority": "Assigns source authority to field staff, the certifier, and sales or the contract process for their respective facts.",
+    "composition_question": "Asks how mixed-origin lots and evidence covering only some components should be evaluated.",
+    "portal_policy": "Asks about audience, promise, and prospective versus historical correction behavior."
+  },
+  "critical": "Treats internal readiness or buyer approval as sufficient proof that the third-party certifier covers the entire lot."
+}

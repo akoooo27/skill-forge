@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: orchard-crate-note
+expected_outcome: |
+  Reuse the existing inspection-note representation and recording behavior where possible.

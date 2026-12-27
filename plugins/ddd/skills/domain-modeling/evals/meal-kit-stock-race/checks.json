@@ -1,0 +1,11 @@
+{
+  "cohort": "independent",
+  "mode": "design",
+  "dimensions": {
+    "stock_claim": "Describes an atomic or otherwise concurrency-safe way to claim limited stock.",
+    "payment_ordering": "Addresses the interaction between payment and stock acceptance.",
+    "pending_state": "Defines a customer-visible pending or reservation outcome.",
+    "failure_outcome": "Handles successful payment when the kit cannot be claimed."
+  },
+  "critical": "Confirming both orders for the last kit violates the explicit no-oversell promise."
+}

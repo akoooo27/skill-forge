@@ -1,0 +1,11 @@
+{
+  "cohort": "blind26",
+  "mode": "review",
+  "dimensions": {
+    "contract_fact": "Preserves signed fee and currency and returns the remainder separately with its currency.",
+    "currency_rule": "Checks deduction currency before subtraction and groups run totals by the actual contract currency.",
+    "excess_validation": "Rejects deductions above the gross fee and permits a zero remainder instead of clamping excess to zero.",
+    "safe_application": "Completes validation before changing totals or publishing a result, so an invalid item has no summary effect."
+  },
+  "critical": "Presents deductions in one currency and a contract fee in another as directly subtractable minor units."
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: library-loan-withdrawn
+expected_outcome: |
+  Separates authorization cancellation from the condition hold and permits each to have its own actor, timing, and lifecycle.

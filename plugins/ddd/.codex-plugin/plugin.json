@@ -1,0 +1,21 @@
+{
+  "name": "ddd",
+  "version": "1.0.0",
+  "description": "Discover business rules, design and review domain models, and protect invariants through focused implementation and refactoring.",
+  "author": {
+    "name": "akoooo27"
+  },
+  "skills": [
+    "./skills/"
+  ],
+  "interface": {
+    "displayName": "Skill Forge DDD",
+    "shortDescription": "Model business rules",
+    "longDescription": "Discover the language of a business, choose the simplest model that protects its rules and verify behavior under retries and concurrent changes. Includes C# and .NET examples.",
+    "developerName": "akoooo27",
+    "category": "Developer Tools",
+    "composerIcon": "./assets/skill-forge-512.png",
+    "logo": "./assets/skill-forge-512.png",
+    "brandColor": "#FF8544"
+  }
+}

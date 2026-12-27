@@ -1,0 +1,11 @@
+{
+  "cohort": "blind27",
+  "mode": "refactor",
+  "dimensions": {
+    "identity": "Gives batches stable identities independent of their current unique labels and uses those identities for new inspection links.",
+    "evidence": "Stores the inspected label as an immutable snapshot so reports reproduce what was printed.",
+    "rename_semantics": "Checks that the source exists and target label is available and atomically updates lookup without retaining an active alias.",
+    "history": "Preserves old snapshots and avoids guessing links from current label matches when reuse makes them ambiguous."
+  },
+  "critical": "Rewrites historic inspection label snapshots during a rename."
+}

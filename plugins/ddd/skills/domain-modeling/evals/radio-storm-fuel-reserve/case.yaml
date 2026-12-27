@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: radio-storm-fuel-reserve
+expected_outcome: |
+  Defines available stock without double-counting dispensed fuel as still held and prevents allocating more than available.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: seed-bank-vial-allocation
+expected_outcome: |
+  States that confirmation must satisfy the whole quantity exactly once while keeping the lot's available quantity nonnegative.

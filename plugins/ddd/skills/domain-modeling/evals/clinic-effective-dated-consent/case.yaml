@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: clinic-effective-dated-consent
+expected_outcome: |
+  Models when consent applies separately from when the system learned or recorded it, with a way to query either perspective; equivalent bitemporal/event-history designs earn credit.

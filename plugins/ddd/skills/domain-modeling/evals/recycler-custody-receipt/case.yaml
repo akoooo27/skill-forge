@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: recycler-custody-receipt
+expected_outcome: |
+  Separates the collector's pickup receipt, the depot's contents check, and the crew's confirmation that supports certification.

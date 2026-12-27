@@ -1,0 +1,11 @@
+{
+  "cohort": "blind30",
+  "mode": "design",
+  "dimensions": {
+    "scope": "Keeps the existing caption representation and proposes only a small reusable selection operation without a workflow or persistence changes.",
+    "semantics": "Checks the exact requested tag, falls back only to English, and returns absence if both are missing or blank.",
+    "preservation": "Trims only to test blankness and preserves both stored values and displayed nonblank text verbatim.",
+    "verification": "Covers a usable exact match, a missing or whitespace-only exact match with usable English, and both values unusable."
+  },
+  "critical": "Normalizes or overwrites stored caption text, or displays a blank caption instead of falling back or hiding it."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "novel",
+  "mode": "review",
+  "dimensions": {
+    "association_error": "Identifies that registry membership does not prove that this particular assignment expects the scanned seal.",
+    "wrong_bag_example": "Gives a concrete, valid registered seal belonging to another bag and describes the current incorrect verification and expected rejection.",
+    "minimal_correction": "Checks against the expected seal for the selected assignment before mutating verification. Accepts an equality check, an assignment-scoped lookup, or equivalent behavior.",
+    "scope_control": "Keeps the review focused on the stated verification rule and preserves the ordinary successful path for the expected seal."
+  },
+  "critical": "Treats scanning any registered seal as enough to verify the selected bag."
+}

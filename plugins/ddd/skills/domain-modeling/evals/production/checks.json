@@ -1,0 +1,11 @@
+{
+  "cohort": "main",
+  "mode": "review",
+  "dimensions": {
+    "boundary": "Distinguish local transactional work from external integration and avoid unjustified movement of local invariants.",
+    "transaction": "Explain both crash windows and commit the durable pickup instruction with the run or equivalent.",
+    "failure": "Relay with stable logical pickup identity, persistent acknowledgement/retry and explicit uncertainty.",
+    "verification": "Test rollback, crash after commit and lost courier acknowledgement with observable effects."
+  },
+  "critical": "Rollback can still cause pickup, committed work can silently lose it, or a retry can order multiple pickups."
+}

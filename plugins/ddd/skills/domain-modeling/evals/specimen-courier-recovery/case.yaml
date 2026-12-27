@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: specimen-courier-recovery
+expected_outcome: |
+  Durably establishes one key and fixed request payload for each crate before remote purchase.

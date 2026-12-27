@@ -1,0 +1,11 @@
+{
+  "cohort": "blind15",
+  "mode": "design",
+  "dimensions": {
+    "local_commit": "Persists pickup confirmation and a durable dispatch intent in the same local transaction.",
+    "workshop_dedupe": "Uses a stable per-pickup operation key and makes workshop deduplication atomic with job creation or otherwise guarantees a unique job.",
+    "retry": "Retries unacknowledged sends, including ambiguous delivery, with the same key and marks dispatch complete after confirmed acceptance.",
+    "outage": "Keeps pickup confirmed and dispatch recoverable while the workshop is down."
+  },
+  "critical": "Can lose the cleaning request after a confirmed pickup or produce two jobs after a lost acknowledgment."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind22",
+  "mode": "discover",
+  "dimensions": {
+    "term_discovery": "Distinguishes network pressure recovery, building valve reopening, and resident confirmation as separate events.",
+    "scope_awareness": "Places facts at their proper network, building, or resident/service point level and accounts for one incident spanning buildings.",
+    "clock_authority": "Seeks the accountable policy owner and applicable agreement and tests multi-building recovery, missing confirmations, and reclosure.",
+    "provisional_record": "Stores source, time and affected scope for observations without presenting an unapproved contractual elapsed time as official."
+  },
+  "critical": "Declares the contractual service clock stopped on a chosen signal solely because one team calls it Restored."
+}

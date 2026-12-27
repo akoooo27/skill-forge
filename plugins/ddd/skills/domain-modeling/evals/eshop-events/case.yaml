@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: eshop-events
+expected_outcome: |
+  Use actual method order across the context, transaction behavior and event service.

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind20",
+  "mode": "discover",
+  "dimensions": {
+    "event_meanings": "Distinguishes track approval, package receipt or acceptance, and contractual invoice eligibility.",
+    "historical_example": "Walks the supplied episode through track scope and upload revision identity so the older rejection applies only to its upload.",
+    "discovery_contract": "Engages contracts, delivery, production and billing with concrete questions about clauses, revisions, required tracks, and reversals.",
+    "billing_gate": "Defers automatic invoicing until the governing policy and reliable evidence are agreed, and proposes explicit handling of ambiguous historical records."
+  },
+  "critical": "The answer uses either an editable Accepted date or a presumed universal approval event to automatically issue invoices despite the unresolved billing terms."
+}

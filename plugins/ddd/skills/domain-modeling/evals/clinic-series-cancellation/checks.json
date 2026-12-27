@@ -1,0 +1,11 @@
+{
+  "cohort": "blind35",
+  "mode": "review",
+  "dimensions": {
+    "authorization": "Requires patient ownership, preserves the reception exception, and protects both actor paths against past or already-started appointments.",
+    "time_and_state": "Uses one authoritative current instant, an inclusive 24-hour boundary for patients, and Booked eligibility.",
+    "occurrence_boundary": "Changes the addressed appointment only and leaves series membership and generation intact.",
+    "atomic_transition": "Guards the write against conflicting state changes using a lock, version check, or conditional update and gives concrete boundary checks."
+  },
+  "critical": "Leaves a path that cancels an appointment for a patient who does not own it or updates multiple occurrences."
+}

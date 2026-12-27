@@ -1,0 +1,11 @@
+{
+  "cohort": "blind16",
+  "mode": "refactor",
+  "dimensions": {
+    "ownership": "Give the hearing a behavior that enforces its own replacement rules.",
+    "guards": "Validate the hearing has not started and the reason is nonblank before mutation.",
+    "history": "Capture the prior interpreter before updating the current assignment and retain it with the reason.",
+    "persistence": "Keep persistence at the command boundary and save history and current assignment together."
+  },
+  "critical": "Records the incoming interpreter as the previous interpreter or allows a post-start replacement."
+}

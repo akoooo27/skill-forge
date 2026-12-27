@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cinema-screening-transfer
+expected_outcome: |
+  Identifies the early release and missing same-film check, and recognizes the special treatment required for an exact no-op.

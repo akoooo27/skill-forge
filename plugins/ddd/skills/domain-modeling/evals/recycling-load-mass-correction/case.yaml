@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: recycling-load-mass-correction
+expected_outcome: |
+  Calls out the overwritable issued record and regenerated download as loss of the signed original, plus the missing issuance validation.

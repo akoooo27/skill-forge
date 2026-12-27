@@ -1,0 +1,11 @@
+{
+  "cohort": "blind25",
+  "mode": "design",
+  "dimensions": {
+    "serialization": "Enforces one active entitlement per kiln-slot through database transactions and concurrency controls.",
+    "precise_expiry": "Evaluates strict expiry using database time at the serialized decision, so delayed cleanup is immaterial.",
+    "stable_retries": "Records unique desk-scoped request identity and can recognize a prior confirmation of its specific hold.",
+    "race_outcomes": "Explains valid winners based on order and time, including the old hold being unable to confirm after replacement."
+  },
+  "critical": "Allows confirmation based on a cached hold or slot ID after a replacement hold is created."
+}

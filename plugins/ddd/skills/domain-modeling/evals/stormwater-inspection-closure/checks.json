@@ -1,0 +1,11 @@
+{
+  "cohort": "blind19",
+  "mode": "discover",
+  "dimensions": {
+    "language": "Names and tracks submission and acceptance independently.",
+    "corrections": "Distinguishes corrections and resubmission from acceptance.",
+    "ownership": "Treats the billing trigger as unresolved and identifies whom to consult.",
+    "scenario": "Tests a submitted, unaccepted inspection against both billing interpretations."
+  },
+  "critical": "Implements either billing trigger as settled policy."
+}

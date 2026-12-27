@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: missed-bin-rounds
+expected_outcome: |
+  Uses the reliable collection details to recognize repeat calls as the same crew job.

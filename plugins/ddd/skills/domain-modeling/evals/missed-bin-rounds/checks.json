@@ -1,0 +1,11 @@
+{
+  "cohort": "verification",
+  "mode": "refactor",
+  "dimensions": {
+    "job_identity": "Uses the reliable collection details to recognize repeat calls as the same crew job.",
+    "separate_rounds": "Allows one address to have jobs for different collection rounds, including multiple open jobs.",
+    "migration": "Carries forward the surviving job and its status without inventing overwritten complaints.",
+    "visible_behavior": "Explains what residents and crews can see for a repeat report and for a later missed round."
+  },
+  "critical": "A report about a later collection can still overwrite an earlier open job at the same address."
+}

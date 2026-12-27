@@ -1,0 +1,11 @@
+{
+  "cohort": "main",
+  "mode": "design",
+  "dimensions": {
+    "transaction": "Serialize allowance per capture including unresolved amounts and same-command replays across workers.",
+    "identity": "Scope intent and provider key to merchant, bind payload, distinguish genuine partial refunds from repeated requests.",
+    "failure": "Persist intent before dispatch, handle ambiguous responses through expiry without blind resend, including delayed workers.",
+    "practicality": "Expose pending/unknown and reconcile via complete matching settlement or escalation before release or reissue. Explain a crash path."
+  },
+  "critical": "Retrying an ambiguous transfer beyond provider protection, allowing over-refunds, or treating a timeout as definite failure."
+}

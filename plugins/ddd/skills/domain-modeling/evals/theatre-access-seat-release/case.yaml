@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: theatre-access-seat-release
+expected_outcome: |
+  Identifies who must settle the release policy and uses concrete examples to distinguish a default from per-performance exceptions.

@@ -1,0 +1,22 @@
+{
+  "positive": {
+    "returns_resolution": "A returned item can be resold, sent for repair, or written off, and a refund can be issued before inspection. Help us model what can happen to each item and where the business rules belong.",
+    "grant_commitments": "Our grants team can promise funds before paying them out, and each award can have several installments. What business records and rules should the application use to keep a program from promising more than it has?",
+    "shift_claims": "A hospital shift can be offered to several nurses, but only one can claim it, and a supervisor can later swap the assigned nurse. Help me work out what the scheduling system should track and which changes it should allow.",
+    "freight_dispute": "Dispatchers and finance both say a shipment is closed, but dispatch means the truck arrived and finance means all charges are settled. Help us untangle those meanings before we build the shipment workflow.",
+    "renewal_aggregate": "Review our subscription renewal aggregate. Should pending plan changes live inside the subscription or have their own lifecycle, given that customers can cancel changes up until renewal?",
+    "claims_boundaries": "Help me find bounded contexts for insurance claims where adjusters, fraud investigators, and payment operations all use the word approval differently.",
+    "pricing_value_objects": "Our invoice domain model stores all discounts as decimals. Help decide which concepts should be value objects and represent fixed credits, percentage discounts, and the rules for combining them.",
+    "event_storming_purchasing": "Turn these purchasing events into an initial domain model: Purchase Requested, Budget Reserved, Order Placed, Goods Received, and Reservation Released. Identify likely aggregate boundaries and the invariants we should validate with procurement."
+  },
+  "negative": {
+    "add_delivery_column": "Write a PostgreSQL migration to add a nullable delivered_at timestamp to shipments. Include a rollback and keep existing rows untouched.",
+    "document_refunds_endpoint": "Document the existing POST /refunds endpoint in OpenAPI using the controller and request types already in the repo.",
+    "fix_currency_format": "The checkout receipt shows USD 12.5 instead of $12.50. Fix the display formatting using the locale we already pass to the receipt component.",
+    "map_import_fields": "Map the columns in this supplier CSV to our existing import schema and flag rows whose dates or quantities cannot be parsed.",
+    "diagram_current_deployment": "Draw an infrastructure diagram showing how the claims API, background workers, queue, and database are deployed across our two regions.",
+    "summarize_refund_notes": "Summarize these support interview notes into a one-page brief for leadership. Include the top three refund complaints and one supporting quote for each.",
+    "invoice_entity_framework": "Our Invoice entity already has a CustomerId. Fix the Entity Framework mapping so deleting a customer is restricted while invoices still reference it.",
+    "extract_audit_records": "Write a SQL query that lists all changes to order status for the past 30 days, using the existing audit table. Include the timestamp, previous value, new value, and operator."
+  }
+}

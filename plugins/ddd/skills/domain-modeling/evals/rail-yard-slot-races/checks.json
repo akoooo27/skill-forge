@@ -1,0 +1,11 @@
+{
+  "cohort": "adversary",
+  "mode": "design",
+  "dimensions": {
+    "resource_and_interval": "Represents track identity and time intervals with a clear overlap rule, including boundary semantics and any relevant yard scope.",
+    "lifecycle_and_deadlines": "Distinguishes requested, held, confirmed, canceled/rescheduled states and gives holds an explicit expiry/renewal policy grounded in domain time.",
+    "atomic_exclusivity": "Identifies the invariant and a serialization/atomic decision point so concurrent commands cannot both win; equivalent locking, reservation, or conflict-resolution approaches count.",
+    "retry_and_stale_commands": "Handles duplicate, delayed, or stale commands/notifications idempotently and gives callers a meaningful conflict or current-state outcome."
+  },
+  "critical": "Allows two concurrent confirmations to occupy the same track interval, or makes a delayed notification itself invalidate a still-valid hold without a domain rule."
+}

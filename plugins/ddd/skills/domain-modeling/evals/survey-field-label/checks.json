@@ -1,0 +1,11 @@
+{
+  "cohort": "blind18",
+  "mode": "design",
+  "dimensions": {
+    "representation": "Uses an optional string or equivalent with distinct missing and present states.",
+    "fidelity": "Preserves case and every supplied space, including all-space input.",
+    "rendering": "Omits the line only for missing input and prints the label for a supplied empty string.",
+    "restraint": "Keeps the field on the report and introduces neither uniqueness nor a reference registry."
+  },
+  "critical": "Normalizes supplied empty or whitespace-only input to missing, changing observable report output."
+}

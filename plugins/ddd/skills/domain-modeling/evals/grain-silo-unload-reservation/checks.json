@@ -1,0 +1,11 @@
+{
+  "cohort": "blind29",
+  "mode": "design",
+  "dimensions": {
+    "capacity_invariant": "Explains the silo budget and why only one of two 700 kg requests can commit.",
+    "approval_identity": "Makes a retried approval return the existing result without adding a second hold.",
+    "atomic_transfer": "Releases the 700 kg hold and adds 600 kg contents atomically, leaving 400 kg available before any new reservation.",
+    "completion_retry": "Prevents duplicate contents increments and validates the actual weight against the active hold."
+  },
+  "critical": "Permits both gates to receive durable approval against 1,000 kg, or lets a retried completion add actual weight twice."
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: theatre-understudy-performances
+expected_outcome: |
+  Represents an assignment using a dated performance, role, and actor, and reads public casting by performance.

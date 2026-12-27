@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: community-radio-sponsor-credit
+expected_outcome: |
+  Use the strict UTC threshold and the original booked price.

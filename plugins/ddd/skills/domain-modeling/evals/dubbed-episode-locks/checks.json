@@ -1,0 +1,11 @@
+{
+  "cohort": "blind21",
+  "mode": "discover",
+  "dimensions": {
+    "separate_facts": "Keeps recording readiness, linguistic approval, submission, receipt, and later rejection as separate facts with appropriate revision or mix identifiers.",
+    "authority": "Attributes recording approval, linguistic approval, and ingestion outcomes to their stated owners and proposes filters with unambiguous labels.",
+    "example_state": "Reports S2 recording approval, M1 approval, and M2 awaiting receipt without transferring approval or declaring delivery.",
+    "decision_impact": "Frames approval-versus-ingestion policy and post-receipt rejection semantics as decisions and explains how each answer changes dashboard behavior or eligibility."
+  },
+  "critical": "Marks M2 delivered from the producer's approval of M1 or from the fact of submission."
+}

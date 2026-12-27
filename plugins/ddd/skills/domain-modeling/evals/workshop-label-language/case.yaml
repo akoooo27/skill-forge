@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: workshop-label-language
+expected_outcome: |
+  Maps the three programs to fixed application text without a new persistence or rules subsystem.

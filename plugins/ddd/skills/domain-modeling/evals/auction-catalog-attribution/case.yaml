@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: auction-catalog-attribution
+expected_outcome: |
+  Names signed opinion, specific wording approval, and listing or release decision separately.

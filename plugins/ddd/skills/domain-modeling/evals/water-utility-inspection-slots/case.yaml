@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: water-utility-inspection-slots
+expected_outcome: |
+  Enforces occupancy transactionally against the inspector and canonical start key, including atomic arbitration of simultaneous writes.

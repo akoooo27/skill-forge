@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: studio-accessible-seat-hold
+expected_outcome: |
+  Gives each named space per session one authoritative current owner or active hold and clearly identifies the specific hold to confirm.

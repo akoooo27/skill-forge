@@ -1,0 +1,11 @@
+{
+  "cohort": "blind19",
+  "mode": "discover",
+  "dimensions": {
+    "instrument_status": "Distinguishes instrument quality checks from study suitability.",
+    "study_scope": "Allows independent judgments for multiple studies about the same recording.",
+    "archive_policy": "Leaves release policy open for the archive owner.",
+    "scenario": "Asks for a release determination on a calibrated recording with divergent study outcomes."
+  },
+  "critical": "Defines one global usable flag that overwrites individual study judgments."
+}

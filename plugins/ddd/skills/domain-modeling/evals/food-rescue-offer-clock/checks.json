@@ -1,0 +1,11 @@
+{
+  "cohort": "blind16",
+  "mode": "discover",
+  "dimensions": {
+    "milestones": "Identify pantry acceptance and driver confirmation as distinct observable facts.",
+    "expiry_policy": "Elicit which event starts or stops expiry and the outcome when assignment never occurs.",
+    "external_meaning": "Establish what the restaurant can rely on after notification and how a changed outcome is communicated.",
+    "test_examples": "Walk through acceptance without a driver and at least one timing or ordering example that forces a policy decision."
+  },
+  "critical": "Treats pantry acceptance or driver confirmation as the binding external commitment without eliciting agreement and bases automatic expiry on that assumption."
+}

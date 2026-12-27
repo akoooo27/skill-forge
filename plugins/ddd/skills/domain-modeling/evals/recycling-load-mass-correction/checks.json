@@ -1,0 +1,11 @@
+{
+  "cohort": "blind22",
+  "mode": "review",
+  "dimensions": {
+    "defect_priority": "Calls out the overwritable issued record and regenerated download as loss of the signed original, plus the missing issuance validation.",
+    "lifecycle_model": "Defines editable draft operations and immutable issuance, with a separate linked replacement identity.",
+    "preservation": "Retains the actual signed document or an equivalently verifiable immutable signed representation, and serves it by its original ticket identifier.",
+    "regression_check": "Tests issuing, correcting by replacement, and downloading both, with the original number and signed content unchanged."
+  },
+  "critical": "Proposes editing the same issued ticket or re-rendering its download from corrected weights."
+}

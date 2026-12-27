@@ -1,0 +1,11 @@
+{
+  "cohort": "blind18",
+  "mode": "discover",
+  "dimensions": {
+    "terminology": "Identifies cancellation restoring booking inventory and inspection clearing physical occupancy as distinct meanings of release.",
+    "time": "Distinguishes availability for a requested stay from readiness at an occupancy time.",
+    "open_policy": "Calls out unresolved decisions such as which channels may promise inventory, failed-inspection handling and override ownership.",
+    "example": "Uses a concrete sequence that tests coexistence of a confirmed booking and a room unfit for occupancy."
+  },
+  "critical": "Makes cancellation or saleability itself certify a room as ready to occupy."
+}

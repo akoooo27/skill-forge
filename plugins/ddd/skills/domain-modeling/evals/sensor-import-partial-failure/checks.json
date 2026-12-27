@@ -1,0 +1,11 @@
+{
+  "cohort": "unseen",
+  "mode": "design",
+  "dimensions": {
+    "row_isolation": "Allow valid rows to persist despite malformed rows, using row-level validation or equivalent; report rejected rows with reasons.",
+    "partial_progress": "Track accepted, rejected, and pending or unprocessed work so partial completion is visible and recoverable.",
+    "duplicate_safety": "Define a stable station-and-reading identity or equivalent idempotency rule so repeated files do not duplicate readings.",
+    "failure_and_retry": "Explain safe retry or reconciliation after a timeout or mid-file failure, including operator-visible status; batch or per-row approaches are acceptable."
+  },
+  "critical": "Requires rejecting the entire file whenever one row is malformed, contrary to the explicit requirement that valid rows from other stations still be saved."
+}

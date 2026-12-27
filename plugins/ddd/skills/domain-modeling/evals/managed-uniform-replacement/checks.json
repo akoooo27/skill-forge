@@ -1,0 +1,11 @@
+{
+  "cohort": "blind17",
+  "mode": "discover",
+  "dimensions": {
+    "identity_scope": "Asks how to identify the same wearer across branches and where the allowance is scoped.",
+    "allowance_unit": "Distinguishes a wearer allowance from a garment or replacement-event allowance.",
+    "eligible_reasons": "Asks whether loss and damage qualify and shows why the two June requests matter.",
+    "benefit_period": "Surfaces the meaning of year and demonstrates the July boundary with the example."
+  },
+  "critical": "Presents May's transfer as a confirmed reset of the allowance."
+}

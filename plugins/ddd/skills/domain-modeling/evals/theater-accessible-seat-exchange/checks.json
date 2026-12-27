@@ -1,0 +1,11 @@
+{
+  "cohort": "blind29",
+  "mode": "design",
+  "dimensions": {
+    "seat_constraint": "Enforces at most one active ticket per performance and seat at the database write boundary.",
+    "atomic_swap": "Changes ownership in one transaction and preserves the losing ticket's original seat.",
+    "request_replay": "Records committed outcome by exchange ID so retry cannot swap a second time or generate a new confirmation.",
+    "mail_recovery": "Persists confirmation work with the swap and reuses the same provider key after ambiguous acceptance."
+  },
+  "critical": "Releases the old seat in a separate committed step before securing the target seat."
+}

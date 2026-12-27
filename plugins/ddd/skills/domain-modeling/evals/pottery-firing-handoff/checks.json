@@ -1,0 +1,11 @@
+{
+  "cohort": "blind24",
+  "mode": "review",
+  "dimensions": {
+    "counterexample": "Demonstrates a late command unloading a newer load, potentially for the same batch.",
+    "identity": "Checks the requested load ID in both current state and successful-unload history, using the load identity rather than batch identity.",
+    "outcomes": "Distinguishes a verified repeat from a stale or unknown request and supplies appropriate operator feedback.",
+    "minimal_fix": "Writes one unload record and clears the matching current load only on a valid command, without requiring concurrency machinery for sequential state changes."
+  },
+  "critical": "The proposed fix can clear a later load when a command targets an earlier load."
+}

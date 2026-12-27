@@ -1,0 +1,11 @@
+{
+  "cohort": "blind30",
+  "mode": "discover",
+  "dimensions": {
+    "vocabulary": "Distinguishes deck estimate, verified dock weight, and filed whole-weight equivalent in terms operators can recognize.",
+    "authority": "Identifies each source and specifically preserves the different authorities to correct dock readings and signed filings.",
+    "questions": "Asks who consumes the dashboard value and for which decision, and uses the disputed trip to surface expected correction or provenance behavior.",
+    "interim": "Keeps the sources distinct and avoids silently choosing one number while the decision the field serves is unresolved."
+  },
+  "critical": "Treats the latest scale correction as a replacement for the signed regulatory filing or selects a universal landed weight without settling the dashboard's purpose."
+}

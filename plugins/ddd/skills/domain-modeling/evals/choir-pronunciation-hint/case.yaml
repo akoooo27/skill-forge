@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: choir-pronunciation-hint
+expected_outcome: |
+  Extends the existing record and update path with little additional machinery.

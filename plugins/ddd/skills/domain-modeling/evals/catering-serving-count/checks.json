@@ -1,0 +1,11 @@
+{
+  "cohort": "blind18",
+  "mode": "refactor",
+  "dimensions": {
+    "distinct_counts": "Stores planned and guaranteed counts separately and uses named operations that cannot overwrite the other count.",
+    "acceptance_window": "Uses the current service instant for the inclusive 72-hour boundary on future changes.",
+    "rescheduling": "Keeps an accepted guarantee valid after rescheduling while applying the new deadline to later commands.",
+    "validation_billing": "Validates positive whole counts and bills only against an accepted guarantee."
+  },
+  "critical": "Allows an edit to the planned count to alter the count used for billing."
+}

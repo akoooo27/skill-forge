@@ -1,0 +1,11 @@
+{
+  "cohort": "blind21",
+  "mode": "design",
+  "dimensions": {
+    "durable_intent": "Creates one durable refund intent per approved drum and atomically couples approval to recoverable refund work or derives the work reliably from stored facts.",
+    "provider_identity": "Assigns one stable payment key to the intent, sends the same key on retries, and explains why concurrent workers cannot create multiple payments.",
+    "unknown_recovery": "Keeps unknown outcomes recoverable by lookup or same-key replay, reconciles provider success into local completion, and displays pending or unknown.",
+    "terminal_states": "Treats confirmed success as paid, sends definitive rejection to manual review, and prevents automatic fresh payment attempts."
+  },
+  "critical": "Uses a new provider idempotency key when retrying an uncertain payment attempt."
+}

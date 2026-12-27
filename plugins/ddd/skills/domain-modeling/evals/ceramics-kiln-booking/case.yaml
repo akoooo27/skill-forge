@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ceramics-kiln-booking
+expected_outcome: |
+  Models each active occupation as [start,end+90 minutes), admits adjacency and removes canceled reservations from the exclusion rule.

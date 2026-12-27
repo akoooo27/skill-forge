@@ -1,0 +1,11 @@
+{
+  "cohort": "blind24",
+  "mode": "design",
+  "dimensions": {
+    "representation": "Uses a small calculation or value representation with integer millimetres and distinct width and height.",
+    "geometry": "Subtracts twice the border from each dimension and keeps the requested dimension order.",
+    "validation": "Enforces positive outer and opening dimensions with a nonnegative border, including rejection at an opening of zero.",
+    "scope": "Keeps preview transient and supplies concrete valid and invalid examples without adding a quote workflow."
+  },
+  "critical": "Accepts a mat with a zero or negative opening, or subtracts the border from only one edge of each dimension."
+}

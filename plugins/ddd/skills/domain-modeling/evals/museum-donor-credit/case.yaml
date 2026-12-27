@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: museum-donor-credit
+expected_outcome: |
+  Separates signed deed facts and artifact-to-donor relationships from mutable donor names and asks what a correction to a deed means.

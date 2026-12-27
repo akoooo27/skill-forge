@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: port-release-authorities
+expected_outcome: |
+  Distinguishes regulatory clearance, terminal financial clearance, appointment authorization, and the gate departure decision.

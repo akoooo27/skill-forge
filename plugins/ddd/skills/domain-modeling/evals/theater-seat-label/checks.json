@@ -1,0 +1,11 @@
+{
+  "cohort": "blind37",
+  "mode": "design",
+  "dimensions": {
+    "minimal_change": "Suggests a shared formatting function or equivalent existing presentation helper with the three existing fields as inputs.",
+    "correct_format": "Preserves exact field order, separators, and decimal seat rendering.",
+    "ownership": "Locates reuse at the label-producing boundary and leaves input validation with the existing form.",
+    "examples": "Provides two valid examples, including at least one distinguishing a multi-character code or multi-digit seat."
+  },
+  "critical": "Introduces a new persisted seat identity or schema change to eliminate presentation-only duplication."
+}

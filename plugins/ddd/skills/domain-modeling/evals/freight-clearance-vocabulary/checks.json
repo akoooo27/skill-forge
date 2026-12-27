@@ -1,0 +1,11 @@
+{
+  "cohort": "blind34",
+  "mode": "discover",
+  "dimensions": {
+    "language": "Disentangle customs release, carrier release, appointment validity, and a gate eligibility display with explicit names.",
+    "authority": "Assign each fact and the exit decision to the stated owner and treat the dashboard as a view.",
+    "counterexample": "Work through an out-of-order or revoked release with another signal still favorable and show why one latest status cannot represent both.",
+    "open_decisions": "Ask who uses the indicator and for what decision, which source freshness rules the gate team adopts, and how staff need pending and revoked facts presented."
+  },
+  "critical": "Makes the most recent customs or carrier event independently authorize truck exit."
+}

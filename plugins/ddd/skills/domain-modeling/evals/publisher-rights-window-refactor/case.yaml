@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: publisher-rights-window-refactor
+expected_outcome: |
+  Filters by exact territory and unrevoked status and applies start-inclusive, end-exclusive membership.

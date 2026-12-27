@@ -1,0 +1,11 @@
+{
+  "cohort": "blind26",
+  "mode": "design",
+  "dimensions": {
+    "durable_intent": "Commits a unique claim-linked payment intent with a stable provider reference and frozen payload before submission.",
+    "concurrent_processing": "Makes workers share the same intent and reference and prevents creation of multiple payout obligations for one claim.",
+    "unknown_recovery": "Treats timeouts and unknown lookups as unresolved and reconciles or resubmits the same reference and payload.",
+    "confirmed_visibility": "Only marks paid on definitive provider success and exposes unresolved state for operators until reconciliation."
+  },
+  "critical": "Creates a new provider reference after a timeout or unknown lookup for a possibly accepted payment."
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: museum-label-capitalization
+expected_outcome: |
+  Changes the literal prefix in the shared formatter and avoids a new domain concept, setting, or migration.

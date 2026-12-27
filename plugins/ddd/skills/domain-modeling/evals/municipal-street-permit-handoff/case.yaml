@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: municipal-street-permit-handoff
+expected_outcome: |
+  Gives each department owned decisions/responsibilities and makes clear who can issue, block, or revoke the final usable permit; equivalent bounded-context or aggregate designs count.

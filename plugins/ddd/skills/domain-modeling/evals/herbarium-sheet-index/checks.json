@@ -1,0 +1,11 @@
+{
+  "cohort": "blind21",
+  "mode": "design",
+  "dimensions": {
+    "minimal_model": "Uses a single optional local metadata record, keyed by the stable accession code, or an equally small representation.",
+    "source_of_truth": "Uses the collection system for accession existence and display names and does not duplicate its editable master data.",
+    "blank_behavior": "Provides equivalent behavior for missing records and both fields cleared, with a sensible explicit unknown-code outcome.",
+    "direct_invariant": "Identifies a directly enforceable invariant such as one local record per accession and avoids unsupported workflows or lifecycle states."
+  },
+  "critical": "Allows an unknown accession to become a valid sheet through the local metadata write."
+}

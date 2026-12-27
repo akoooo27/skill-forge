@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: hotel
+expected_outcome: |
+  Find the shared type/night conflict missed by distinct booking versions. Exclude departure.

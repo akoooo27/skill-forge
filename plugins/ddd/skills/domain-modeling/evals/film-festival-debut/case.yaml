@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: film-festival-debut
+expected_outcome: |
+  Separates film credits and release evidence from the eligibility decision, including relevant medium and prior works.

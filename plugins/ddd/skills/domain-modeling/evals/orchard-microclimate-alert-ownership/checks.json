@@ -1,0 +1,11 @@
+{
+  "cohort": "holdout",
+  "mode": "review",
+  "dimensions": {
+    "owners": "Separates alerting, gate/volunteer, pump, and funding responsibilities and names an accountable decision owner for each action.",
+    "timing": "Accounts for pump lock-in and gives actionable deadlines or escalation paths for alerts arriving too late for normal scheduling.",
+    "confidence": "Defines how site-specific sensor confidence affects alert tiers, confirmation, or human review.",
+    "evaluation": "Balances false alarms against missed frost and assigns outcome review using measures and feedback from all affected owners."
+  },
+  "critical": "Assigning an operational action to an owner who lacks authority over it, or silently treating low-confidence sensor readings as confirmed frost conditions."
+}

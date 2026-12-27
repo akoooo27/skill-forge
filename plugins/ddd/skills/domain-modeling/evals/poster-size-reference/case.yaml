@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: poster-size-reference
+expected_outcome: |
+  Use a stable catalog identifier and a nullable selection; resolve labels and dimensions live.

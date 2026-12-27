@@ -1,0 +1,11 @@
+{
+  "cohort": "novel",
+  "mode": "design",
+  "dimensions": {
+    "independent_facts": "Separates what the signed loan covers or obliges from what has physically happened to each box, regardless of whether the implementation uses separate objects.",
+    "custody_owner": "Assigns authoritative ownership of each box's custody state or history and explains how both archives obtain a consistent view. Accepts a shared write authority or coordinated authorities with clear ownership and handoff.",
+    "accepted_handoffs": "Shows accepted handoffs updating custody with the actual custodian and rejected handoffs leaving prior custody intact, while preserving the obligations of the signed loan unless separately amended.",
+    "first_pickup_view": "Demonstrates distinguishable custody for the collected and uncollected boxes while showing which boxes remain covered by the loan."
+  },
+  "critical": "Represents all boxes under the loan as being in the same custody after a partial pickup."
+}

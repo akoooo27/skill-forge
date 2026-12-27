@@ -1,0 +1,11 @@
+{
+  "cohort": "blind18",
+  "mode": "design",
+  "dimensions": {
+    "contention": "Enforces at most one active booking per slot with a concrete transactional, conditional write or equivalent consistency mechanism.",
+    "retry_history": "Persists request identity and original outcome beyond cancellation and replays without rerunning the booking.",
+    "cancellation": "Releases the slot only for the targeted active booking and does not erase its booking request history.",
+    "atomicity": "Commits the winning booking with its request outcome atomically and describes what the conflicting request observes."
+  },
+  "critical": "Allows a replay of a cancelled booking's original request to claim the slot again."
+}

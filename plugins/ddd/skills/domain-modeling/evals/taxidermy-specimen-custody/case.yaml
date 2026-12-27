@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: taxidermy-specimen-custody
+expected_outcome: |
+  Separates catalog specimen identity from independently movable physical pieces.

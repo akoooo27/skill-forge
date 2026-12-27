@@ -1,0 +1,11 @@
+{
+  "cohort": "blind16",
+  "mode": "design",
+  "dimensions": {
+    "reuse_note": "Reuse the existing inspection-note representation and recording behavior where possible.",
+    "decision_rules": "Keep acceptance criteria and decision permissions intact.",
+    "timeline": "Explain how accepted-crate notes appear in the same timeline as historical rejection notes.",
+    "optional_note": "Keep notes optional on acceptance and avoid changing the existing rejection requirements."
+  },
+  "critical": "Allows a note to bypass the acceptance criteria or makes a note mandatory for acceptance."
+}

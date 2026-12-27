@@ -1,0 +1,11 @@
+{
+  "cohort": "blind12",
+  "mode": "design",
+  "dimensions": {
+    "copy_and_interval": "Scopes allocation to the physical copy and rental interval with an explicit overlap convention.",
+    "race_enforcement": "Serializes or database-enforces availability and creation across both desks.",
+    "expiry_transition": "Uses an authoritative time and checks live hold status atomically with confirmation, freeing expired holds for availability.",
+    "webhook_recovery": "Handles repeated payment events idempotently and routes late payments for resolution without confirming expired holds."
+  },
+  "critical": "Can commit two overlapping live allocations for the same physical copy."
+}

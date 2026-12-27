@@ -1,0 +1,11 @@
+{
+  "cohort": "blind20",
+  "mode": "discover",
+  "dimensions": {
+    "language_conflict": "Makes the two meanings explicit, proposes unambiguous terms, and uses the supplied crossed examples to validate them.",
+    "discovery_actions": "Names the responsible people and asks concrete questions about scope, authority and reversals using example loans.",
+    "independent_states": "Represents dispatch clearance and publication eligibility independently and connects each consumer to its own decision.",
+    "rollout_decision": "Calls out a business-owned rollout decision such as dashboard wording or how ambiguous historical values are verified, without inventing a policy."
+  },
+  "critical": "A shared Released flag allows courier clearance to publish an embargoed loan or publication eligibility to authorize dispatch."
+}

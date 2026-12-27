@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: refund
+expected_outcome: |
+  Serialize allowance per capture including unresolved amounts and same-command replays across workers.

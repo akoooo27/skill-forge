@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: railway-window-contention
+expected_outcome: |
+  Limits the rule to confirmed assignments of the same block and correctly evaluates half-open overlap.

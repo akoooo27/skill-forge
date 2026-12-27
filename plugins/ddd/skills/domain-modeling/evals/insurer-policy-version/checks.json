@@ -1,0 +1,11 @@
+{
+  "cohort": "blind28",
+  "mode": "refactor",
+  "dimensions": {
+    "selection": "Selects a published version covering the loss date and resolves overlap by highest revision.",
+    "audit_record": "Persists the selected immutable version reference with the resulting benefit and approval.",
+    "missing_version": "Handles absent matching coverage or crop terms explicitly before approving.",
+    "legacy": "Preserves existing approved amounts and distinguishes missing historical provenance from recorded version data."
+  },
+  "critical": "Recomputes or overwrites legacy approved benefits from current coverage tables."
+}

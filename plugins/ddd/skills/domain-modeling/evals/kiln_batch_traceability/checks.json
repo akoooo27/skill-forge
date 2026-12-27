@@ -1,0 +1,11 @@
+{
+  "cohort": "finalset",
+  "mode": "refactor",
+  "dimensions": {
+    "production_identity": "Distinguishes customer order quantities from production batch/rack identity and preserves traceability from shipped tiles to the relevant firing and materials.",
+    "inventory_and_firing": "Models glaze consumption and firing attempts as explicit production facts, including reruns, rather than overwriting a single fired flag or silently deducting twice.",
+    "quality_and_quarantine": "Represents inspection outcomes and partial quarantine at a granularity that can identify affected tiles/racks and prevents quarantined stock from being shipped.",
+    "cross_boundary_effects": "Separates committed production state from email and other side effects, with retry-safe handling so a rerun or notification retry does not duplicate consumption or customer communication."
+  },
+  "critical": "Allowing tiles identified as quarantined by the inspector to be allocated for shipment violates the stated quality hold requirement."
+}

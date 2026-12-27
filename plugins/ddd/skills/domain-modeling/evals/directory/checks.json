@@ -1,0 +1,11 @@
+{
+  "cohort": "main",
+  "mode": "design",
+  "dimensions": {
+    "simplicity": "Keep simple CRUD or one transaction script, reject unjustified infrastructure.",
+    "transaction": "Enforce per-office uniqueness for all writers in storage under an explicit common case rule, address conflicts.",
+    "choice": "Name a specific future behavior and the smallest corresponding change.",
+    "verification": "Demonstrate a collision and allowed reuse in a different office."
+  },
+  "critical": "An unguarded duplicate via bulk load, or changing the scope to global."
+}

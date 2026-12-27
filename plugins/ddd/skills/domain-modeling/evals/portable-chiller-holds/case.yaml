@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: portable-chiller-holds
+expected_outcome: |
+  Applies the configured stock cap to each branch-pool slot.

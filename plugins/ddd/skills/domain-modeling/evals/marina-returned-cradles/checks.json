@@ -1,0 +1,11 @@
+{
+  "cohort": "blind21",
+  "mode": "discover",
+  "dimensions": {
+    "vocabulary": "Distinguishes gate entry, billing close, safety inspection outcome, and assignability.",
+    "authority": "Credits yard with physical observation, contract administration with charge closure semantics, and safety with fitness, while identifying the unresolved assignability decision.",
+    "questions": "Asks two concrete owner-oriented questions and states how answers change the workflow, rule, or interface semantics.",
+    "case_trace": "Shows that charges continue after 09:00 until 16:00 and that the cradle lacks fitness before inspection and fails afterward."
+  },
+  "critical": "Treats the gate return as sufficient to stop hire charges or establish fitness for reuse."
+}

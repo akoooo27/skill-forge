@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: regional-theater-seat-hold
+expected_outcome: |
+  Uses a transaction, lock, or conditional write at performance and seat scope to keep at most one current hold or booking.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: court-interpreter-desk
+expected_outcome: |
+  Give the hearing a behavior that enforces its own replacement rules.

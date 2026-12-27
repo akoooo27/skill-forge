@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: glaze-catalog-order
+expected_outcome: |
+  Uses the existing catalog as a read-only input.

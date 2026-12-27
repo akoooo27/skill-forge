@@ -1,0 +1,11 @@
+{
+  "cohort": "blind17",
+  "mode": "design",
+  "dimensions": {
+    "capacity_scope": "Applies the configured stock cap to each branch-pool slot.",
+    "atomic_allocation": "Serializes or atomically guards capacity allocation so competing holds cannot both win the last unit.",
+    "expiry_race": "Uses a guarded transition and time predicate so only a still-valid hold can confirm.",
+    "quantity_lifecycle": "Accounts for held and confirmed quantities once each and frees expired capacity once."
+  },
+  "critical": "Uses an unprotected check-then-insert that can sell the same final unit twice."
+}

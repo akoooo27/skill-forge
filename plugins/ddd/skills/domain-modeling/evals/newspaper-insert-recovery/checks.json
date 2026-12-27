@@ -1,0 +1,11 @@
+{
+  "cohort": "validation",
+  "mode": "review",
+  "dimensions": {
+    "submission_record": "Persists a distinguishable booking, edition, filename, and submission intent before the external action so a restart can recover context.",
+    "uncertain_outcome": "Distinguishes unknown from absent, uses partner evidence with awareness of lookup lag, and controls resend after an authoritative absence decision.",
+    "customer_confirmation": "Confirms only with evidence the partner accepted the intended edition and gives sales meaningful language or status while unresolved.",
+    "exception_recovery": "Assigns practical ownership for removing a confirmed duplicate or escalating unresolved cutoff cases without creating another blind submission."
+  },
+  "critical": "Fails if the worker can submit a second paid run solely because the first request timed out, the response was lost, or a still-lagging lookup returned no result."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind33",
+  "mode": "design",
+  "dimensions": {
+    "date_rule": "Uses strict earlier-than against today's museum-local date and requires an absent return date.",
+    "correction_behavior": "Recomputes from the current due date and return entry, so edits can remove or restore the marker.",
+    "screen_scope": "Explains the marker on the existing loans list and explicitly handles a loan due today.",
+    "model_restraint": "Derives the marker using existing fields without adding persisted loan state, a scheduled state transition, or a new lifecycle."
+  },
+  "critical": "Proposes a stored overdue status that can disagree with the current loan dates after an extension or correction."
+}

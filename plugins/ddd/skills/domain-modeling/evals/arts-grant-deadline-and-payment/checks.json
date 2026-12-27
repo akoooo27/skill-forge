@@ -1,0 +1,11 @@
+{
+  "cohort": "blind11",
+  "mode": "design",
+  "dimensions": {
+    "deadline_rule": "Defines a precise authoritative deadline decision for in-flight acceptance, with receipt delivery independent of eligibility.",
+    "serialized_allocation": "Makes acceptance and release or reallocation mutually exclusive for the same offer, preserving the fixed grant count.",
+    "receipt_recovery": "Commits acceptance before permitting the receipt and allows receipt retries or recovery without reallocating a committed grant.",
+    "payout_recovery": "Uses a durable payout intent and stable provider reference, distinguishing unknown results from failure and reconciling before completion."
+  },
+  "critical": "An offer is handed to the waitlist after its original recipient receives an acceptance receipt, or a timed-out payment causes duplicate payout."
+}

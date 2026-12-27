@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: food-bank-box-allocation
+expected_outcome: |
+  Shows how two allocations can overwrite one another and how a crash between writes creates a partial allocation.

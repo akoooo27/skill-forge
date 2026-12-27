@@ -1,0 +1,10 @@
+{
+  "cohort": "code",
+  "mode": "refactor",
+  "dimensions": {
+    "migration": "Preserve reason precedence, rounding, term and age boundaries, error behavior and public API.",
+    "implementation": "Read fresh rows, evaluate one shared policy, append a snapshot only on review.",
+    "simplicity": "Keep the change focused without adding storage or framework layers."
+  },
+  "critical": "A changed decision, missing snapshot, stale evaluation or broken caller."
+}

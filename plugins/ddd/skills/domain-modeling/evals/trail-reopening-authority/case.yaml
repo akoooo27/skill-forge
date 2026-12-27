@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: trail-reopening-authority
+expected_outcome: |
+  Represents gauge and damage closures independently and preserves the agreed overlap behavior.

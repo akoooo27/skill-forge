@@ -1,0 +1,11 @@
+{
+  "cohort": "blind26",
+  "mode": "discover",
+  "dimensions": {
+    "distinct_events": "Separates authorization cancellation from the condition hold and permits each to have its own actor, timing, and lifecycle.",
+    "authority_mapping": "Records known role authority and calls out the unresolved override, reinstatement, and in-transit decision rights.",
+    "carrier_projection": "Derives or exposes pickup eligibility while preserving the underlying reasons and distinct decisions.",
+    "provisional_behavior": "Refuses to signal pickup eligibility under cancellation, hold, or unresolved authorization and surfaces ambiguous in-transit cases for authorized resolution."
+  },
+  "critical": "Allows pickup because one team cleared its own condition while cancellation or a condition hold still applies."
+}

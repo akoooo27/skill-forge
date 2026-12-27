@@ -1,0 +1,11 @@
+{
+  "cohort": "validation",
+  "mode": "discover",
+  "dimensions": {
+    "claim_authority": "Separates the collector's pickup receipt, the depot's contents check, and the crew's confirmation that supports certification.",
+    "mixed_pickups": "Shows progress or exceptions per cage or item while keeping the pickup receipt useful as a summary.",
+    "late_evidence": "Distinguishes reported pickup time from when evidence arrived and keeps late scans or identity conflicts from silently changing destruction claims.",
+    "discovery_cases": "Uses two plausible disputed cases to clarify missing policy with the people who can establish facts or own customer claims."
+  },
+  "critical": "Fails if a collection scan or depot intake alone can cause a destruction certificate to be issued for equipment whose destruction has not been confirmed."
+}

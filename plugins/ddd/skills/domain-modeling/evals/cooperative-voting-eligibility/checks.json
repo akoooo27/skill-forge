@@ -1,0 +1,11 @@
+{
+  "cohort": "blind32",
+  "mode": "refactor",
+  "dimensions": {
+    "historical_source": "Read both membership and suspension periods by the member identity at the meeting's stored close instant.",
+    "boundaries": "Apply start-inclusive, end-exclusive intervals and explain that a same-instant join can qualify while a same-instant suspension disqualifies.",
+    "responsibility": "Keep period retrieval with repository or query plumbing and express the decision in one well-named rule; preserve meeting-specific semantics through callers.",
+    "fit": "Reuse stable historical data without requiring a new snapshot system or mutating the closed roll when current flags change."
+  },
+  "critical": "Uses either current active status or current suspension status to decide a closed meeting's vote."
+}

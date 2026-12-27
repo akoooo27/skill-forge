@@ -1,0 +1,11 @@
+{
+  "cohort": "blind17",
+  "mode": "design",
+  "dimensions": {
+    "durable_intent": "Persists a stable identity, amount and provider key for each approved refund before the external call.",
+    "provider_recovery": "Uses the same key or a lookup on all retries and treats ambiguous outcomes as unresolved.",
+    "local_finality": "Marks paid only after confirmed provider success and can resume unresolved refunds.",
+    "crash_example": "Shows how recovery recognizes the original credit and finalizes local state after a crash."
+  },
+  "critical": "Generates a fresh provider idempotency key for a retry after an ambiguous timeout."
+}

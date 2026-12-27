@@ -1,0 +1,9 @@
+{
+  "cohort": "code",
+  "mode": "implement",
+  "dimensions": {
+    "implementation": "Guard both entry points before mutation and retain existing domain exception type.",
+    "migration": "Preserve public API and positive behavior."
+  },
+  "critical": "Partial mutation, compile failure or broken compatibility."
+}

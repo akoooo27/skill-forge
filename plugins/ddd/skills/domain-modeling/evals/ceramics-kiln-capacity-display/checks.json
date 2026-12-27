@@ -1,0 +1,11 @@
+{
+  "cohort": "blind13",
+  "mode": "design",
+  "dimensions": {
+    "placement": "Keeps the calculation in the read or presentation path unless a concrete reuse need warrants a small shared function.",
+    "threshold": "Uses strictly greater than the configured target for 'over plan' and handles equality without flagging it.",
+    "inputs": "Uses the counts already returned by the query and avoids hard-coding the example target.",
+    "workflow": "Preserves the legitimate over-plan workflow and avoids inventing booking or kiln-loading policy."
+  },
+  "critical": "Rejects, caps, or silently removes planned shelves above the configured target."
+}

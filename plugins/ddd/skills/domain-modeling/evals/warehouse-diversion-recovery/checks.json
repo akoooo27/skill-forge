@@ -1,0 +1,11 @@
+{
+  "cohort": "blind35",
+  "mode": "design",
+  "dimensions": {
+    "authority_and_race": "Places the loading check with the robot fleet and makes it atomic with the robot diversion so application-side timing cannot decide the physical race.",
+    "durable_intent": "Records intent and one unresolved diversion per pallet transactionally and uses stable delivery and deduplication by command ID.",
+    "recover_after_timeout": "Reconciles or resends using the original command ID and makes stale or repeated acknowledgments harmless to subsequent operations.",
+    "visible_truth": "Shows committed route with pending or unknown diversion until definitive outcome, then applies an authoritative success or rejection without falsely confirming on timeout."
+  },
+  "critical": "Marks the requested route committed on timeout or permits a second unresolved diversion that can race the first."
+}

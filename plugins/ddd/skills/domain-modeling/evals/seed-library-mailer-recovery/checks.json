@@ -1,0 +1,11 @@
+{
+  "cohort": "blind12",
+  "mode": "design",
+  "dimensions": {
+    "durable_intent": "Durably coordinates local stock adjustment and dispatch intent for the approved request.",
+    "stable_reference": "Persists and reuses the same vendor reference across retries and worker restarts.",
+    "ambiguous_result": "Treats timeouts as unknown and uses lookup or safe same-reference retry to converge.",
+    "inventory_recovery": "Makes stock effects idempotent and distinguishes unresolved outcomes from definitive failure when releasing or restoring stock."
+  },
+  "critical": "Retries an ambiguous vendor submission under a new client reference."
+}

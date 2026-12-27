@@ -1,0 +1,11 @@
+{
+  "cohort": "extension",
+  "mode": "discover",
+  "dimensions": {
+    "lookup_intents": "Distinguishes the legal name effective on a date from the name available to staff at a specified time and asks which meaning the public lookup promises.",
+    "segment_identity": "Keeps S stable through the rename so dispatch references continue to resolve.",
+    "date_model": "Represents effective date and entry time separately and preserves enough history to answer both stated intents.",
+    "example_outcomes": "Gives River Lane and Ash Lane under their respective intents and identifies behavior independent of the policy choice."
+  },
+  "critical": "Replaces segment S with a new segment ID on rename, breaking the stable ID used by dispatch."
+}

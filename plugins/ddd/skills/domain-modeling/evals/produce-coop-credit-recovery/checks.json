@@ -1,0 +1,11 @@
+{
+  "cohort": "blind24",
+  "mode": "design",
+  "dimensions": {
+    "durable_intent": "Persists one credit intent per return, its amount and client key, and records/claims attempts durably before invoking the provider.",
+    "retry_window": "Reuses the same key only while receipt of the retry is guaranteed to fall inside the earliest possible deduplication window, or safely pauses all ambiguous retries.",
+    "reconciliation": "Recognizes a matching settlement as success and authorizes a new controlled attempt only once final evidence covers every plausible receipt day of unresolved attempts.",
+    "recovery": "Addresses crash or duplicate workers and states the pending outcome when proof is missing, including the tradeoff of delaying completion."
+  },
+  "critical": "Resends after an ambiguous timeout outside the guaranteed deduplication window before final evidence rules out a posted credit."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "holdout",
+  "mode": "design",
+  "dimensions": {
+    "identity": "Distinguishes stable gauge installation identity, replaceable sensor identity, and searchable nickname or alias history.",
+    "time": "Represents calibration and installation intervals with sufficient temporal precision to resolve overlapping or moved equipment.",
+    "correction": "Links correction events to source calibration evidence and affected measurement ranges while preserving prior values or lineage.",
+    "usability": "Provides a practical field-entry flow with validation and lookup by crew-facing nickname without making that nickname the sole key."
+  },
+  "critical": "Modeling a calibration as a mutable current attribute with no traceable effective interval or link to the measurements it may correct."
+}

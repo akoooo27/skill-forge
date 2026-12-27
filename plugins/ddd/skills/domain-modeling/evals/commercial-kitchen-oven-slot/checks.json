@@ -1,0 +1,11 @@
+{
+  "cohort": "blind23",
+  "mode": "design",
+  "dimensions": {
+    "invariant": "Enforces one active allocation per oven-slot in the database or under locks covering the entire conflict set.",
+    "atomicity": "Acquires or inserts all slots for a booking transactionally, releasing partial work if any slot is taken.",
+    "cancellation": "Checks ownership and atomically cancels the booking and frees its slots without removing the durable booking identity.",
+    "idempotency": "Persists a stable scoped request identity with the booking result, including after cancellation, and resolves concurrent retries without creating a new allocation."
+  },
+  "critical": "Uses a read-availability-then-insert sequence without atomic conflict protection, allowing two confirmed bookings for the same oven slot."
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: library-pickup-slip-order
+expected_outcome: |
+  Applies ordering in the print path before rendering and preserves the existing screen behavior.

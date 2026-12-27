@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: herbarium-sheet-index
+expected_outcome: |
+  Uses a single optional local metadata record, keyed by the stable accession code, or an equally small representation.

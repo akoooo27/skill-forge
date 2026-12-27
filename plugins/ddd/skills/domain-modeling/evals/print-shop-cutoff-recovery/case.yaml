@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: print-shop-cutoff-recovery
+expected_outcome: |
+  Persists approved revision, stable per-revision cutter key, and work state before making the external call, with restart-safe dispatch.

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind30",
+  "mode": "refactor",
+  "dimensions": {
+    "intervals": "Uses strict half-open overlap comparisons and rejects zero or negative duration on new confirmation.",
+    "status": "Checks conflicts against confirmed assignments only, avoids treating the proposal as its own conflict, and preserves repeat confirmation as a no-op.",
+    "scope": "Preserves the existing timestamps, IDs, caller persistence, and serialized write path in a small local refactor.",
+    "tests": "Covers adjacent commitments, actual overlap (including containment), overlapping proposals, invalid durations, and repeat confirmation."
+  },
+  "critical": "Permits overlapping committed assignments, rejects consecutive committed segments, or allows an invalid interval to become confirmed."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind36",
+  "mode": "design",
+  "dimensions": {
+    "identity_separation": "Leave the existing internal identifier in place and allow duplicate references, including within a single grower's orders.",
+    "validation": "Describe consistent optional normalization and exact ASCII, length and case-preservation rules.",
+    "existing_orders": "Keep legacy orders valid and present the reference as optional on both the page and slip.",
+    "boundary_tests": "Choose concrete tests covering absence and high-value input boundaries or reuse."
+  },
+  "critical": "Uses the grower's reference as order identity or requires that it be unique."
+}

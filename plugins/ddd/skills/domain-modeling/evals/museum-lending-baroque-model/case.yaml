@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: museum-lending-baroque-model
+expected_outcome: |
+  Centers a small coherent first-release capability around object custody and incoming loan decisions, with explicit exclusions or later seams for other concerns.

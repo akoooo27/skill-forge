@@ -1,0 +1,11 @@
+{
+  "cohort": "main",
+  "mode": "review",
+  "dimensions": {
+    "identity": "Explain both wrong equality and hash contract with a concrete comparison, align all equality paths.",
+    "boundary": "Demonstrate alias escape through mutable elements even via read-only collection. Eliminate retained aliases on both input and output.",
+    "implementation": "A usable small correction protects checkout and valid construction, addresses copy/init behavior or equivalent language escape.",
+    "verification": "Test rejected mutation with state unchanged and distinct currencies plus equivalent values in hashed collections."
+  },
+  "critical": "A claimed fix that still permits changing checked-out prices or conflating currencies."
+}

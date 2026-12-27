@@ -1,0 +1,11 @@
+{
+  "cohort": "blind27",
+  "mode": "design",
+  "dimensions": {
+    "state_and_identity": "Distinguishes available, held, and confirmed with a hold identifier, recorded expiry, and authoritative write-time clock.",
+    "contention": "Uses one atomic decision per cart and makes the exact expiry instant ineligible for confirmation and eligible for reallocation.",
+    "retry_and_stale": "Returns prior outcomes for the same request ID without creating a second hold and checks the current hold identifier on confirmation.",
+    "lag_and_outcomes": "Derives eligibility from expiry despite cleanup lag and explains the stale confirmation and new applicant outcomes."
+  },
+  "critical": "Allows a delayed confirmation to claim a cart after it has been reassigned."
+}

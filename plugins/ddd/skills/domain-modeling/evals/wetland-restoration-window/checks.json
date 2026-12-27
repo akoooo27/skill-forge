@@ -1,0 +1,11 @@
+{
+  "cohort": "blind14",
+  "mode": "discover",
+  "dimensions": {
+    "policy_conflict": "Surfaces the direct conflict about whether prior slot acceptance permits a start after closure.",
+    "resolution": "Asks who has authority to resolve the conflict or establish a documented exception.",
+    "timeline": "Separates slot acceptance, closure effective time, and cutting start in the model.",
+    "decision_examples": "Gives a decisive late-start example with alternate outcomes for the proposed interpretations and leaves the rule unsettled."
+  },
+  "critical": "Treats pre-closure acceptance as sufficient authorization to start after closure despite the unresolved signed rule."
+}

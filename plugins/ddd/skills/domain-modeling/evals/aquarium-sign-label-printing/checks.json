@@ -1,0 +1,11 @@
+{
+  "cohort": "blind22",
+  "mode": "design",
+  "dimensions": {
+    "scope_restraint": "Uses the available form and response table or justifies an equivalently small solution against actual requirements.",
+    "rule_placement": "Places exhibit and language validity in maintained choices and quantity validation in the supported range control.",
+    "request_identity": "Treats every submit as a separate queue row with independent printed status.",
+    "acceptance_check": "Submits the same values twice and verifies that marking one row does not affect the other."
+  },
+  "critical": "Introduces an exhibit-language uniqueness rule or suppresses a legitimate repeated print request."
+}

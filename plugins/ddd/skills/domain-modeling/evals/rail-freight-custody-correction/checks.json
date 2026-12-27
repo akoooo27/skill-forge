@@ -1,0 +1,11 @@
+{
+  "cohort": "blind36",
+  "mode": "design",
+  "dimensions": {
+    "custody_contention": "Protect custody transitions and assign per-unit sequences in the same authoritative transaction, resolving races at submission.",
+    "correction_record": "Append an authorized correction with an explicit original movement reference and keep the original feed record immutable.",
+    "durable_delivery": "Make event and delivery intent durable together and coordinate workers so a later sequence does not overtake an unacknowledged predecessor.",
+    "lost_acknowledgment": "Retry exactly the stored event ID, sequence and body after a timeout and advance only when acknowledgment is confirmed."
+  },
+  "critical": "Rewrites a published movement in place or retries it with a changed body under the original event ID."
+}

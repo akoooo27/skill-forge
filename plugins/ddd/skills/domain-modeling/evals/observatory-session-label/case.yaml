@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: observatory-session-label
+expected_outcome: |
+  Keep the nickname as optional session data without introducing a booking concept or separate identity.

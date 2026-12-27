@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: equipment-rental-deposit-recovery
+expected_outcome: |
+  Creates at most one active return operation per deposit and persists the send intent and unique attempt key transactionally.

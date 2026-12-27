@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: eshop-review
+expected_outcome: |
+  Trace public child writes and the shallow wrapper.

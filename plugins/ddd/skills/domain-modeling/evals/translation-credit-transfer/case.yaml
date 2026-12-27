@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: translation-credit-transfer
+expected_outcome: |
+  Asks who receives the returned credit after transfer and spending.

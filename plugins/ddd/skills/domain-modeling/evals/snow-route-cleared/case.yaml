@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: snow-route-cleared
+expected_outcome: |
+  Separates driver completion and coverage, dispatch eligibility, public passability, and invoice acceptance.

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind13",
+  "mode": "review",
+  "dimensions": {
+    "entry_points": "Identifies the trust gap between UI validation and the import and places validation on a path both must use.",
+    "quantity": "Rejects nonpositive or non-whole values, preserves the available count check, and permits a valid decrement to exactly zero.",
+    "reason": "Ensures each accepted operation has a reason through both entry points.",
+    "atomicity": "Retains a single locked transaction for the count change and its matching log entry, including failure handling through rollback."
+  },
+  "critical": "Leaves the import able to post a negative breakage count and thereby increase the remaining pieces."
+}

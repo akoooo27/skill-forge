@@ -1,0 +1,11 @@
+{
+  "cohort": "blind26",
+  "mode": "discover",
+  "dimensions": {
+    "clearance_terms": "Distinguishes debris removal, structural approval, travel restrictions, and dispatch routing as different facts or decisions.",
+    "scoped_evidence": "Preserves the reporting source and identifies what a report covers so one report cannot establish unrelated clearance.",
+    "authority_questions": "Asks explicitly about lifting evacuation orders, accepting patrol evidence, and authorizing routing when reports disagree or are missing.",
+    "interim_display": "Shows known facts and leaves uncertain route eligibility unresolved without silently inferring that travel is permitted."
+  },
+  "critical": "Treats a crew and inspector report as sufficient to route traffic while an evacuation order remains in force."
+}

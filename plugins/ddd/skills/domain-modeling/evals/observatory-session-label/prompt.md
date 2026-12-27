@@ -1,0 +1,1 @@
+Our public observatory booking screen shows the session name. Staff want an optional internal nickname on each session to make the staff day sheet easier to scan. Two sessions may share a nickname. Old sessions already exist, and the public confirmation and exports must stay as they are. What would you change in the domain and at its boundaries? Keep the response under 360 words.

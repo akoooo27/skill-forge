@@ -1,0 +1,11 @@
+{
+  "cohort": "blind33",
+  "mode": "design",
+  "dimensions": {
+    "slot_invariant": "Models one authoritative allocation per slot and commits holds or confirmations atomically against that allocation.",
+    "temporal_boundary": "Uses database time at the transition and treats the deadline itself as expired.",
+    "hold_identity": "Checks confirmation against the original hold identity and patron so an old hold cannot confirm a new one.",
+    "retry_outcome": "Records the original confirmation outcome atomically with its state transition so a same-key retry can return the committed result."
+  },
+  "critical": "Allows a stale confirmation to take B's new hold or allows two successful allocations for the same slot."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind37",
+  "mode": "design",
+  "dimensions": {
+    "durable_intent": "Persists one stable dispatch-to-key binding, immutable create payload, and outbound work before contacting the carrier.",
+    "unknown_outcome": "Treats timeout and temporary absence as unresolved and retries or reconciles using the original key and payload.",
+    "recovery_trace": "Shows redelivery after the crash recovering the same reference and recording it safely despite retries.",
+    "manifest_gate": "Allows printing only after the carrier reference has been durably recorded, with an explicit pending/unknown path."
+  },
+  "critical": "Creates a fresh carrier idempotency key after a timeout or absent lookup, permitting two pickups for one dispatch."
+}

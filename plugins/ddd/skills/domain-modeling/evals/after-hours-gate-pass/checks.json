@@ -1,0 +1,11 @@
+{
+  "cohort": "verification",
+  "mode": "design",
+  "dimensions": {
+    "durable_intent": "Makes approved work awaiting issuance recoverable if processing stops before or during the vendor call.",
+    "stable_reference": "Reuses the same vendor reference throughout issuance and retries for the same approved work order.",
+    "uncertain_result": "Uses lookup or safe retry to recover the issued pass after a timeout or a stop before recording the reply.",
+    "dispatch_status": "Shows a sendable pass only after obtaining its usable details and surfaces pending or failed work that needs attention."
+  },
+  "critical": "An uncertain response or worker restart can cause a second pass to be issued for the same approved work order."
+}

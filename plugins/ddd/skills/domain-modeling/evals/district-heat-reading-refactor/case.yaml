@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: district-heat-reading-refactor
+expected_outcome: |
+  Uses existing installation history to partition the period and uses each installation's own start and ending readings, including both sides of replacements.

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind29",
+  "mode": "design",
+  "dimensions": {
+    "scope_fit": "Uses the existing field and avoids creating a carton identity or lifecycle for a display-only caption.",
+    "input_rules": "Trims before applying the 80-character limit and normalizes blank to null.",
+    "write_boundary": "Updates the caption by artifact_id without changing carton_code.",
+    "legacy_read": "Defines a display treatment for existing null captions without requiring a backfill."
+  },
+  "critical": "Uses the editable caption as the authoritative carton identifier or changes carton_code as part of editing it."
+}

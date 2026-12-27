@@ -1,0 +1,26 @@
+{
+  "positive": {
+    "discover_pricing_rules": "Interview the team and uncover the business rules that determine when a subscription discount applies.",
+    "own_customer_language": "Help us choose the language and strategic ownership boundaries for customer accounts across our product teams.",
+    "review_order_model": "Review our order domain model and point out where its concepts and responsibilities should be refactored.",
+    "validity_windows": "Model how a membership's validity period changes when it is renewed, suspended, or reinstated.",
+    "identity_across_contexts": "Work out what makes a supplier the same supplier across procurement and finance while preserving each team's needs.",
+    "consistent_invoice_state": "Help us keep invoice status and payment records consistent when a payment is reversed after settlement.",
+    "retry_commands": "Design safe retry behavior for shipment booking commands that may time out after the carrier has accepted them.",
+    "policy_and_ownership": "Clarify which team owns eligibility rules and how those rules should be expressed in our benefits domain.",
+    "aggregate_boundaries": "Our warehouse stock and reservation concepts keep drifting out of sync; help reshape the model and its business invariants.",
+    "business_workflow": "Map the business meaning and state transitions of a claim from submission through assessment and payout."
+  },
+  "negative": {
+    "wire_endpoint": "Add a REST endpoint for looking up customer invoices by account ID and return the results as JSON.",
+    "container_deploy": "Configure Docker and Kubernetes deployment for the billing service, including health checks and resource limits.",
+    "write_unit_tests": "Write unit tests for the existing refund calculator to cover its rounding and tax cases.",
+    "choose_factory_pattern": "Pick a creational pattern for constructing different invoice PDF renderers from configuration.",
+    "fix_null_pointer": "Fix the null pointer exception in the customer export job when an address line is missing.",
+    "database_index": "Add an index to the orders table so the admin dashboard can filter recent shipments faster.",
+    "oauth_callback": "Implement the OAuth callback route that exchanges an authorization code for an access token.",
+    "mock_payment_tests": "Create integration tests with a mocked payment gateway for the current checkout controller.",
+    "select_cache_strategy": "Compare cache eviction approaches for customer profile responses and recommend one for our Redis setup.",
+    "rename_variable": "Rename the local variable customerData to profilePayload in the account export function."
+  }
+}

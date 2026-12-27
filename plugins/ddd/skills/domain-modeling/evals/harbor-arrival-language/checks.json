@@ -1,0 +1,11 @@
+{
+  "cohort": "blind15",
+  "mode": "discover",
+  "dimensions": {
+    "facts": "Distinguishes line crossing, radio report, and mooring where their timestamps or evidence can differ.",
+    "policy": "Asks billing to determine the chargeable interval and overnight boundary, with an example that distinguishes candidate policies.",
+    "custody": "Treats custody as a separate policy question for the relevant authority and does not infer its trigger.",
+    "interim": "Can record factual events and provenance without treating a disputed timestamp as the billing decision."
+  },
+  "critical": "Implements a charge or declares custody based on one arrival definition without obtaining the relevant policy."
+}

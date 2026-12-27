@@ -1,0 +1,11 @@
+{
+  "cohort": "blind17",
+  "mode": "design",
+  "dimensions": {
+    "time_source": "Uses the report as-of instant and a 30-day lookback.",
+    "boundary": "Treats a successful reading exactly at the cutoff as recent.",
+    "no_reading": "Shows Dormant when the latest successful reading is null.",
+    "restraint": "Computes the badge from the existing query fields without persisting a separate status."
+  },
+  "critical": "Shows Dormant for a reading exactly at the 30-day cutoff."
+}

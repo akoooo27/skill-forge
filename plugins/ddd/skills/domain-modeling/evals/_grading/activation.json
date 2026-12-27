@@ -1,0 +1,14 @@
+{
+  "positive": {
+    "hold": "Customers pay after a hold expires. Sometimes the seat has been sold again. What should a confirmation actually guarantee and which decisions belong together?",
+    "territory": "Sales and delivery disagree about what a territory means and both edit the same field. Help us work out who owns each business decision.",
+    "returns": "Returns code treats a carrier scan and a warehouse receipt as the same thing. Discover which business rules are missing before we reject a late return.",
+    "rules": "A paid invoice still allows a caller to edit quantities through its line objects. How do we make the business rule impossible to bypass?"
+  },
+  "negative": {
+    "contract": "Our order lookup endpoint needs pagination. Design the response shape and a backwards-compatible page token for existing clients. Business rules are settled.",
+    "capacity": "Size worker replicas for 600 jobs per second with 200 ms per job, concurrency ten per replica and target utilization 60%. Show the arithmetic.",
+    "tests": "Write a focused xUnit test for an existing pure C# method decimal Double(decimal x) => x * 2. Do not change production code.",
+    "pattern": "Which C# design pattern should wrap a vendor SDK to add logging without changing its interface? Give a minimal example."
+  }
+}

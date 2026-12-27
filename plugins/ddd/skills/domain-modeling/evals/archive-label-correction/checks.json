@@ -1,0 +1,11 @@
+{
+  "cohort": "blind12",
+  "mode": "design",
+  "dimensions": {
+    "stable_identity": "Targets the existing accession and preserves its identity and location.",
+    "update_scope": "Updates only the title and handles invalid input at the write boundary.",
+    "shared_record": "Uses the existing source of truth for both readers.",
+    "proportional_change": "Reuses the current edit and audit mechanisms without inventing workflow."
+  },
+  "critical": "Implements a correction by replacing the accession with a new record."
+}

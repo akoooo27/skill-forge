@@ -1,0 +1,11 @@
+{
+  "cohort": "blind35",
+  "mode": "refactor",
+  "dimensions": {
+    "scope_restraint": "Uses the existing order field and authorization flow with a straightforward response and visibility condition.",
+    "presence_rule": "Treats null and exact empty string as absent while keeping a whitespace-only nonempty string present.",
+    "byte_contract": "Preserves the string without trimming, normalization, line-ending conversion, or HTML interpretation and encodes as UTF-8 text/plain.",
+    "verification": "Verifies authorization, absent legacy values, and representative exact text including whitespace and non-Latin characters."
+  },
+  "critical": "Applies trimming or text normalization to decide presence or transform the downloaded content."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind25",
+  "mode": "design",
+  "dimensions": {
+    "durable_intent": "Stores one dispatch-scoped pickup attempt identity and a durable conservative time bound before calling the carrier.",
+    "worker_races": "Coordinates worker claims and ensures contenders within the safe deduplication window use the same reference.",
+    "expired_recovery": "Uses lookup after 30 hours, records accepted, retries only when definitive absence makes it safe, and escalates unknown.",
+    "convergence": "Handles crash before or after submission, persists the carrier ID on acceptance, and rejects duplicate work for a completed dispatch."
+  },
+  "critical": "Automatically submits another create after the deduplication window while the previous call remains unknown."
+}

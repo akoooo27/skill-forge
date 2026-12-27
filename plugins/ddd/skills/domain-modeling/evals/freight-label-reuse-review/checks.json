@@ -1,0 +1,11 @@
+{
+  "cohort": "blind23",
+  "mode": "review",
+  "dimensions": {
+    "identity": "Separates stable physical crate identity and per-journey identity from the replaceable label used for lookup.",
+    "history": "Creates a distinct journey at dispatch, closes that specific open journey at arrival, and treats previously overwritten values as recoverable only from verified evidence.",
+    "invariant": "Enforces one open journey per crate atomically under concurrent dispatch, using crate-level locking or an equivalent database constraint.",
+    "exception": "Rejects or routes arrival without an open journey and prevents label replacement from changing or orphaning journey records."
+  },
+  "critical": "Keeps a crate or label keyed upsert that can overwrite a prior journey or reset an already-open journey."
+}

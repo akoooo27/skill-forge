@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: mobile-library-renewal-policy
+expected_outcome: |
+  Moves the eligibility checks and due-date computation into one domain operation or equivalent shared policy used by both entry points.

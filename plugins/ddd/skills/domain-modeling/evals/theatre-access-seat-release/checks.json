@@ -1,0 +1,11 @@
+{
+  "cohort": "blind13",
+  "mode": "discover",
+  "dimensions": {
+    "resolve_dispute": "Identifies who must settle the release policy and uses concrete examples to distinguish a default from per-performance exceptions.",
+    "capture_policy": "Provides an explicit, structured performance-level policy or override capable of expressing both stated timings.",
+    "existing_records": "Addresses how ambiguous or missing notes are confirmed before existing performances are automated.",
+    "state_boundary": "Distinguishes release eligibility from existing reservations or completed sales, and identifies which inventory the job may release."
+  },
+  "critical": "Implements the two-hour release for all performances despite the known curtain-time exceptions."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind20",
+  "mode": "design",
+  "dimensions": {
+    "model_size": "Adds one optional date-only field to the existing ticket without a new due-date entity or persisted Overdue state.",
+    "calendar_rules": "Uses the configured shop-local calendar date and a strict before comparison so today's promises remain current.",
+    "valid_edits": "Allows clearing, changing and deliberately backdating the date independently of Ready.",
+    "examples": "Includes acceptance examples for a missing date, a promise today, a past unready ticket, and a past Ready ticket."
+  },
+  "critical": "The design marks a Ready repair ticket overdue or treats an absent pickup date as overdue."
+}

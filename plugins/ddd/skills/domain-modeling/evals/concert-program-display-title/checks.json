@@ -1,0 +1,11 @@
+{
+  "cohort": "blind11",
+  "mode": "design",
+  "dimensions": {
+    "row_override": "Stores the optional title against the individual program row, allowing separate titles for repeated appearances of a work.",
+    "title_resolution": "A draft row without an override uses the current catalog title and can return to it by clearing the override.",
+    "reprint_stability": "Publication preserves the effective title of every row, including those without overrides.",
+    "focused_change": "Leaves work identity and the existing catalog relationship intact and limits the change to titles and publishing."
+  },
+  "critical": "Changing a catalog title can change a title on a reprint of an already published program."
+}

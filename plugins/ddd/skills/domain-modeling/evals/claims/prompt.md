@@ -1,0 +1,1 @@
+Claims manual says ‘notify within 30 days’. The portal compares today with loss date plus 30. A broker records a call on day 30, uploads the form on day 32. The adjuster says weekends don't count and reopened cases are different. Product wants automatic denial. Tell me what we know, what to ask and what can safely ship this week.

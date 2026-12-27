@@ -1,0 +1,11 @@
+{
+  "cohort": "blind13",
+  "mode": "design",
+  "dimensions": {
+    "right_size": "Proposes a small shared renderer, formatter, or projection appropriate to two consumers and explains why it fits.",
+    "source_data": "Reads the three inputs from the existing records and preserves the distinction between an absent note and its display fallback.",
+    "shared_behavior": "Makes preview and print use the same wrapping and fallback logic or a common layout representation.",
+    "scope": "Avoids introducing a persistable label lifecycle, identity, or new domain rules without evidence."
+  },
+  "critical": "Requires storing labels as independent authoritative records despite the explicit regenerate-from-current-move behavior."
+}

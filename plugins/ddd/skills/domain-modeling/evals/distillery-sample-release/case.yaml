@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: distillery-sample-release
+expected_outcome: |
+  Uses named operations that validate the acting role and record the sample and actor for each decision.

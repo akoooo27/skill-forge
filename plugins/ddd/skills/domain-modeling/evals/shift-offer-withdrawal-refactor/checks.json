@@ -1,0 +1,11 @@
+{
+  "cohort": "blind25",
+  "mode": "refactor",
+  "dimensions": {
+    "role_outcomes": "Implements explicit coordinator withdrawal and assigned-worker decline with matching status and audit action.",
+    "deadline_boundary": "Enforces strict coordinator cutoff, including equality, and applies no cutoff to the worker.",
+    "invalid_transition": "Rejects unauthorized actors and every terminal state with no successful transition or audit.",
+    "atomic_verification": "Makes state and audit atomic and includes tests for role, deadline, and invalid or terminal cases."
+  },
+  "critical": "Allows an actor who is neither a coordinator nor the assigned worker to change the offer."
+}

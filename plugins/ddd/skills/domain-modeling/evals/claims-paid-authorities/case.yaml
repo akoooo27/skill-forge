@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: claims-paid-authorities
+expected_outcome: |
+  Separates benefit approval, transfer settlement, transfer reversal, and a member's report of fund visibility.

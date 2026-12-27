@@ -1,0 +1,11 @@
+{
+  "cohort": "blind12",
+  "mode": "discover",
+  "dimensions": {
+    "pack_scope": "Distinguishes team and individual purchase scope as a question to verify and a candidate model.",
+    "effective_membership": "Surfaces the policy for event time, late roster changes, transfers, and corrections.",
+    "receipt_evidence": "Persists the basis of coverage at redemption so later roster data cannot silently rewrite the explanation.",
+    "operational_questions": "Clarifies who authorizes use, what to do while eligibility is uncertain, and which events support adjustments."
+  },
+  "critical": "Explains historical coverage by looking up only the player's current team roster."
+}

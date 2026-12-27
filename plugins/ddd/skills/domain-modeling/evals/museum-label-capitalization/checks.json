@@ -1,0 +1,11 @@
+{
+  "cohort": "blind27",
+  "mode": "design",
+  "dimensions": {
+    "minimal_change": "Changes the literal prefix in the shared formatter and avoids a new domain concept, setting, or migration.",
+    "shared_path": "Explains why both existing outputs inherit the correction from their shared formatting path.",
+    "approved_spelling": "Leaves the lender name untouched, including unusual casing.",
+    "example": "Uses a concrete mixed-case or lowercase lender name to demonstrate the problem with case normalization of the whole output."
+  },
+  "critical": "Proposes altering approved lender names or storing a modified copy of those names."
+}

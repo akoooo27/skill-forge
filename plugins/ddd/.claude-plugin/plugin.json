@@ -1,0 +1,12 @@
+{
+  "name": "ddd",
+  "version": "1.0.0",
+  "description": "Discover business rules, design and review domain models, and protect invariants through focused implementation and refactoring.",
+  "author": {
+    "name": "akoooo27"
+  },
+  "icon": "./assets/skill-forge-512.png",
+  "skills": [
+    "./skills/"
+  ]
+}

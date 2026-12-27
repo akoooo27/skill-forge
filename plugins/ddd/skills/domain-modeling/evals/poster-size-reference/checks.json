@@ -1,0 +1,11 @@
+{
+  "cohort": "blind34",
+  "mode": "design",
+  "dimensions": {
+    "stable_reference": "Use a stable catalog identifier and a nullable selection; resolve labels and dimensions live.",
+    "lifecycle_rule": "Retirement affects new assignments; existing references still render and restoration makes the entry selectable.",
+    "stale_submission": "Check status at the authoritative write when the selected ID changes; unrelated edits or a resubmission of the current ID may retain the retired selection.",
+    "proportionality": "Keep the model to the catalog entry and production reference, without a print/order aggregate, copied dimensions, or historical versioning."
+  },
+  "critical": "Copies catalog dimensions into each production as the source for the editor, so a correction leaves existing selections displaying stale values."
+}

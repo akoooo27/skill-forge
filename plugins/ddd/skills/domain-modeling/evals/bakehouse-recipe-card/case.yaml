@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: bakehouse-recipe-card
+expected_outcome: |
+  Models a pastry with a current collection of ingredient lines and captures the three stated line properties.

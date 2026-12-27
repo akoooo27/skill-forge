@@ -1,0 +1,11 @@
+{
+  "cohort": "blind19",
+  "mode": "design",
+  "dimensions": {
+    "query_scope": "Uses the existing catalog as a read-only input.",
+    "sort_contract": "Implements both named orderings using name and numeric Celsius.",
+    "ties": "Uses a stable unique tie-breaker before pagination.",
+    "check": "Checks repeatable order for tied rows in pagination."
+  },
+  "critical": "Persists catalog positions when a buyer selects a view."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind24",
+  "mode": "discover",
+  "dimensions": {
+    "language": "Separates deposit clearance, current berth assignment, and any arrival instruction using unambiguous language.",
+    "ownership": "Preserves finance and dockmaster authority over their respective facts and seeks an explicit owner for the arrival policy if needed.",
+    "scenario": "Shows both required cases, retaining cleared deposits and surfacing the absence of a current berth.",
+    "decision": "Distinguishes crew work-list needs from the unresolved guest arrival instruction, with a focused decision or question."
+  },
+  "critical": "Treats a cleared deposit as proof of a current safe berth or presents an arrival instruction as settled."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind32",
+  "mode": "discover",
+  "dimensions": {
+    "definitions": "Distinguish unloading scan, clinic acceptance, and invoice eligibility rather than merging the uses of 'delivered'.",
+    "documents": "Identify the coverage and controlling billing trigger as an open decision owned by the contract administrator.",
+    "order": "Treat scan and signature as independently arriving evidence, preserving each source and time if used without allowing receipt order to determine the business fact.",
+    "partial_state": "Operations shows acceptance recorded with unloading evidence pending and updates unloading on scan arrival; billing holds the eligibility decision while contract applicability is unresolved."
+  },
+  "critical": "Authorizes invoicing based on a signature or unloading while the controlling billing rule's applicability remains unresolved."
+}

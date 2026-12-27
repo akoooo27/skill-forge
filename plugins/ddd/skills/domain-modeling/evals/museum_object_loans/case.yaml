@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: museum_object_loans
+expected_outcome: |
+  Separates borrowing institution from its individual requester and records which authorized person acts for the institution; equivalent explicit identity modeling is acceptable.

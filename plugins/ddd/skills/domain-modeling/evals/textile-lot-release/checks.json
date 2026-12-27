@@ -1,0 +1,11 @@
+{
+  "cohort": "blind23",
+  "mode": "discover",
+  "dimensions": {
+    "vocabulary": "Separates lab test evidence, signed quality disposition, and the ambiguous legacy field rather than modeling them as one status.",
+    "authority": "Treats the approved procedure and Quality approval as the shipping authority while recognizing the lab lead owns test terminology and evidence.",
+    "discovery": "Assigns retest policy to Quality and asks the ERP owner with lab/shipping stakeholders to trace real records and establish field provenance.",
+    "migration": "Preserves raw legacy data and reconciles against authoritative signed dispositions, keeping ambiguous lots out of dispatch or routing them to Quality."
+  },
+  "critical": "Treats a passed lab result or the undocumented ERP Released flag as sufficient shipment authorization."
+}

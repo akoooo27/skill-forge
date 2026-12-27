@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: managed-uniform-replacement
+expected_outcome: |
+  Asks how to identify the same wearer across branches and where the allowance is scoped.

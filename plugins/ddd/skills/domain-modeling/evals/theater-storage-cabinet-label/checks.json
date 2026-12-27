@@ -1,0 +1,11 @@
+{
+  "cohort": "blind31",
+  "mode": "design",
+  "dimensions": {
+    "read_source": "Reads the label of the currently assigned cabinet by ID and exposes it as optional display data.",
+    "rename_behavior": "The next details read shows the renamed label while already pasted text stays as entered.",
+    "absent_assignment": "An unassigned prop has no label to copy.",
+    "scope_restraint": "Keeps identity and assignment writes as they are and avoids persisted label copies, new domain lifecycles, or synchronization."
+  },
+  "critical": "Uses the nonunique display label as the cabinet identifier or overwrites recorded ticket text on a cabinet rename."
+}

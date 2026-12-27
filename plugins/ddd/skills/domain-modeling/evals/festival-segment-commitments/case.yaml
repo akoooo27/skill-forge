@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: festival-segment-commitments
+expected_outcome: |
+  Uses strict half-open overlap comparisons and rejects zero or negative duration on new confirmation.

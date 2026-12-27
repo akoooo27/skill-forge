@@ -1,0 +1,11 @@
+{
+  "cohort": "blind14",
+  "mode": "refactor",
+  "dimensions": {
+    "collection_guard": "Collects only from the open state and rejects a different receipt after prior collection.",
+    "retry_semantics": "Returns success for the same receipt after collection without calling takeStock again.",
+    "terminal_state": "Prevents no-show and collection from overwriting either terminal outcome.",
+    "atomic_effect": "Uses the stated transaction to apply the first collection and inventory deduction together."
+  },
+  "critical": "Deducts inventory twice when a successful collection is retried with the same receipt."
+}

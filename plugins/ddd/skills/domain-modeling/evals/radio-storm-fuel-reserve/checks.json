@@ -1,0 +1,11 @@
+{
+  "cohort": "blind28",
+  "mode": "design",
+  "dimensions": {
+    "stock_invariant": "Defines available stock without double-counting dispensed fuel as still held and prevents allocating more than available.",
+    "serialization": "Uses one consistency boundary for conflicting depot commands and checks authoritative time inside the decision.",
+    "expiry": "Makes expiry effective at the specified instant even if housekeeping is delayed, and makes dispense and expiry resolve exclusively.",
+    "timeouts": "Uses stable command identity and persisted outcomes or equivalent to recover from ambiguous commit without repeating the effect."
+  },
+  "critical": "Allows a hold to dispense at or after expiration solely because a cleanup job has not run."
+}

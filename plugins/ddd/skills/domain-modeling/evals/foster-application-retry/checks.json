@@ -1,0 +1,11 @@
+{
+  "cohort": "verification",
+  "mode": "review",
+  "dimensions": {
+    "waiting_uniqueness": "Enforces one waiting application per person and dog even under simultaneous submissions.",
+    "submission_replay": "Associates submission identity with the original submission outcome so a retry after closure cannot create another attempt.",
+    "attempt_lifecycle": "Preserves past applications and allows a fresh submission after withdrawal or decline.",
+    "decision_target": "Targets and guards the specific application so a delayed decision cannot affect a later attempt."
+  },
+  "critical": "A delayed staff decision for a declined or withdrawn application can change a newer application for the same person and dog."
+}

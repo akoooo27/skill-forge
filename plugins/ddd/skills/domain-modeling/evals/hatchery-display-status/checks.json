@@ -1,0 +1,11 @@
+{
+  "cohort": "blind37",
+  "mode": "design",
+  "dimensions": {
+    "precise_mapping": "Maps null, zero, and positive values to the three stated labels exactly.",
+    "shared_placement": "Uses a shared presentation function or mapping consumed by both list views.",
+    "storage_restraint": "Does not add a separately persisted or API-visible status.",
+    "input_boundary": "Keeps count validation and workflow decisions outside the label computation."
+  },
+  "critical": "Collapses zero and null into the same result or uses the display label to govern counting transitions."
+}

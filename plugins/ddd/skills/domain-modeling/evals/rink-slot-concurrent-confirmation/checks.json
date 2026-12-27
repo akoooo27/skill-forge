@@ -1,0 +1,11 @@
+{
+  "cohort": "blind31",
+  "mode": "design",
+  "dimensions": {
+    "single_booking": "Uses a per-session database serialization point or equivalent atomic constraint covering confirmation and cancellation.",
+    "durable_outcome": "Stores original accepted and rejected request outcomes atomically with the relevant decision or booking state change.",
+    "retry_identity": "Replays the original outcome for the same payload and rejects changed payloads, including concurrent duplicate attempts.",
+    "race_outcomes": "Shows how simultaneous independent requests get one confirmation and one rejection for an initially open slot when no cancellation intervenes, and how retry after reopening still returns the old outcome."
+  },
+  "critical": "Can commit two confirmed bookings for one session or let a retried rejected request acquire a subsequently reopened slot."
+}

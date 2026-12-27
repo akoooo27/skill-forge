@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: orbital-sample-expiry-review
+expected_outcome: |
+  Identifies the temporal boundary semantics and uses an exclusive cutoff when UseBy is the first instant the sample is no longer usable.

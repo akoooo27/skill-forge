@@ -1,0 +1,11 @@
+{
+  "cohort": "blind34",
+  "mode": "design",
+  "dimensions": {
+    "seat_arbitration": "Serialize ownership and expiry checks per screening seat and require the matching hold to remain active when capture success is recorded.",
+    "payment_identity": "Persist the attempt before calling the provider and reconcile webhooks and status lookup by stable attempt identity and idempotency key.",
+    "late_success": "Give an example where the hold expires and a later buyer can claim the seat; mark the original capture for refund without changing the later buyer\u2019s seat.",
+    "durable_followthrough": "Persist confirmation or refund intent atomically with the payment decision, retry external refund idempotently, and handle duplicates even after state changes."
+  },
+  "critical": "Allows successful capture for an expired hold to create or replace a confirmed booking for that seat."
+}

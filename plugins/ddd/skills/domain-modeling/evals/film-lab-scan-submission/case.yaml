@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: film-lab-scan-submission
+expected_outcome: |
+  Persists the archive request, stable submission key and immutable submitted payload before external dispatch, with recoverable work scheduling.

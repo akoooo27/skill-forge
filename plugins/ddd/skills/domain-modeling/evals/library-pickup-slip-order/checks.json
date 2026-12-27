@@ -1,0 +1,11 @@
+{
+  "cohort": "blind27",
+  "mode": "design",
+  "dimensions": {
+    "placement": "Applies ordering in the print path before rendering and preserves the existing screen behavior.",
+    "ordering": "Orders by branch code first and reservation sequence number second.",
+    "example": "Gives B01/14, B01/15, B02/12 in that order.",
+    "restraint": "Reuses existing fields and avoids a new entity, operation, storage field, or ordering policy."
+  },
+  "critical": "Changes the priority or persisted sequence of existing reservations to produce the slip order."
+}

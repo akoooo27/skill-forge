@@ -1,0 +1,11 @@
+{
+  "cohort": "blind33",
+  "mode": "discover",
+  "dimensions": {
+    "distinct_events": "Distinguishes cut-specific approval, platform delivery, and the territory window in business language.",
+    "scope_relationships": "Ties each fact to the right scope, including exact cut, platform, and territory.",
+    "authority_discovery": "Preserves established editor and Rights authority and asks who authorizes delivery and what controls visibility.",
+    "joint_example": "Uses a specific scenario where approval, acknowledgment, and window opening differ in timing and asks the groups to validate the expected outcome."
+  },
+  "critical": "Treats any one meaning of release as the authoritative trigger for public visibility across versions, platforms, or territories."
+}

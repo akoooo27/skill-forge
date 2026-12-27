@@ -1,0 +1,11 @@
+{
+  "cohort": "blind14",
+  "mode": "review",
+  "dimensions": {
+    "revision_history": "Makes corrections append a new revision while retaining old report content and associated signatures.",
+    "signature_binding": "Binds each signature to the exact revision and counts two distinct conservators.",
+    "release_guard": "Checks the signature threshold on the current revision at release.",
+    "case_demonstration": "Explains that editing an already signed report requires new signatures before release."
+  },
+  "critical": "Allows signatures on an earlier revision to satisfy the release requirement for the current revision."
+}

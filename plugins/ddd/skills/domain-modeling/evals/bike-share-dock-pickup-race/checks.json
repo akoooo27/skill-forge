@@ -1,0 +1,11 @@
+{
+  "cohort": "blind36",
+  "mode": "design",
+  "dimensions": {
+    "invariant_boundary": "Name the authoritative bicycle allocation and protect one active hold, pending pickup or rental with an atomic transition or equivalent database guarantee.",
+    "deadline_race": "Apply the strict deadline under atomic contention, and prevent expiry from undoing an accepted pending pickup.",
+    "uncertain_unlock": "Persist the stable dock operation ID before dispatch, recover via status or an idempotent retry, and keep unknown outcomes blocked.",
+    "terminal_outcomes": "Open or confirm the rental once on unlock, and explain how permanent rejection safely resolves or releases the allocation."
+  },
+  "critical": "Makes a bicycle available for a second customer after an unlock timeout while the first operation can still unlock it."
+}

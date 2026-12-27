@@ -1,0 +1,11 @@
+{
+  "cohort": "blind31",
+  "mode": "design",
+  "dimensions": {
+    "durable_dispatch_intent": "Persists approved revision and pending dispatch intent together in one local transaction, with recoverable worker processing.",
+    "stable_submission": "All attempts for the production order use the same persisted or deterministically derived spooler key and fixed approved content.",
+    "ambiguous_recovery": "Treats timeout as unknown, retries with the same key and content after uncertainty or crash, and records the returned job ID idempotently.",
+    "operator_and_status": "Separates approval and dispatch status, surfaces permanent rejection for an operator, and avoids reporting physical completion from acceptance alone."
+  },
+  "critical": "Uses a fresh spooler key when a response is lost or a worker crashes, allowing an approved revision to print twice."
+}

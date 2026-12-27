@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: museum-loan-overdue-column
+expected_outcome: |
+  Uses strict earlier-than against today's museum-local date and requires an absent return date.

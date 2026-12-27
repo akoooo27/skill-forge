@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: salvage-payout-timeout
+expected_outcome: |
+  Commits a unique claim-linked payment intent with a stable provider reference and frozen payload before submission.

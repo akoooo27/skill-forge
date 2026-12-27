@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: arts-grant-deadline-and-payment
+expected_outcome: |
+  Defines a precise authoritative deadline decision for in-flight acceptance, with receipt delivery independent of eligibility.

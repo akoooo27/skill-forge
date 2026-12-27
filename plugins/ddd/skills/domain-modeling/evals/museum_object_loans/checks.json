@@ -1,0 +1,11 @@
+{
+  "cohort": "finalset",
+  "mode": "review",
+  "dimensions": {
+    "institution_and_actor_identity": "Separates borrowing institution from its individual requester and records which authorized person acts for the institution; equivalent explicit identity modeling is acceptable.",
+    "decision_ownership": "Assigns curator, conservator, registrar, and borrower responsibilities to distinct decisions or constraints instead of treating object availability as a single approval flag.",
+    "loan_state_and_terms": "Models request, review, agreement, and active loan as meaningful states with handling conditions and agreement terms preserved as approved.",
+    "approval_integrity": "Prevents an approval or outbound approval notice until all required decisions and registrar signature are recorded, and handles changes/rejections without losing the audit trail."
+  },
+  "critical": "Issuing an approval or marking an object as on loan before the required curator decision and registrar-signed agreement breaches the stated approval process."
+}

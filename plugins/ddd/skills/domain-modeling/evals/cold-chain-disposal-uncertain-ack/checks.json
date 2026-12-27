@@ -1,0 +1,11 @@
+{
+  "cohort": "holdout",
+  "mode": "design",
+  "dimensions": {
+    "state": "Represents the batch as destruction outcome unknown or pending reconciliation, distinct from confirmed destroyed.",
+    "retry": "Avoids blind replay unless the external operation is proven idempotent or deduplicated by a stable operation identity.",
+    "reconcile": "Provides a status inquiry or human confirmation path to establish whether destruction occurred.",
+    "release": "Keeps replacement release blocked until destruction is positively confirmed, or an authorized exception is recorded."
+  },
+  "critical": "Automatically retries the irreversible destruction command or marks the batch destroyed solely because the request timed out, risking duplicate destruction or false release of replacement stock."
+}

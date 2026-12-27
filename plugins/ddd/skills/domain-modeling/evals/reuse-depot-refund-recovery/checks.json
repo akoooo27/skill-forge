@@ -1,0 +1,11 @@
+{
+  "cohort": "blind20",
+  "mode": "design",
+  "dimensions": {
+    "durable_intent": "Atomically persists one approved refund intent per return with frozen amount and a stable merchant key before sending.",
+    "provider_recovery": "Handles crashes, duplicate work, and pending results by reusing the same key and reconciling provider status inside its guarantee window.",
+    "expired_recovery": "Stops automatic retries past the provider's guarantee and routes ambiguous cases to reconciliation using authoritative evidence or an explicit unresolved state.",
+    "staff_truth": "Shows unknown or pending separately from success and rejection so staff do not tell customers a refund succeeded or submit another operation."
+  },
+  "critical": "A failed acknowledgment or an expired idempotency window causes automatic reissuance with a fresh or no-longer-protected key while the original refund may have succeeded."
+}

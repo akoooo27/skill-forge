@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: museum-loan-label
+expected_outcome: |
+  Keeps the note as optional state on the existing loan and avoids unrelated entities, workflows, or language infrastructure.

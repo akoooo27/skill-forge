@@ -1,0 +1,11 @@
+{
+  "cohort": "blind33",
+  "mode": "refactor",
+  "dimensions": {
+    "historical_authority": "Reads tier and paid_cents from the order when rendering its receipt, preserving discounted captures.",
+    "quote_behavior": "Uses the current tier price for quotes and retains integer-floor rounding for the 5% fee.",
+    "regression_example": "Gives a concrete existing order whose captured amount stays fixed despite a price change or differs from the current quote because of a discount.",
+    "refactor_scope": "Shows both paths in pseudocode and reuses the shared quote formula without adding storage, backfills, or tier subclasses."
+  },
+  "critical": "Continues to recalculate a receipt amount from the pricing table or overwrites historical paid_cents."
+}
