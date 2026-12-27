@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: produce-coop-credit-recovery
+expected_outcome: |
+  Persists one credit intent per return, its amount and client key, and records/claims attempts durably before invoking the provider.

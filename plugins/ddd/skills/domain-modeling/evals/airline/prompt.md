@@ -1,0 +1,1 @@
+On one flight a seat can be held once. A hold expires at 12:00 UTC, then a standby passenger may claim it. At 12:01 an old payment success arrives and the expiry job runs late. Give a safe rule for allocating seats. Our terms forbid revoking a confirmed standby seat.

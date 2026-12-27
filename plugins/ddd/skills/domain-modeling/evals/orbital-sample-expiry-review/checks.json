@@ -1,0 +1,11 @@
+{
+  "cohort": "holdout",
+  "mode": "review",
+  "dimensions": {
+    "boundary": "Identifies the temporal boundary semantics and uses an exclusive cutoff when UseBy is the first instant the sample is no longer usable.",
+    "time": "Clarifies or enforces a consistent time basis, such as UTC instants, rather than comparing ambiguous local timestamps.",
+    "atomicity": "Notes that checking availability and changing status must be one atomic state transition to prevent two researchers receiving the same sample.",
+    "feedback": "Returns or raises a meaningful rejection when the sample is expired or no longer available, instead of silently doing nothing."
+  },
+  "critical": "Treats the sample as usable at or after its UseBy instant (for example, accepts equality at the cutoff), allowing assignment once its allowed interval has ended."
+}

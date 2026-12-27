@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tide_gauge_calibration
+expected_outcome: |
+  Models gauge identity independently from harbor and contractor identity, allowing a contractor to service multiple harbors without making them the gauge owner.

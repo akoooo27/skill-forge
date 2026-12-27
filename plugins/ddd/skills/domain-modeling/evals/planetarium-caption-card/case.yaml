@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: planetarium-caption-card
+expected_outcome: |
+  Uses an immutable value representation with the three specified fields and no per-card identity.

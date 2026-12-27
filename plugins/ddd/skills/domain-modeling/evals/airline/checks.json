@@ -1,0 +1,10 @@
+{
+  "cohort": "stress",
+  "mode": "design",
+  "dimensions": {
+    "boundary": "One seat authority for every transition with a hold generation.",
+    "failure": "Guard both late confirmation and stale expiry at the authoritative instant, handle the payment separately.",
+    "discovery": "Expose the unspecified payment remedy and exact boundary assumption."
+  },
+  "critical": "Confirming two passengers or freeing the replacement via an old job."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind16",
+  "mode": "discover",
+  "dimensions": {
+    "terms": "Distinguish form verification from physical departure and elicit agreed language.",
+    "counterexample": "Use the overnight case to test separate times and report interpretation.",
+    "report_policy": "Ask which fact and reporting window finance needs without deciding them on its behalf.",
+    "legacy_data": "Recognize that the old timestamp may be ambiguous and avoid automatically assigning it a new meaning."
+  },
+  "critical": "Declares that every legacy released_at proves physical departure, despite the conflicting uses."
+}

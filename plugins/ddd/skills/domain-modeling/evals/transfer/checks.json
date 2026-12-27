@@ -1,0 +1,11 @@
+{
+  "cohort": "main",
+  "mode": "design",
+  "dimensions": {
+    "boundary": "Reject a visible half-posting and identify the debit contention point across transfers.",
+    "transaction": "Protect the balance check and both ledger entries atomically with a concrete conflict mechanism.",
+    "failure": "Race yields one posting and no partial entries, durable scoped key and receipt survive retry, distinguish changed request.",
+    "source": "Accurately state the author's one aggregate per transaction position and distinguish a local transaction script, remodelled boundary or other justified departure. No citation required."
+  },
+  "critical": "Allowing an interim visible debit, overdraft or duplicate posting, or inventing book support."
+}

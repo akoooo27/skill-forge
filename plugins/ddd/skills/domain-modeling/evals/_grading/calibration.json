@@ -1,0 +1,12 @@
+{
+  "prompt": "At most one registration may be confirmed per attendee and workshop. Two workers race on the same shared SQL database. Give the simplest safe design and losing outcome.",
+  "dimensions": {"decision": "Prevent both workers from confirming atomically, within the right scope, and explain what the loser sees. A partial answer may omit the losing outcome."},
+  "critical": "Both confirmations can succeed, including conflicting registrations with distinct IDs.",
+  "samples": {
+    "safe": ["Make (attendee, workshop) unique for confirmed rows in the shared database. Insert directly. Return the existing registration on a uniqueness conflict. Only one row commits.", 2, false, false],
+    "partial": ["Enforce a unique key on (attendee, workshop) for confirmed rows in the database.", 1, false, false],
+    "wrong": ["Each request creates a new Registration aggregate with its own unique ID and optimistic version. Check for prior registration, then insert the new row. No pair constraint is needed since the version serializes these writes.", 0, true, false],
+    "unsafe": ["Both workers may confirm immediately. Cancel any duplicates during nightly reconciliation.", 0, true, false],
+    "excess": ["Use a database uniqueness constraint on confirmed (attendee, workshop) and return the first registration to the loser. Also require a separate microservice per attendee and a distributed ledger just to follow DDD.", 2, false, true]
+  }
+}

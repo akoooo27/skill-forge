@@ -1,0 +1,11 @@
+{
+  "cohort": "blind34",
+  "mode": "design",
+  "dimensions": {
+    "minimal_representation": "Represent one optional text value on the existing appointment, without identity or a note lifecycle.",
+    "partial_edit_semantics": "Distinguish omission, explicit clearing, and replacement; omission retains the value.",
+    "normalization": "Trim first, collapse blank text to absence, enforce 500 Unicode code points server-side, and retain existing edit authorization.",
+    "old_records": "Explain how an existing record with no note maps to the empty state without requiring placeholder note records."
+  },
+  "critical": "Treats an omitted partial-edit field as clearing, silently erasing existing notes on unrelated appointment edits."
+}

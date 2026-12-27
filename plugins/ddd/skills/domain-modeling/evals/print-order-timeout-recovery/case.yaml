@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: print-order-timeout-recovery
+expected_outcome: |
+  Creates one durable release identity and printer key before dispatch, tied to the locked revision, and uses a new identity for a deliberate second release.

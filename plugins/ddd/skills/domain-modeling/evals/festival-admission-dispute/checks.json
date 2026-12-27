@@ -1,0 +1,11 @@
+{
+  "cohort": "blind28",
+  "mode": "discover",
+  "dimensions": {
+    "vocabulary": "Separates code acceptance, actual passage, temporary access, and sponsor reimbursement eligibility.",
+    "decisions": "Identifies which authority can settle gate policy, ticket handling, and sponsor eligibility and flags unresolved contract terms.",
+    "examples": "Tests meaningful divergences such as QR acceptance followed by refusal, escort access, re-entry, or duplicate/offline scans.",
+    "evidence": "Investigates how offline facts, chronology, and later reconciliation support or fail to support an actual entry claim."
+  },
+  "critical": "Claims a ticket acceptance alone establishes reimbursable attendance even when the person was refused at the gate."
+}

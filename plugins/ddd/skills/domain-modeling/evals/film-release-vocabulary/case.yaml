@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: film-release-vocabulary
+expected_outcome: |
+  Distinguishes cut-specific approval, platform delivery, and the territory window in business language.

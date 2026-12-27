@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pottery-firing-handoff
+expected_outcome: |
+  Demonstrates a late command unloading a newer load, potentially for the same batch.

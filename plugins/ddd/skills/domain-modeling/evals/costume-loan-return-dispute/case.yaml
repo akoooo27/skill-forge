@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: costume-loan-return-dispute
+expected_outcome: |
+  Distinguish dock arrival, item reconciliation, quarantine or damage certification, and refund decision without treating them as synonyms.

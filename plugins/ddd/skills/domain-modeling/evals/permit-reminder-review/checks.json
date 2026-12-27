@@ -1,0 +1,11 @@
+{
+  "cohort": "novel",
+  "mode": "review",
+  "dimensions": {
+    "lifetime_mismatch": "Identifies that suppression by stable permit ID incorrectly spans subsequent renewal cycles.",
+    "cycle_identity": "Uses the stable cycle identity in reminder tracking and explains where the job resolves the current cycle. Accepts an equivalent durable per-cycle status.",
+    "two_night_example": "Shows an eligible new cycle still receiving a reminder despite an earlier cycle's send, followed by suppression of a second send for that new cycle on the next night.",
+    "rule_preservation": "Keeps the change focused on suppression granularity and preserves active-permit filtering and the existing 30-day rule."
+  },
+  "critical": "Retains permit-wide suppression after an earlier cycle receives its one reminder."
+}

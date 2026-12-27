@@ -1,0 +1,11 @@
+{
+  "cohort": "blind17",
+  "mode": "review",
+  "dimensions": {
+    "effective_amount": "Calculates the actual credit use as the lesser of the request and invoice balance before validation.",
+    "validation": "Checks sufficient wallet credit against actual use and handles decline without balance changes.",
+    "balanced_mutation": "Debits wallet and invoice by the same amount and preserves a nonnegative invoice balance.",
+    "examples": "Shows $30 applied in both examples with wallet remainders of $10 and $30."
+  },
+  "critical": "Allows the wallet to lose more credit than is applied to the invoice."
+}

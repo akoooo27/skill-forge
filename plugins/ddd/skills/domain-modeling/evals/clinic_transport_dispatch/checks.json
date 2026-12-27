@@ -1,0 +1,11 @@
+{
+  "cohort": "finalset",
+  "mode": "discover",
+  "dimensions": {
+    "trip_and_party_identity": "Distinguishes patient, requesting clinic, receiving clinic, driver, and vehicle identities and makes clear which party is responsible for the trip request and charge.",
+    "assignment_lifecycle": "Models assignment and reassignment as explicit history with a clear current assignment, rather than losing who was assigned when events occurred.",
+    "arrival_evidence": "Separates driver-reported arrival from receiving-clinic confirmation and defines completion based on the required evidence or an explicit exception path.",
+    "retry_and_billing": "Makes repeated offline arrival submissions idempotent and bills only once after the defined completion condition is satisfied."
+  },
+  "critical": "Billing a trip solely because a driver tapped Arrived, when the stated workflow requires receiving-clinic confirmation, breaches the completion requirement."
+}

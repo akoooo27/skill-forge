@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: reopened-streetlight-report
+expected_outcome: |
+  Reopening retains the original report identity and distinguishes the separate-outage path.

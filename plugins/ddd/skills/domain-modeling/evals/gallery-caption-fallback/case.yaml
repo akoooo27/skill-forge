@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: gallery-caption-fallback
+expected_outcome: |
+  Keeps the existing caption representation and proposes only a small reusable selection operation without a workflow or persistence changes.

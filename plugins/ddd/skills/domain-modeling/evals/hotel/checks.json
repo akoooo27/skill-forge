@@ -1,0 +1,11 @@
+{
+  "cohort": "main",
+  "mode": "design",
+  "dimensions": {
+    "boundary": "Find the shared type/night conflict missed by distinct booking versions. Exclude departure.",
+    "transaction": "Guard every required night and the booking in one commit or prove an equivalent all-or-none protocol including missing or unavailable nights.",
+    "failure": "Resubmission returns the committed outcome under a scoped durable intent key, with changed intent detected.",
+    "verification": "Trace A/B to one winner, loss or rollback of other nights and lost reply."
+  },
+  "critical": "An admitted overlap, stranded partial booking or duplicate reservation on retry."
+}

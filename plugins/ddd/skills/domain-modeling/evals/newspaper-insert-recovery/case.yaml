@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: newspaper-insert-recovery
+expected_outcome: |
+  Persists a distinguishable booking, edition, filename, and submission intent before the external action so a restart can recover context.

@@ -37,13 +37,14 @@
 | 🏗️ | **[architecture](plugins/architecture/skills/system-design/SKILL.md)** | Design a system, review production risks or plan a migration against workload, cost and team constraints. | Newman, *Building Microservices* · Xu, *System Design Interview* · Richards & Ford, *Fundamentals of Software Architecture* |
 | 📨 | **[messaging](plugins/messaging/skills/wolverinefx/SKILL.md)** | Add Wolverine to .NET, diagnose delivery failures and plan safe recovery. | [Wolverine documentation](https://wolverinefx.net/) · [NuGet packages](https://www.nuget.org/packages/WolverineFx) |
 | 🗄️ | **[persistence](plugins/persistence/skills/efcore-data-access/SKILL.md)** | Map models, inspect EF Core queries, verify competing writes and review schema changes. | Gorman, *Practical Entity Framework Core 10* · Smith, *Entity Framework Core in Action* · Winand, *SQL Performance Explained* |
+| 🧭 | **[ddd](plugins/ddd/skills/domain-modeling/SKILL.md)** | Discover business rules, choose a model and protect it against invalid or concurrent changes. | Khononov, *Learning Domain-Driven Design* · Nesteruk, *Design Patterns in .NET 6* |
 | ✍️ | **[prompting](plugins/prompting/skills/prompt-forge/SKILL.md)** | Turn a rough idea dump into a structured, ready-to-paste prompt. | [promptingguide.ai](https://www.promptingguide.ai) |
 
-Each of the seven plugins holds one skill. Five skills draw on books and include a source map plus separate notes on additional guidance. Persistence separates book guidance from measured provider behavior. The testing, design, API and messaging skills target .NET and C# projects and were tested on .NET 11. The WolverineFx [source map](plugins/messaging/skills/wolverinefx/references/sources.md) connects the guidance to documentation, release code and runtime checks. Architecture works across stacks and includes optional .NET guidance.
+Each of the eight plugins holds one skill. Six skills draw on books and include a source map plus separate notes on additional guidance. Persistence separates book guidance from measured provider behavior. The testing, design, API and messaging skills target .NET and C# projects and were tested on .NET 11. The WolverineFx [source map](plugins/messaging/skills/wolverinefx/references/sources.md) connects the guidance to documentation, release code and runtime checks. Architecture and DDD work across stacks and include optional .NET guidance.
 
 ### Use a skill
 
-Describe the task in your own words. Both tools can select a relevant skill automatically.
+Describe the task in your own words. Both tools can select a relevant skill automatically. Call it by name when you need to be sure it loads.
 
 > *"Review this PR's API changes. Will anything break our partners?"*
 >
@@ -54,6 +55,8 @@ Describe the task in your own words. Both tools can select a relevant skill auto
 > *"Our Wolverine handler failed after charging the customer. Where did the message go, and is it safe to replay?"*
 >
 > *"Our queue grows during the nightly import. Can we catch up before opening time?"*
+>
+> *"Can two agents confirm the last room? Show where that decision belongs."*
 
 To call one by name:
 
@@ -65,6 +68,7 @@ To call one by name:
 | `architecture` | `/architecture:system-design` | `$architecture:system-design` |
 | `messaging` | `/messaging:wolverinefx` | `$messaging:wolverinefx` |
 | `persistence` | `/persistence:efcore-data-access` | `$persistence:efcore-data-access` |
+| `ddd` | `/ddd:domain-modeling` | `$ddd:domain-modeling` |
 | `prompting` | `/prompting:prompt-forge` | `$prompting:prompt-forge` |
 
 For a Wolverine review that forbids commands, start your Codex request with `$messaging:wolverinefx` and include the relevant code and configuration. This lets Codex include the entry guidance without opening files through the shell. For projects that mix frameworks, see [how to limit WolverineFx discovery](docs/advanced.md#limit-wolverinefx-discovery).
@@ -90,6 +94,7 @@ claude plugin install api@skill-forge --scope project
 claude plugin install architecture@skill-forge --scope project
 claude plugin install messaging@skill-forge --scope project
 claude plugin install persistence@skill-forge --scope project
+claude plugin install ddd@skill-forge --scope project
 claude plugin install prompting@skill-forge --scope project
 ```
 
@@ -105,6 +110,7 @@ codex plugin add api@skill-forge
 codex plugin add architecture@skill-forge
 codex plugin add messaging@skill-forge
 codex plugin add persistence@skill-forge
+codex plugin add ddd@skill-forge
 codex plugin add prompting@skill-forge
 ```
 
@@ -112,6 +118,8 @@ codex plugin add prompting@skill-forge
 > Restart the tool after installing. The `testing` skill also needs `python3` on your PATH: it runs a small script to check that new tests catch bugs.
 
 The persistence skill works without the books or a database. Its optional [relational examples](plugins/persistence/skills/efcore-data-access/examples/README.md) use the .NET 11 SDK, NuGet, Bash and SQLite. The PostgreSQL run also needs Docker and OpenSSL. The [range checker](plugins/persistence/skills/efcore-data-access/references/check_ranges.py), [migration checker](plugins/persistence/skills/efcore-data-access/references/check_stage.py) and [evaluation tools](plugins/persistence/skills/efcore-data-access/evals/_grading/README.md) use Python 3.9+. Blind comparisons also need Git and an authenticated Codex CLI.
+
+Codex can [select domain modeling automatically](docs/advanced.md#automatic-selection-in-codex) from the skill catalog. Use `$ddd:domain-modeling` to request it explicitly.
 
 For local scope, uninstalling and automatic updates, see [docs/advanced.md](docs/advanced.md).
 

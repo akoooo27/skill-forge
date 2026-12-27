@@ -1,0 +1,11 @@
+{
+  "cohort": "blind14",
+  "mode": "design",
+  "dimensions": {
+    "identity": "Uses stable station identity that survives edits and does not depend on label or town.",
+    "optional_contact": "Represents a missing caretaker email and supports clearing as well as setting it.",
+    "write_behavior": "Covers creation and the requested edits without imposing label uniqueness.",
+    "restraint": "Keeps one simple record and avoids assuming an unrequested workflow or history."
+  },
+  "critical": "Makes label or the label-town pair the identity or a uniqueness constraint."
+}

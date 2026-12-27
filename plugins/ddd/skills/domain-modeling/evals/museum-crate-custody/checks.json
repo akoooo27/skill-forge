@@ -1,0 +1,11 @@
+{
+  "cohort": "blind15",
+  "mode": "refactor",
+  "dimensions": {
+    "transition": "Checks the expected custodian against the locked or conditionally updated current crate state and handles contention.",
+    "audit_values": "Records actual from/to values for each accepted handoff.",
+    "atomicity": "Commits crate state, audit, and accepted scan identity together.",
+    "replay": "Durably deduplicates the scan identity, recognizes matching retries before stale-state rejection, and does not silently accept conflicting reuse."
+  },
+  "critical": "Commits a custody change that can be left without its audit record."
+}

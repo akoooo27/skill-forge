@@ -1,0 +1,11 @@
+{
+  "cohort": "blind12",
+  "mode": "refactor",
+  "dimensions": {
+    "redemption_identity": "Records or uses the original funding and identifies the exact pass or redemption.",
+    "atomic_refund": "Makes state change and restoration atomic and prevents duplicate restoration under retries or concurrent cancellation.",
+    "legacy_evidence": "Uses reliable payment evidence where available and routes ambiguous records through a policy or manual resolution path.",
+    "shared_entry": "Preserves the same cancellation operation for both callers and handles complimentary bookings."
+  },
+  "critical": "Credits a pass for every cancelled reservation, including complimentary or unverified legacy reservations."
+}

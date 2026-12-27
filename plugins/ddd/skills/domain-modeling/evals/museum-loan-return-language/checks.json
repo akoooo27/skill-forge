@@ -1,0 +1,11 @@
+{
+  "cohort": "blind35",
+  "mode": "discover",
+  "dimensions": {
+    "separate_facts": "Separates package delivery, custody handoff, conservation closure, premium administration, and actual coverage.",
+    "source_ownership": "Names the courier, lender registrar, conservation, finance, and the insurance policy or authorized insurance source as distinct authorities.",
+    "aggregation_questions": "Identifies unresolved rules for per-package vs whole-loan receipts, partial return, and loan-level dashboard rollups.",
+    "ordering_example": "Shows a concrete out-of-order example that preserves the facts without treating ingestion order as process order or inferring unresolved policy."
+  },
+  "critical": "Declares insurance coverage ended solely because finance received the signed receipt or the courier recorded a dock scan."
+}

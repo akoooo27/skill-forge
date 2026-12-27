@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: rail-yard-slot-races
+expected_outcome: |
+  Represents track identity and time intervals with a clear overlap rule, including boundary semantics and any relevant yard scope.

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind34",
+  "mode": "discover",
+  "dimensions": {
+    "decision_vocabulary": "Separate editorial recommendation, editorial decision, and production file approval, preserving the decision maker and revision referenced.",
+    "revision_scenario": "Exercise a mismatch between the editorially accepted revision and the production-checked revision without presuming that approval transfers.",
+    "policy_questions": "Surface what constitutes a material revision, who classifies it, when editorial approval carries forward, and who can reverse applicable decisions.",
+    "report_contract": "Ask finance which business event and reporting boundary the date represents before deriving a metric from a named decision."
+  },
+  "critical": "Allows production file approval to count as the editor-in-chief\u2019s editorial decision on that or any other revision."
+}

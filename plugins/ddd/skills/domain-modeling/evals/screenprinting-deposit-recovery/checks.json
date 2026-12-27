@@ -1,0 +1,11 @@
+{
+  "cohort": "blind18",
+  "mode": "design",
+  "dimensions": {
+    "separate_state": "Models accepted cancellation independently from refund progress and exposes a pending or unknown state.",
+    "durable_intent": "Records a single refund intent and stable processor key for the order before sending the call.",
+    "recovery": "Reconciles by querying or resending with the same key after a timeout or crash without creating a second refund intent.",
+    "completion": "Requires confirmed processor completion and handles duplicate or stale updates without regressing a confirmed refund."
+  },
+  "critical": "Retries an ambiguous refund with a new processor key and thereby permits a duplicate refund."
+}

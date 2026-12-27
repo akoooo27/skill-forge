@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: community-theater-receipt
+expected_outcome: |
+  Takes receipt identity and facts from the authorized immutable settled row.

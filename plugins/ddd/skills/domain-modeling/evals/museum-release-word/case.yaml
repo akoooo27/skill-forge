@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: museum-release-word
+expected_outcome: |
+  Makes the two meanings explicit, proposes unambiguous terms, and uses the supplied crossed examples to validate them.

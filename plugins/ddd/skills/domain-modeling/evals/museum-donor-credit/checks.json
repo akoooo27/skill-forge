@@ -1,0 +1,11 @@
+{
+  "cohort": "blind11",
+  "mode": "discover",
+  "dimensions": {
+    "deed_facts": "Separates signed deed facts and artifact-to-donor relationships from mutable donor names and asks what a correction to a deed means.",
+    "household_rule": "Surfaces how household membership and the reporting period affect deduplication and asks who owns that rule.",
+    "public_credit": "Separates exhibit credit and anonymity from donor identity and asks who approves or may view changes.",
+    "historical_views": "Asks which legacy views need original versus current names and states a reversible provisional handling while the question is open."
+  },
+  "critical": "A correction rewrites the original signed deed information."
+}

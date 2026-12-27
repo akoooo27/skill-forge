@@ -1,0 +1,11 @@
+{
+  "cohort": "blind25",
+  "mode": "design",
+  "dimensions": {
+    "existing_authority": "Takes receipt identity and facts from the authorized immutable settled row.",
+    "historical_accuracy": "Uses the purchase-time room label and stored venue time zone.",
+    "appropriate_layer": "Places template and formatting in presentation or document rendering and preserves amount and currency.",
+    "tight_scope": "Keeps receipt issuance out of the write model and uses the existing access check."
+  },
+  "critical": "Allows a caller to obtain the receipt through its number without applying the payer access check."
+}

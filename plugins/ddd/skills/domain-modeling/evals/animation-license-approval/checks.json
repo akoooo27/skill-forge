@@ -1,0 +1,11 @@
+{
+  "cohort": "blind19",
+  "mode": "review",
+  "dimensions": {
+    "clearance": "Binds a rights review to the current cut or invalidates it on replacement.",
+    "approval": "Guards approval against missing current clearance and archived state.",
+    "replacement": "Prevents a replacement inheriting approval and blocks it on archived licenses.",
+    "operations": "Makes clearance, replacement and approval explicit guarded operations, preserving archived licenses."
+  },
+  "critical": "Allows a replacement cut to retain or obtain approval using prior-cut clearance."
+}

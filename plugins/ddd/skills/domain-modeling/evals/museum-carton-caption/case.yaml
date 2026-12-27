@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: museum-carton-caption
+expected_outcome: |
+  Uses the existing field and avoids creating a carton identity or lifecycle for a display-only caption.

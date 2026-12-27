@@ -1,0 +1,11 @@
+{
+  "cohort": "blind35",
+  "mode": "discover",
+  "dimensions": {
+    "term_map": "Distinguishes regulatory clearance, terminal financial clearance, appointment authorization, and the gate departure decision.",
+    "authority_map": "Preserves each desk's authority over its facts and treats any disputed-fee exception as a terminal question constrained by customs authority.",
+    "open_policy": "Asks who owns gate policy, how appointment prerequisites work, and what reversals do after booking or before departure.",
+    "conflict_timeline": "Shows independently changing facts and identifies a decision point without silently choosing unsettled gate rules or exceptions."
+  },
+  "critical": "Models a supervisor override as sufficient to clear an active customs hold."
+}

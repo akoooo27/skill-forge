@@ -1,0 +1,11 @@
+{
+  "cohort": "blind23",
+  "mode": "design",
+  "dimensions": {
+    "identity": "Uses a durable unique key for each marker and preserves it across relabeling and moves so old QR links still resolve.",
+    "validation": "Restricts category to the four named values, rejects blank labels, and admits both coordinate endpoints on each axis.",
+    "list_semantics": "Allows duplicates in labels, categories, and positions without inferred uniqueness constraints.",
+    "restraint": "One small record with fields and a straightforward write path suffices. No independent lifecycles, workflow states, or history are invented."
+  },
+  "critical": "Derives or regenerates the QR key from mutable marker fields, breaking existing printed links when staff edit a marker."
+}

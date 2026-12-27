@@ -1,0 +1,11 @@
+{
+  "cohort": "blind30",
+  "mode": "discover",
+  "dimensions": {
+    "concepts": "Separates transcript verification, equivalence, posted credit, and program applicability with understandable tentative labels.",
+    "authority": "Assigns admissions, faculty evaluation, registrar posting, and degree audit their distinct roles.",
+    "decision": "Asks what student decision the badge supports and how partial outcomes or changed majors should appear before choosing what it means.",
+    "examples": "Walks through both supplied cases without conflating equivalence with posting or degree applicability, and tests the major-switch implication."
+  },
+  "critical": "Equates posted or equivalent credit with applicability to graduation, or lets faculty evaluations stand in for registrar posting."
+}

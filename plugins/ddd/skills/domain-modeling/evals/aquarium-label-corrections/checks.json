@@ -1,0 +1,11 @@
+{
+  "cohort": "blind24",
+  "mode": "design",
+  "dimensions": {
+    "identity": "Keeps one label value or record per existing tank ID without introducing a separate business identity.",
+    "replacement": "Treats the save as an atomic replacement of both fields and omission or blank as clearing a prior note.",
+    "validation": "Rejects a whitespace-only title before changing the saved pair and explains how the next print gets it.",
+    "scope": "Uses the existing tank and print paths and honors last-save-wins without a new lifecycle."
+  },
+  "critical": "An omitted note silently preserves and reprints the previous note."
+}

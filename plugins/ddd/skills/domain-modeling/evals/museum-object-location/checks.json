@@ -1,0 +1,11 @@
+{
+  "cohort": "blind31",
+  "mode": "discover",
+  "dimensions": {
+    "term_separation": "Separates assigned home, confirmed whereabouts or custody, and planned display or label placement.",
+    "display_subject": "Can represent a photograph display independently of movement or custody of the original.",
+    "known_authority": "Keeps home assignment with the Registrar and distinguishes logging a handoff from confirming arrival.",
+    "discovery_questions": "Identifies who can attest, what counts as confirmation, and how Security should see transit, uncertainty, and contradictory reports."
+  },
+  "critical": "Updates the original object's confirmed whereabouts from a wall-label schedule or photograph placement."
+}

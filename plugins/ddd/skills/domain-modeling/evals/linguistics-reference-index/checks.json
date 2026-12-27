@@ -1,0 +1,11 @@
+{
+  "cohort": "blind14",
+  "mode": "design",
+  "dimensions": {
+    "entry_model": "Keeps title and optional year on an independently identifiable entry and allows repeated titles.",
+    "keyword_scope": "Keeps keywords local to the entry without creating a shared vocabulary.",
+    "search_semantics": "Matches keyword queries case-insensitively against individual stored keywords.",
+    "corrections": "Allows title, publication year, and keywords to be changed, including returning year to unknown."
+  },
+  "critical": "Introduces shared keyword identity so editing one entry can silently rename another entry's keyword."
+}

@@ -1,0 +1,1 @@
+Warehouse A has one filter left. Two scanners submit separate orders at once. Our API reads count=1 twice then inserts both reservations. Both local transactions commit. Fix it cheaply and show a race test.

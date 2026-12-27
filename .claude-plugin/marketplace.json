@@ -1,6 +1,6 @@
 {
   "name": "skill-forge",
-  "description": "Skill Forge brings system architecture, .NET and C# development, and prompting skills to Claude Code and Codex.",
+  "description": "Skill Forge brings system architecture, domain modeling, .NET and C# development, and prompting skills to Claude Code and Codex.",
   "owner": {
     "name": "akoooo27"
   },
@@ -45,6 +45,12 @@
       "name": "persistence",
       "source": "./plugins/persistence",
       "description": "Design, implement and review EF Core data access, diagnose query costs and verify writes and schema changes.",
+      "category": "development"
+    },
+    {
+      "name": "ddd",
+      "source": "./plugins/ddd",
+      "description": "Discover business rules, design and review domain models, and protect invariants through focused implementation and refactoring.",
       "category": "development"
     }
   ]

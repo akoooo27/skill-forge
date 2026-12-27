@@ -1,0 +1,1 @@
+Our factory records a completed run. Before SaveChanges it raises RunCompleted. A local handler updates the lot in the same transaction. A second handler sends a courier pickup over HTTP. Operations sees pickups for rolled-back runs. A proposal moves every handler after commit. Is that safe? The courier accepts a stable pickup ID and deduplicates it permanently.

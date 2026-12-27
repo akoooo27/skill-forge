@@ -1,0 +1,11 @@
+{
+  "cohort": "unseen",
+  "mode": "discover",
+  "dimensions": {
+    "policy_ambiguity": "Surface the conflict between the sales and kitchen timing claims and ask the business to settle the acceptance cutoff; conditional options are acceptable.",
+    "change_categories": "Distinguish guest-count, dish-substitution, and delivery-note requests as potentially different in impact or handling.",
+    "decision_ownership": "Identify who can assess feasibility and who communicates or approves the outcome, without inventing a settled policy.",
+    "visible_lifecycle": "Suggest a lightweight request, assessment, decision, and customer-update trail that records accepted, declined, or pending outcomes."
+  },
+  "critical": "States that all customer changes must be accepted before delivery, despite the prompt explicitly describing an unresolved disagreement about whether changes are possible after preparation starts."
+}

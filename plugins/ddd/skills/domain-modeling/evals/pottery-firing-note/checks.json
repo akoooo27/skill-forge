@@ -1,0 +1,11 @@
+{
+  "cohort": "blind12",
+  "mode": "design",
+  "dimensions": {
+    "note_ownership": "Places optional current note on the existing firing record or equivalent minimal extension.",
+    "write_rule": "Permits authorized staff to change or clear it after completion without reopening the firing.",
+    "read_boundary": "Exposes the note on staff detail and excludes it from the member projection.",
+    "existing_loads": "Treats existing load records as having no note and avoids unnecessary history or workflow."
+  },
+  "critical": "Returns the private note in the member schedule response."
+}

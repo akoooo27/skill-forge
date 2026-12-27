@@ -1,0 +1,11 @@
+{
+  "cohort": "validation",
+  "mode": "design",
+  "dimensions": {
+    "slot_commit": "Makes each all-or-nothing reservation atomic with the capacity and temperature checks and gives the response only after commitment.",
+    "retry_identity": "Uses stable request identity and a recorded outcome so the same order can recover its confirmation without holding extra trays.",
+    "staff_controls": "Makes closing and cancellation coordinate with booking and explains what remains visible and when capacity can be reused.",
+    "concurrent_checks": "Gives concrete interleavings that assert the resulting bookings and observed responses for contention and retries."
+  },
+  "critical": "Fails if two successful confirmations can reserve more than six trays, use incompatible programs in one slot, or leave one order only partially reserved."
+}

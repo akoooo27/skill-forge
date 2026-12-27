@@ -1,0 +1,11 @@
+{
+  "cohort": "blind21",
+  "mode": "design",
+  "dimensions": {
+    "shape": "Uses an immutable value representation with the three specified fields and no per-card identity.",
+    "validation": "Enforces integer, nonnegative times, positive duration, and nonblank text at the construction or import boundary.",
+    "examples": "Accepts the first triple with a stated whitespace policy and rejects the equal-time and blank-text triples for their respective reasons.",
+    "scope_control": "Explicitly permits duplicate and overlapping cards and avoids adding unsupported persistence or scheduling rules."
+  },
+  "critical": "Rejects a card solely because an identical or overlapping card exists."
+}

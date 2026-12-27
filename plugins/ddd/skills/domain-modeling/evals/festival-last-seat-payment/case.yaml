@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: festival-last-seat-payment
+expected_outcome: |
+  Serialize ownership and expiry checks per screening seat and require the matching hold to remain active when capture success is recorded.

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind25",
+  "mode": "discover",
+  "dimensions": {
+    "differentiated_language": "Distinguishes carrier drop-off, parcel delivery, item intake, and refund posting.",
+    "identity_and_grain": "Surfaces parcel-to-item-to-authorization relationships, mixed parcels, and unmatched items.",
+    "policy_ownership": "Has the policy owner decide the promised trigger and grain from representative cases.",
+    "safe_provisional_model": "Keeps observations available and avoids treating any of them as the agreed promise start."
+  },
+  "critical": "Uses refund posting to start the promised refund clock despite the absence of the policy decision."
+}

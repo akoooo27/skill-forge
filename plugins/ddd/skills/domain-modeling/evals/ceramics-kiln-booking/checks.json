@@ -1,0 +1,11 @@
+{
+  "cohort": "blind21",
+  "mode": "design",
+  "dimensions": {
+    "overlap_rule": "Models each active occupation as [start,end+90 minutes), admits adjacency and removes canceled reservations from the exclusion rule.",
+    "contention_boundary": "Names a viable database-enforced transaction or constraint that makes the overlap check and insertion safe under concurrent confirmation.",
+    "retry_identity": "Stores a durable request ID with normalized payload and original outcome, replays the original confirmation without recreating a canceled reservation, and rejects conflicting ID reuse.",
+    "atomic_cancellation": "Describes transactional cancel behavior and a simultaneous-overlap outcome with at most one confirmation and a clear conflict for the other."
+  },
+  "critical": "Uses only an unsynchronized availability read before inserting and therefore permits two overlapping confirmed occupations."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind36",
+  "mode": "review",
+  "dimensions": {
+    "quantity_constraints": "Enforce positive integer amounts and both source allocation and destination capacity from the protected current state.",
+    "certificate_lineage": "Set the destination certificate once and reject subsequent mismatches, recording certificate provenance on each transfer.",
+    "retry_identity": "Give same-ID same-input replay and changed-input conflict semantics even for competing requests.",
+    "atomicity": "Lock or otherwise protect both inventory sides and the operation ID, committing balances and the immutable ledger record atomically."
+  },
+  "critical": "Permits a transfer to silently change the destination certificate after earlier stock has been received."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "finalset",
+  "mode": "review",
+  "dimensions": {
+    "request_and_payer_identity": "Separates researcher/requester identity from payer identity and relates both to the digitization request without assuming they are the same person.",
+    "processing_states": "Distinguishes upload completion, checksum verification, archivist review, release, and physical box location instead of collapsing them into one done flag.",
+    "uncertain_external_outcome": "Represents checksum service unavailability as pending or retryable uncertainty, and does not claim verified completion until checksum succeeds.",
+    "privacy_and_notification": "Allows an archivist rejection or hold to block researcher access and notification; notification is tied to the committed releasable result and is safe to retry."
+  },
+  "critical": "Making a rejected-for-privacy image available to the researcher violates the stated privacy review requirement."
+}

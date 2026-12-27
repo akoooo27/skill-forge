@@ -1,0 +1,11 @@
+{
+  "cohort": "blind37",
+  "mode": "refactor",
+  "dimensions": {
+    "state_per_object": "Tracks dispatch, return receipt, inspection, and permitted withdrawal per loan line, with the correct preconditions.",
+    "authority": "Makes scanning a return receipt only and makes registrar inspection a separate action.",
+    "closure_invariant": "Derives or updates loan closure only once every loan line is withdrawn or inspected after return.",
+    "idempotent_matching": "Uses the receipt ID to dedupe retries, scopes the barcode to the appropriate loan line, and rejects or routes mismatches without closing the loan."
+  },
+  "critical": "Still closes a loan on receipt of one uninspected object or lets a scanner event stand in for a registrar inspection."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind37",
+  "mode": "review",
+  "dimensions": {
+    "process_eligibility": "Selects a certificate for the run's gauge and process, without relying on creation recency.",
+    "correct_interval": "Requires validFrom <= start and start < validUntil, and identifies the boundary errors in the original code.",
+    "historical_record": "Stores the exact immutable certificate reference on the run at start and reads it for historical display.",
+    "regression_examples": "Identifies concrete checks for a certificate of the wrong process, a boundary or future certificate, and later recertification."
+  },
+  "critical": "Continues deriving a completed run's certificate from the latest gauge certificate."
+}

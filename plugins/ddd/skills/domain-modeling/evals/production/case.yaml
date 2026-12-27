@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: production
+expected_outcome: |
+  Distinguish local transactional work from external integration and avoid unjustified movement of local invariants.

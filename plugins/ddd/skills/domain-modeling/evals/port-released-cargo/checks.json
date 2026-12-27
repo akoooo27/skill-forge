@@ -1,0 +1,11 @@
+{
+  "cohort": "blind31",
+  "mode": "discover",
+  "dimensions": {
+    "term_separation": "Distinguishes shipment customs clearance, carrier-account settlement, shipment payment exception, gate permission, and actual departure.",
+    "decision_ownership": "Preserves source authority for Customs and Finance and leaves unresolved gate-stop ownership open.",
+    "time_and_evidence": "Addresses reinstatement before departure and records or references operative decision evidence at actual departure.",
+    "discovery_questions": "Asks concrete questions about supervisor authority, decision composition or precedence, and the consequence of a last-minute change at the gate."
+  },
+  "critical": "Treats payment clearance or a Finance exception as authorization to ignore an active customs hold."
+}

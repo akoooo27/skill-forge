@@ -1,0 +1,11 @@
+{
+  "cohort": "blind12",
+  "mode": "discover",
+  "dimensions": {
+    "item_identity": "Separates catalog specimen identity from independently movable physical pieces.",
+    "movement_grouping": "Separates a shipment or its receipt from custody of individual pieces.",
+    "verification": "Distinguishes reported box arrival from verification of contents.",
+    "discovery_questions": "Asks about missing or unexpected pieces and which event or actor confirms custody without settling policy by fiat."
+  },
+  "critical": "Marks all pieces as returned solely because the shipment box arrived."
+}

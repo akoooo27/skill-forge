@@ -1,0 +1,11 @@
+{
+  "cohort": "blind37",
+  "mode": "design",
+  "dimensions": {
+    "overlap_rule": "Limits the rule to confirmed assignments of the same block and correctly evaluates half-open overlap.",
+    "serialization": "Uses one enforceable database-backed serialization mechanism that protects the no-overlap check and write across both desks.",
+    "cancellation": "Explains how confirmed cancellation participates in the same consistency protocol and frees the interval only upon commit.",
+    "retry_outcomes": "Makes retry safe after a lost result and describes one winner plus an explicit conflict when distinct overlapping confirmations race."
+  },
+  "critical": "Performs an unlocked read-then-write overlap check that allows both desks to confirm conflicting assignments."
+}

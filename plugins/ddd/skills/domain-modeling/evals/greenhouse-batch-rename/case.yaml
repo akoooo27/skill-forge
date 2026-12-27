@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: greenhouse-batch-rename
+expected_outcome: |
+  Gives batches stable identities independent of their current unique labels and uses those identities for new inspection links.

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind24",
+  "mode": "discover",
+  "dimensions": {
+    "language": "Names signed opinion, specific wording approval, and listing or release decision separately.",
+    "authority": "Preserves specialist and editor ownership and routes commercial policy to the head of sales.",
+    "timeline": "Retains both opinions and ties approval to the exact earlier wording without assuming automatic invalidation or continued release eligibility.",
+    "decision": "Asks about disposition of disagreement and whether later evidence triggers re-review, without choosing publication behavior on behalf of the business."
+  },
+  "critical": "Overwrites a signed opinion or authorizes automatic listing or blocking as though the disagreement policy were already decided."
+}

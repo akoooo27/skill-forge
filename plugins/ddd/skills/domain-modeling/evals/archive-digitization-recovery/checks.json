@@ -1,0 +1,11 @@
+{
+  "cohort": "independent",
+  "mode": "design",
+  "dimensions": {
+    "lifecycle_model": "Represents the stated digitization stages and their meaningful transitions.",
+    "retry_safety": "Makes retries safe when output files already exist.",
+    "publication_gate": "Connects publication strictly to recorded quality approval.",
+    "operator_recovery": "Provides a clear path to inspect, resume, or correct stuck work."
+  },
+  "critical": "Making a folder visible in the portal without quality approval breaks the explicit reader promise."
+}

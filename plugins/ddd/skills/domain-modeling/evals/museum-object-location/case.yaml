@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: museum-object-location
+expected_outcome: |
+  Separates assigned home, confirmed whereabouts or custody, and planned display or label placement.

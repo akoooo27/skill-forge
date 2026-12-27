@@ -1,0 +1,11 @@
+{
+  "cohort": "blind33",
+  "mode": "design",
+  "dimensions": {
+    "release_identity": "Creates one durable release identity and printer key before dispatch, tied to the locked revision, and uses a new identity for a deliberate second release.",
+    "external_boundary": "Keeps local authorization separate from printer acceptance and recognizes timeout as an uncertain outcome.",
+    "automatic_recovery": "Describes restart-safe redispatch or lookup using the original key and recording of the resulting printer job ID.",
+    "consistent_updates": "Uses retry-safe or conditional local state updates so concurrent dispatch or recovery cannot erase a recorded success or assign a divergent key."
+  },
+  "critical": "Generates a fresh printer key after a timeout or process crash, permitting duplicate jobs for one authorized release."
+}

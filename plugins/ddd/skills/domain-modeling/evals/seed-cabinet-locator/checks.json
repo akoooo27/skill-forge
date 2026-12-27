@@ -1,0 +1,11 @@
+{
+  "cohort": "blind25",
+  "mode": "design",
+  "dimensions": {
+    "rule_fidelity": "Uses the unassigned fallback for either missing component, optional room prefix and minimum two-digit padding.",
+    "shared_output": "Shares the locator formatter across search and CSV so the two displays agree.",
+    "model_restraint": "Uses the existing query data and treats the locator as derived display output.",
+    "boundary_examples": "Tests missing cabinet or drawer, optional room, and a multidigit drawer."
+  },
+  "critical": "Persists the formatted locator as an independently editable source of truth for assignment."
+}

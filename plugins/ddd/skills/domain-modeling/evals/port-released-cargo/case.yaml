@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: port-released-cargo
+expected_outcome: |
+  Distinguishes shipment customs clearance, carrier-account settlement, shipment payment exception, gate permission, and actual departure.

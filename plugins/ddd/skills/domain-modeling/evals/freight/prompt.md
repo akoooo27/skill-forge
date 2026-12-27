@@ -1,0 +1,1 @@
+One manufacturer calls a pallet ‘released’ when Quality signs off a lot, and Dispatch calls it ‘released’ when it leaves the gate. A certification vendor supplies test codes that change often. One team, one deployable. Defect prediction is the commercial advantage, shipping labels are bought. Sketch a context map and who may decide what. Is it time to create services?

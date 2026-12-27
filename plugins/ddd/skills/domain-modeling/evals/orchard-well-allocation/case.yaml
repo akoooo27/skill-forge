@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: orchard-well-allocation
+expected_outcome: |
+  Makes the well/day authoritative for cap and consumed capacity and tests the limit as part of the protected write.

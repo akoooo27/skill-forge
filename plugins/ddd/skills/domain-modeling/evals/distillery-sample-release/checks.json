@@ -1,0 +1,11 @@
+{
+  "cohort": "blind26",
+  "mode": "refactor",
+  "dimensions": {
+    "meaningful_operations": "Uses named operations that validate the acting role and record the sample and actor for each decision.",
+    "dual_control": "Requires both passing result and cellar sign-off on the eligible sample and distinct actor IDs for release.",
+    "sample_lifecycle": "Treats failure as terminal for the sample and starts a retry under a new sample ID without carrying over decisions.",
+    "read_compatibility": "Keeps quarantine status available through existing read paths using a value consistent with the valid release facts."
+  },
+  "critical": "Can release using a passing result from one sample and a sign-off from a different sample."
+}

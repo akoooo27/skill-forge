@@ -1,0 +1,11 @@
+{
+  "cohort": "blind27",
+  "mode": "discover",
+  "dimensions": {
+    "scope_of_terms": "Distinguishes commercial acceptance at legal-supplier scope from quality clearance at facility and category scope.",
+    "decision_conflict": "Surfaces the incompatibility between late nomination and clearance at release without treating either workflow as settled.",
+    "ownership_questions": "Asks who can assign, replace, and verify the origin facility and who decides the release rule or an exception.",
+    "validation": "Proposes tracing a representative order or substitution through existing records with purchasing, quality, and warehouse stakeholders."
+  },
+  "critical": "Makes blanket legal-supplier approval sufficient to order from a suspended or unidentified facility."
+}

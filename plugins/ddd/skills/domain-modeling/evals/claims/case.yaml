@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: claims
+expected_outcome: |
+  Separate manual, code and testimony. Explain the conflict through this claim.

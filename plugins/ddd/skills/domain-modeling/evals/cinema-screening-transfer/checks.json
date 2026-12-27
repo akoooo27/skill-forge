@@ -1,0 +1,11 @@
+{
+  "cohort": "blind24",
+  "mode": "refactor",
+  "dimensions": {
+    "review": "Identifies the early release and missing same-film check, and recognizes the special treatment required for an exact no-op.",
+    "validation": "Checks exact no-op before target restrictions and rejects invalid targets without mutation.",
+    "consistency": "For an actual move, updates both seats and the ticket in the shared transaction, including rollback on error.",
+    "contract": "Preserves the original ticket identity and public return strings; a same-screening move to a different seat still checks rules."
+  },
+  "critical": "A rejected or rolled-back move can leave the ticket's original seat released."
+}

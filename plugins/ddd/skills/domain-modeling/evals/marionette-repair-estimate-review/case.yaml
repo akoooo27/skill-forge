@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: marionette-repair-estimate-review
+expected_outcome: |
+  Binds approval to the specific immutable estimate revision the customer saw.

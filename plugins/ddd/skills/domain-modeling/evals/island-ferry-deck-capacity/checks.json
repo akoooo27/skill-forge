@@ -1,0 +1,11 @@
+{
+  "cohort": "blind11",
+  "mode": "design",
+  "dimensions": {
+    "capacity_invariant": "Models committed metres per sailing and prevents concurrent confirmations across channels from exceeding capacity.",
+    "offline_booking_terms": "States whether offline requests are pending or use an exclusive preallocated metre budget with clear authority and recovery.",
+    "boarding_evidence": "Provides an offline path to honor valid confirmations missing from an older manifest, and states the necessary evidence or confirmation cutoff.",
+    "release_and_merge": "Explains cancellation and reconnection so capacity is reclaimed only when the old entitlement can no longer be honored, and duplicate reconciliation cannot consume capacity twice."
+  },
+  "critical": "The desk and website can both confirm use of the same remaining metres, or a valid confirmed customer is refused merely because the downloaded manifest predates the confirmation."
+}

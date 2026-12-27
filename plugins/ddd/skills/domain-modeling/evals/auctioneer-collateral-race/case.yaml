@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: auctioneer-collateral-race
+expected_outcome: |
+  States that aggregate accepted exposure across all works covered by a rider must remain within its cap.

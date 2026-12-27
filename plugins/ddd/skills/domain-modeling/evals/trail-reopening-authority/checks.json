@@ -1,0 +1,11 @@
+{
+  "cohort": "verification",
+  "mode": "discover",
+  "dimensions": {
+    "independent_reasons": "Represents gauge and damage closures independently and preserves the agreed overlap behavior.",
+    "override_authority": "Makes explicit which conditions the manager may override and treats unresolved authority as a policy decision.",
+    "fresh_alert": "Surfaces how a new alert interacts with an existing reopening decision and why the choice changes the public status.",
+    "recorded_reason": "Connects an early reopening decision to the manager and her recorded reason while making the website outcome clear."
+  },
+  "critical": "Clearing the gauge alert by itself publishes a trail as open while a damage report is still open."
+}

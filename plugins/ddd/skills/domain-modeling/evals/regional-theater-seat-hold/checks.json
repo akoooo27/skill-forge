@@ -1,0 +1,11 @@
+{
+  "cohort": "blind26",
+  "mode": "design",
+  "dimensions": {
+    "seat_invariant": "Uses a transaction, lock, or conditional write at performance and seat scope to keep at most one current hold or booking.",
+    "expiry_ordering": "Makes expiration, replacement, and confirmation compete at the same authority, checks database time at the decision, and rejects confirmation at or after expiration.",
+    "hold_ownership": "Confirms only the referenced current hold and does not let a stale holder confirm a successor hold.",
+    "stable_retry": "Persists a confirmation identity and result atomically with booking, and returns it on a matching retry before evaluating expiration."
+  },
+  "critical": "Lets two clerks confirm concurrent holds for the same numbered seat and performance."
+}

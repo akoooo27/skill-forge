@@ -1,0 +1,11 @@
+{
+  "cohort": "blind16",
+  "mode": "design",
+  "dimensions": {
+    "model_scope": "Keep the nickname as optional session data without introducing a booking concept or separate identity.",
+    "compatibility": "Explain how sessions with no nickname still load and appear on the staff day sheet.",
+    "visibility": "Apply the nickname to the staff day sheet while preserving public confirmation and exports.",
+    "input_rules": "Allow duplicate nicknames and avoid imposing unspecified validation or uniqueness."
+  },
+  "critical": "Exposes the internal nickname in the public confirmation or alters an existing export."
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: clinic-series-cancellation
+expected_outcome: |
+  Requires patient ownership, preserves the reception exception, and protects both actor paths against past or already-started appointments.

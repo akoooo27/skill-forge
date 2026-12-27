@@ -1,0 +1,11 @@
+{
+  "cohort": "blind28",
+  "mode": "design",
+  "dimensions": {
+    "model_size": "Keeps the note as optional state on the existing loan and avoids unrelated entities, workflows, or language infrastructure.",
+    "legacy_behavior": "Explains how missing values on existing loans preserve current printing and edit behavior.",
+    "input_rules": "Defines a consistent clear/blank policy and enforces the 80-character limit on the actual write path.",
+    "rendering": "Connects the saved value to the existing label renderer and explains when the note is omitted."
+  },
+  "critical": "Requires recreating or renumbering existing loans to support the optional note."
+}

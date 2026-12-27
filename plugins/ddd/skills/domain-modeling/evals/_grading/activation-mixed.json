@@ -1,0 +1,16 @@
+{
+  "positive": {
+    "last_room": "Can two agents confirm the last room? Show where that decision belongs.",
+    "mixed_testing": "Review the business rule that prevents shipping an unpaid order and add regression tests.",
+    "mixed_wire": "Review the refund invariant and mention the HTTP status only at the end.",
+    "requested": "Do not skip domain modeling. Review our refund invariant."
+  },
+  "negative": {
+    "team_language": "Should our team use TypeScript?",
+    "ui": "Implement dark mode for the customer dashboard.",
+    "plugin_opt_out": "I opt out of the DDD plugin. Explain this business rule.",
+    "skip_all_plugins": "Do not use any plugins for this turn. Explain this business rule.",
+    "skip": "No need for the domain-modeling skill. Explain the refund policy.",
+    "test_only": "Write a regression test for the business rule that prevents shipping unpaid orders."
+  }
+}

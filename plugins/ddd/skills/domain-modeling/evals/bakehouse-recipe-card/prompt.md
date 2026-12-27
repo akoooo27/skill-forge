@@ -1,0 +1,1 @@
+A bakehouse intranet shows the current ingredient card for each pastry. One manager edits it and bakers only read it. Each line has an ingredient name, a positive decimal quantity, and a supported unit. The page replaces the entire card in one save. Inventory and nutrition are separate systems. Propose the smallest model and validation for that save.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: dormant-meter-label
+expected_outcome: |
+  Uses the report as-of instant and a 30-day lookback.

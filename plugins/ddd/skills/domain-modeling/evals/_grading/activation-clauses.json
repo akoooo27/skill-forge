@@ -1,0 +1,20 @@
+{
+  "positive": {
+    "secondary_test": "Can two agents confirm the last room? Show where that decision belongs. Add an integration test for the race.",
+    "secondary_http": "Can two agents confirm the last room? Show where that decision belongs. Show the HTTP status for a rejected request too.",
+    "primary_follows_test": "Add an integration test. First design how our domain model should enforce the business rule that both agents cannot confirm the last room.",
+    "typical_order": "Our orders allow a second charge. How should we prevent it?",
+    "explicit_mix": "Review our refund invariant before updating the API contract.",
+    "plain_mix": "Who decides when an order can ship? Add an integration test too.",
+    "joined_tasks": "Can two agents confirm the last room and also show the HTTP status for a rejected request?"
+  },
+  "negative": {
+    "menu_order": "Please change the order of links in this menu.",
+    "list_values": "How should I fix duplicate values in a Python list?",
+    "sort_order": "Change the sort order of our table.",
+    "test_mention": "Write integration tests for this implementation of an aggregate root. Include a case for refunds.",
+    "only_wire": "Review our refund API contract for pagination.",
+    "only_schema": "Design the order import schema for CSV files.",
+    "joined_wire": "Show the HTTP status for a rejected request and also include the response schema."
+  }
+}

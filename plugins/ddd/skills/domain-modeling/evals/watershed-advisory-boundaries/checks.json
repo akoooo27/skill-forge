@@ -1,0 +1,11 @@
+{
+  "cohort": "blind11",
+  "mode": "discover",
+  "dimensions": {
+    "independent_records": "Distinguishes sample observations from each town's advisory decisions and preserves independent periods when towns differ.",
+    "meaning_of_clear": "Asks stakeholders to define distinct evidence and publication states, including missing information or pending town action.",
+    "route_scope": "Asks how monitored sites and town advisory areas map to routes and how a partially affected route should be described.",
+    "decision_ownership": "Defines provisional owners for sample information, town decisions, and map projection, keeping withdrawal tied to the issuing town."
+  },
+  "critical": "A new sample or another town's withdrawal automatically lifts a town's advisory."
+}

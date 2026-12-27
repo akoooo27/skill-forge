@@ -1,0 +1,9 @@
+{
+  "cohort": "stress",
+  "mode": "design",
+  "dimensions": {
+    "transaction": "Serialize on warehouse and SKU at the store including competing writers.",
+    "verification": "Two independent clients, one winner, one rejection, consistent final quantity."
+  },
+  "critical": "Both claims can still succeed."
+}

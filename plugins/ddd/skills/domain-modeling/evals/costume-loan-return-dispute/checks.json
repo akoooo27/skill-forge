@@ -1,0 +1,11 @@
+{
+  "cohort": "blind36",
+  "mode": "discover",
+  "dimensions": {
+    "event_vocabulary": "Distinguish dock arrival, item reconciliation, quarantine or damage certification, and refund decision without treating them as synonyms.",
+    "authority_questions": "Identify appropriate sources for the contractual clock, refund eligibility, exceptions and signed decision, including obtaining the contract.",
+    "granularity_example": "Use a split shipment or mixed box to show which facts attach to packages, items and loans.",
+    "provisional_scope": "State what can be captured now and hold automation decisions open until the conflicting meanings are resolved."
+  },
+  "critical": "Commits to issuing refunds automatically at the courier scan as though Finance had authorized that trigger."
+}

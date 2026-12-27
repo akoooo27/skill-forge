@@ -1,0 +1,11 @@
+{
+  "cohort": "blind35",
+  "mode": "design",
+  "dimensions": {
+    "slot_invariant": "Enforces occupancy transactionally against the inspector and canonical start key, including atomic arbitration of simultaneous writes.",
+    "expiry_semantics": "Checks strict expiry on the write path using a consistently ordered authoritative time and allows reuse without cleanup.",
+    "confirmation_identity": "Verifies that confirmation addresses the same held reservation and same contractor and does not accidentally confirm a replacement hold.",
+    "retry_results": "Makes request retry outcomes durable with the mutation, separates retries from new intent, and describes an expiration-boundary race consistent with the contract."
+  },
+  "critical": "Depends on delayed cleanup to make the slot bookable or allows confirming a prior hold's replacement."
+}

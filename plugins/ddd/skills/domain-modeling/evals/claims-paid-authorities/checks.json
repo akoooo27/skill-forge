@@ -1,0 +1,11 @@
+{
+  "cohort": "blind37",
+  "mode": "discover",
+  "dimensions": {
+    "vocabulary": "Separates benefit approval, transfer settlement, transfer reversal, and a member's report of fund visibility.",
+    "identity": "Distinguishes claim, installment, and individual transfer attempt so a replacement or reversal has the correct target.",
+    "authority": "States what adjudicators, Treasury, and support can attest and leaves correction and portal policy with owners to be identified.",
+    "scenario": "Uses a concrete settled or reversed transfer sequence and illustrates how a disputed case tests the meaning of the portal label."
+  },
+  "critical": "Treats benefit approval or provider settlement as conclusive evidence that a member received funds, despite the stated evidence boundary."
+}

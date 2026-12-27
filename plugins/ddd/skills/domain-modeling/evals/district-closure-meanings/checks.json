@@ -1,0 +1,11 @@
+{
+  "cohort": "blind37",
+  "mode": "discover",
+  "dimensions": {
+    "vocabulary": "Names route cancellation, campus attendance suspension, and meal-site pickup suspension as distinct facts with explicitly scoped subjects.",
+    "local_authority": "Identifies dispatcher, superintendent, and site lead as the stated local decision-makers without giving them unprovided authority.",
+    "alert_discovery": "Explicitly leaves district alert semantics open and asks who is accountable for deciding its trigger, scope, and wording.",
+    "conflict_walkthrough": "Gives a compatible mixed-state example involving shared services or remote classes and asks what different recipients should see."
+  },
+  "critical": "Declares a single authoritative district-wide `closed` state that automatically overrides transportation, attendance, and meal-site decisions."
+}

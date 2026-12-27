@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: marine-salvage-claim-terms
+expected_outcome: |
+  Names the crew-departure and estimate-approval facts separately and grounds the distinction in each team's use.

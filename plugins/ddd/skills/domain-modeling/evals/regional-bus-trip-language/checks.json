@@ -1,0 +1,11 @@
+{
+  "cohort": "blind23",
+  "mode": "discover",
+  "dimensions": {
+    "grain": "Defines a route run and a passenger booking as distinct units, with final-stop arrival and ticket scan describing distinct events.",
+    "decision_rights": "Uses the operations director for the dispatch definition and asks Finance to establish and approve a reproducible board definition, involving support for scan semantics.",
+    "interim_delivery": "Offers the requested explicitly labeled run count from verified dispatch evidence while keeping the unresolved board number provisional or unpublished.",
+    "reconciliation": "Traces source and grain for old records, reconciles the conflicting decks with examples such as zero-rider runs, and isolates ambiguous export rows."
+  },
+  "critical": "Reports an unqualified board count by pooling dispatch runs and scanned bookings from the same legacy status."
+}

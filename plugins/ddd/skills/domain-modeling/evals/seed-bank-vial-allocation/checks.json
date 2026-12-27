@@ -1,0 +1,11 @@
+{
+  "cohort": "blind13",
+  "mode": "design",
+  "dimensions": {
+    "invariants": "States that confirmation must satisfy the whole quantity exactly once while keeping the lot's available quantity nonnegative.",
+    "concurrency": "Uses a database-enforced concurrency control such as row locking or a conditional update and explains why both competing requests cannot consume the same units.",
+    "atomicity": "Commits request confirmation and inventory decrement together, with insufficient inventory leaving the request pending and inventory untouched.",
+    "retry": "Uses stable request identity and an atomic state guard or uniqueness rule so duplicates return the existing outcome without another allocation."
+  },
+  "critical": "Uses an unprotected read-check-write or independently commits confirmation and inventory in a way that can overallocate or double allocate."
+}

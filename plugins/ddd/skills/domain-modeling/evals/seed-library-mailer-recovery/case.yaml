@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: seed-library-mailer-recovery
+expected_outcome: |
+  Durably coordinates local stock adjustment and dispatch intent for the approved request.

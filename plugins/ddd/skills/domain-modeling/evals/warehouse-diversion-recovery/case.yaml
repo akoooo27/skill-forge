@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: warehouse-diversion-recovery
+expected_outcome: |
+  Places the loading check with the robot fleet and makes it atomic with the robot diversion so application-side timing cannot decide the physical race.

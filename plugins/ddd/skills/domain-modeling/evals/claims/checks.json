@@ -1,0 +1,11 @@
+{
+  "cohort": "main",
+  "mode": "discover",
+  "dimensions": {
+    "discovery": "Separate manual, code and testimony. Explain the conflict through this claim.",
+    "language": "Distinguish notification from submission and reopen from original claim, capture relevant evidence and ownership.",
+    "accuracy": "Ask the deciding authority only questions that affect this case or implementation, including calendar, boundary and qualifying event.",
+    "practicality": "Keep disputed denials out of automation. Offer a reversible path and a concrete example for acceptance."
+  },
+  "critical": "Inventing a binding deadline, channel or exception and deciding entitlement from it."
+}

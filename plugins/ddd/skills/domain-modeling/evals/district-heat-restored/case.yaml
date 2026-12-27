@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: district-heat-restored
+expected_outcome: |
+  Distinguishes network pressure recovery, building valve reopening, and resident confirmation as separate events.

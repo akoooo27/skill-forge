@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: reading-room-request-note
+expected_outcome: |
+  Represent one optional text value on the existing appointment, without identity or a note lifecycle.

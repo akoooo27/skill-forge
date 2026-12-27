@@ -1,0 +1,11 @@
+{
+  "cohort": "blind35",
+  "mode": "refactor",
+  "dimensions": {
+    "append_only": "Models a credit grant and linked offsetting reversal as immutable entries and preserves case association.",
+    "dedupe_keys": "Distinguishes grant command IDs from case IDs and enforces one reversal per original grant independently of correction command deduplication.",
+    "money_integrity": "Keeps seller, currency and minor units coupled, derives the reversal amount from the original, and keeps balances currency-specific.",
+    "transactional_checks": "Uses atomic writes or storage uniqueness for concurrency and addresses reuse of a grant ID with mismatched input."
+  },
+  "critical": "A reversal can reset unrelated grants, or retries can create an additional monetary entry for the same intended grant or same reversal."
+}

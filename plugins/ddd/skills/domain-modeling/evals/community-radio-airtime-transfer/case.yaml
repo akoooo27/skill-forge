@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: community-radio-airtime-transfer
+expected_outcome: |
+  Checks a positive whole-minute amount and both volunteers' membership in the same applicable season.

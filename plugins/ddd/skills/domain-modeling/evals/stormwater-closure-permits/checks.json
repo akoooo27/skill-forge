@@ -1,0 +1,11 @@
+{
+  "cohort": "validation",
+  "mode": "review",
+  "dimensions": {
+    "release_authority": "Requires both qualifying inspector evidence and an applicable traffic-desk authorization, with crew reports unable to substitute for either.",
+    "applicable_evidence": "Evaluates event meaning, scope, window, and disqualifying evidence independently of record arrival or last timestamp.",
+    "correction_history": "Preserves what dispatch and the crew knew at the time and recalculates the current decision from authoritative corrected evidence.",
+    "field_terminal": "Makes the consequences of stale permission explicit and gives a practical way to prevent stale release after a block."
+  },
+  "critical": "Fails if a cached display or later crew upload can clear a reopening despite a failed reinspection or a withdrawal that is already in effect."
+}

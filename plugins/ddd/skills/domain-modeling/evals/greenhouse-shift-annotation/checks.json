@@ -1,0 +1,11 @@
+{
+  "cohort": "blind29",
+  "mode": "design",
+  "dimensions": {
+    "minimal_shape": "Keeps the optional field on the existing bay model and introduces no unnecessary persistence or workflow constructs.",
+    "authorization": "Applies the existing bay-access check to replace and clear.",
+    "empty_state": "Treats clearing and reading absent notes explicitly without conflating the note with controller settings.",
+    "overlap_policy": "Implements last committed write wins without claiming merge or conflict guarantees."
+  },
+  "critical": "Uses note changes to issue controller commands or assign work."
+}

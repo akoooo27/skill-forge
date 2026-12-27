@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: digitization-vendor-delivery
+expected_outcome: |
+  Assigns a stable client key per local dispatch/revision and records intent durably before any vendor call.

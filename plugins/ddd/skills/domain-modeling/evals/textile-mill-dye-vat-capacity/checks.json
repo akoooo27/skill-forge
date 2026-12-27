@@ -1,0 +1,11 @@
+{
+  "cohort": "blind24",
+  "mode": "design",
+  "dimensions": {
+    "invariant": "Keeps total accepted kilograms within shift capacity using one atomic serialized, locked, or conditional database operation.",
+    "idempotency": "Persists accepted and rejected decisions under globally unique IDs and compares original shift and quantity before replay.",
+    "contention": "Handles concurrent same-ID insert races and different-ID competition, with either order valid for the 60 and 50 kg case.",
+    "atomicity": "Commits the capacity change and outcome together, and states how retry or rollback avoids a second charge to capacity."
+  },
+  "critical": "Two concurrent calls can exceed shift capacity, or a retry of a rejected ID can become accepted after a capacity increase."
+}

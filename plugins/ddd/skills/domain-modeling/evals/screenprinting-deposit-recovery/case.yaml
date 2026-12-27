@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: screenprinting-deposit-recovery
+expected_outcome: |
+  Models accepted cancellation independently from refund progress and exposes a pending or unknown state.

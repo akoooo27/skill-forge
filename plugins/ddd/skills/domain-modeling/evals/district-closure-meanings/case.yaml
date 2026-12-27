@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: district-closure-meanings
+expected_outcome: |
+  Names route cancellation, campus attendance suspension, and meal-site pickup suspension as distinct facts with explicitly scoped subjects.

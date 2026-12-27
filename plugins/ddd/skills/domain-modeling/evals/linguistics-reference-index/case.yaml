@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: linguistics-reference-index
+expected_outcome: |
+  Keeps title and optional year on an independently identifiable entry and allows repeated titles.

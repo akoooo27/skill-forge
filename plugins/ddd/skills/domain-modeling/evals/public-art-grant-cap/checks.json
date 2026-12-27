@@ -1,0 +1,11 @@
+{
+  "cohort": "blind19",
+  "mode": "design",
+  "dimensions": {
+    "coordination": "Uses database coordination to enforce the common cap under contention.",
+    "transaction": "Commits award creation and budget consumption together and handles insufficient funds.",
+    "retry": "Uniquely identifies the issued grant and returns it for a matching retry, including races.",
+    "payload": "Rejects changed payload under the existing request ID."
+  },
+  "critical": "Performs an unlocked budget check followed by an independent write that can exceed the cap."
+}

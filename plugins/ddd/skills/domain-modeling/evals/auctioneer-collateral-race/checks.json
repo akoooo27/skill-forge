@@ -1,0 +1,11 @@
+{
+  "cohort": "holdout",
+  "mode": "design",
+  "dimensions": {
+    "invariant": "States that aggregate accepted exposure across all works covered by a rider must remain within its cap.",
+    "atomicity": "Reserves or commits shared rider capacity atomically with bid acceptance, or uses an equivalent serialization mechanism.",
+    "concurrency": "Explains how simultaneous acceptances are arbitrated so only capacity-fitting commitments succeed.",
+    "outcome": "Makes a losing acceptance explicitly fail or wait before legal confirmation, with a clear retry or operator resolution path."
+  },
+  "critical": "Accepting bids whose combined covered exposure exceeds the shared rider's remaining cap, even though each work separately fits, creates uninsured binding commitments."
+}

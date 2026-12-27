@@ -1,0 +1,1 @@
+A course can admit at most twelve pupils. Everyone confirmed must have a place. Registrars insert Enrollment records independently, then a worker checks count and cancels the latest if thirteen. Does this work? Offer an alternative without loading the entire school.

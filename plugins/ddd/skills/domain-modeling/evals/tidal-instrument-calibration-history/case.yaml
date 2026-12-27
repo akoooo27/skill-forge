@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tidal-instrument-calibration-history
+expected_outcome: |
+  Distinguishes stable gauge installation identity, replaceable sensor identity, and searchable nickname or alias history.

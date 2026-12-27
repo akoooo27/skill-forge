@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: bus-depot-service-clearance
+expected_outcome: |
+  Separate repair completion, service hold, location, route suitability and assignment from the overloaded word ready.

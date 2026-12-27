@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: wholesale-pickup-recovery
+expected_outcome: |
+  Stores one dispatch-scoped pickup attempt identity and a durable conservative time bound before calling the carrier.

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind33",
+  "mode": "discover",
+  "dimensions": {
+    "term_discovery": "Names application submission or orientation access, award issuance, and reimbursement eligibility as distinct facts.",
+    "decision_context": "Asks the sponsor who uses the column and which action or decision the label would guide.",
+    "authority_and_exceptions": "Records Operations ownership of awards and asks who owns each exception and which fact or rule it changes.",
+    "date_example": "Uses the May submission and issuance and June effective date to show different answers on the same date."
+  },
+  "critical": "Equates submission or award issuance with reimbursement eligibility and thereby makes pre-effective costs eligible by default."
+}

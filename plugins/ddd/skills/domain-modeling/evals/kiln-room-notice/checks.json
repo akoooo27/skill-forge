@@ -1,0 +1,11 @@
+{
+  "cohort": "blind20",
+  "mode": "design",
+  "dimensions": {
+    "scope_restraint": "Uses a singleton setting or equivalent existing storage and avoids generic notices, workflow, history, and locking.",
+    "clear_semantics": "Represents a clear or whitespace-only message so the display takes its existing default path and does not copy that default into persistence.",
+    "input_contract": "Enforces the plain-text length limit on the save path and preserves the explicitly accepted last-save-wins behavior.",
+    "focused_tests": "Chooses two concrete high-value tests that together exercise clearing or whitespace and the length boundary."
+  },
+  "critical": "Saving a clear or whitespace-only value leaves the old custom notice visible or suppresses the fixed default."
+}

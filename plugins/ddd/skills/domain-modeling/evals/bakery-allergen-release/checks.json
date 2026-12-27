@@ -1,0 +1,11 @@
+{
+  "cohort": "validation",
+  "mode": "refactor",
+  "dimensions": {
+    "dispatch_logic": "Checks SKU, active hold, and only the sign-off required by that batch's own changeover, keeping expedition in queue ordering.",
+    "legacy_evidence": "Uses verified, attributable records for older batches and sends unresolved applicability or missing required proof through a controlled review.",
+    "caller_behavior": "Keeps dispatcher and printer on the same decision and handles when either can show or print a release.",
+    "regression_cases": "Exercises at least an expedited hold, an unrelated or missing sign-off, a verified relevant sign-off, and a batch that needed no changeover."
+  },
+  "critical": "Fails if expedition or the copied sanitized flag can clear an active hold or replace the required sign-off for that batch's changeover."
+}

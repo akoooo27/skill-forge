@@ -1,0 +1,11 @@
+{
+  "cohort": "blind19",
+  "mode": "refactor",
+  "dimensions": {
+    "amount": "Rejects nonpositive amounts before mutation.",
+    "currency": "Checks the requested currency against the wallet\u2019s currency.",
+    "funds": "Prevents overdraft, allows exact-balance debit and records the accepted amount.",
+    "atomicity": "Persists both changes atomically and reports write failure without a durable partial debit."
+  },
+  "critical": "Leaves a durable debit after the ledger write fails."
+}

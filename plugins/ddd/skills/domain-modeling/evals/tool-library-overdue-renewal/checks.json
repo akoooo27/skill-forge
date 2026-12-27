@@ -1,0 +1,11 @@
+{
+  "cohort": "blind29",
+  "mode": "review",
+  "dimensions": {
+    "policy_checks": "Requires an open loan, now strictly before due_at, and zero prior renewals.",
+    "due_basis": "Adds exactly seven days to the stored due instant.",
+    "concurrency": "Makes validation and mutation atomic on the loan row, serialized with the return operation.",
+    "rejection": "Reports a failed eligibility check or failed conditional write without treating the renewal as successful."
+  },
+  "critical": "Uses an unlocked read followed by an unconditional save and claims it prevents duplicate renewals or renewals after return."
+}

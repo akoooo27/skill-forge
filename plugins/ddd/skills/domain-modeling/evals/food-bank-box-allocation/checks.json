@@ -1,0 +1,11 @@
+{
+  "cohort": "blind28",
+  "mode": "review",
+  "dimensions": {
+    "failure_sequences": "Shows how two allocations can overwrite one another and how a crash between writes creates a partial allocation.",
+    "atomicity": "Maintains the depot stock invariant with a transaction and lock or equivalent atomically guarded write across both records.",
+    "retry_identity": "Persists and enforces request deduplication for successful allocations, replaying the recorded outcome and rejecting conflicting payload reuse.",
+    "validation": "Rejects zero, negative, or fractional quantities and preserves the indivisible allocation semantics."
+  },
+  "critical": "Keeps the stock decrement and corresponding allocation as separately committed writes."
+}

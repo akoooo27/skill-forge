@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: correction-before-lock
+expected_outcome: |
+  Frames both expressed lock interpretations as unresolved policy choices and gives a concrete timeline where they result in different outcomes.

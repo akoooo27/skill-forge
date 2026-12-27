@@ -1,0 +1,11 @@
+{
+  "cohort": "blind14",
+  "mode": "design",
+  "dimensions": {
+    "stable_request": "Durably establishes one key and fixed request payload for each crate before remote purchase.",
+    "uncertain_outcome": "Retries an uncertain purchase with the original key and payload to recover the original reference.",
+    "local_concurrency": "Uses a unique durable intent or equivalent so competing workers share the operation and cannot replace a completed purchase.",
+    "eventual_completion": "Makes incomplete work discoverable and safely records the returned reference even after worker crashes."
+  },
+  "critical": "Generates a new idempotency key on a retry after ambiguous purchase success."
+}

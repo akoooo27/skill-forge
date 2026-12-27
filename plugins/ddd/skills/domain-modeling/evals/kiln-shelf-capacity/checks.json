@@ -1,0 +1,11 @@
+{
+  "cohort": "blind14",
+  "mode": "design",
+  "dimensions": {
+    "capacity_invariant": "Prevents acceptance above 12 occupied units using positive whole-unit quantities.",
+    "cancellation": "Releases occupied units once for an accepted reservation despite duplicate or concurrent cancellations.",
+    "close_race": "Serializes loading and acceptance at a shared consistency point so clients cannot accept from a stale open state.",
+    "commit_model": "Uses a viable database transaction, conditional write, or locking strategy that keeps reservation and capacity state consistent."
+  },
+  "critical": "Uses a stand-alone read of available capacity or loading status followed by an unconditional acceptance write."
+}

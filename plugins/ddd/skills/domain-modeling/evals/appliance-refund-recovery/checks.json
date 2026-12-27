@@ -1,0 +1,11 @@
+{
+  "cohort": "blind19",
+  "mode": "design",
+  "dimensions": {
+    "identity": "Persists an unresolved refund and stable provider key before submission.",
+    "recovery": "Resumes unresolved work by looking up or retrying with the same key.",
+    "visibility": "Shows unresolved state and marks paid only once provider acceptance is confirmed.",
+    "terminal_state": "Distinguishes provider rejection from uncertainty and recovers after acceptance but before the local write."
+  },
+  "critical": "Generates a new provider key to retry an ambiguous refund."
+}

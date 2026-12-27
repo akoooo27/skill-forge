@@ -1,0 +1,11 @@
+{
+  "cohort": "unseen",
+  "mode": "design",
+  "dimensions": {
+    "minimal_scope": "Keep the design to a single-room reservation record and essential create, list, and cancel actions; lightweight alternatives are acceptable.",
+    "ownership_vocabulary": "Clearly distinguish the reservation from its responsible person, using ordinary terms such as booker, contact, or responsible person.",
+    "time_rules": "Represent date and start/end times and enforce that a reservation is within 9 a.m.\u20136 p.m. and has a valid positive duration.",
+    "simplicity_rationale": "Avoid introducing accounts, payments, recurrence, notifications, or reporting, and briefly connect the design to the stated small-library workflow."
+  },
+  "critical": "Proposes allowing a reservation outside the explicitly stated 9 a.m.\u20136 p.m. opening hours."
+}

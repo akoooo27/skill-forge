@@ -1,0 +1,11 @@
+{
+  "cohort": "blind32",
+  "mode": "design",
+  "dimensions": {
+    "scope": "Place preview in the editing/rendering flow without introducing persisted drafts, aggregate lifecycle, or publication events.",
+    "shared_rule": "Preview and display apply the same newline rule to avoid drift.",
+    "save_boundary": "Preview uses unsaved form text and leaves the persisted label alone until the existing Save action.",
+    "checks": "Examples cover both visual line breaks and the persisted/displayed label before or after saving."
+  },
+  "critical": "Proposes saving or publishing the preview text before the editor uses Save."
+}

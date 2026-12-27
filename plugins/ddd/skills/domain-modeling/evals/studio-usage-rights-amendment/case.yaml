@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: studio-usage-rights-amendment
+expected_outcome: |
+  Preserves original countries and records amendments with signed evidence and effective instants.

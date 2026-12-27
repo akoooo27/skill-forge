@@ -1,0 +1,11 @@
+{
+  "cohort": "blind17",
+  "mode": "design",
+  "dimensions": {
+    "rule_scope": "Applies one fee per qualifying quote regardless of color count.",
+    "existing_inputs": "Uses the colors and base price already available on the quote.",
+    "examples": "Shows the correct totals or deltas for zero and three colors.",
+    "restraint": "Introduces only the structure needed for a single calculation."
+  },
+  "critical": "Charges three setup fees when a quote requests three colors."
+}

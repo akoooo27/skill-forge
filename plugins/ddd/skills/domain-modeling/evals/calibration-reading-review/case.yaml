@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: calibration-reading-review
+expected_outcome: |
+  Prioritizes the authorization gap, use of the wrong reading to qualify release, and overwritten evidence with concrete effects.

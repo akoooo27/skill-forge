@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: reuse-depot-refund-recovery
+expected_outcome: |
+  Atomically persists one approved refund intent per return with frozen amount and a stable merchant key before sending.

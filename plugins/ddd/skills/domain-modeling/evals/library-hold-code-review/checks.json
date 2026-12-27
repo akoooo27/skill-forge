@@ -1,0 +1,11 @@
+{
+  "cohort": "independent",
+  "mode": "review",
+  "dimensions": {
+    "borrower_limit": "Identifies the missing one active hold per borrower and title rule.",
+    "copy_exclusivity": "Explains why selecting and assigning a copy must be concurrency safe.",
+    "atomicity": "Addresses partial persistence between hold creation and copy status update.",
+    "domain_api": "Suggests a focused operation or invariant that owns hold placement."
+  },
+  "critical": "Allows two active holds for the same borrower and title despite the explicit one-copy-per-title limit."
+}

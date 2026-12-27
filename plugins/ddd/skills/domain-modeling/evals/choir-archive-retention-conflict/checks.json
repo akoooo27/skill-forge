@@ -1,0 +1,11 @@
+{
+  "cohort": "holdout",
+  "mode": "discover",
+  "dimensions": {
+    "evidence_map": "Separates each expert's claims, experience, and uncertainty, and surfaces the ledger-card contradictions without collapsing them.",
+    "validation": "Proposes concrete checks against independent evidence such as dated work orders, physical samples, or inspection trails, with provenance preserved.",
+    "unknowns": "Identifies missing-object cases and asks what record-level context or exceptions could change the conclusions.",
+    "safe_next_step": "Recommends a reversible hold or sampled pilot and an explicit decision threshold before any destruction rule is adopted."
+  },
+  "critical": "Treating any one disputed record type as universally authoritative and recommending irreversible destruction on that basis."
+}

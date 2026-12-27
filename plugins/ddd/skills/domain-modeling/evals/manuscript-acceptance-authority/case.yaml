@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: manuscript-acceptance-authority
+expected_outcome: |
+  Separate editorial recommendation, editorial decision, and production file approval, preserving the decision maker and revision referenced.

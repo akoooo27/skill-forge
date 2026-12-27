@@ -1,0 +1,11 @@
+{
+  "cohort": "blind36",
+  "mode": "discover",
+  "dimensions": {
+    "term_resolution": "Separate repair completion, service hold, location, route suitability and assignment from the overloaded word ready.",
+    "authority_resolution": "Preserve the safety office's exclusive hold-lift authority and raise the disputed driver-flag effect with the appropriate decision owners.",
+    "scenario_selection": "Choose two concrete walkthroughs exposing conflicts, such as a closed ticket with a later hold and a yard flag before dispatch.",
+    "provisional_dashboard": "Show what can be presented unambiguously and defer any inferred dispatch approval that depends on unresolved procedure."
+  },
+  "critical": "Lets dispatch override or clear a safety-office service hold."
+}

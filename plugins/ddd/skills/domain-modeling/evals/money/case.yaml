@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: money
+expected_outcome: |
+  Explain both wrong equality and hash contract with a concrete comparison, align all equality paths.

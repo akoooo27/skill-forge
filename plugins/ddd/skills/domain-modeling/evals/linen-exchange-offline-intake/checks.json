@@ -1,0 +1,11 @@
+{
+  "cohort": "blind34",
+  "mode": "design",
+  "dimensions": {
+    "command_identity": "Bind return to the scanned loan and cage pair, authenticate the submitting workflow as applicable, and validate the pair against stored facts.",
+    "return_arbitration": "Close only the matching open loan by a conditional transition and enforce at most one open loan per cage when lending.",
+    "offline_replay": "Walk through the specified L1 and L2 order and acknowledge duplicate L1 scans without closing L2 or granting a new credit.",
+    "credit_recovery": "Persist one credit obligation with the close, drive posting with a stable loan-level key, and handle lost acknowledgments by lookup or safe retry."
+  },
+  "critical": "Resolves the old scan to the cage\u2019s current open loan and closes L2."
+}

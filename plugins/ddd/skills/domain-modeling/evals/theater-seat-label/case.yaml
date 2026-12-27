@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: theater-seat-label
+expected_outcome: |
+  Suggests a shared formatting function or equivalent existing presentation helper with the three existing fields as inputs.

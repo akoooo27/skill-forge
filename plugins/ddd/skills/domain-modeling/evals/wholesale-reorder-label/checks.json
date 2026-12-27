@@ -1,0 +1,11 @@
+{
+  "cohort": "blind23",
+  "mode": "design",
+  "dimensions": {
+    "persistence": "Adds only an optional threshold to the existing SKU data for this feature and gives set and clear semantics.",
+    "projection": "Derives the label from the current persisted values on read, with no independent label write or lifecycle.",
+    "comparison": "Uses strict less-than and demonstrates that equality leaves the label off.",
+    "optional_value": "Distinguishes absent from zero and validates a configured threshold as a nonnegative integer."
+  },
+  "critical": "Lets an independently writable or asynchronously refreshed flag determine the label, allowing a stale value immediately after a committed inventory or threshold change."
+}

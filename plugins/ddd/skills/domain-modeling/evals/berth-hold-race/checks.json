@@ -1,0 +1,11 @@
+{
+  "cohort": "novel",
+  "mode": "design",
+  "dimensions": {
+    "overlap_rule": "Protects overlapping date ranges for each berth, treating current holds and confirmations as promises while allowing expired holds to be replaced. States a consistent date boundary convention.",
+    "atomic_decision": "Makes availability, hold validity and mutation part of one coordinated database decision across both servers. Accepts per-berth locking, suitable constraints and transactions, or equivalent serialization that prevents range conflicts.",
+    "race_results": "Explains the results for both callers under either valid ordering, using a consistent authoritative clock and stating how the 15-minute boundary is resolved.",
+    "retry_results": "Identifies the same logical request across retries and explains how a retry learns the existing outcome without extending the hold or creating a second promise."
+  },
+  "critical": "Allows different owners to receive successful promises for overlapping dates on the same berth."
+}

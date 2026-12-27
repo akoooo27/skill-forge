@@ -1,0 +1,11 @@
+{
+  "cohort": "blind25",
+  "mode": "review",
+  "dimensions": {
+    "frozen_terms": "Uses the daily fee captured at checkout and the loan\u2019s stored due date.",
+    "correct_clock": "Computes lateness using the effective return date with a zero floor.",
+    "repeated_return": "Returns the stored result, including zero, and preserves the original return date.",
+    "focused_verification": "Covers changed rate, difference between effective and processing dates, date boundary, and repeated submissions."
+  },
+  "critical": "Leaves already returned loans mutable so another submission can alter the recorded charge."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind20",
+  "mode": "review",
+  "dimensions": {
+    "severe_findings": "Prioritizes the authorization gap, use of the wrong reading to qualify release, and overwritten evidence with concrete effects.",
+    "measurement_model": "Keeps immutable as-found evidence and ordered as-left measurements, allows recovery after a failed as-found result, and uses the latest as-left.",
+    "release_contract": "Requires authenticated supervisor status, creates an immutable certificate with both exact readings, and makes release terminal.",
+    "regression_examples": "Supplies two concrete high-impact tests, exercising at least two of authorization, late failed as-left, evidence retention and terminal release."
+  },
+  "critical": "The proposed release path issues a certificate to a non-supervisor or when the most recent as-left result is missing or failed."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind28",
+  "mode": "design",
+  "dimensions": {
+    "revision_identity": "Assigns a stable client key per local dispatch/revision and records intent durably before any vendor call.",
+    "coordination": "Coordinates operator and worker attempts with durable state and prevents competing attempts from using different keys.",
+    "recovery_window": "Describes status lookup/idempotent retry within a conservatively bounded window and stops automatic resubmission for unresolved outcomes once the safe deadline is reached.",
+    "operator_resolution": "Sends unresolved cases for evidence-based reconciliation and records confirmed acceptance or nonacceptance before a consequential action."
+  },
+  "critical": "Automatically resubmits an unresolved job after the vendor might have forgotten the key."
+}

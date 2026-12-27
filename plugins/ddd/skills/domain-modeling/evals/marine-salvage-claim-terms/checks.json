@@ -1,0 +1,11 @@
+{
+  "cohort": "blind13",
+  "mode": "discover",
+  "dimensions": {
+    "language": "Names the crew-departure and estimate-approval facts separately and grounds the distinction in each team's use.",
+    "independence": "Allows either fact to occur first and either to remain unrecorded.",
+    "discovery": "Identifies concrete questions or examples to validate with dispatch and billing, such as canceled departures or revised estimates.",
+    "reports": "Maps each report to its intended date and treats a consolidated status, if needed, as a separate policy decision."
+  },
+  "critical": "Collapses both facts into a single AcceptedAt field in a way that prevents separate dates from being retained."
+}

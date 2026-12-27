@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: museum-loan-condition-review
+expected_outcome: |
+  Makes corrections append a new revision while retaining old report content and associated signatures.

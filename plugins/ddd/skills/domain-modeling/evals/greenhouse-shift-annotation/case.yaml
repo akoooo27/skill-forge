@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: greenhouse-shift-annotation
+expected_outcome: |
+  Keeps the optional field on the existing bay model and introduces no unnecessary persistence or workflow constructs.

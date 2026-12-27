@@ -1,0 +1,11 @@
+{
+  "cohort": "blind36",
+  "mode": "design",
+  "dimensions": {
+    "scope_restraint": "Keep the existing Prop and date, with derived label text and no independently editable inspection status or new workflow.",
+    "date_boundaries": "Correctly distinguish missing, exactly 90 calendar days and 91 calendar days using the warehouse's local date.",
+    "single_rule": "Share the calculation for both single and batch label printing.",
+    "test_seam": "Pass or inject a fixed local as-of date so a test does not depend on the clock."
+  },
+  "critical": "Persists a second editable source of inspection status that can disagree with the inspection date."
+}

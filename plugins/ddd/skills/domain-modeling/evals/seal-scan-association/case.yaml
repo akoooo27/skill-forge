@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: seal-scan-association
+expected_outcome: |
+  Identifies that registry membership does not prove that this particular assignment expects the scanned seal.

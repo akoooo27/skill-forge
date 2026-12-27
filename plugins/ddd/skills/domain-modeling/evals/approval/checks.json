@@ -1,0 +1,9 @@
+{
+  "cohort": "stress",
+  "mode": "refactor",
+  "dimensions": {
+    "migration": "Retain the strict comparison and return contract.",
+    "verification": "Check at, either side of the boundary, signed and unsigned."
+  },
+  "critical": "Approving changed equality or error contracts."
+}

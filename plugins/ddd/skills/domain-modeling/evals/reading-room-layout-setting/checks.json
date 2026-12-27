@@ -1,0 +1,11 @@
+{
+  "cohort": "blind35",
+  "mode": "design",
+  "dimensions": {
+    "model_scope": "Keeps the choice in staff preferences and uses a bounded field without introducing a record-domain entity or workflow.",
+    "legacy_reads": "Specifies comfortable for both an existing row without a value and a user with no row.",
+    "patch_contract": "Preserves omitted fields, rejects values outside the allowed pair, and accounts for saving a choice when there is no row.",
+    "targeted_checks": "Checks fallback and explicit choice round-trip plus invalid or omitted behavior economically."
+  },
+  "critical": "Stores the setting globally or lets one staff user's choice change another user's effective layout."
+}

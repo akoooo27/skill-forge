@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: rink-slot-concurrent-confirmation
+expected_outcome: |
+  Uses a per-session database serialization point or equivalent atomic constraint covering confirmation and cancellation.

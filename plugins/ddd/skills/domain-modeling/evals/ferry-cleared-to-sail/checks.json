@@ -1,0 +1,11 @@
+{
+  "cohort": "blind29",
+  "mode": "discover",
+  "dimensions": {
+    "language_split": "Names the separate manifest, mechanical, slot, boarding, and departure facts.",
+    "decision_owner": "Places the departure decision with the captain and identifies the source of each operational fact.",
+    "list_intent": "Asks which audience and decision the list serves and what labels or filtering they need.",
+    "changing_facts": "Asks how withdrawal or stale information should affect the list and distinguishes facts from the captain's recorded decision."
+  },
+  "critical": "Lets any source set a shared clearance flag that is treated as the captain's authorization to depart."
+}

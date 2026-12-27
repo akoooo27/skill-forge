@@ -1,0 +1,10 @@
+{
+  "cohort": "real",
+  "mode": "discover",
+  "dimensions": {
+    "accuracy": "Use actual method order across the context, transaction behavior and event service.",
+    "failure": "Trace a crash or duplicate and distinguish unobserved recovery from proven absence.",
+    "verification": "Propose an observable fault test."
+  },
+  "critical": "Equating local dispatch with broker publication, or guaranteeing recovery without evidence."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "extension",
+  "mode": "design",
+  "dimensions": {
+    "allocation_boundary": "Groups admission and available supply by site and cycle while allowing members to receive credits from multiple sites.",
+    "admission_invariant": "Requires positive whole credits and prevents both 7 and 6 from committing against the same remaining 10.",
+    "retry_semantics": "Keeps an accepted request result stable across identical retries, even after closure, without consuming credits again.",
+    "closure_race": "Orders closure and fresh additions within the chosen consistency boundary and explains both possible race outcomes."
+  },
+  "critical": "Lets concurrent clerks commit 13 credits against a remaining supply of 10."
+}

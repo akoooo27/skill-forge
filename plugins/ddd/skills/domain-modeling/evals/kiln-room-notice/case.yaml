@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: kiln-room-notice
+expected_outcome: |
+  Uses a singleton setting or equivalent existing storage and avoids generic notices, workflow, history, and locking.

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind16",
+  "mode": "design",
+  "dimensions": {
+    "stable_intent": "Persist a dispatch intent and stable submission ID before asking the controller to start.",
+    "recovery": "After a crash, query by the saved ID and use that same ID for any permitted replay.",
+    "truthful_status": "Distinguish a pending or uncertain outcome from a controller-confirmed start.",
+    "failure_boundary": "Explain what happens when querying is unavailable or inconclusive without marking the job as confirmed or issuing a new ID."
+  },
+  "critical": "Generates a new submission ID during recovery or records a confirmed start on an unverified dispatch."
+}

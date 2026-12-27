@@ -1,0 +1,11 @@
+{
+  "cohort": "blind16",
+  "mode": "design",
+  "dimensions": {
+    "capacity_boundary": "Enforce slot capacity at the shared database write boundary under concurrent requests.",
+    "request_identity": "Make the stable request ID uniquely identify the committed booking and address concurrent retries.",
+    "atomic_commit": "Record the capacity allocation and booking together so failure cannot consume an unbooked socket.",
+    "result_order": "Return a committed booking on retry even if the slot is now full, and sold out for a different request that loses."
+  },
+  "critical": "Uses a read-then-unprotected-write capacity check or treats the same committed request as sold out on retry."
+}

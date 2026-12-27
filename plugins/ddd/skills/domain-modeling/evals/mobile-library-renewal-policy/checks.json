@@ -1,0 +1,11 @@
+{
+  "cohort": "blind13",
+  "mode": "refactor",
+  "dimensions": {
+    "shared_rules": "Moves the eligibility checks and due-date computation into one domain operation or equivalent shared policy used by both entry points.",
+    "date_semantics": "Preserves the later of the effective current date and existing due date plus 14 days, including overdue renewals.",
+    "outcomes": "Returns or exposes enough information to preserve the counter refusal reasons and kiosk generic response.",
+    "verification": "Checks representative outcomes for closed, held, overdue and future-due loans and keeps persistence contingent on success."
+  },
+  "critical": "Changes the policy to refuse overdue open loans or resets future due dates to fourteen days from today."
+}

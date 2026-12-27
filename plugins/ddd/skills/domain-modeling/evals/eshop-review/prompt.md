@@ -1,0 +1,1 @@
+Review the provided eShop Ordering slice. Does AsReadOnly enforce changes through the root? Are zero and negative additions equivalent for new and existing lines? Trace what actually happens, what to preserve and what to clarify. No edits.

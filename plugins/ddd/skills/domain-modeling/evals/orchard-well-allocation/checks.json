@@ -1,0 +1,11 @@
+{
+  "cohort": "blind15",
+  "mode": "design",
+  "dimensions": {
+    "capacity": "Makes the well/day authoritative for cap and consumed capacity and tests the limit as part of the protected write.",
+    "contention": "Serializes or conditionally applies allocation/cancellation updates for the shared well/day and keeps allocation state and totals atomic.",
+    "cancellation": "Makes release depend on a single accepted-to-canceled transition and credits only the originally allocated litres.",
+    "retries": "Durably resolves duplicate request IDs to the same action or outcome without charging capacity twice."
+  },
+  "critical": "Allows concurrent successful approvals to exceed the daily cap or a repeated cancellation to credit capacity twice."
+}

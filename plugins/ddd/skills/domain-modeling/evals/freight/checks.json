@@ -1,0 +1,11 @@
+{
+  "cohort": "main",
+  "mode": "design",
+  "dimensions": {
+    "language": "Give distinct terms for lot approval and gate departure, and handle the granularity mismatch.",
+    "strategy": "Separate capability classification from model scope, ownership and deployment using the stated evidence.",
+    "boundary": "Show supplier/consumer direction, translation of changing codes and ownership of business decisions. State any dependency assumption.",
+    "simplicity": "Justify a small boundary today and identify evidence that would change it."
+  },
+  "critical": "Treating both releases as interchangeable, or allowing a vendor code to authorize shipment without the relevant decision."
+}

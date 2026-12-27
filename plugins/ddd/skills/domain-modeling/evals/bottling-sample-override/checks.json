@@ -1,0 +1,11 @@
+{
+  "cohort": "blind33",
+  "mode": "review",
+  "dimensions": {
+    "required_lines": "Identifies that all on an empty or incomplete collection can return true and requires both specified lines.",
+    "observation_authority": "Explains how a newer unaccepted observation can wrongly hide or replace the accepted result and retains supervisor-controlled supersession.",
+    "release_evidence": "Captures the exact accepted PASS observation IDs at release so later supersession cannot change the report.",
+    "review_specificity": "Provides concrete erroneous inputs and describes a minimal accepted-observation lookup without flattening or deleting audit observations."
+  },
+  "critical": "Leaves a path to release a lot when either required line lacks an accepted PASS."
+}

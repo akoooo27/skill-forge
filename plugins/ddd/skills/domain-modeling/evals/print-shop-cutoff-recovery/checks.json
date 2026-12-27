@@ -1,0 +1,11 @@
+{
+  "cohort": "blind23",
+  "mode": "design",
+  "dimensions": {
+    "durable_intent": "Persists approved revision, stable per-revision cutter key, and work state before making the external call, with restart-safe dispatch.",
+    "ambiguity": "On timeout or process failure checks status or resubmits using the same key within retention, handles accepted/completed/rejected outcomes, and preserves uncertainty when appropriate.",
+    "cutoff": "Uses a deadline tied to the earliest possible submission and stops automatic sends before key retention becomes uncertain, quarantining unresolved work.",
+    "operator_recovery": "Requires verified reconciliation with the cutter or physical records after cutoff and gates new revision approval until the previous one has a verified outcome."
+  },
+  "critical": "Automatically retries an uncertain cut with a fresh key or after its existing key may have expired, allowing a second physical cut."
+}

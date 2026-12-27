@@ -1,0 +1,11 @@
+{
+  "cohort": "blind32",
+  "mode": "discover",
+  "dimensions": {
+    "vocabulary": "Separate hold expiration, opening accessibility inventory to general sale, and return for resale.",
+    "ownership": "Assign each fact to its given team and preserve each team's authority within the scope of that fact.",
+    "concrete_case": "Represent both facts of the expired accessibility hold without reporting it as generally available.",
+    "open_decision": "Ask which audience/action the combined indicator serves and resolve return-to-accessibility handling with resale and front of house."
+  },
+  "critical": "Makes hold expiration alone authoritative for general sale of an accessibility-reserved seat."
+}

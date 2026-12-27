@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: museum-label-proof
+expected_outcome: |
+  Place preview in the editing/rendering flow without introducing persisted drafts, aggregate lifecycle, or publication events.

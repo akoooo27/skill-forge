@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: directory
+expected_outcome: |
+  Keep simple CRUD or one transaction script, reject unjustified infrastructure.

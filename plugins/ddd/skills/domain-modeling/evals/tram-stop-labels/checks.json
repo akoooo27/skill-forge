@@ -1,0 +1,11 @@
+{
+  "cohort": "blind15",
+  "mode": "design",
+  "dimensions": {
+    "identity": "Retains the existing stop ID independently of display labels.",
+    "label_rules": "Requires English and allows clearing Welsh without imposing uniqueness.",
+    "search": "Searches both current labels and returns the identified stop.",
+    "scope": "Uses a small model suited to the requested edit and lookup; avoids obligatory history or workflow infrastructure."
+  },
+  "critical": "Uses a display label as the exclusive identifier or rejects duplicate labels."
+}

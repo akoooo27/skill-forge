@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: heritage-loan-cleared
+expected_outcome: |
+  Separates insurance acceptance and validity, conservation travel approval with packing conditions, and courier handoff permission.

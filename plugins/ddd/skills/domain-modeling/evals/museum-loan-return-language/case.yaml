@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: museum-loan-return-language
+expected_outcome: |
+  Separates package delivery, custody handoff, conservation closure, premium administration, and actual coverage.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: orchard-refund-confirmation
+expected_outcome: |
+  Persist a unique refund intent for the canceled booking with fixed amount and stable provider key before any external call.

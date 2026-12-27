@@ -1,0 +1,1 @@
+Trace an order's domain events, local persistence and external publication in the supplied eShop slice. A reviewer says the broker always fires before commit because domain events are dispatched first. Check that claim, identify a remaining failure window and recommend one focused verification. No edits.

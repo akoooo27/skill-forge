@@ -1,0 +1,11 @@
+{
+  "cohort": "blind29",
+  "mode": "refactor",
+  "dimensions": {
+    "signed_history": "Preserves original countries and records amendments with signed evidence and effective instants.",
+    "as_of_usage": "Evaluates original terms and only amendments effective at the supplied occurrence instant, including behavior before signing.",
+    "validity_rules": "Allows future effective dates and enforces no retroactivity and no equal effective instants per license.",
+    "legacy_fit": "Keeps legacy rows usable as original signed terms without fabricating amendment records."
+  },
+  "critical": "Overwrites signed countries or grants access for an occurrence before the relevant amendment took effect."
+}

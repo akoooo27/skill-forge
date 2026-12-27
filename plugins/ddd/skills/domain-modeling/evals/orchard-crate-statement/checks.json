@@ -1,0 +1,11 @@
+{
+  "cohort": "blind33",
+  "mode": "design",
+  "dimensions": {
+    "movement_signs": "Adds deliveries and signed adjustments, and subtracts positive return counts.",
+    "statement_boundary": "Uses the rows of the existing grower-month statement and attributes adjustments to their own row dates.",
+    "worked_result": "Gives March as 12 and April as -12 and respects zero for an empty month.",
+    "model_restraint": "Keeps the current rows authoritative and computes the column without introducing a stored balance or rewriting history."
+  },
+  "critical": "Backdates the April adjustment into March or rewrites the March delivery, changing the reported historical monthly figure."
+}

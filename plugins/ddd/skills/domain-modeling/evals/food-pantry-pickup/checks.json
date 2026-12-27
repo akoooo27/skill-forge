@@ -1,0 +1,11 @@
+{
+  "cohort": "verification",
+  "mode": "design",
+  "dimensions": {
+    "atomic_allocation": "Makes the quantity check and whole-claim confirmation atomic across concurrent claims and stock reductions.",
+    "scarce_stock": "Accounts for confirmed boxes when accepting damage adjustments and addresses damage that would invalidate a promise.",
+    "pickup_cancellation": "Makes cancellation and pickup mutually exclusive, with cancelled capacity released exactly once.",
+    "retry_identity": "Uses the same request ID to return the prior claim outcome without taking capacity a second time."
+  },
+  "critical": "Two concurrent requests can receive confirmed claims for more usable boxes than the depot has at confirmation."
+}

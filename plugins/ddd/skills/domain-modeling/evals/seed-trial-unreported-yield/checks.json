@@ -1,0 +1,11 @@
+{
+  "cohort": "blind32",
+  "mode": "design",
+  "dimensions": {
+    "representation": "Keep one nullable integer or equivalent optional scalar, preserving current NULL rows.",
+    "validation": "Accept blank and nonnegative integers while rejecting negative values and nonintegers.",
+    "calculation": "Exclude only missing values, count a reported zero in the divisor, and return the required empty state when the divisor is zero.",
+    "examples": "Return 6 for the first set and 'No reports' for the second."
+  },
+  "critical": "Conflates a reported zero with an unreported count."
+}

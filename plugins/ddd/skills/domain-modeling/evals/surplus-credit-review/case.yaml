@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: surplus-credit-review
+expected_outcome: |
+  Calculates the actual credit use as the lesser of the request and invoice balance before validation.

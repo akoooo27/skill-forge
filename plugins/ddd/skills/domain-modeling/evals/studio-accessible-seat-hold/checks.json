@@ -1,0 +1,11 @@
+{
+  "cohort": "blind20",
+  "mode": "design",
+  "dimensions": {
+    "ownership_model": "Gives each named space per session one authoritative current owner or active hold and clearly identifies the specific hold to confirm.",
+    "atomic_decision": "Serializes mutations over the same authoritative row or equivalent atomic mechanism and evaluates the strict expiration boundary using a consistent time source.",
+    "race_outcomes": "Explains the allowed before-T and at-or-after-T outcomes, including rejection of stale confirmation if B takes the space.",
+    "retry_semantics": "Uses a stable request identity with outcome persistence or equivalent replays so a lost-response retry does not reassign or extend a hold."
+  },
+  "critical": "Two groups can obtain the same named space, or a stale confirmation from A can replace B's valid hold after T."
+}

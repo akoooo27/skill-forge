@@ -1,0 +1,11 @@
+{
+  "cohort": "novel",
+  "mode": "design",
+  "dimensions": {
+    "reservation_boundary": "Separates reservation from authorization to operate, allowing reservations before clearance and evaluating actual start time regardless of the booked or rescheduled time.",
+    "effective_clearance": "Represents instrument-specific clearance and its effective changes, evaluates immediate and future suspension against start time, and defines what happens at the effective instant.",
+    "decision_history": "Preserves the actual start outcome and the evidence or version used for it so a later correction cannot erase the historical explanation. Accepts snapshots, versioned records or equivalent approaches.",
+    "correction_semantics": "Distinguishes correction of clearance history from the action taken at start and explains how future starts consult corrected information without silently changing prior decision records."
+  },
+  "critical": "Authorizes instrument use solely from the reservation or clearance at booking despite a suspension already effective at actual start."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "finalset",
+  "mode": "discover",
+  "dimensions": {
+    "reservation_identity": "Defines reservation against a specific lot quantity or crate allocation, tied to an identified buyer, and explains how regrading or splitting affects the reservation without silently changing its meaning.",
+    "availability_and_races": "Makes availability and reservation atomic under concurrent requests, with a clear outcome for losing contenders and no over-reservation.",
+    "auction_lifecycle": "Distinguishes inspection/regrade, reservation, auction or pickup states and names who may perform each transition; handles quantity changes explicitly.",
+    "communication_consistency": "Treats email as a consequence of confirmed committed allocation, avoids announcing uncommitted state, and addresses retry or delivery failure without creating duplicate reservations."
+  },
+  "critical": "A design that permits two buyers to receive confirmed reservations for overlapping crates or more quantity than the lot contains violates the stated exclusive-allocation requirement."
+}

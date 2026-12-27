@@ -1,0 +1,11 @@
+{
+  "cohort": "blind28",
+  "mode": "discover",
+  "dimensions": {
+    "meaning_split": "Distinguishes agreement effectivity, physical valve position, and actual water availability for reporting.",
+    "authority": "Respects the stated source authorities, routes metric interpretation to compliance, and identifies who needs to agree to the portal promise.",
+    "time": "Uses concrete cases that test differing meanings, a bypass, or the difference between effective dates and record times.",
+    "decision_path": "Names unresolved policy questions and avoids presenting a speculative portal definition as settled."
+  },
+  "critical": "Sets one universal active flag and treats any single department\u2019s value as authoritative for the other meanings."
+}

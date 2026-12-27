@@ -1,0 +1,11 @@
+{
+  "cohort": "blind30",
+  "mode": "design",
+  "dimensions": {
+    "boundary": "Uses the existing Berth Week inventory row or equivalent atomic boundary for holds, cancellation, and confirmation, with at most one booking.",
+    "authority": "Checks the current unique hold token and database-clock deadline atomically, matches cancellation to the current active hold, and preserves confirmed bookings.",
+    "replay": "Persists the booking and confirmation outcome atomically, returns the existing outcome for the same customer and request, and guards against mismatched token or identity reuse.",
+    "interleavings": "Explains that the former token cannot confirm after expiry or subsequent holds, and shows why post-commit timeout produces the same booking on retry."
+  },
+  "critical": "Allows a late confirmation using the previous hold token to consume a newly held berth, or allows duplicate bookings after a timeout."
+}

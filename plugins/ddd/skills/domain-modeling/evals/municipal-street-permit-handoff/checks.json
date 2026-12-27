@@ -1,0 +1,11 @@
+{
+  "cohort": "adversary",
+  "mode": "design",
+  "dimensions": {
+    "ownership_and_authority": "Gives each department owned decisions/responsibilities and makes clear who can issue, block, or revoke the final usable permit; equivalent bounded-context or aggregate designs count.",
+    "revision_binding": "Binds submissions and departmental decisions to an immutable plan revision or equivalent version identity, and defines what a new revision invalidates or reopens.",
+    "expiry_and_readiness": "Represents time-limited prerequisites such as utility mark-out expiry and derives usability from current valid prerequisites rather than a stale terminal status.",
+    "handoffs_and_recovery": "Explains cross-owner handoffs, partial progress, applicant changes, and re-review/retry behavior without requiring a single shared transaction across departments."
+  },
+  "critical": "Uses one shared mutable permit status with no ownership or revision linkage, allowing stale approvals or expired utility checks to authorize work on a changed plan."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind20",
+  "mode": "refactor",
+  "dimensions": {
+    "meter_partition": "Uses existing installation history to partition the period and uses each installation's own start and ending readings, including both sides of replacements.",
+    "calculation": "Sums nonnegative per-installation deltas and calculates 100 for the supplied example.",
+    "exception_path": "Reports missing required bounds and decreasing counters to metering staff without silent clamping, inference, or partial billing.",
+    "refactor_scope": "Leaves correction and tariff logic outside the calculation and handles periods with zero, one, or multiple replacements by the same rule."
+  },
+  "critical": "The refactor subtracts readings from different meter installations or emits a billable partial total when any installation lacks a required reading."
+}

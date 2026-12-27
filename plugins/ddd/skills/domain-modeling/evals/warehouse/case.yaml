@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: warehouse
+expected_outcome: |
+  Serialize on warehouse and SKU at the store including competing writers.

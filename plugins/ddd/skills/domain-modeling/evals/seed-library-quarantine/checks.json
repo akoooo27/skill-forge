@@ -1,0 +1,11 @@
+{
+  "cohort": "blind15",
+  "mode": "review",
+  "dimensions": {
+    "race": "Explains how read-check-write can oversell or apply a stale hold decision.",
+    "write_guard": "Uses a single conditional decrement or an equivalent row-lock transaction that checks hold and quantity against the current row.",
+    "quantity": "Requires a positive handout quantity and preserves the nonnegative-stock guarantee.",
+    "result": "Uses the guarded write outcome to distinguish success from an unavailable handout."
+  },
+  "critical": "Keeps an unguarded decrement based on a stale read and presents it as safe."
+}

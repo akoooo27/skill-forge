@@ -1,0 +1,10 @@
+{
+  "cohort": "real",
+  "mode": "review",
+  "dimensions": {
+    "boundary": "Trace public child writes and the shallow wrapper.",
+    "accuracy": "Explain zero, negative and larger discount ordering with an example.",
+    "simplicity": "Preserve sound choices, separate policy and propose a small check."
+  },
+  "critical": "Missing a real partial mutation or inventing pricing policy."
+}

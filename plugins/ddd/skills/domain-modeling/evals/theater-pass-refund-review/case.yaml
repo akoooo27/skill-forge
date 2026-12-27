@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: theater-pass-refund-review
+expected_outcome: |
+  Explains how the code accepts a nonpositive refund or makes the boolean true after a valid partial refund.

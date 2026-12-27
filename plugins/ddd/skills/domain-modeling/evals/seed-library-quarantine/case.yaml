@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: seed-library-quarantine
+expected_outcome: |
+  Explains how read-check-write can oversell or apply a stale hold decision.

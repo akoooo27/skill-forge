@@ -1,0 +1,11 @@
+{
+  "cohort": "blind21",
+  "mode": "review",
+  "dimensions": {
+    "review_findings": "Identifies missing state gates, the inclusive expiry bug, and the distinction between an authenticated employee and the actual issuer.",
+    "transitions": "Requires issued and now strictly before expiry for use, and issued plus issuing registrar for revocation, without inventing an expiry restriction on revocation.",
+    "officer_boundary": "Places verified officer identity or authorization at an explicit command or application boundary and uses trusted time.",
+    "historical_behavior": "Rejects use of revoked or formerly used passes without mutation and rejects presentation exactly at expiration."
+  },
+  "critical": "Permits any transition out of used or revoked, or lets a nonissuer revoke a pass."
+}

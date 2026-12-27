@@ -1,0 +1,11 @@
+{
+  "cohort": "blind32",
+  "mode": "review",
+  "dimensions": {
+    "concepts": "Explain the distinct roles of proposed cumulative total, cumulative disbursement, and remaining balance.",
+    "invariant": "Reject a proposed total below cumulative disbursement and allow equality.",
+    "mutation": "Assign the proposed total directly after validation, leaving actual disbursement intact.",
+    "scenarios": "Accept 80_000 with 20_000 remaining, reject 50_000 leaving the original award as-is, and accept 60_000 with zero remaining."
+  },
+  "critical": "Allows a successful amendment whose approved total ends up below the amount already disbursed."
+}

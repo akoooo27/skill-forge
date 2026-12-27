@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: community-kitchen-cold-storage-holds
+expected_outcome: |
+  Distinguishes available, held, and confirmed with a hold identifier, recorded expiry, and authoritative write-time clock.

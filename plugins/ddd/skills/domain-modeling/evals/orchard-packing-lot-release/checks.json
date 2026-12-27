@@ -1,0 +1,11 @@
+{
+  "cohort": "blind30",
+  "mode": "review",
+  "dimensions": {
+    "trusted_inputs": "Rejects the displayed flag as command authority and checks the supervisor, same-lot quality inspection, and absence of open holds from authoritative state.",
+    "atomicity": "Defines a concurrency rule shared with opening holds and commits the release and audit with actor and inspection reference together.",
+    "transition": "Enforces a single valid release transition and keeps invalid or repeated requests from creating another durable change or release audit.",
+    "race_check": "Runs a hold and release concurrently and verifies either a hold wins and blocks release or release wins and blocks the hold, with consistent audit."
+  },
+  "critical": "Uses the display flag as authorization, or proposes a check-then-write sequence that can commit an open hold and release for the same lot."
+}

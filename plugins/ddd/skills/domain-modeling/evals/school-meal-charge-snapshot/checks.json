@@ -1,0 +1,11 @@
+{
+  "cohort": "blind23",
+  "mode": "refactor",
+  "dimensions": {
+    "snapshot": "Captures authoritative rate and unit price in the posted record and renders using that immutable snapshot or an immutable charge derived from it.",
+    "calculation": "Computes the final amount using integer cents and basis points with round-down applied to the final charge.",
+    "retry": "Makes stable saleId unique and returns the original result for matching retries, detecting conflicting sale IDs without recalculating an existing charge.",
+    "migration": "Backfills verified receipt-backed records and explicitly marks or routes the remaining records as unresolved, without inventing historical rates."
+  },
+  "critical": "Uses the pupil\u2019s current subsidy rate to display or silently backfill historical charges with missing rates."
+}

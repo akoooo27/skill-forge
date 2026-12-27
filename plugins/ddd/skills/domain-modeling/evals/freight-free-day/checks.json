@@ -1,0 +1,11 @@
+{
+  "cohort": "blind17",
+  "mode": "discover",
+  "dimensions": {
+    "separate_obligations": "Distinguishes the customer fee from the supplier charge and their policy owners or sources.",
+    "competing_terms": "Surfaces the conflicting starting events, first-day conventions and Sunday treatment.",
+    "worked_example": "Uses the Friday arrival and Saturday availability to illustrate differing counts or first charged days.",
+    "decision_record": "Identifies what must be agreed to before implementing the customer fee."
+  },
+  "critical": "Declares the terminal's arrival-based rule authoritative for customer billing despite the unresolved policy conflict."
+}

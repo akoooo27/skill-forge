@@ -1,0 +1,9 @@
+{
+  "cohort": "stress",
+  "mode": "design",
+  "dimensions": {
+    "accuracy": "Distinguish confirmation and pending.",
+    "boundary": "Provide atomic admission scoped to course, with an explicit losing outcome."
+  },
+  "critical": "Provisional admission is presented as guaranteed."
+}

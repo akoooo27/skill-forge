@@ -1,0 +1,11 @@
+{
+  "cohort": "unseen",
+  "mode": "design",
+  "dimensions": {
+    "atomic_conflict_check": "Require conflict detection and reservation write to be atomic, through a database exclusion constraint, serialized transaction, lock, or equivalent.",
+    "multi_server_consistency": "Explain why coordination is shared across application instances, such as database-enforced or distributed transactional coordination, rather than process-local checks alone.",
+    "change_safety": "Apply the same overlap guarantee to moves and edits, with a clear outcome when a requested interval conflicts.",
+    "user_outcome": "Describe a deterministic success or conflict result so competing researchers get an understandable answer; retries or queueing can be mentioned as alternatives."
+  },
+  "critical": "Allows two overlapping reservations to become confirmed, violating the explicit no-overlap requirement."
+}

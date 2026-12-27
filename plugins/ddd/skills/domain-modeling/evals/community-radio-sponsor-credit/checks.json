@@ -1,0 +1,11 @@
+{
+  "cohort": "blind36",
+  "mode": "refactor",
+  "dimensions": {
+    "time_and_price": "Use the strict UTC threshold and the original booked price.",
+    "durable_facts": "Preserve original booking facts and store the terminal cancellation result separately.",
+    "duplicate_requests": "Ensure one result and at most one local credit under retries and racing cancellations, with an atomic write.",
+    "historical_reads": "Use the existing ledger for previously issued credits and explain how missing historic booking facts or outcomes remain identifiable without fabrication."
+  },
+  "critical": "Allows retries or concurrent cancellations to issue a second ledger credit for a single booking."
+}

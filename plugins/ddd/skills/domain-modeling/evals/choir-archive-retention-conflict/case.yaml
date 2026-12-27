@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: choir-archive-retention-conflict
+expected_outcome: |
+  Separates each expert's claims, experience, and uncertainty, and surfaces the ledger-card contradictions without collapsing them.

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind32",
+  "mode": "design",
+  "dimensions": {
+    "boundary": "Treat a locker and its active assignment as a single consistency boundary while retaining distinct historical assignment identities.",
+    "contention": "Use a concrete database-enforced exclusivity mechanism or serialized guarded write with stated losing behavior.",
+    "return_guard": "End only the matching active assignment using its ID and locker ID in the atomic state transition.",
+    "audit": "Record the original end time once, preserve history, and show that the delayed duplicate does not affect assignment B."
+  },
+  "critical": "Clears the current locker occupant using locker ID alone when handling an old return."
+}

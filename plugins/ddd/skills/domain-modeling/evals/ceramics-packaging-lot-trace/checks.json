@@ -1,0 +1,11 @@
+{
+  "cohort": "blind34",
+  "mode": "review",
+  "dimensions": {
+    "validate_and_total": "Reject nonpositive and noninteger inputs, consolidate repeat lot lines, and check the resulting per-lot quantities against available inventory.",
+    "traceability": "Store carton contents as per-lot quantities that exactly match the inventory decrements; illustrate the original overwrite bug.",
+    "atomic_failure": "Put all decrements and carton insertion in one transaction, rolling back any failure including a failed insert after decrements.",
+    "concurrent_invariant": "Use row locking, conditional updates, or another stated database guarantee that prevents simultaneous packs from overdrawn lot balances."
+  },
+  "critical": "Leaves a saved lot decrement behind when a later lot check or carton insert fails."
+}

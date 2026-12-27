@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: seed-library-collection-commitments
+expected_outcome: |
+  Keeps physical on-hand unchanged on placement and cancellation and computes availability by subtracting remaining commitments.

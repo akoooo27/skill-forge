@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: shared-lab-instrument
+expected_outcome: |
+  Require conflict detection and reservation write to be atomic, through a database exclusion constraint, serialized transaction, lock, or equivalent.

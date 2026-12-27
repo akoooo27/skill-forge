@@ -1,0 +1,11 @@
+{
+  "cohort": "blind31",
+  "mode": "refactor",
+  "dimensions": {
+    "window_membership": "Filters by exact territory and unrevoked status and applies start-inclusive, end-exclusive membership.",
+    "continuous_coverage": "Finds the right end of the currently covering continuous span, extending through touching or overlapping valid grants and stopping at the first gap.",
+    "empty_or_denied": "Handles no matching grants and returns no access-loss instant when access is currently denied.",
+    "grant_identity": "Keeps original grant identities and revocation semantics, deriving any merged coverage for evaluation."
+  },
+  "critical": "Extends current access across a gap or lets a revoked grant contribute to access."
+}

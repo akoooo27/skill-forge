@@ -1,0 +1,11 @@
+{
+  "cohort": "independent",
+  "mode": "discover",
+  "dimensions": {
+    "policy_gaps": "Identifies consequential unresolved amendment and editing permissions.",
+    "ownership_boundary": "Makes applicant and staff responsibilities explicit in the sketch.",
+    "assumption_handling": "Marks assumptions instead of presenting missing policy as fact.",
+    "change_traceability": "Explains how edits or amendments can be attributed and understood."
+  },
+  "critical": "Silently granting staff permission to change applicant answers contradicts the prompt\u2019s explicit lack of that policy."
+}

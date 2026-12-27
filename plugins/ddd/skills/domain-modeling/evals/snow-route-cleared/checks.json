@@ -1,0 +1,11 @@
+{
+  "cohort": "blind25",
+  "mode": "discover",
+  "dimensions": {
+    "distinct_facts": "Separates driver completion and coverage, dispatch eligibility, public passability, and invoice acceptance.",
+    "grain_discovery": "Investigates pass versus segment and cross-district examples before selecting acceptance granularity.",
+    "authority_evidence": "Identifies who owns each decision and seeks an actual contract clause and representative contested service records.",
+    "provisional_progress": "Gives workable provisional vocabulary and describes what can proceed without fixing disputed acceptance policy."
+  },
+  "critical": "Makes a driver\u2019s Cleared action automatically mark the street passable and authorize invoicing."
+}

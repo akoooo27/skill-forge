@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tool-library-overdue-renewal
+expected_outcome: |
+  Requires an open loan, now strictly before due_at, and zero prior renewals.

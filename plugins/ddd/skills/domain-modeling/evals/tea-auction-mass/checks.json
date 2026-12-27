@@ -1,0 +1,11 @@
+{
+  "cohort": "blind21",
+  "mode": "refactor",
+  "dimensions": {
+    "unit_boundary": "Converts explicit input units to a common exact representation and checks accepted precision and input constraints.",
+    "pricing_rule": "Subtracts once in common units, converts net to kilograms for the tariff, uses exact arithmetic and rounds the final currency once half-up.",
+    "legacy_adapter": "Interprets the existing integer columns as grams and routes them through the same domain calculation.",
+    "worked_example": "Obtains 1.211 kg net and 9.08 after applying the stated tariff and rounding."
+  },
+  "critical": "Applies the tariff to unnormalized input values, yielding materially wrong prices for mixed-unit readings."
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: wholesale-reorder-label
+expected_outcome: |
+  Adds only an optional threshold to the existing SKU data for this feature and gives set and clear semantics.

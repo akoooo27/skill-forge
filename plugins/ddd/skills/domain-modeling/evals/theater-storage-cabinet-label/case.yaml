@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: theater-storage-cabinet-label
+expected_outcome: |
+  Reads the label of the currently assigned cabinet by ID and exposes it as optional display data.

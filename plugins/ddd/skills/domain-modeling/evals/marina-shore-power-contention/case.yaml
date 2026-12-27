@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: marina-shore-power-contention
+expected_outcome: |
+  Enforce slot capacity at the shared database write boundary under concurrent requests.

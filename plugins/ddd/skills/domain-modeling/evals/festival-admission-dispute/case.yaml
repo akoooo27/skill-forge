@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: festival-admission-dispute
+expected_outcome: |
+  Separates code acceptance, actual passage, temporary access, and sponsor reimbursement eligibility.

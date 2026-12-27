@@ -1,0 +1,11 @@
+{
+  "cohort": "blind22",
+  "mode": "design",
+  "dimensions": {
+    "durable_intent": "Persists the archive request, stable submission key and immutable submitted payload before external dispatch, with recoverable work scheduling.",
+    "uncertain_state": "Represents timeout and temporarily missing lookup as awaiting confirmation, with status visible to operators.",
+    "safe_recovery": "Repeats creation only with the original key and identical payload or obtains confirmation by lookup, then records the stable remote job ID.",
+    "crash_walkthrough": "Explains how a replacement worker discovers unfinished work, reaches the original lab job, and durably confirms it without creating another."
+  },
+  "critical": "Generates a new submission key after a timeout or a temporarily missing lookup, allowing creation of a second lab job."
+}

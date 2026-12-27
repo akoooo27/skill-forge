@@ -1,0 +1,11 @@
+{
+  "cohort": "blind12",
+  "mode": "review",
+  "dimensions": {
+    "approval_identity": "Binds approval to the specific immutable estimate revision the customer saw.",
+    "freshness": "Rejects stale approval when the selected current revision changes, including approval originating from an older screen.",
+    "atomic_start": "Makes current-revision validation and transition atomic relative to estimate edits.",
+    "entry_points": "Enforces the rule in the shared start operation and preserves approval evidence."
+  },
+  "critical": "Allows work to start on a revised estimate using a boolean approval from an earlier revision."
+}

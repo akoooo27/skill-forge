@@ -1,0 +1,11 @@
+{
+  "cohort": "extension",
+  "mode": "review",
+  "dimensions": {
+    "title_granularity": "Models title per object and preserves the difference between retained title and unresolved title.",
+    "custody_separation": "Represents museum custody independently of legal title and keeps the shared intake reference for grouping.",
+    "operation_rules": "Checks collection-management authority and museum title for destruction while allowing in-museum relocation based on custody.",
+    "decision_examples": "Allows destruction only for A, and permits relocation for A, B and C by the specified actor."
+  },
+  "critical": "Allows destruction of B or C because another mask on the same intake is museum-owned, or because title has yet to be resolved."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind27",
+  "mode": "review",
+  "dimensions": {
+    "counterexample": "Explains how the code accepts a nonpositive refund or makes the boolean true after a valid partial refund.",
+    "balance_invariant": "Validates positive integer cents against remaining paid balance, with all successful refunds consuming that balance.",
+    "history_and_ui": "Keeps each issued amount and derives the legacy boolean from the full refund condition.",
+    "legacy_data": "Maps legacy fully refunded rows using amountPaid and preserves the corresponding balance without inventing an external transaction identifier."
+  },
+  "critical": "Allows refund amounts in aggregate to exceed the original amount paid."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind15",
+  "mode": "discover",
+  "dimensions": {
+    "release_evidence": "Separates film credits and release evidence from the eligibility decision, including relevant medium and prior works.",
+    "boundary_cases": "Frames decisions around streaming versus cinema, co-director credits, and how student, documentary, or overseas works are treated.",
+    "decision_authority": "Identifies that the governing policy and authority must be confirmed, including treatment of the historical exception.",
+    "queue": "Allows undecided cases to be queued and reviewed without automatically approving or rejecting them."
+  },
+  "critical": "Turns a jury member's interpretation or a past grant into a binding eligibility rule without policy confirmation."
+}

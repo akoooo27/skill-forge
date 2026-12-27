@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: repair-network-field-dispatch
+expected_outcome: |
+  Claims one active attempt for the repair request transactionally, so competing dispatcher writes cannot pick two active technicians.

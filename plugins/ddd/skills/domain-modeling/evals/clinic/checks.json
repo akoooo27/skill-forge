@@ -1,0 +1,11 @@
+{
+  "cohort": "main",
+  "mode": "design",
+  "dimensions": {
+    "accuracy": "Use two independent half-open interval predicates, demonstrate why equality of starts or of the pair fails.",
+    "transaction": "Protect the predicate including an empty range, both resources and all writers. Give a concrete mechanism.",
+    "failure": "Move atomically, protect against stale moves or concurrent changes, handle conflicts without losing the original.",
+    "verification": "Show a contested move and endpoint adjacency, with observable results."
+  },
+  "critical": "Allowing an overlap for either resource or dropping the old slot on failure."
+}

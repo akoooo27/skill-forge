@@ -1,0 +1,11 @@
+{
+  "cohort": "unseen",
+  "mode": "discover",
+  "dimensions": {
+    "uncertain_commit": "Treat the timeout as an unknown outcome and check the authoritative inventory/order state before blindly repeating or undoing the reservation.",
+    "idempotent_recovery": "Use a stable checkout/order key or equivalent to safely retry or reconcile reservation and payment operations.",
+    "compensation_path": "Describe a concrete path to capture the valid order or void/refund the charge when inventory cannot be secured, with alternatives acceptable.",
+    "customer_clarity": "Recommend a truthful pending/reconciled customer status and a way to prevent or resolve the duplicate checkout attempt."
+  },
+  "critical": "Advises charging the customer while knowingly leaving the order failed with no reservation, fulfillment, or refund outcome."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind15",
+  "mode": "design",
+  "dimensions": {
+    "card_shape": "Models a pastry with a current collection of ingredient lines and captures the three stated line properties.",
+    "validation": "Validates positive decimal quantities and supported units for submitted lines.",
+    "atomic_save": "Presents the new card as one save, so an invalid line cannot leave partially replaced contents.",
+    "scope": "Keeps the implementation focused on a current card and whole-card editing."
+  },
+  "critical": "Allows partial replacement when any submitted line is invalid."
+}

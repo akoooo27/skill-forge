@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: district-water-service
+expected_outcome: |
+  Distinguishes agreement effectivity, physical valve position, and actual water availability for reporting.

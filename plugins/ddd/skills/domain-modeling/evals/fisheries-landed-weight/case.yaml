@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: fisheries-landed-weight
+expected_outcome: |
+  Distinguishes deck estimate, verified dock weight, and filed whole-weight equivalent in terms operators can recognize.

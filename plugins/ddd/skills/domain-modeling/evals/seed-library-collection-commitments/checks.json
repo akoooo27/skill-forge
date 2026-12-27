@@ -1,0 +1,11 @@
+{
+  "cohort": "blind31",
+  "mode": "review",
+  "dimensions": {
+    "stock_and_availability": "Keeps physical on-hand unchanged on placement and cancellation and computes availability by subtracting remaining commitments.",
+    "collection_transition": "Collects only against an existing hold up to its remainder, reduces both on-hand and remainder, and clears fully collected holds.",
+    "command_validation": "Rejects duplicate hold IDs and invalid quantities without mutation and handles absent holds without mutation.",
+    "model_scope": "Keeps branch-variety stock and hold updates together and identifies the current double decrement or loss of remaining promise."
+  },
+  "critical": "Allows collection beyond a hold's remaining quantity or reduces physical on-hand both at hold placement and at collection."
+}

@@ -1,0 +1,11 @@
+{
+  "cohort": "blind11",
+  "mode": "design",
+  "dimensions": {
+    "continuous_identity": "Reopening retains the original report identity and distinguishes the separate-outage path.",
+    "current_status": "Makes valid fixed-to-open and open-to-fixed transitions explicit and includes reopened reports in the open list.",
+    "ordered_history": "Retains all fix and reopen actions with actors and a reliable order, including multiple cycles.",
+    "consistent_update": "Keeps the latest state and recorded actions consistent through a single source of truth or a coordinated write."
+  },
+  "critical": "Reopening erases who marked the report fixed or creates a second report for the same unresolved outage."
+}

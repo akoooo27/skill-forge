@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: food-pantry-pickup
+expected_outcome: |
+  Makes the quantity check and whole-claim confirmation atomic across concurrent claims and stock reductions.

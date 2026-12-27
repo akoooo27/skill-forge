@@ -1,0 +1,1 @@
+A clinic never allows overlaps for either the clinician or the treatment room. Slots have arbitrary minute lengths, back-to-back is valid. Reception may reschedule an appointment while a second user books the new room. Our unique key is (doctor, room, start). How should we handle this on one relational store? A failed move must leave the old slot intact.

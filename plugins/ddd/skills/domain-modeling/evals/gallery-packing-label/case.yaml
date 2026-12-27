@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: gallery-packing-label
+expected_outcome: |
+  Proposes a small shared renderer, formatter, or projection appropriate to two consumers and explains why it fits.

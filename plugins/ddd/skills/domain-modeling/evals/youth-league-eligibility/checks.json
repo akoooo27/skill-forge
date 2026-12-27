@@ -1,0 +1,11 @@
+{
+  "cohort": "verification",
+  "mode": "design",
+  "dimensions": {
+    "match_date_rule": "Uses the division rule effective on the match date, including when rerunning an old match's check.",
+    "original_inputs": "Can recover the birth date and rule actually used for the original decision after either changes in storage.",
+    "corrected_recheck": "Evaluates the same match using the corrected birth date and preserves the original decision independently.",
+    "decision_explanation": "Lets staff associate the decision and applicable rule with the player and match and explain the outcome to an appeals committee."
+  },
+  "critical": "Correcting a birth date changes or erases the record of why the player was originally cleared or blocked."
+}
