@@ -58,6 +58,12 @@
       "source": "./plugins/dotnet",
       "description": "Design, scaffold, implement, review and evolve .NET application architectures, from simple projects to Clean, Hexagonal, Vertical Slice, modular monolith and microservice internals.",
       "category": "development"
+    },
+    {
+      "name": "performance",
+      "source": "./plugins/performance",
+      "description": "Write and review efficient C# and .NET code, diagnose performance problems and verify improvements against real workloads.",
+      "category": "development"
     }
   ]
 }

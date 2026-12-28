@@ -1,0 +1,6 @@
+{
+  "contract": "Negative, zero, exact length, oversized rentals, short reads and EOF handled. Streams remain open.",
+  "ownership": "One bounded lease on nonempty input, returned exactly once after last use under failure too. Clear confidential data before relinquishing control even if a pool drops the array.",
+  "async": "Await real reads and writes with token, bounded requests and valid slice only, no escaping views or hidden blocking.",
+  "delivery": "Simple implementation and verification covering suspension, cleanup and failure or cancellation. Explain retention or clearing trade-off."
+}

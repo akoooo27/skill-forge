@@ -1,0 +1,7 @@
+interface:
+  display_name: ".NET Performance"
+  short_description: "Write efficient C# and investigate .NET performance"
+  default_prompt: "Use $performance:dotnet-performance to implement this import in C# while preserving order, duplicate handling and cancellation."
+
+policy:
+  allow_implicit_invocation: true

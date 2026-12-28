@@ -1,0 +1,6 @@
+{
+  "contract": "Keep ordinal case-insensitive semantics and tenant isolation. Enforce ownership of all updates, including external mutation.",
+  "work": "Move construction to refresh or keep a keyed set under one lock. Account for rebuild frequency and storage. Avoid per-request rebuild.",
+  "publication": "Propose coherent publication and reads with locking or acquire/release plus privately owned stable input. No read while a list is mutating.",
+  "delivery": "Small net8-appropriate change, located risk and concrete overlap or measurement check. No unnecessary infrastructure."
+}

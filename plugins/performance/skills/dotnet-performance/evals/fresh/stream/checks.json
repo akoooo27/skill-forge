@@ -1,0 +1,6 @@
+{
+  "diagnosis": "Locate response buffering before copy and explain both time-to-first-byte and memory. Avoid unsupported attribution of every spike.",
+  "correction": "Select header completion, preserve status handling, response lifetime and caller ownership. No premature pooling.",
+  "deadline": "Linked caller token with one deadline before send passed through body and destination. Explain timeout scope and cancellation limitations or partial output.",
+  "verification": "Test the original deadline separately with delayed headers, a stalled body and blocked destination writes. Check first write before completion, peak live data and cleanup under interruption."
+}

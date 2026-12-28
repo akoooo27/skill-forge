@@ -1,0 +1,1 @@
+Our net11 C# pricing job spends most of its CPU in Prices.Quote. Each call gets two arrays of up to 70,000 entries, unsorted with frequent duplicates. Improve this method in Answer.cs only. Keep all observable results, including missing rates, the tie rule, order, and matching of null codes. Entries themselves are never null. Briefly explain the trade-off and how to verify it.

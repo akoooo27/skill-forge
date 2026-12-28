@@ -1,0 +1,1 @@
+Read-only. Can we ship the new .NET lookup based on this BenchmarkDotNet result? The candidate reports 30 ns vs 340 ns and 0 B/op. The API gets a new tenant list per request, then resolves one to four keys. We have an endpoint p99 target. Review the design and give a compact, reproducible way to decide.

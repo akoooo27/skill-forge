@@ -1,0 +1,6 @@
+{
+  "correctness": "Challenge ability to run on duplicate keys and cover first-match, missing and relevant equality/null behavior.",
+  "boundary": "Include index construction per request, return consumed results and use realistic key counts, sizes, positions, misses and duplicates.",
+  "measurement": "Matched Release environment, warmup, repetition, variation and allocation diagnostic with limits. No invented certainty.",
+  "impact": "Separate micro and service effects. Specific tail, throughput, errors and resource check at matching offered load with a shipping rule."
+}

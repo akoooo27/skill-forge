@@ -1,0 +1,1 @@
+Review only, no edits. A teammate wants to parallelize the query, use a FrozenSet and replace LINQ because this must sort and allocate an array on every call. Should we? This net9 C# job runs once a day on at most eight immutable items. Lower rank wins, including the first occurrence on ties. It meets its budget. Keep the review short.

@@ -32,7 +32,8 @@ CODEX = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")).resolve()
 DESCRIPTIONS = os.environ.get("BENCH_DESCRIPTIONS") == "1"
 INSTALLED = os.environ.get("BENCH_INSTALLED") == "1"
 DISCOVERY_PROJECT = os.environ.get("BENCH_DISCOVERY_PROJECT") == "1"
-PLUGIN_SKILL = CODEX / "plugins/cache/skill-forge/dotnet/1.0.0/skills" / SKILL.name
+PLUGIN_VERSION = json.loads((SKILL.parents[1] / ".codex-plugin/plugin.json").read_text())["version"]
+PLUGIN_SKILL = CODEX / "plugins/cache/skill-forge/dotnet" / PLUGIN_VERSION / "skills" / SKILL.name
 NAME = ("dotnet:" if INSTALLED else "") + SKILL.name
 
 

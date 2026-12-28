@@ -1,0 +1,1 @@
+Read-only C# review on net8. Rebuilding the deny list on every checkout uses substantial CPU. We update the list every few hours and currently its owner mutates the same list on a timer while requests read it. A tenant must never see another tenant's data, and a completed update must apply to new requests. What is the smallest effective fix? No framework upgrades.

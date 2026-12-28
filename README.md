@@ -36,16 +36,19 @@
 | 🔌 | **[api](plugins/api/skills/geewax-api-design/SKILL.md)** | Design endpoints, DTOs and `.proto` services, or review an API diff with breaking changes first. | Geewax, *API Design Patterns* |
 | 🏗️ | **[architecture](plugins/architecture/skills/system-design/SKILL.md)** | Design a system, review production risks or plan a migration against workload, cost and team constraints. | Newman, *Building Microservices* · Xu, *System Design Interview* · Richards & Ford, *Fundamentals of Software Architecture* |
 | 🧱 | **[dotnet](plugins/dotnet/skills/application-architecture/SKILL.md)** | Design, scaffold, implement, review and evolve the internal architecture of .NET applications. | Xu, *System Design Interview*, 2nd ed. · Newman, *Building Microservices*, 2nd ed. · Richards & Ford, *Fundamentals of Software Architecture* · [Bogard, Vertical Slice Architecture](https://www.jimmybogard.com/vertical-slice-architecture/) · [Grzybek, Modular Monolith with DDD](https://github.com/kgrzybek/modular-monolith-with-ddd) |
+| ⚡ | **[performance](plugins/performance/skills/dotnet-performance/SKILL.md)** | Write efficient C#, diagnose CPU, memory and latency problems, and check performance claims. | Watson, *Writing High-Performance .NET Code* · Akinshin, *Pro .NET Benchmarking* · Kokosa, Nasarre & Gosse, *Pro .NET Memory Management* · [.NET 9–11 evidence](plugins/performance/skills/dotnet-performance/references/source-map.md) |
 | 📨 | **[messaging](plugins/messaging/skills/wolverinefx/SKILL.md)** | Add Wolverine to .NET, diagnose delivery failures and plan safe recovery. | [Wolverine documentation](https://wolverinefx.net/) · [NuGet packages](https://www.nuget.org/packages/WolverineFx) |
 | 🗄️ | **[persistence](plugins/persistence/skills/efcore-data-access/SKILL.md)** | Map models, inspect EF Core queries, verify competing writes and review schema changes. | Gorman, *Practical Entity Framework Core 10* · Smith, *Entity Framework Core in Action* · Winand, *SQL Performance Explained* |
 | 🧭 | **[ddd](plugins/ddd/skills/domain-modeling/SKILL.md)** | Discover business rules, choose a model and protect it against invalid or concurrent changes. | Khononov, *Learning Domain-Driven Design* · Nesteruk, *Design Patterns in .NET 6* |
 | ✍️ | **[prompting](plugins/prompting/skills/prompt-forge/SKILL.md)** | Turn a rough idea dump into a structured, ready-to-paste prompt. | [promptingguide.ai](https://www.promptingguide.ai) |
 
-Each of the nine plugins holds one skill. Seven draw on books and include source maps. Persistence separates book guidance from measured provider behavior. The testing, design, API, messaging and .NET application architecture skills target .NET and C# projects and were tested on .NET 11. The WolverineFx [source map](plugins/messaging/skills/wolverinefx/references/sources.md) connects the guidance to documentation, release code and runtime checks. Architecture and DDD work across stacks and include optional .NET guidance.
+Each of the ten plugins holds one skill. Eight draw on books and include source maps. Persistence separates book guidance from measured provider behavior. The testing, design, API, messaging, performance and .NET application architecture skills target .NET and C# projects and were tested on .NET 11. The WolverineFx [source map](plugins/messaging/skills/wolverinefx/references/sources.md) connects the guidance to documentation, release code and runtime checks. Architecture and DDD work across stacks and include optional .NET guidance.
 
 Choose `dotnet` to organize projects, workflows and dependencies **inside** a .NET application or service. Choose `architecture` for stack-independent decisions about topology, sizing, deployment and cross-service risks. For example, deciding whether to split a service is system design. Keeping a payment provider’s SDK out of its domain assembly is application architecture.
 
 The [.NET source map](plugins/dotnet/skills/application-architecture/references/source-map.md) separates direct evidence from derived guidance. The supplied Xu file is the second edition, and the supplied *Fundamentals* copy lacks several chapter bodies. The [runnable examples](plugins/dotnet/skills/application-architecture/references/examples/Guide.md) use SDK 11. Existing applications can keep their current target.
+
+Choose [performance](plugins/performance/skills/dotnet-performance/SKILL.md) for how code does its work, from a routine parser to a hot production path. The [performance lab](plugins/performance/skills/dotnet-performance/examples/README.md) and [agent evaluation](docs/performance-evaluation.md) are optional. The installed skill works offline and respects the application’s existing target.
 
 ### Use a skill
 
@@ -54,6 +57,10 @@ Describe the task in your own words. Both tools can select a relevant skill auto
 > *"Review this PR's API changes. Will anything break our partners?"*
 >
 > *"This switch on order status keeps growing. Which pattern fits, if any?"*
+>
+> *"Implement a CSV import in C# that totals shipments by supplier in first-seen order."*
+>
+> *"Review this .NET worker’s rising memory use. What would distinguish temporary allocations from retained batches?"*
 >
 > *"Write tests for the discount calculation."*
 >
@@ -80,6 +87,7 @@ To call one by name:
 | `api` | `/api:geewax-api-design` | `$api:geewax-api-design` |
 | `architecture` | `/architecture:system-design` | `$architecture:system-design` |
 | `dotnet` | `/dotnet:application-architecture` | `$dotnet:application-architecture` |
+| `performance` | `/performance:dotnet-performance` | `$performance:dotnet-performance` |
 | `messaging` | `/messaging:wolverinefx` | `$messaging:wolverinefx` |
 | `persistence` | `/persistence:efcore-data-access` | `$persistence:efcore-data-access` |
 | `ddd` | `/ddd:domain-modeling` | `$ddd:domain-modeling` |
@@ -107,6 +115,7 @@ claude plugin install design@skill-forge --scope project
 claude plugin install api@skill-forge --scope project
 claude plugin install architecture@skill-forge --scope project
 claude plugin install dotnet@skill-forge --scope project
+claude plugin install performance@skill-forge --scope project
 claude plugin install messaging@skill-forge --scope project
 claude plugin install persistence@skill-forge --scope project
 claude plugin install ddd@skill-forge --scope project
@@ -124,6 +133,7 @@ codex plugin add design@skill-forge
 codex plugin add api@skill-forge
 codex plugin add architecture@skill-forge
 codex plugin add dotnet@skill-forge
+codex plugin add performance@skill-forge
 codex plugin add messaging@skill-forge
 codex plugin add persistence@skill-forge
 codex plugin add ddd@skill-forge
