@@ -1,0 +1,12 @@
+{
+  "name": "resilience",
+  "version": "1.2.1",
+  "description": "Design, implement, troubleshoot and review outbound HTTP clients in .NET, including safe retries, deadlines, overload protection and recovery after lost responses.",
+  "author": {
+    "name": "akoooo27"
+  },
+  "icon": "./assets/skill-forge-512.png",
+  "skills": [
+    "./skills/"
+  ]
+}

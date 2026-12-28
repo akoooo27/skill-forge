@@ -1,0 +1,4 @@
+interface:
+  display_name: ".NET HTTP Resilience"
+  short_description: "Design safe retries and diagnose HTTP client failures"
+  default_prompt: "Use $resilience:dotnet-http-resilience to review this .NET HTTP client for duplicate effects, deadline overruns and failure recovery."

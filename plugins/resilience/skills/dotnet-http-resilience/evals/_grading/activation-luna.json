@@ -1,0 +1,22 @@
+{
+  "client": "codex",
+  "version": "codex-cli 0.180.0",
+  "model": "gpt-6-luna",
+  "explicit": true,
+  "promptsHash": "5aa67a25b12414c8e2a9df229a216cc6772e6016920bc1face1d4c173d69717d",
+  "entryHash": "da34c7606f8791575926eb4ecbc545515b36ea091cb4ca553bb3d3820e61a30a",
+  "results": {
+    "positive": {
+      "payment": false,
+      "poll": false,
+      "streams": false,
+      "capacity": false
+    },
+    "negative": {
+      "contract": false,
+      "message": false,
+      "inbound": false,
+      "unrelated": false
+    }
+  }
+}

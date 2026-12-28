@@ -1,0 +1,32 @@
+{
+  "mocks": [
+    {
+      "request": { "method": "GET", "url": "http://resilience.invalid/products/42", "nth": 1 },
+      "response": { "statusCode": 503 }
+    },
+    {
+      "request": { "method": "GET", "url": "http://resilience.invalid/products/42" },
+      "response": { "statusCode": 200, "body": { "sku": "42", "name": "Lamp" } }
+    },
+    {
+      "request": { "method": "GET", "url": "http://resilience.invalid/products/99" },
+      "response": { "statusCode": 503 }
+    },
+    {
+      "request": { "method": "HEAD", "url": "http://resilience.invalid/export", "nth": 1 },
+      "response": { "statusCode": 429, "headers": [{ "name": "Retry-After", "value": "1" }] }
+    },
+    {
+      "request": { "method": "HEAD", "url": "http://resilience.invalid/export" },
+      "response": { "statusCode": 200 }
+    },
+    {
+      "request": { "method": "POST", "url": "http://resilience.invalid/charges" },
+      "response": { "statusCode": 503 }
+    },
+    {
+      "request": { "method": "GET", "url": "http://resilience.invalid/stock/1" },
+      "response": { "statusCode": 200, "body": { "quantity": 12 } }
+    }
+  ]
+}

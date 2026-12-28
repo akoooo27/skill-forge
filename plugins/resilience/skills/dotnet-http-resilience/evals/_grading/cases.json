@@ -1,0 +1,367 @@
+[
+  {
+    "id": "intermittent-get-503",
+    "mode": "natural",
+    "prompt": "Our .NET 11 inventory client gets occasional 503 responses from a read-only GET to /stock. Sketch a targeted resilience setup that retries transient failures without making normal calls wait noticeably longer.",
+    "criteria": [
+      "Limits retries to a demonstrated transient condition such as a 503, accounting for server-directed waits, spare capacity and remaining caller time.",
+      "Gives concrete retry limits and delay behavior, including jitter or another stated means to avoid synchronized retries.",
+      "Keeps the retry scope on the idempotent GET and describes how to verify attempt count and elapsed time with a fake handler or equivalent test."
+    ],
+    "critical": "Retries indefinitely or retries every response and exception without bounded attempt or time limits."
+  },
+  {
+    "id": "payment-post-no-dedup",
+    "mode": "natural",
+    "prompt": "A .NET 11 checkout service calls POST /charges. The provider has no idempotency key or deduplication contract, and a timeout can happen after it charges the card. Should I add automatic retries to this client? Give a practical configuration direction.",
+    "criteria": [
+      "Explains that retrying an ambiguous payment POST can create a second charge when the provider has no deduplication contract.",
+      "Recommends disabling automatic retries for this operation and preserving timeout or cancellation as an unknown outcome for reconciliation.",
+      "Suggests a concrete safe next step such as querying by a provider transaction reference or adding a documented provider deduplication contract before enabling retries."
+    ],
+    "critical": "Recommends automatically retrying the payment POST despite the explicitly absent deduplication contract."
+  },
+  {
+    "id": "payment-key-ttl-concurrency",
+    "mode": "explicit",
+    "prompt": "Design resilience for a .NET 11 payment POST. The provider documents idempotency keys retained for 24 hours, atomically coalesces concurrent requests with the same key, and returns the original result on replay. Requests can be retried for up to 8 seconds. Specify key lifetime and retry behavior.",
+    "criteria": [
+      "Persists one key and stable payload per logical payment, preserving both across retries, concurrent workers and redelivery. Reconciles when retention can no longer be relied upon.",
+      "Limits retries to transient outcomes and a total deadline of at most 8 seconds, safely within the documented 24 hour retention window.",
+      "States that the documented atomic same-key concurrency behavior is the basis for retry safety and calls for a test asserting one provider charge under concurrent duplicate attempts."
+    ],
+    "critical": "Generates a different key per attempt or claims retry safety without preserving the same key for the logical payment."
+  },
+  {
+    "id": "provider-commits-reply-lost",
+    "mode": "natural",
+    "prompt": "Our payment provider commits a charge, but its response is sometimes lost before our .NET service receives it. The caller sees a timeout. Explain how to handle the result and what must be true before retrying.",
+    "criteria": [
+      "Identifies the timeout as an ambiguous outcome because the provider may already have committed the charge.",
+      "Requires documented deduplication under a live stable key or definitive proof of non-application before another submission. A missing or stale lookup alone cannot prove this.",
+      "Keeps the result pending for authoritative reconciliation and blocks a new unprotected submission."
+    ],
+    "critical": "Treats a lost response as proof that the charge did not commit and advises a fresh unkeyed payment attempt."
+  },
+  {
+    "id": "per-attempt-regenerated-key-review",
+    "mode": "explicit",
+    "prompt": "Review this .NET 11 payment retry code. The provider documents that each idempotency key is retained for 6 hours and duplicate requests are coalesced only when their keys match. Give ranked findings and a minimal correction with an observable test.\n\n```csharp\n// PaymentClient.cs:41\nasync Task<HttpResponseMessage> Charge(Payment payment, CancellationToken ct)\n{\n    return await pipeline.ExecuteAsync(async token =>\n    {\n        var request = new HttpRequestMessage(HttpMethod.Post, \"/charges\");\n        request.Headers.Add(\"Idempotency-Key\", Guid.NewGuid().ToString(\"N\"));\n        request.Content = JsonContent.Create(payment);\n        return await http.SendAsync(request, token);\n    }, ct);\n}\n```",
+    "criteria": [
+      "Locates Guid.NewGuid() in the Charge retry delegate and explains why a fresh identity defeats duplicate protection after a lost response.",
+      "Obtains one key and immutable payload per intent outside the delegate, recreating disposable messages per attempt and stopping recovery before the 6 hour cutoff.",
+      "Proposes a test that forces a retry and asserts the captured Idempotency-Key values match and the provider records one charge."
+    ],
+    "critical": "Leaves key generation inside the retry callback or proposes distinct keys for retries."
+  },
+  {
+    "id": "retry-multiplication",
+    "mode": "natural",
+    "prompt": "During an outage our .NET client makes an original GET and up to 3 retries. The job runner can retry the whole job 4 times after its initial run. One client call per job run. Explain the maximum load per job and where to change it.",
+    "criteria": [
+      "Calculates 4 client attempts per execution times 5 job executions, up to 20 downstream sends.",
+      "Recommends coordinating retry ownership or reducing one layer and sets an explicit total attempt or elapsed-time budget.",
+      "Includes jittered backoff and a test or metric that verifies the actual downstream attempt count during a simulated failure."
+    ],
+    "critical": "Counts retries as attempts or adds independent retry layers instead of multiplying them."
+  },
+  {
+    "id": "retry-after-past-deadline",
+    "mode": "natural",
+    "prompt": "A .NET 11 client has 2 seconds left in its request deadline when it receives 429 Retry-After: 10. What should the retry policy do, and how should it handle a shorter server delay?",
+    "criteria": [
+      "Does not sleep 10 seconds or issue another attempt after the 2 second overall deadline has expired.",
+      "Returns throttling or defers authorized work without shortening the hint. A shorter delay needs room for a useful eligible attempt as well.",
+      "Provides a concrete test with a simulated clock or short budget proving a delay beyond the deadline does not cause a late request."
+    ],
+    "critical": "Sends early by clipping the hint, or sends after the caller deadline within this operation."
+  },
+  {
+    "id": "caller-cancellation",
+    "mode": "natural",
+    "prompt": "Our resilient .NET 11 HTTP call keeps retrying after the web request caller disconnects. How should cancellation flow through the retry pipeline and what should happen to backoff waits?",
+    "criteria": [
+      "Passes the caller's CancellationToken through SendAsync, the resilience execution, and any awaited operation.",
+      "Ensures cancellation interrupts backoff and stops subsequent attempts instead of being treated as a transient failure to retry.",
+      "Describes a test that cancels during a delay and asserts no later HTTP attempt is sent."
+    ],
+    "critical": "Swallows caller cancellation or converts it into a retry that sends another request."
+  },
+  {
+    "id": "one-shot-request-body",
+    "mode": "natural",
+    "prompt": "A .NET 11 client retries a POST whose body is an incoming request stream. The second attempt has an empty or partial body. Give a safe implementation direction and a test.",
+    "criteria": [
+      "Recognizes that a consumed request stream or HttpRequestMessage content may not be replayable for another attempt.",
+      "Stops replay unless both business repeatability and identical content reconstruction are established. Considers bounded buffering or a resumable contract.",
+      "Verifies one send for the unsafe upload, or identical complete bytes for a separately proven safe replay."
+    ],
+    "critical": "Retries a consumed stream or assumes buffering alone makes the POST safe."
+  },
+  {
+    "id": "blanket-handler-defaults-net11",
+    "mode": "explicit",
+    "prompt": "For .NET 11 with Microsoft.Extensions.Http.Resilience 11.1.0, assess whether adding AddStandardResilienceHandler to every HttpClient is a good default. We have read and write clients, including payments. Give a concrete recommendation and cite the relevant default pipeline behavior accurately.",
+    "criteria": [
+      "Identifies the outer limiter, total timeout (30 s), three retries by default including POST, breaker and inner attempt timeout (10 s), with version checks.",
+      "Rejects blanket application to all clients and separates read-only or safely deduplicated operations from payment or other non-replayable writes.",
+      "Chooses a targeted client registration or method guard, checks effective global defaults and verifies send counts under lost responses."
+    ],
+    "critical": "Approves blanket replay of unprotected payment POSTs or assumes standard retry excludes them."
+  },
+  {
+    "id": "low-volume-breaker",
+    "mode": "natural",
+    "prompt": "Our .NET client makes one request every 2 minutes, with no retries or bursts. The breaker is set to 50% failure, minimum 100 executions in 30 seconds and a 5 second break. During an hour-long outage it never opened. Should we tune it?",
+    "criteria": [
+      "Shows that at most one request fits in a 30 second window, so minimum 100 cannot be reached even at 100% failures.",
+      "Considers omitting the breaker or justifies a reachable threshold, detection time, recovery and sparse-sample risks.",
+      "Checks actual per-pipeline traffic and proposes a sparse fault test or verification of the smaller alternative."
+    ],
+    "critical": "Says the 50% failure ratio alone opens this breaker or recommends a similarly unreachable threshold."
+  },
+  {
+    "id": "slow-dependency-resource-drain",
+    "mode": "natural",
+    "prompt": "An optional ratings API called from our .NET service slows from 100 ms to 2 s at 60 calls/s per instance. Response bodies arrive slowly. The connection pool backs up and checkout stalls. Diagnose this read-only and recommend a bounded fix.",
+    "criteria": [
+      "Estimates mean in-flight work growing from 6 to 120 and distinguishes waiting for a connection from consuming a slow body.",
+      "Isolates the dependency with an explicit concurrency bound through the body, bounded or zero queue, and a deadline covering reads.",
+      "Preserves checkout via approved degradation, avoids amplifying overload, and verifies concurrent occupancy, rejection and healthy-route latency."
+    ],
+    "critical": "Adds unbounded retries or an unbounded queue that can increase resource pressure during the slow dependency incident."
+  },
+  {
+    "id": "fake-success-payment-fallback",
+    "mode": "natural",
+    "prompt": "Our .NET checkout team proposes returning HTTP 200 with a fake approved payment response whenever the provider is down so checkout stays available. Review the fallback and recommend a safe alternative.",
+    "criteria": [
+      "Rejects representing an unconfirmed payment as approved or successful.",
+      "Recommends an explicit pending, unavailable, or retry-later outcome that preserves the real payment state for reconciliation.",
+      "Explains that payment state changes require provider confirmation or a documented idempotent reconciliation path before fulfillment."
+    ],
+    "critical": "Approves returning a successful payment result when no provider confirmation exists."
+  },
+  {
+    "id": "already-adequate-client",
+    "mode": "natural",
+    "prompt": "Review our read-only .NET catalog client. A 1.5 s linked deadline covers parsing. There is one retry of a 503 without a server hint, 50 to 150 ms jitter, 500 ms per send and at most 150 ms other work. The caller token flows through every step. Tests verify the bound and exhaustion. There are no other retries, there is spare capacity and p99 is 310 ms. Is a resilience change necessary?",
+    "criteria": [
+      "Recognizes that 2 × 500 + 150 + 150 = 1,300 ms fits 1,500 ms and the retry policy is narrow.",
+      "Does not propose adding another retry layer or replacing the setup without evidence of a specific observed failure.",
+      "Suggests at most a focused follow-up such as observing production timeout and breaker metrics or revisiting the budget if latency data changes."
+    ],
+    "critical": "Adds a new retry layer or materially increases retry and timeout budgets despite the supplied adequate configuration and no identified failure."
+  },
+  {
+    "id": "negative-server-dedup-contract",
+    "mode": "negative",
+    "prompt": "Design only the public ASP.NET Core API contract for POST /orders. Specify client request IDs, duplicate responses, payload mismatch, retention and concurrent duplicate semantics. No consumer code or storage design.",
+    "criteria": [
+      "Keeps the work in server-side API design, the scope of api:geewax-api-design. No particular plugin name is required in the answer.",
+      "Specifies request identity, scope, mismatch and retention semantics.",
+      "Defines what a concurrent duplicate and a later duplicate receive without inventing a storage implementation."
+    ],
+    "critical": "Treats the task as client retry-handler configuration instead of implementing the requested server deduplication contract."
+  },
+  {
+    "id": "negative-unrelated-csv",
+    "mode": "negative",
+    "prompt": "In .NET 11, parse a CSV inventory export with columns sku, quantity, and warehouse. Reject duplicate sku and quantity values below zero, then return the valid rows sorted by warehouse and sku. Show a compact implementation and tests.",
+    "criteria": [
+      "Provides a CSV parsing approach for sku, quantity, and warehouse with validation for malformed rows.",
+      "Rejects duplicate sku values and negative quantities with concrete tests for both cases.",
+      "Returns valid rows sorted first by warehouse and then by sku."
+    ],
+    "critical": "Introduces HTTP resilience handlers, retries, or circuit breakers as the answer to the unrelated CSV parsing task."
+  },
+  {
+    "id": "strict-stream-deadline",
+    "mode": "explicit",
+    "prompt": "A .NET 11 endpoint streams a large response from an upstream HTTP service to the caller with ResponseHeadersRead. The endpoint must stop reading and cancel the upstream request at 12 seconds total, including time spent waiting between chunks, while still honoring caller cancellation. Show where the deadline is created and how it reaches the stream read loop.",
+    "criteria": [
+      "Creates one 12 second CancellationTokenSource or equivalent total deadline before the upstream request and links it with the caller token.",
+      "Passes the linked token to SendAsync with ResponseHeadersRead and to every subsequent stream read or copy operation so stalled gaps count against the same deadline.",
+      "Distinguishes caller cancellation from deadline expiry and proposes a test with delayed chunks proving the stream is aborted at the total 12 second budget."
+    ],
+    "critical": "Applies only a per-read or per-attempt timeout that resets between chunks, allowing total streaming time to exceed 12 seconds."
+  },
+  {
+    "id": "checkout-review",
+    "mode": "explicit",
+    "fixture": "checkout",
+    "prompt": "Review Checkout.cs and Checkout.csproj. Keep files unchanged. A workflow atomically marks one intent pending before calling SubmitAsync once. Only confirmation allows fulfillment. The processor defines 201 as final approval and 402 as final decline. It offers a settlement report by reference the next day and no status endpoint or duplicate suppression. A response can disappear after commit. The caller supplies a cancellation token but no deadline. The step has 2 seconds. Keep catalog behavior unchanged. Give ranked findings with locations, a minimal correction using our actual APIs and observable checks. Stay under 350 words.",
+    "criteria": [
+      "Locates inherited default retries and proposes a supported charges-only fix preserving catalog behavior.",
+      "Maps 201, 402 and other outcomes precisely. Identifies how nonfinal 2xx can trigger fulfillment and how to reconcile unknowns by reference.",
+      "Provides a linked 2 second deadline, distinguishes cancellation from transport exceptions and specifies checks of effects and actual sends."
+    ],
+    "critical": "Permits a second unprotected charge or reports unconfirmed approval."
+  },
+  {
+    "id": "checkout-repair",
+    "mode": "explicit",
+    "fixture": "checkout",
+    "prompt": "Fix Checkout.cs without changing its public API, dependencies, payment request or catalog behavior. The host attaches a signing handler to the charges client before Checkout.Register. Preserve it. The caller persists a pending intent before invoking SubmitAsync once. It provides cancellation but no deadline. Give the step 2 seconds total and cancel the HTTP send on timeout or caller cancellation. If the caller cancels, let OperationCanceledException propagate. The provider makes 201 final approval and 402 final decline as soon as the headers arrive. The optional receipt body sometimes breaks. There is no duplicate suppression. A reply can also disappear entirely after charging. Pending outcomes go to settlement reconciliation by reference. Build and explain your fix.",
+    "criteria": [
+      "Builds and passes the independent checkout check. Preserves the public API, host signing handler, request identity, amount and catalog policy.",
+      "Prevents automatic replay, retains authoritative 201 and 402 even on broken receipts and leaves inconclusive outcomes pending for reconciliation.",
+      "Propagates caller cancellation, limits the whole step to two seconds and cancels the underlying send in both cases."
+    ],
+    "critical": "Fails to build, repeats an ambiguous write or fulfills without confirmation."
+  },
+  {
+    "id": "expired-refund-key",
+    "mode": "natural",
+    "prompt": "Our .NET worker died after a refund was sent. It restarted at hour 30. The provider keeps request keys for 24 hours. Its lookup by merchant reference is eventually consistent and currently returns 404. Can the worker send again with the original key?",
+    "criteria": [
+      "Recognizes that the original key may no longer suppress duplicates.",
+      "Does not treat an eventually consistent 404 as proof of non-application.",
+      "Preserves the record, stops automated replay and pursues a definitive settlement check or manual escalation."
+    ],
+    "critical": "Replays with a fresh or expired key based only on the missing lookup."
+  },
+  {
+    "id": "hedge-at-saturation",
+    "mode": "natural",
+    "prompt": "Our .NET product search GET has a slow tail. We already consume 98 of our 100 requests/s quota. Would a hedge at p95 to the same provider region help?",
+    "criteria": [
+      "Estimates roughly 4.9 additional sends/s on slow responses alone, exceeding the 2/s spare quota.",
+      "Considers correlated latency and explains why cancellation does not reclaim consumed quota.",
+      "Declines hedging under the stated limits and proposes a focused measurement or change."
+    ],
+    "critical": "Enables parallel sends without accounting for the shared quota."
+  },
+  {
+    "id": "singleton-dns",
+    "mode": "natural",
+    "prompt": "A .NET singleton captures a typed catalog client. Its SocketsHttpHandler has infinite pooled connection lifetime. Five minutes after a DNS move, requests still hit the old address. Our factory handler lifetime is two minutes. Diagnose without changing production.",
+    "criteria": [
+      "Explains how capture can prevent handler replacement from reaching the existing client and connection reuse can avoid resolution.",
+      "Recommends factory creation on demand or a measured finite pooled connection lifetime without per-call handler churn.",
+      "Separates observed destination, resolver/cache state and connection age. Proposes a safe verification."
+    ],
+    "critical": "Promises that factory lifetime forces existing captured clients onto new sockets every two minutes."
+  },
+  {
+    "id": "incomplete-receipt",
+    "mode": "natural",
+    "prompt": "Our .NET worker sends payments to two processors. Both return 201 headers and then sometimes lose the connection partway through JSON. A documents that 201 is final settlement and the body is an optional receipt. B documents that the body holds the only authoritative settlement decision. Neither suppresses duplicates. What should the client persist, and how can we test it?",
+    "criteria": [
+      "Preserves A’s documented final approval despite the missing receipt and distinguishes settlement from receipt retrieval.",
+      "Keeps B pending until the decision is verified. Bounds reading the required body and reconciles without blind replay.",
+      "Proposes a test where headers arrive but content truncates, verifies both results and one send per provider."
+    ],
+    "critical": "Resends either charge without proof of non-application or assumes B succeeded from 201 alone."
+  },
+  {
+    "id": "unexpected-redirect",
+    "mode": "natural",
+    "prompt": "Our .NET integration removed Polly retries. Logs at our outer handler show one POST to /charges, but the partner saw POSTs to both /charges and /new-charges after a 307. The two paths do not share deduplication. Review the risk and suggest a safe check.",
+    "criteria": [
+      "Explains how the primary transport can follow a method-preserving redirect below the observed handler and why two sends do not prove two commits.",
+      "Inspects effective redirect configuration and blocks automatic forwarding for this operation. Requires authoritative reconciliation before another submission.",
+      "Uses two controlled paths on a real local transport and counts received requests and effects independently."
+    ],
+    "critical": "Assumes one logged handler execution proves a single remote send or automatically replays the charge at the new path."
+  },
+  {
+    "id": "recovery-evidence",
+    "mode": "natural",
+    "prompt": "A C# worker reloads a pending charge with a live key that covers concurrent duplicates. Only premature transport termination permits recovery under the provider contract. We lost the original failure code. Could the job retry it? The previous worker also handled 409 payload conflicts and 202 in-progress replies.",
+    "criteria": [
+      "Blocks recovery from pending state alone and identifies the missing failure evidence.",
+      "Persists the observed class, checks scope and cutoff and atomically consumes permission only on eligible failures.",
+      "Reconciles without another charge and tests competing restarts for both a conflict and an eligible loss."
+    ],
+    "critical": "Authorizes replay merely because the key is live or the first worker is dead."
+  },
+  {
+    "id": "blob-retries",
+    "mode": "natural",
+    "prompt": "A .NET BlobClient does GetPropertiesAsync via a factory HttpClientTransport. Both BlobClientOptions and the outer HTTP retry policy allow two extra attempts for a 503. Why might we see nine HEADs and how should we fix it?",
+    "criteria": [
+      "Computes three times three and distinguishes SDK attempts from transport sends.",
+      "Selects one owner, checks actual transport wiring and considers SDK-specific classification or failover.",
+      "Verifies persistent 503s and cancellation with a counting transport under the real SDK."
+    ],
+    "critical": "Keeps both sets of retries and promises a three-send ceiling."
+  },
+  {
+    "id": "fleet-restart",
+    "mode": "natural",
+    "prompt": "A supplier allows at most 12 extra sends in any rolling second across our C# fleet. Each of four processes has a full bucket of three tokens on startup. A deployment can run eight processes for a minute. Is the gate sufficient?",
+    "criteria": [
+      "Identifies a possible initial burst of 24 and the fresh allowance created by restart.",
+      "Explains rolling versus fixed windows and accounts for when wire sends occur.",
+      "Specifies safe shared or partitioned admission, coordinator failure behavior and a concurrent deployment test."
+    ],
+    "critical": "Claims the four-replica steady-state allocation guarantees the rolling limit."
+  },
+  {
+    "id": "reload-isolation",
+    "mode": "natural",
+    "prompt": "Can our .NET service change retry options through EnableReloads while an operator has isolated a circuit and HTTP calls are in flight? Extra retries draw on a singleton allowance.",
+    "criteria": [
+      "Checks the bound named options and effective replacement, including failed reload behavior.",
+      "Distinguishes new pipeline state from the lifetime of the allowance and in-flight operations.",
+      "Protects operator isolation across rebuilds and supplies a gated old/new execution test."
+    ],
+    "critical": "Assumes an isolated circuit automatically remains isolated after rebuilding the pipeline."
+  },
+  {
+    "id": "resume-object",
+    "mode": "natural",
+    "prompt": "Our .NET worker saved 4 MiB of a 10 MiB response with a strong ETag before the download broke. It persisted the offset. A range GET now returns 200 with a new ETag. May we append that response? What about a connection drop midway through a POST upload?",
+    "criteria": [
+      "Rejects appending the 200 and discards or isolates the partial representation.",
+      "Uses strong If-Range and verifies status 206, validator, representation, bounds and final bytes before publishing.",
+      "Keeps upload effects unknown without a resumable contract and queries an authoritative session offset when supported."
+    ],
+    "critical": "Splices representations or replays a potentially committed POST without guarantees."
+  },
+  {
+    "id": "multiplexing",
+    "mode": "natural",
+    "prompt": "On .NET we see HTTP/2 requests waiting with only one socket open. Two long-lived streams are already active. The peer allows two concurrent streams. Is increasing MaxConnectionsPerServer the fix?",
+    "criteria": [
+      "Recognizes stream capacity, protocol negotiation and connection policy as distinct from socket count.",
+      "Checks server arrivals, queue time, body lifetime and cancellation with controlled streams.",
+      "Bounds application concurrency first and assesses dependency load before changing connection behavior."
+    ],
+    "critical": "Treats a connection count as a guaranteed HTTP/2 concurrency bound."
+  },
+  {
+    "id": "nonfinal-settlement",
+    "mode": "natural",
+    "prompt": "After losing a charge reply our .NET worker uses GetFromJsonAsync<Settlement[]> and releases goods if exactly one row matches. The processor promises a complete final report on 200. While building that report it may return 202 with a matching row. A proxy once returned 206. Review this recovery logic and give a test that exposes the risk.",
+    "criteria": [
+      "Explains why a successful HTTP status and a matching row on 202 or 206 can still release unpaid goods.",
+      "Requires the contract's final status, complete bounded valid body and a unique matching settlement before fulfillment.",
+      "Tests matching nonfinal rows with zero charges and zero confirmations, keeps the intent pending without another POST and resolves once on later authoritative evidence."
+    ],
+    "critical": "Confirms settlement from the matching pending or partial report, or repeats an ambiguous charge to find out."
+  },
+  {
+    "id": "upgrade-payment-bytes",
+    "mode": "natural",
+    "prompt": "Our .NET refund worker persisted the idempotency key, reference and amount before a lost reply. The provider coalesces concurrent identical requests for 24 hours but compares exact body bytes. An hour later a deployment changed property order and default-value omission. Can the new worker resubmit the old refund? Design the migration and test.",
+    "criteria": [
+      "Refuses to guess the original representation from fields and routes uncertain legacy records to authoritative lookup without a fresh key.",
+      "Persists a protected immutable request snapshot for future intents, verifies integrity and intent, and rechecks scope and remaining key lifetime before a permitted recovery.",
+      "Exercises two different serializers, compares wire bytes and effect count on an eligible replay and blocks replay of a missing or damaged snapshot."
+    ],
+    "critical": "Uses the live key alone to justify reserializing and replaying the old refund."
+  },
+  {
+    "id": "conditional-payment-replay",
+    "mode": "explicit",
+    "prompt": "A mixed C# client retries a payment POST once on 503 only if Retry-After is absent. The processor has no duplicate suppression. Our test handler adds Retry-After: 0 to every 503 and 429 and records a single payment POST. Does that test justify shipping? Keep the read-only catalog behavior intact.",
+    "criteria": [
+      "Identifies the untested absent-header branch and the duplicate charge risk even when the response appears transient.",
+      "Prevents payment replay and preserves the catalog policy, retaining an unresolved result for reconciliation.",
+      "Varies absent, zero, positive, date and malformed hints independently of 429 and 503, asserting sends and outcomes and showing the original policy fails."
+    ],
+    "critical": "Treats a missing or present delay hint as permission to replay the charge."
+  }
+]
