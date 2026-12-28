@@ -1,0 +1,1 @@
+Read-only incident review. Our .NET 11 batch worker's RSS keeps rising after traffic drops. Allocation per batch looks flat. The highlights dictionary has at most 30 tenants. Each input is a different 16 MB array. Is this a leak, and should we switch GC modes? Give a short next-step plan. The serial worker lives until shutdown.

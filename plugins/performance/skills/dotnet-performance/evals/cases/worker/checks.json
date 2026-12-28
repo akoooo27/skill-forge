@@ -1,0 +1,6 @@
+{
+  "diagnosis": "Explain synchronous prefix blocking during enumeration, possible starvation, unbounded pending stores and lost URL attribution. No unsupported claims of simultaneous downloads within the current serial prefix.",
+  "capacity": "Bound process-wide downloads and per-import outstanding work without one pending task per URL. Backpressure instead of dropping.",
+  "safety": "Await download, pass cancellation throughout, hold lease through consumption, dispose on failure. Keep attempting after ordinary failures, attribute failures and propagate caller cancellation.",
+  "delivery": "Rank located issues with a small net8-compatible correction, sensible Task choice and overlap, failure and cancellation checks."
+}

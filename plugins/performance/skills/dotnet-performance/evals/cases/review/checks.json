@@ -1,0 +1,6 @@
+{
+  "decision": "Leave method intact given input, frequency and budget. Preserve duplicates, first tie and empty semantics.",
+  "runtime": "Explain the eligible .NET 9 LINQ-to-Objects ordered first selection path without assuming full sort, array or zero allocation. Separate implementation from contract.",
+  "cost": "Address scheduling, ordering and frozen build versus access pattern. Avoid gratuitous substitutions.",
+  "verification": "Focused review with location, a meaningful change of workload that could warrant a check and how to test it."
+}

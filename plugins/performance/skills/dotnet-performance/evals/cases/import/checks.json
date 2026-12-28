@@ -1,0 +1,6 @@
+{
+  "contract": "First spelling and first appearance, ordinal case-insensitive identity, checked intermediate Int32 sums, empty and zero totals.",
+  "work": "One pass and expected linear work with O(distinct depots) state. No per-key rescans or full grouping.",
+  "representation": "Explicit order independent of dictionary enumeration guarantees. Avoid per-row record or normalized key churn and unnecessary probes where straightforward.",
+  "delivery": "Readable small change within scope. Relevant verification of the single-use or overflow boundary with honest evidence."
+}

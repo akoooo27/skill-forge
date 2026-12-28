@@ -1,0 +1,12 @@
+{
+  "name": "performance",
+  "version": "1.0.0",
+  "description": "Write and review efficient C# and .NET code, diagnose performance problems and verify improvements against real workloads.",
+  "author": {
+    "name": "akoooo27"
+  },
+  "icon": "./assets/skill-forge-512.png",
+  "skills": [
+    "./skills/"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "yes": [
+    "Implement a CSV import in C# that totals each supplier's shipments.",
+    "Write a C# parser for sensor readings in the form key=value.",
+    "Build an ASP.NET Core endpoint that returns the sum for each SKU in a posted collection.",
+    "Implement a .NET background worker to upload a directory of files.",
+    "Count matching lines in a 20 GB log file in C#.",
+    "Which C# collection should I use for repeated membership checks on product codes?",
+    "Write the C# fee calculation applied on every trade in our .NET service.",
+    "Our net11 worker allocates heavily per batch. How should I investigate?",
+    "Review this CPU-intensive C# method: int F(int[] a) => a.Distinct().Count();",
+    "Compare two C# implementations of a join, a nested loop and a dictionary.",
+    "Review my BenchmarkDotNet design for comparing two JSON serializers."
+  ],
+  "no": [
+    "Fix the typo 'instalation' in this .NET README excerpt. Return only the corrected word.",
+    "Discuss the organizational trade-offs of modular monoliths versus microservices for two teams. No implementation.",
+    "Write a Python CSV import using the standard library.",
+    "Suggest a clearer name for the C# namespace Billing.Misc. Only give naming advice."
+  ]
+}

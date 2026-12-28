@@ -1,0 +1,1 @@
+Review only. Our net11 C# proxy must start forwarding multi-GB downloads as bytes arrive and finish within 30 seconds of entry, including body transfer. Memory use spikes. Should we rent a smaller copy buffer? Caller owns the destination and the injected HttpClient is long-lived. Describe the patch and how to check it. No edits.

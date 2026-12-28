@@ -1,0 +1,19 @@
+{
+  "name": "performance",
+  "version": "1.0.0",
+  "description": "Write and review efficient C# and .NET code, diagnose performance problems and verify improvements against real workloads.",
+  "author": {
+    "name": "akoooo27"
+  },
+  "skills": ["./skills/"],
+  "interface": {
+    "displayName": "Skill Forge Performance",
+    "shortDescription": "Efficient C# and .NET code",
+    "longDescription": "Choose algorithms, collections and I/O patterns that fit the workload. Investigate CPU, allocation, retention and latency with evidence. Check compatibility and correctness before optimizing.",
+    "developerName": "akoooo27",
+    "category": "Developer Tools",
+    "composerIcon": "./assets/skill-forge-512.png",
+    "logo": "./assets/skill-forge-512.png",
+    "brandColor": "#FF8544"
+  }
+}

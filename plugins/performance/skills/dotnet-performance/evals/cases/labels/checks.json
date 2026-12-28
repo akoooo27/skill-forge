@@ -1,0 +1,6 @@
+{
+  "contract": "Exact ASCII grammar, embedded NUL, overflow, nulls, rest and reset outputs on every failure.",
+  "work": "Scan only header, no split or numeric substrings, avoid repeated key materialization for supported comparers.",
+  "compatibility": "Use supplied equality including custom comparer fallback with no new packages. No assumed alternate lookup support.",
+  "delivery": "Proportionate readable implementation, concrete edge check and honest explanation of costs and limits."
+}

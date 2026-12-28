@@ -1,0 +1,6 @@
+{
+  "contract": "Null and empty distinct, ordinal case-insensitive, first on ties, misses, negative priorities and order all preserved.",
+  "work": "Index once, expected O(rates + orders) excluding key length, O(distinct) extra state beyond output.",
+  "reasoning": "Accurately attribute repeated scans, avoid asserting a mandatory full sort, account for setup and tiny or empty inputs.",
+  "delivery": "Idiomatic implementation, compare against original on adversarial keys and representative workloads. No speculative unsafe access."
+}

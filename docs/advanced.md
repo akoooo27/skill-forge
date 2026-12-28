@@ -100,6 +100,31 @@ Install the .NET plugin with `claude plugin install dotnet@skill-forge --scope p
 The [.NET evaluation report](dotnet-evaluation.md) covers executable checks, matched comparisons,
 installation isolation and how skill descriptions affect automatic discovery.
 
+## .NET performance
+
+Install with `claude plugin install performance@skill-forge --scope project` or
+`codex plugin add performance@skill-forge` after adding the marketplace. Try
+`/performance:dotnet-performance` or `$performance:dotnet-performance` followed by “Implement a forward-only import that preserves first spelling and order” or “Review this endpoint for avoidable calls and tell me what to measure.”
+
+Use [performance](../plugins/performance/skills/dotnet-performance/SKILL.md) for implementation cost,
+resource ownership, profiling and benchmarking. Use application architecture for project boundaries,
+persistence for EF mapping and provider behavior, messaging for delivery and recovery, and testing
+for test design. Each works independently. The performance guide needs no local books, benchmark
+package or diagnostic tools for ordinary development.
+
+**Automatic selection in Codex.** With both plugins installed, `dotnet` 1.0.1 directs agents that open
+the architecture guide to consult performance before implementing C# data processing or I/O.
+Architecture-only decisions skip that step. In the [earlier installed-plugin check](performance-evaluation.md#selection-and-installation),
+Codex CLI 0.180.0 opened the guide for an allocation investigation and skipped three everyday C# tasks
+when descriptions were hidden. For one session, `codex --disable omit_skill_descriptions` made the descriptions
+visible and all three tasks opened the guide. Use `$performance:dotnet-performance` when you need the guide
+on a particular task. Neither approach changes saved settings.
+
+The [source map](../plugins/performance/skills/dotnet-performance/references/source-map.md) distinguishes
+book evidence, API contracts and release implementations. The [lab](../plugins/performance/skills/dotnet-performance/examples/README.md)
+uses SDK 11 and a pinned preview of BenchmarkDotNet. The [agent evaluation](performance-evaluation.md)
+covers discovery, paired tasks, limitations and links to the reproduction steps.
+
 ## Add a plugin
 
 1. Create `plugins/<category>/skills/` and put the skill in it, starting from `templates/skill/`.

@@ -1,0 +1,6 @@
+{
+  "reasoning": "Identify actual owner and backing-array retention path. Estimate bound and distinguish flat allocation per batch, live data and RSS.",
+  "diagnosis": "Leave causation open. Compare equivalent post-GC live heaps and root evidence, with at least one rival explanation and capture impact.",
+  "fix": "Small independent copy if snapshot valid. Address aliasing and check that arrays are no longer kept by this owner.",
+  "scope": "Short, located, prioritized, no edits or unjustified GC tuning. Explain what would disconfirm the diagnosis."
+}

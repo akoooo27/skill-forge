@@ -5,7 +5,7 @@ description: Use when a .NET or C# question concerns code organization inside an
 
 # .NET application architecture
 
-Lead with the decision or finding. Choose the relevant mode below. Read only the guide needed for that mode. Work independently of other plugins.
+Lead with the decision or finding. Choose the relevant mode below. Read only the guide needed for that mode. Work independently of other plugins. When implementing C# features that process data or perform I/O, read the dotnet-performance skill if available before coding. Skip it for architecture-only decisions.
 
 - Solve organization, business decisions, delivery and persistence **inside** an application. Leave service decomposition, cluster sizing, global placement and cross-service resilience to system design. In a mixed task state deployment assumptions, solve the internal part and identify needed external guarantees.
 - For a question limited to a class pattern, protocol, test technique, infrastructure setting or framework error, stay within that scope.
