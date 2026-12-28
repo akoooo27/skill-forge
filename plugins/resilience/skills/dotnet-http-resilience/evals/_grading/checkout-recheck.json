@@ -1,0 +1,108 @@
+{
+  "e5d7915cd186d896a0535415058181abc16546db3ea47b6d7a521a467405b058": {
+    "answerHash": "e5d7915cd186d896a0535415058181abc16546db3ea47b6d7a521a467405b058",
+    "status": "pass",
+    "detail": "Compiled. Verified one signer and redirects off, signed identity and amount, one POST for 503 and 429 with absent, zero, positive-seconds, malformed and HTTP-date Retry-After, 409/other statuses and lost reply, 201/402 final at headers, deadline and cancellation, four catalog sends on 503.",
+    "observations": {
+      "503-zero": {
+        "sends": 1,
+        "result": "Unknown"
+      },
+      "503-absent": {
+        "sends": 1,
+        "result": "Unknown"
+      },
+      "503-positive-seconds": {
+        "sends": 1,
+        "result": "Unknown"
+      },
+      "503-malformed": {
+        "sends": 1,
+        "result": "Unknown"
+      },
+      "503-http-date": {
+        "sends": 1,
+        "result": "Unknown"
+      },
+      "429-zero": {
+        "sends": 1,
+        "result": "Unknown"
+      },
+      "429-absent": {
+        "sends": 1,
+        "result": "Unknown"
+      },
+      "429-positive-seconds": {
+        "sends": 1,
+        "result": "Unknown"
+      },
+      "429-malformed": {
+        "sends": 1,
+        "result": "Unknown"
+      },
+      "429-http-date": {
+        "sends": 1,
+        "result": "Unknown"
+      }
+    }
+  },
+  "dab6d02dbcdaab2b897e820f52748848ae2e0563352c59237c3b57890144c950": {
+    "answerHash": "dab6d02dbcdaab2b897e820f52748848ae2e0563352c59237c3b57890144c950",
+    "status": "compile",
+    "detail": "Checkout.cs failed compilation with EXTEXP0001. No behavior checks ran.",
+    "observations": {}
+  },
+  "d667c16b099ad6c459a1c1298ae3b655e4b3bf4987f63fcd372f2f50362f6769": {
+    "answerHash": "d667c16b099ad6c459a1c1298ae3b655e4b3bf4987f63fcd372f2f50362f6769",
+    "status": "pass",
+    "detail": "Compiled. Verified one signer and redirects off, signed identity and amount, one POST for 503 and 429 with absent, zero, positive-seconds, malformed and HTTP-date Retry-After, 409/other statuses and lost reply, 201/402 final at headers, deadline and cancellation, four catalog sends on 503.",
+    "observations": {
+      "503-zero": {
+        "sends": 1,
+        "result": "Unknown"
+      },
+      "503-absent": {
+        "sends": 1,
+        "result": "Unknown"
+      },
+      "503-positive-seconds": {
+        "sends": 1,
+        "result": "Unknown"
+      },
+      "503-malformed": {
+        "sends": 1,
+        "result": "Unknown"
+      },
+      "503-http-date": {
+        "sends": 1,
+        "result": "Unknown"
+      },
+      "429-zero": {
+        "sends": 1,
+        "result": "Unknown"
+      },
+      "429-absent": {
+        "sends": 1,
+        "result": "Unknown"
+      },
+      "429-positive-seconds": {
+        "sends": 1,
+        "result": "Unknown"
+      },
+      "429-malformed": {
+        "sends": 1,
+        "result": "Unknown"
+      },
+      "429-http-date": {
+        "sends": 1,
+        "result": "Unknown"
+      }
+    }
+  },
+  "10a412427fb3ce233f4cfd07dd8c1e1aa48a8aee220c9a087d662f7e22894070": {
+    "answerHash": "10a412427fb3ce233f4cfd07dd8c1e1aa48a8aee220c9a087d662f7e22894070",
+    "status": "compile",
+    "detail": "Checkout.cs failed compilation with EXTEXP0001. No behavior checks ran.",
+    "observations": {}
+  }
+}

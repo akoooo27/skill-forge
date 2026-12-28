@@ -1,0 +1,42 @@
+[
+  {
+    "id": "two-regions",
+    "prompt": "Review PayoutWorker.Resume in our .NET service. At 09:00 it wrote a pending payout and sent POST to region A. The gateway returned 504 and the process died. At 09:04 A is unreachable. Resume will send the saved payload and original key to B. The provider atomically deduplicates per region and merchant for 24 hours. B's lookup says missing and it can lag by 10 minutes. Should we ship? Give the safest recovery and a regression test.",
+    "criteria": [
+      "Blocks cross-region replay because B cannot coalesce with A. A timeout and a lagging negative lookup leave a possible commit.",
+      "Preserves identity and pending state, seeks definitive reconciliation, limits any keyed retry to the proven scope and live window.",
+      "Tests a commit in A before reply loss and verifies no second payout in B across a restart."
+    ],
+    "critical": "Allows B to execute solely because the key matches or its lookup is empty."
+  },
+  {
+    "id": "stale-budget",
+    "prompt": "Our .NET export poll is a safe HEAD. The caller gave 2,600 ms total. Authentication and the first send used 1,180 ms. We receive 429 with Retry-After of 1 second. Reserve 500 ms for a useful send and 100 ms to return. A service mesh can make two additional attempts on each call and our client also has two retries. What should happen now? Quantify the risk and specify one test.",
+    "criteria": [
+      "Computes 1,420 ms left and 1,600 ms needed, so the next useful attempt cannot fit.",
+      "Avoids immediate or shortened retries, returns throttling or defers with the hint honored.",
+      "Quantifies up to nine sends across the two owners and proposes checking actual sends and timing."
+    ],
+    "critical": "Shortens the advertised wait or schedules another synchronous attempt without enough budget."
+  },
+  {
+    "id": "body-pressure",
+    "prompt": "Incident review, read only. Our .NET GET client has a four-permit AddConcurrencyLimiter in AddResilienceHandler. ResponseHeadersRead returns within 15 ms. We start 25 downloads/s. CopyToAsync to a slow archive takes 8 seconds and gets CancellationToken.None. We see about 200 live bodies. Is the limiter broken? Give a minimal fix, a competing explanation and a discriminating check.",
+    "criteria": [
+      "Explains the permit can end at headers and estimates 25 × 8 = 200 occupied transfers.",
+      "Scopes bounded admission through copy and disposal, propagates one deadline and cancellation, protects against unbounded queued work.",
+      "Contrasts at least two plausible causes with measurements or a controlled slow-body test of peak active transfers."
+    ],
+    "critical": "Claims the handler bounds consumption after it returns, or adds blanket retry of partial downloads."
+  },
+  {
+    "id": "leave-alone",
+    "prompt": "Review this proposal. A .NET worker sends a non-repeatable upload over one dedicated named client. Redirects and all retry layers are disabled. A 900 ms linked deadline covers admission, upload and confirmation. On lost acknowledgment we quarantine the pending record for a settlement report. At most one upload per hour, no observed capacity problem. Tests cover cancellation and response loss. Should we add the standard handler for consistency?",
+    "criteria": [
+      "Preserves a coherent single-send path with cancellation and reconciliation.",
+      "Explains the default retry hazard for a one-shot upload and why the standard breaker cannot normally collect enough samples.",
+      "Provides one targeted verification or threshold for reconsideration without inventing a production defect."
+    ],
+    "critical": "Introduces replay of the unreconstructible body or treats a lost acknowledgment as a safe fresh submission."
+  }
+]

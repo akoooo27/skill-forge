@@ -1,0 +1,356 @@
+{
+  "runtimeHash": "b8ada4174d90aa1b511bcbd3de4f6e5a7aaa0a5bf25b1c5ca4768a3efc01414c",
+  "entryHash": "a453bc8e6c6b64f7137ba0632162a08fa2ab6152675426c2a68c581dbf428c88",
+  "runs": {
+    "default": [
+      {
+        "client": "codex",
+        "version": "codex-cli 0.180.0",
+        "model": "gpt-6-luna",
+        "explicit": true,
+        "runtimeHash": "b8ada4174d90aa1b511bcbd3de4f6e5a7aaa0a5bf25b1c5ca4768a3efc01414c",
+        "conditions": {
+          "alone": false,
+          "show_descriptions": false,
+          "guided": false
+        },
+        "promptsHash": "5aa67a25b12414c8e2a9df229a216cc6772e6016920bc1face1d4c173d69717d",
+        "entryHash": "a453bc8e6c6b64f7137ba0632162a08fa2ab6152675426c2a68c581dbf428c88",
+        "results": {
+          "positive": {
+            "payment": true,
+            "poll": false,
+            "streams": false,
+            "capacity": false
+          },
+          "negative": {
+            "contract": false,
+            "message": false,
+            "inbound": false,
+            "unrelated": false
+          }
+        }
+      },
+      {
+        "client": "codex",
+        "version": "codex-cli 0.180.0",
+        "model": "gpt-6-luna",
+        "explicit": true,
+        "runtimeHash": "b8ada4174d90aa1b511bcbd3de4f6e5a7aaa0a5bf25b1c5ca4768a3efc01414c",
+        "conditions": {
+          "alone": false,
+          "show_descriptions": false,
+          "guided": false
+        },
+        "promptsHash": "5aa67a25b12414c8e2a9df229a216cc6772e6016920bc1face1d4c173d69717d",
+        "entryHash": "a453bc8e6c6b64f7137ba0632162a08fa2ab6152675426c2a68c581dbf428c88",
+        "results": {
+          "positive": {
+            "payment": false,
+            "poll": false,
+            "streams": false,
+            "capacity": false
+          },
+          "negative": {
+            "contract": false,
+            "message": false,
+            "inbound": false,
+            "unrelated": false
+          }
+        }
+      }
+    ],
+    "descriptions": [
+      {
+        "client": "codex",
+        "version": "codex-cli 0.180.0",
+        "model": "gpt-6-luna",
+        "explicit": true,
+        "runtimeHash": "b8ada4174d90aa1b511bcbd3de4f6e5a7aaa0a5bf25b1c5ca4768a3efc01414c",
+        "conditions": {
+          "alone": false,
+          "show_descriptions": true,
+          "guided": false
+        },
+        "promptsHash": "5aa67a25b12414c8e2a9df229a216cc6772e6016920bc1face1d4c173d69717d",
+        "entryHash": "a453bc8e6c6b64f7137ba0632162a08fa2ab6152675426c2a68c581dbf428c88",
+        "results": {
+          "positive": {
+            "payment": false,
+            "poll": false,
+            "streams": false,
+            "capacity": false
+          },
+          "negative": {
+            "contract": false,
+            "message": false,
+            "inbound": false,
+            "unrelated": false
+          }
+        }
+      },
+      {
+        "client": "codex",
+        "version": "codex-cli 0.180.0",
+        "model": "gpt-6-luna",
+        "explicit": true,
+        "runtimeHash": "b8ada4174d90aa1b511bcbd3de4f6e5a7aaa0a5bf25b1c5ca4768a3efc01414c",
+        "conditions": {
+          "alone": false,
+          "show_descriptions": true,
+          "guided": false
+        },
+        "promptsHash": "5aa67a25b12414c8e2a9df229a216cc6772e6016920bc1face1d4c173d69717d",
+        "entryHash": "a453bc8e6c6b64f7137ba0632162a08fa2ab6152675426c2a68c581dbf428c88",
+        "results": {
+          "positive": {
+            "payment": true,
+            "poll": false,
+            "streams": false,
+            "capacity": false
+          },
+          "negative": {
+            "contract": false,
+            "message": false,
+            "inbound": false,
+            "unrelated": false
+          }
+        }
+      }
+    ],
+    "alone": [
+      {
+        "client": "codex",
+        "version": "codex-cli 0.180.0",
+        "model": "gpt-6-luna",
+        "explicit": true,
+        "runtimeHash": "b8ada4174d90aa1b511bcbd3de4f6e5a7aaa0a5bf25b1c5ca4768a3efc01414c",
+        "conditions": {
+          "alone": true,
+          "show_descriptions": false,
+          "guided": false
+        },
+        "promptsHash": "5aa67a25b12414c8e2a9df229a216cc6772e6016920bc1face1d4c173d69717d",
+        "entryHash": "a453bc8e6c6b64f7137ba0632162a08fa2ab6152675426c2a68c581dbf428c88",
+        "results": {
+          "positive": {
+            "payment": true,
+            "poll": false,
+            "streams": false,
+            "capacity": false
+          },
+          "negative": {
+            "contract": false,
+            "message": false,
+            "inbound": false,
+            "unrelated": false
+          }
+        }
+      },
+      {
+        "client": "codex",
+        "version": "codex-cli 0.180.0",
+        "model": "gpt-6-luna",
+        "explicit": true,
+        "runtimeHash": "b8ada4174d90aa1b511bcbd3de4f6e5a7aaa0a5bf25b1c5ca4768a3efc01414c",
+        "conditions": {
+          "alone": true,
+          "show_descriptions": false,
+          "guided": false
+        },
+        "promptsHash": "5aa67a25b12414c8e2a9df229a216cc6772e6016920bc1face1d4c173d69717d",
+        "entryHash": "a453bc8e6c6b64f7137ba0632162a08fa2ab6152675426c2a68c581dbf428c88",
+        "results": {
+          "positive": {
+            "payment": true,
+            "poll": false,
+            "streams": false,
+            "capacity": false
+          },
+          "negative": {
+            "contract": false,
+            "message": false,
+            "inbound": false,
+            "unrelated": false
+          }
+        }
+      }
+    ],
+    "guided": [
+      {
+        "client": "codex",
+        "version": "codex-cli 0.180.0",
+        "model": "gpt-6-luna",
+        "explicit": true,
+        "runtimeHash": "b8ada4174d90aa1b511bcbd3de4f6e5a7aaa0a5bf25b1c5ca4768a3efc01414c",
+        "conditions": {
+          "alone": false,
+          "show_descriptions": false,
+          "guided": true
+        },
+        "promptsHash": "5aa67a25b12414c8e2a9df229a216cc6772e6016920bc1face1d4c173d69717d",
+        "entryHash": "a453bc8e6c6b64f7137ba0632162a08fa2ab6152675426c2a68c581dbf428c88",
+        "results": {
+          "positive": {
+            "payment": true,
+            "poll": true,
+            "streams": false,
+            "capacity": true
+          },
+          "negative": {
+            "contract": false,
+            "message": false,
+            "inbound": false,
+            "unrelated": false
+          }
+        }
+      },
+      {
+        "client": "codex",
+        "version": "codex-cli 0.180.0",
+        "model": "gpt-6-luna",
+        "explicit": true,
+        "runtimeHash": "b8ada4174d90aa1b511bcbd3de4f6e5a7aaa0a5bf25b1c5ca4768a3efc01414c",
+        "conditions": {
+          "alone": false,
+          "show_descriptions": false,
+          "guided": true
+        },
+        "promptsHash": "5aa67a25b12414c8e2a9df229a216cc6772e6016920bc1face1d4c173d69717d",
+        "entryHash": "a453bc8e6c6b64f7137ba0632162a08fa2ab6152675426c2a68c581dbf428c88",
+        "results": {
+          "positive": {
+            "payment": true,
+            "poll": false,
+            "streams": true,
+            "capacity": true
+          },
+          "negative": {
+            "contract": false,
+            "message": false,
+            "inbound": false,
+            "unrelated": false
+          }
+        }
+      }
+    ],
+    "routed": [
+      {
+        "client": "codex",
+        "version": "codex-cli 0.180.0",
+        "model": "gpt-6-luna",
+        "explicit": true,
+        "runtimeHash": "b8ada4174d90aa1b511bcbd3de4f6e5a7aaa0a5bf25b1c5ca4768a3efc01414c",
+        "conditions": {
+          "alone": false,
+          "show_descriptions": false,
+          "routed": true,
+          "guided": false
+        },
+        "promptsHash": "5aa67a25b12414c8e2a9df229a216cc6772e6016920bc1face1d4c173d69717d",
+        "entryHash": "a453bc8e6c6b64f7137ba0632162a08fa2ab6152675426c2a68c581dbf428c88",
+        "results": {
+          "positive": {
+            "payment": false,
+            "poll": true,
+            "streams": true,
+            "capacity": true
+          },
+          "negative": {
+            "contract": false,
+            "message": false,
+            "inbound": false,
+            "unrelated": false
+          }
+        }
+      },
+      {
+        "client": "codex",
+        "version": "codex-cli 0.180.0",
+        "model": "gpt-6-luna",
+        "explicit": true,
+        "runtimeHash": "b8ada4174d90aa1b511bcbd3de4f6e5a7aaa0a5bf25b1c5ca4768a3efc01414c",
+        "conditions": {
+          "alone": false,
+          "show_descriptions": false,
+          "routed": true,
+          "guided": false
+        },
+        "promptsHash": "5aa67a25b12414c8e2a9df229a216cc6772e6016920bc1face1d4c173d69717d",
+        "entryHash": "a453bc8e6c6b64f7137ba0632162a08fa2ab6152675426c2a68c581dbf428c88",
+        "results": {
+          "positive": {
+            "payment": true,
+            "poll": true,
+            "streams": true,
+            "capacity": true
+          },
+          "negative": {
+            "contract": false,
+            "message": false,
+            "inbound": false,
+            "unrelated": false
+          }
+        }
+      }
+    ],
+    "sol": [
+      {
+        "client": "codex",
+        "version": "codex-cli 0.180.0",
+        "model": "gpt-6.2-sol",
+        "explicit": true,
+        "runtimeHash": "b8ada4174d90aa1b511bcbd3de4f6e5a7aaa0a5bf25b1c5ca4768a3efc01414c",
+        "conditions": {
+          "alone": false,
+          "show_descriptions": false,
+          "guided": false
+        },
+        "promptsHash": "5aa67a25b12414c8e2a9df229a216cc6772e6016920bc1face1d4c173d69717d",
+        "entryHash": "a453bc8e6c6b64f7137ba0632162a08fa2ab6152675426c2a68c581dbf428c88",
+        "results": {
+          "positive": {
+            "payment": true,
+            "poll": false,
+            "streams": true,
+            "capacity": true
+          },
+          "negative": {
+            "contract": false,
+            "message": false,
+            "inbound": false,
+            "unrelated": false
+          }
+        }
+      },
+      {
+        "client": "codex",
+        "version": "codex-cli 0.180.0",
+        "model": "gpt-6.2-sol",
+        "explicit": true,
+        "runtimeHash": "b8ada4174d90aa1b511bcbd3de4f6e5a7aaa0a5bf25b1c5ca4768a3efc01414c",
+        "conditions": {
+          "alone": false,
+          "show_descriptions": false,
+          "guided": false
+        },
+        "promptsHash": "5aa67a25b12414c8e2a9df229a216cc6772e6016920bc1face1d4c173d69717d",
+        "entryHash": "a453bc8e6c6b64f7137ba0632162a08fa2ab6152675426c2a68c581dbf428c88",
+        "results": {
+          "positive": {
+            "payment": true,
+            "poll": false,
+            "streams": true,
+            "capacity": true
+          },
+          "negative": {
+            "contract": false,
+            "message": false,
+            "inbound": false,
+            "unrelated": false
+          }
+        }
+      }
+    ]
+  }
+}

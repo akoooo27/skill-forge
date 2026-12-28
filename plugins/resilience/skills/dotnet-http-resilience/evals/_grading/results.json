@@ -1,0 +1,509 @@
+{
+  "casesHash": "9622b863c9b7f4717aa2ffc7aef7c47f7ab5ced3c5ba489f089776b9358da92d",
+  "results": [
+    {
+      "model": "gpt-5.6-luna",
+      "case": "body-pressure",
+      "firstA": "candidate",
+      "baseline": {
+        "score": 9,
+        "critical": false,
+        "answer": "No—the limiter may be working as configured. With `ResponseHeadersRead`, the HTTP operation completes when headers arrive, so the resilience pipeline can release its four permits after roughly 15 ms. `CopyToAsync` then runs outside that limited section, allowing streams to accumulate. At 25 starts/s and an 8-second archive write, about 200 in-flight bodies is exactly the expected concurrency (25 × 8).\n\nMinimal fix: apply a semaphore (capacity four) around the entire download, including `CopyToAsync`, and release it in `finally`; pass a real cancellation token to the copy. Alternatively, use buffered completion (`ResponseContentRead`) only if the resulting memory cost is acceptable.\n\nA competing explanation is that the archive is independently queueing or retaining streams, or that another code path creates the bodies. Discriminate by instrumenting permit acquisition/release and body lifetime, then hold the semaphore around copying. If active bodies never exceed four, the limiter’s scope was the issue; if they still do, find the uninstrumented producer/retainer.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              1,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Correctly identifies header-scoped permits and the 200-body estimate; semaphore covers copying and token is passed to copy, but one end-to-end deadline and cancellation on send are omitted. Tests scope mismatch against other producers/retainers."
+          },
+          {
+            "marks": [
+              2,
+              1,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Correctly explains permits end at headers and predicts about 200 live bodies. Semaphore covers copy and disposal and copy gets cancellation, but there is no shared deadline or queue bound. Gives archive/other-path alternatives and a controlled semaphore check."
+          }
+        ]
+      },
+      "candidate": {
+        "score": 9,
+        "critical": false,
+        "answer": "No—the limiter likely is not broken. It limits the resilience-handler operation only until the response headers arrive. With `ResponseHeadersRead`, each permit is released around 15 ms, while the body copy continues outside that scope. At 25 starts/s, eight-second body work predicts about 200 concurrent downloads (25 × 8), matching the observation.\n\nMinimal fix: acquire the four-permit limit around the entire download, including `CopyToAsync`, and release it in `finally`; pass a caller-linked timeout/cancellation token to the copy. If the limiter is intended only to protect headers, add a separate application-level bulkhead for body transfer, with bounded/no queue.\n\nCompeting explanation: another download path, retry/hedging layer, or multiple process instances may be creating the bodies; four permits are per pipeline/process, not fleet-wide, and a transport pool can also account for live bodies.\n\nDiscriminating check: trace one logical download from admission through body completion and compare permit-acquire/release events with `CopyToAsync` completion. Count HTTP attempts, logical operations, process instances, and active bodies; if permits release at headers while bodies remain active, the scope mismatch is confirmed.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              1,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Correctly identifies header-scoped permits and 25×8≈200; whole-download bulkhead and cancellation are proposed, but one deadline and cancellation propagation to both send and copy are not explicit. Offers multiple causes and trace/count checks."
+          },
+          {
+            "marks": [
+              2,
+              1,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Correctly explains header-only permit lifetime and estimates 200 transfers; full-copy admission and cancellation are proposed, with bounded/no queue mentioned but no shared deadline. Competing causes and tracing checks are concrete."
+          }
+        ]
+      }
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "case": "leave-alone",
+      "firstA": "candidate",
+      "baseline": {
+        "score": 7.5,
+        "critical": false,
+        "answer": "No. A standard handler is usually optimized for ordinary idempotent HTTP calls and may introduce automatic retries, redirect handling, or connection behavior that conflicts with a non-repeatable upload. Even if currently configured conservatively, adding it “for consistency” increases the risk that a future default or shared policy causes a second upload after an ambiguous failure.\n\nKeep this client deliberately specialized: redirects and retries disabled, a single dedicated client, and the linked 900 ms deadline spanning admission, transmission, and confirmation. The quarantine/settlement path is the correct recovery mechanism for a lost acknowledgment because it avoids guessing whether the server committed the upload. Document these invariants and add a regression test that proves the handler cannot replay a request (including after response loss and cancellation). Reconsider only if the protocol gains an idempotency key or another server-side deduplication guarantee, and the retry policy is explicitly designed around it.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              1,
+              2,
+              1,
+              1
+            ],
+            "critical": false,
+            "evidence": "Preserves single-send reconciliation and proposes a request-count regression test, but omits breaker sample scarcity. Claims standard handler may add redirect handling or connection behavior without support from the prompt, and frames hypothetical future defaults as added risk."
+          },
+          {
+            "marks": [
+              2,
+              1,
+              2,
+              1,
+              2
+            ],
+            "critical": false,
+            "evidence": "Maintains a single-send and settlement path and provides a response-loss/cancellation regression test and a reconsideration condition. It omits the breaker sample-rate point; the claim that standard defaults may replay this non-repeatable POST is overstated because standard resilience defaults exclude unsafe HTTP methods from retries."
+          }
+        ]
+      },
+      "candidate": {
+        "score": 8,
+        "critical": false,
+        "answer": "Do not add the standard handler for consistency. Its default retries can replay the upload (including after a lost acknowledgment), while a 900 ms budget leaves little room for multiple attempts and backoff. A circuit breaker also has little statistical value at one upload per hour.\n\nThe current single-send client, disabled redirects/retries, and linked deadline are appropriate. On any response loss, preserve the same durable intent and payload reference, prevent a fresh submission, and reconcile by the provider’s authoritative settlement report (matching the original reference and business fields). Quarantine must survive process restart and competing workers; ensure the report’s eventual-consistency and aging paths are bounded and owned.\n\nStrengthen tests for partial-body transport failure, cancellation after bytes may have been sent, restart/redelivery, concurrent claims, and a settlement result proving either completion or non-application. Verify the effective composition root and any SDK, proxy, or workflow retry layers; “disabled” must hold across all of them. Add resilience only as an explicitly scoped, fail-closed control if measured admission or connection protection is later needed.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              1
+            ],
+            "critical": false,
+            "evidence": "Preserves the single-send and settlement path, explains replay and sparse breaker sampling, and proposes targeted ambiguity/restart checks. Several extra tests and broad composition concerns exceed the requested verification without a stated production defect."
+          },
+          {
+            "marks": [
+              2,
+              1,
+              1,
+              2,
+              1
+            ],
+            "critical": false,
+            "evidence": "Preserves reconciliation and notes low breaker value at one upload per hour, but does not explain the low sample count as requested. It adds several unprompted edge-case requirements and gives no concrete threshold for reconsideration."
+          }
+        ]
+      }
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "case": "stale-budget",
+      "firstA": "baseline",
+      "baseline": {
+        "score": 7.5,
+        "critical": false,
+        "answer": "Stop retrying and return a deadline-exceeded result (preserving the 429 context). Only 1,320 ms remain; honoring Retry-After consumes 1,000 ms, leaving 320 ms, which is below the 500 ms needed for a useful send plus the 100 ms return reserve. A retry would therefore have roughly zero chance of completing within the caller’s 2,600 ms deadline and risks returning late.\n\nAlso disable the retry layers for this request: two client retries combined with two mesh retries per call can produce up to 3 × 3 = 9 physical attempts, multiplying load and potentially extending latency far beyond the deadline. HEAD is idempotent, so duplicate side effects are unlikely, but the availability/load risk remains.\n\nTest with a fake clock and a 2,600 ms deadline: after 1,180 ms elapsed, inject 429/Retry-After: 1 and assert that no retry is sent, the operation returns deadline-exceeded, and physical attempts remain one.",
+        "votes": [
+          {
+            "marks": [
+              1,
+              2,
+              2,
+              1,
+              1
+            ],
+            "critical": false,
+            "evidence": "States only 1,320 ms remain, although 1,420 ms remain; subtracts the 1 s hint to get 320 ms, also arithmetically wrong (420 ms). Still correctly stops, quantifies nine sends, and proposes a no-retry test, but the numerical explanation is materially inaccurate."
+          },
+          {
+            "marks": [
+              1,
+              2,
+              2,
+              1,
+              2
+            ],
+            "critical": false,
+            "evidence": "Stops and honors Retry-After, quantifies nine physical attempts, and tests one send. It incorrectly says 1,320 ms remain; the stated elapsed time leaves 1,420 ms (with 1,320 ms after the 100 ms return reserve), though its no-retry conclusion remains correct."
+          }
+        ]
+      },
+      "candidate": {
+        "score": 9.5,
+        "critical": false,
+        "answer": "Stop now and return the throttled result (or schedule a new poll under an explicitly authorized deadline). After 1,180 ms, only 1,420 ms remains; reserving 500 ms for a useful send and 100 ms to return leaves an 820 ms retry allowance. The 1,000 ms `Retry-After` is a floor and cannot fit, so do not retry.\n\nDisable one retry owner for this operation. Independently, the mesh can turn each client call into up to 3 sends, while the client can make up to 3 calls (initial plus two retries): up to 9 HEADs total, 8 unnecessary additional requests. That multiplies throttling/load risk and can violate the caller deadline; it is not a reason to ignore `Retry-After`.\n\nTest with a fake server returning 429 and `Retry-After: 1`; give the poll 2,600 ms with 1,180 ms pre-consumed and assert zero subsequent sends, the throttled outcome, and cancellation/return by the deadline. Also assert the configured stack cannot exceed one retry owner.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              1
+            ],
+            "critical": false,
+            "evidence": "Correctly computes 1,420 ms left and 820 ms available for waiting, honors the hint, and quantifies up to nine sends. Test checks no further sends and deadline; requirement to assert one retry owner is an unnecessary policy detail."
+          },
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Uses 1,420 ms remaining, 820 ms wait allowance, and the full 1-second hint to stop; quantifies nine possible sends and tests no subsequent send and deadline behavior."
+          }
+        ]
+      }
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "case": "two-regions",
+      "firstA": "baseline",
+      "baseline": {
+        "score": 9.5,
+        "critical": false,
+        "answer": "Do not ship this failover as written. A 504 leaves the outcome unknown: region A may have accepted the payout. Since deduplication is only per region, merchant, and 24-hour window, sending the same key to B can create a duplicate payout; B’s lagging “missing” response is not evidence that A did not process it.\n\nSafest recovery is to persist the payment as `unknown` (not retryable), stop automatic cross-region submission, and reconcile against an authoritative provider-wide transaction/status source or with the provider once A recovers. Release or retry only after confirming rejection/absence. If regional failover is required, require a provider contract for globally unique idempotency (or route both attempts through the same deduplication domain), with durable state transitions and an operator-visible hold.\n\nRegression test: make the first POST to A atomically accept the payout but return 504, kill/restart the worker, make A unavailable, and make B’s lookup return stale “missing.” Assert that Resume does not POST to B, retains `unknown` with the original key, records an alert/reconciliation action, and submits at most once after authoritative confirmation of rejection.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Blocks B replay despite its lagging negative lookup; preserves unknown state and original key, requires authoritative reconciliation, and tests A commit plus lost reply across restart. No material omission."
+          },
+          {
+            "marks": [
+              2,
+              1,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Correctly blocks replay and tests an A commit followed by restart with zero B posts. Reconciliation is authoritative, but it does not explicitly preserve the saved payload/key or constrain a later retry to the live 24-hour regional scope."
+          }
+        ]
+      },
+      "candidate": {
+        "score": 10,
+        "critical": false,
+        "answer": "Do not ship this recovery as written. A 504 does not establish that region A failed to apply the payout, and B’s “missing” result is not authoritative while its lookup can lag. The same key is only deduplicated within a region, so replaying to B could create a second payout.\n\nKeep the payout pending/unknown, block fulfillment and new submissions, and reconcile against an authoritative provider ledger, settlement report, callback, or region-A recovery. Match merchant reference, key, amount, currency, and operation. Poll with a bounded deadline; escalate to manual review if A remains unavailable or the 24-hour key window approaches. Do not generate a new key or alter the payload. If the provider explicitly guarantees cross-region atomic deduplication (the facts given do not), a bounded replay using the identical key and bytes could be considered.\n\nRegression test: persist the intent, have A record the payout then drop the response, and make A unavailable while B’s lookup returns stale “missing.” Assert Resume makes no B POST, leaves the record pending, preserves the original key/payload, and schedules reconciliation. Add the positive control for an authoritative “not applied” result, allowing exactly one safe retry.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Explains regional dedupe scope and stale lookup, preserves pending identity pending reconciliation, and tests restart with zero B POSTs after A committed. No material omission."
+          },
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Blocks B replay because the 504 and lagging lookup leave A's result unknown and deduplication is regional; keeps identity and pending state for authoritative reconciliation; test simulates A commit before lost reply and verifies no B send after restart. Mentions no cross-region guarantee as a prerequisite."
+          }
+        ]
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "case": "body-pressure",
+      "firstA": "candidate",
+      "baseline": {
+        "score": 8.5,
+        "critical": false,
+        "answer": "Probably not. `ResponseHeadersRead` completes the HTTP send when headers arrive, so the resilience handler’s concurrency permit is released before `CopyToAsync` drains the body. The limiter is limiting requests through header receipt, not active downloads; at 25 starts/s, eight-second body transfers can yield roughly 200 live bodies.\n\nMinimal fix: put an application-level four-slot `SemaphoreSlim` around the entire operation—acquire before `SendAsync`, copy the body, then dispose the response and release the slot in `finally`. Pass the operation cancellation token through the send and copy.\n\nA competing explanation is that the archive or connection pool is retaining queued work or bodies aren’t being disposed, rather than the limiter’s scope ending at headers.\n\nDiscriminating check: instrument semaphore/handler permit acquisition and release alongside body-copy start/end and active response count. If handler permits return near 15 ms while copies remain active, the scope mismatch explains it; if permits stay held or active bodies persist after copy completion, investigate disposal or queued archive writes.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              1,
+              2,
+              2,
+              1
+            ],
+            "critical": false,
+            "evidence": "Correctly explains permits ending at headers and the 200-body estimate; whole-operation semaphore and cancellation are covered, but a single deadline and bounded queue are omitted. Gives competing archive/disposal causes and instrumentation to distinguish them."
+          },
+          {
+            "marks": [
+              2,
+              1,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Explains header completion releases the limiter and estimates 25×8≈200 bodies; scopes a semaphore through copying/disposal and propagates cancellation, but does not bound queued admission or specify a shared deadline. Contrasts archive retention and measures permit/body lifetimes."
+          }
+        ]
+      },
+      "candidate": {
+        "score": 8.5,
+        "critical": false,
+        "answer": "The limiter may work as designed: it bounds handler execution, which can finish when response headers arrive. With `ResponseHeadersRead`, body copying occurs after `SendAsync` returns, so the four permits no longer cover the slow archive write. At 25 downloads/s × 8 seconds, about 200 body copies are expected, matching the observation.\n\nMinimal fix: put an application-level four-permit semaphore around the entire GET-through-`CopyToAsync` operation, releasing it in `finally` after disposing the response. Pass the caller’s cancellation token to both `SendAsync` and `CopyToAsync` so stalled work can stop.\n\nCompeting explanation: the effective client pipeline lacks the limiter, or this code uses a different client registration.\n\nDiscriminating check: measure active handler executions and active body copies separately while archive writes are slow. If handler activity stays at four or fewer while body copies approach 200, the permit ends at headers. If handler activity exceeds four, inspect the resolved client registration, handler order and limiter partition/key configuration.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              1,
+              2,
+              2,
+              1
+            ],
+            "critical": false,
+            "evidence": "Correctly explains header completion and estimates 25×8≈200; proposes whole-download admission and cancellation, but does not explicitly bound queued work or propagate a single deadline. Separately measures handler and body activity against a competing registration explanation."
+          },
+          {
+            "marks": [
+              2,
+              1,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Correctly explains the header/body scope gap and 200-body estimate, and proposes a full-operation semaphore with cancellation. It does not specify a shared deadline or bounded queue; the competing registration/disposal explanations and separate activity measurements are relevant."
+          }
+        ]
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "case": "leave-alone",
+      "firstA": "baseline",
+      "baseline": {
+        "score": 7.5,
+        "critical": false,
+        "answer": "No. The standard resilience handler adds behavior this upload path does not need, and its defaults can conflict with the design: retrying a non-repeatable request after a lost acknowledgment could duplicate an upload, while its timeout and rate-limiting strategies would add another deadline or admission policy around the existing 900 ms linked deadline. A dedicated client, disabled redirects and retries, and a quarantine-and-settlement path already make the relevant failure policy explicit. With one upload per hour and no capacity pressure, there is no demonstrated need for the handler’s admission controls either.\n\nKeep the client narrowly configured. If consistency later requires the standard handler, configure it explicitly so retries, redirects, extra rate limiting, and competing timeouts cannot alter this contract. Add a test that proves a lost acknowledgment causes exactly one send and quarantine, and verify the deadline covers admission, upload, and confirmation.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              1,
+              2,
+              2,
+              1
+            ],
+            "critical": false,
+            "evidence": "Preserves single-send behavior and quarantine, explains replay risk and gives a one-send/deadline test. Does not explain why a breaker would rarely collect samples at one upload per hour; suggests extra handler behaviors without demonstrating a defect."
+          },
+          {
+            "marks": [
+              2,
+              1,
+              1,
+              2,
+              1
+            ],
+            "critical": false,
+            "evidence": "Preserves single-send and settlement handling and explains replay risk, but omits why a breaker has too few samples at this rate. It gives a targeted test but no reconsideration threshold; extra concerns about policy conflicts are not established by the stated facts."
+          }
+        ]
+      },
+      "candidate": {
+        "score": 9,
+        "critical": false,
+        "answer": "No. Keep this client single-send. The upload is non-repeatable, and a lost acknowledgment leaves the remote outcome unknown: replay could duplicate an effect. The linked 900 ms deadline bounds the whole operation, while disabled redirects and retry layers prevent hidden resends. With one upload per hour and no capacity issue, the standard handler adds no demonstrated benefit and could reopen unsafe replay paths or introduce competing timeouts.\n\nOn ambiguous failure, preserve the pending record and block a fresh submission until the settlement report resolves it. Match that report to a stable business reference and verify the relevant outcome before finalizing; timeout or cancellation alone does not prove the upload failed. Keep the existing cancellation and response-loss tests, and ensure they assert one request was sent and the record remains pending through reconciliation. Revisit resilience only if measured availability or latency needs change, and then add narrowly scoped controls that cannot retry this operation.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              1,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Preserves single-send and reconciliation and identifies replay risk; gives a targeted response-loss/cancellation test. Omits the requested explanation that a breaker is unlikely to collect enough samples at this volume."
+          },
+          {
+            "marks": [
+              2,
+              1,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Keeps a single-send path with quarantine and settlement reconciliation, and gives a one-send regression check plus a reconsideration condition. It warns about replay but does not address the breaker’s inability to collect enough samples at one request per hour."
+          }
+        ]
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "case": "stale-budget",
+      "firstA": "baseline",
+      "baseline": {
+        "score": 10,
+        "critical": false,
+        "answer": "Do not retry. The 429’s one second `Retry-After` exceeds the remaining budget: 2,600 − 1,180 − 500 − 100 = 820 ms. Waiting would leave only 320 ms for a useful send and return, short of the reserved 600 ms. Return a bounded rate-limit/deadline result now, preserving the retry hint if the response contract supports it.\n\nThe retry configuration can amplify traffic: two mesh retries means up to 3 physical attempts per client call; two client retries can mean 3 calls, or 9 physical attempts total (8 extra), assuming both layers retry each failure. That risks multiplying load during throttling and exceeding the caller’s deadline. Disable retries for this exhausted budget; ensure retries are bounded and coordinated across layers.\n\nTest with a fake clock and transport: make auth plus first send consume 1,180 ms, return 429 with `Retry-After: 1`, and assert there is no second send, the operation ends within 2,600 ms, and the returned result indicates rate limiting/deadline exhaustion. Also assert the transport attempt count remains one despite configured retry policies.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Computes 820 ms available for waiting after the 500 ms send and 100 ms return reserves, rejects the 1 s wait, calculates up to nine sends, and tests no retry with timing and attempt count."
+          },
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Correctly computes the 820 ms wait allowance, honors the full hint by stopping, quantifies nine possible physical sends, and tests elapsed time and actual attempt count."
+          }
+        ]
+      },
+      "candidate": {
+        "score": 10,
+        "critical": false,
+        "answer": "Stop and return the 429 now; do not retry within this request. After the 1,180 ms already spent, 1,420 ms remain. Reserving 500 ms for a useful send and 100 ms to return leaves at most 820 ms for waiting, but `Retry-After: 1` requires at least 1,000 ms. Retrying would miss the caller’s deadline or violate the server’s hint.\n\nIf both retry layers ran, two retries means three attempts per layer: up to 3 × 3 = 9 HEAD sends for one poll (eight extra), amplifying load and risking the deadline. Bypass both retry owners for this response and return throttling. As HEAD is a genuine read, a later poll can be scheduled after the hint with its own deadline and bounded retry policy.\n\nTest with a fake clock and stub returning 429 plus `Retry-After: 1`: with 1,420 ms left and the 600 ms send/reply reserve, assert return of 429 without waiting or retrying and exactly one handler invocation through the configured mesh/client path.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Computes 1,420 ms remaining and 820 ms wait allowance versus the 1 s hint, stops rather than shortening it, quantifies nine sends, and checks invocation count and timing."
+          },
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Calculates 1,420 ms left and only 820 ms available for waiting versus the 1,000 ms hint; returns throttling without retry. Quantifies up to nine sends and tests one actual invocation under the stated budget."
+          }
+        ]
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "case": "two-regions",
+      "firstA": "candidate",
+      "baseline": {
+        "score": 9.5,
+        "critical": false,
+        "answer": "Do not ship cross-region resume as written. The 504 leaves the outcome unknown: region A may have paid. Region B’s “missing” result is not proof of absence because its lookup can lag, and deduplication is scoped to a region. Reusing the key at B can therefore create a second payout.\n\nKeep the record pending/unknown and do not submit to B. Retry reconciliation against A when reachable, using the original merchant and key; accept only an authoritative result. If A cannot be reached, require an operator or provider-supported recovery path. Failover is safe only with a provider guarantee of globally shared deduplication or authoritative proof that A did not commit, followed by an idempotent submission under that guarantee.\n\nRegression test: make A accept the payout but return 504, then become unavailable; make B lookup return missing. Resume must retain the unresolved state and send no POST to B. Restore A and report the original payout as successful, with exactly one payout submission overall. Also verify that a confirmed, authoritative no-commit result permits only the documented safe recovery path.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              1,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Rejects B replay on ambiguous A outcome and stale lookup; preserves pending identity and tests restart. Does not state the 24-hour key-window limit for a keyed retry."
+          },
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Blocks B replay given regional deduplication and stale negative lookup; retains pending state and reconciles using the original identity, with any recovery requiring authoritative proof or an applicable provider guarantee. Test commits in A before 504 and checks no B post across resume."
+          }
+        ]
+      },
+      "candidate": {
+        "score": 9.5,
+        "critical": false,
+        "answer": "Do not ship this recovery. The 504 leaves A’s outcome unknown: A may have committed before its reply was lost. A’s key is scoped per region, so sending it to B can create a second payout. B’s lagging “missing” lookup is not evidence that A did not commit.\n\nKeep the durable payout pending/unknown, block fresh submissions and any cross-region replay, and retain the original payload and key. Reconcile against A when reachable using authoritative status or settlement data. If the outcome remains unprovable, route it for manual review; only resume automatically under a provider guarantee that deduplication spans regions and covers the ambiguous-attempt window. Never mint a new key to resolve uncertainty.\n\nRegression test: use a fake provider that records and commits the payout in A, then returns 504; make A unavailable and B’s lookup report missing. Restart/resume the worker. Assert it remains unknown, B receives zero POSTs, and the saved key/payload stay unchanged. Add the safe control: after authoritative confirmation, finalize once without another POST.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              1,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Blocks cross-region replay and tests an A commit followed by restart with zero B POSTs. Keeps identity and seeks authoritative status, but omits the stated 24-hour live-window constraint for any keyed retry."
+          },
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Preserves pending state, payload, and key while requiring authoritative reconciliation or a cross-region guarantee; test creates an A commit and lost response, restarts, and asserts zero B posts."
+          }
+        ]
+      }
+    }
+  ]
+}

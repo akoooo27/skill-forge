@@ -1,0 +1,14 @@
+{
+  "positive": {
+    "payment": "Our .NET 11 checkout uses IHttpClientFactory with AddStandardResilienceHandler for POST /charges. The processor sometimes debits the card but the reply never arrives. Review the risk and recommend a fix.",
+    "poll": "Our C# worker calls a supplier with HttpClient. GET /export returns 429 and Retry-After is longer than our remaining deadline. How should the worker respond?",
+    "streams": "Investigate intermittent .NET download stalls. ResponseHeadersRead finishes quickly, but active streams climb and the connection pool is queuing calls. What would you measure and change?",
+    "capacity": "Design an outbound .NET client for a flaky ratings service. We use Aspire service defaults. How do we keep its outages from taking down checkout?"
+  },
+  "negative": {
+    "contract": "Design only the server-side REST contract for deduplicating order creation requests. Which fields should our API expose and what should conflicting submissions return?",
+    "message": "Our WolverineFx handler failed reading an invoice from a queue. Explain durable message redelivery and dead letters. There is no HTTP call.",
+    "inbound": "How do I validate the model for an inbound ASP.NET Core controller and return a ProblemDetails response?",
+    "unrelated": "Write a short C# LINQ example that groups local invoices by currency and totals their amounts."
+  }
+}

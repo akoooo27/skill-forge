@@ -1,0 +1,25 @@
+{
+  "asSystemProxy": false,
+  "ipAddress": "127.0.0.1",
+  "apiIpAddress": "127.0.0.1",
+  "newVersionNotification": "none",
+  "validateSchemas": false,
+  "urlsToWatch": ["http://resilience.invalid/*"],
+  "plugins": [
+    {
+      "name": "LatencyPlugin",
+      "enabled": true,
+      "pluginPath": "~appFolder/plugins/DevProxy.Plugins.dll",
+      "configSection": "slow",
+      "urlsToWatch": ["http://resilience.invalid/stock/1"]
+    },
+    {
+      "name": "MockResponsePlugin",
+      "enabled": true,
+      "pluginPath": "~appFolder/plugins/DevProxy.Plugins.dll",
+      "configSection": "mock"
+    }
+  ],
+  "slow": { "minMs": 800, "maxMs": 801 },
+  "mock": { "mocksFile": "mocks.json", "blockUnmockedRequests": true }
+}

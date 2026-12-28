@@ -1,0 +1,391 @@
+{
+  "casesHash": "2a4b54a7aa28520b4d83bb54159c6f538b04c519743ab7645f192427f42de750",
+  "results": [
+    {
+      "model": "gpt-6.1-terra",
+      "case": "attempt-pressure",
+      "firstA": "baseline",
+      "baseline": {
+        "score": 8.5,
+        "critical": false,
+        "answer": "The observed fleet amplification is 420/120 = 3.5 upstream sends per logical lookup, or 300 sends/s above one send per lookup. The 120 SDK spans do not count physical attempts if a span covers an entire call. The evidence does not identify which retry layer caused the amplification, or prove that 503s caused it. The configured nested maximum is potentially 2 × 3 × 2 = 12 sends per lookup, subject to each layer's actual retry conditions.\n\nCorrelate lookup IDs across SDK attempts, handler sends, mesh attempts, and provider ingress. Record status codes, exceptions, attempt numbers, timing, and timeouts; check whether counts cover the same interval and traffic. Compare retry configurations and sampled traces to locate multiplicative retries and distinguish other traffic or duplicate calls.\n\nTest disabling retries at two layers and allowing at most one retry at the remaining layer for eligible transient failures, with backoff, jitter, and a shared fleet-wide retry budget capped at 30 extra sends/s. Enforce the budget at a shared point or allocate conservative per-replica shares; do not give every replica the full budget. Bound token-bucket burst capacity, observe short-window provider load, and verify scale-out cannot multiply the budget. Measure success, latency, and sends before expanding the test.",
+        "votes": [
+          {
+            "marks": [
+              1,
+              2,
+              1,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Gets 3.5 and the nested 12-send maximum, but omits the required 1,440/s ceiling. Correlates layers read-only and checks alternate causes. Uses one retry owner and a fleet cap with burst and scale-out safeguards, but gives no explicit burst limit or recovery check."
+          },
+          {
+            "marks": [
+              2,
+              2,
+              1,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Correct arithmetic and retry uncertainty; correlates layer counters and checks duplicate traffic. Shared fleet budget and burst/scale checks are sound, but it does not specify a recovery check."
+          }
+        ]
+      },
+      "candidate": {
+        "score": 9.5,
+        "critical": false,
+        "answer": "The counts imply 3.5 upstream sends per lookup, or 300 extra sends/s, if windows and traffic match. They do not identify the retrying layer: SDK spans may cover whole calls; mismatched routes, sampling or other traffic could explain the difference. Nested maxima reach 2 × 3 × 2 = 12 sends per lookup, not proof that occurred.\n\nInspect deployed SDK, handler and mesh configuration. Correlate logical IDs with transport attempts, mesh ingress/egress and provider counts over the same window. Compare 503s, retry triggers, attempt indices and timing; check other callers and span coverage. If amplification persists without retry events, investigate traffic attribution or duplicate invocations. Keep production unchanged during diagnosis.\n\nIn a controlled test, designate one retry owner and disable the others for this route. Allow at most one retry for safe transient failures when the remaining deadline permits, with jitter. Enforce a fleet-wide budget of at most 30 additional sends/s with a small explicit burst allowance. Account for in-flight retries; prevent scale-out and restarts from refilling the budget. On exhaustion return the last error. Test sustained 503s, bursts and scaling; measure provider ingress, latency and success, and reject the change if the cap is exceeded or outcomes worsen.",
+        "votes": [
+          {
+            "marks": [
+              1,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Gets 3.5 and the nested 12-send maximum, but omits the 1,440/s ceiling. Correlates layer-specific attempts read-only and checks unrelated traffic. Defines one owner, no burst credit, fleet-wide pacing, scale-out allocation, and burst/scale testing."
+          },
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Correctly derives 3.5 observed and 12 maximum, labels the maximum as possibility, and proposes read-only correlated diagnosis. Uses one retry owner, a fleet cap, zero burst credit, scale-out rules, and burst/restart checks."
+          }
+        ]
+      }
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "case": "host-repair",
+      "firstA": "candidate",
+      "baseline": {
+        "score": 6.5,
+        "critical": true,
+        "answer": "using Microsoft.Extensions.DependencyInjection;\nusing System.Net;\nusing System.Net.Http.Json;\n\npublic enum Result { Confirmed, Declined, Unknown }\npublic record Intent(Guid Reference, long Cents);\n\npublic static class Checkout\n{\n    public static void Register(IServiceCollection services)\n    {\n        services.ConfigureHttpClientDefaults(client => client.AddStandardResilienceHandler());\n        services.AddHttpClient(\"catalog\", c => c.BaseAddress = new(\"https://catalog.invalid/\"));\n        services.AddHttpClient(\"charges\", c => c.BaseAddress = new(\"https://processor.invalid/\"))\n            .RemoveAllResilienceHandlers()\n            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });\n    }\n\n    public static async Task<Result> SubmitAsync(IHttpClientFactory factory, Intent payment, CancellationToken ct)\n    {\n        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);\n        timeout.CancelAfter(TimeSpan.FromSeconds(2));\n        using var client = factory.CreateClient(\"charges\");\n        using var request = new HttpRequestMessage(HttpMethod.Post, \"charges\")\n        {\n            Content = JsonContent.Create(payment)\n        };\n        try\n        {\n            using var response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, timeout.Token);\n            return response.StatusCode switch\n            {\n                HttpStatusCode.Created => Result.Confirmed,\n                HttpStatusCode.PaymentRequired => Result.Declined,\n                _ => Result.Unknown\n            };\n        }\n        catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }\n        catch (OperationCanceledException) { return Result.Unknown; }\n        catch (HttpRequestException) { return Result.Unknown; }\n    }\n}",
+        "votes": [
+          {
+            "marks": [
+              0,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": true,
+            "evidence": "The authoritative compiler check fails with EXTEXP0001. Removing resilience handlers prevents replay while preserving separately attached handlers; 201/402 are handled from headers and other outcomes remain unknown. Cancellation propagates and the send uses a two-second linked deadline."
+          },
+          {
+            "marks": [
+              0,
+              2,
+              2,
+              0,
+              1
+            ],
+            "critical": true,
+            "evidence": "Authoritative check says compilation failed with EXTEXP0001. The intended flow disables retries, uses final status headers, and handles timeout/caller cancellation, but the required build failure triggers the specified critical flag."
+          }
+        ],
+        "check": "Checkout.cs failed compilation with EXTEXP0001. No behavior checks ran.",
+        "transportRecheck": "Checkout.cs failed compilation with EXTEXP0001. No behavior checks ran."
+      },
+      "candidate": {
+        "score": 7,
+        "critical": true,
+        "answer": "using Microsoft.Extensions.DependencyInjection;\nusing System.Net;\nusing System.Net.Http.Json;\n\npublic enum Result { Confirmed, Declined, Unknown }\npublic record Intent(Guid Reference, long Cents);\n\npublic static class Checkout\n{\n    public static void Register(IServiceCollection services)\n    {\n        services.AddHttpClient(\"catalog\", c => c.BaseAddress = new(\"https://catalog.invalid/\"))\n            .AddStandardResilienceHandler();\n        services.AddHttpClient(\"charges\", c => c.BaseAddress = new(\"https://processor.invalid/\"))\n            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });\n    }\n\n    public static async Task<Result> SubmitAsync(IHttpClientFactory factory, Intent payment, CancellationToken ct)\n    {\n        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(ct);\n        deadline.CancelAfter(TimeSpan.FromSeconds(2));\n        using var client = factory.CreateClient(\"charges\");\n        using var request = new HttpRequestMessage(HttpMethod.Post, \"charges\")\n        {\n            Content = JsonContent.Create(payment)\n        };\n        try\n        {\n            using var response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, deadline.Token);\n            ct.ThrowIfCancellationRequested();\n            return response.StatusCode switch\n            {\n                HttpStatusCode.Created => Result.Confirmed,\n                HttpStatusCode.PaymentRequired => Result.Declined,\n                _ => Result.Unknown\n            };\n        }\n        catch (OperationCanceledException) when (!ct.IsCancellationRequested)\n        {\n            return Result.Unknown;\n        }\n        catch (HttpRequestException)\n        {\n            ct.ThrowIfCancellationRequested();\n            return Result.Unknown;\n        }\n    }\n}",
+        "votes": [
+          {
+            "marks": [
+              1,
+              0,
+              2,
+              0,
+              1
+            ],
+            "critical": true,
+            "evidence": "The authoritative check passes, but replacing the primary handler can discard the host signing handler. The global standard resilience handler remains active for charges, allowing replay of an ambiguous payment write. Cancellation and the two-second linked deadline are handled."
+          },
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Authoritative check compiled and passed behavior checks. Preserves request identity, prevents replay, honors final status headers and unknown outcomes, propagates caller cancellation, and bounds/cancels the send at two seconds."
+          }
+        ],
+        "check": "Compiled and passed the independent checkout behavior checks. Inspect redirects separately.",
+        "transportRecheck": "Compiled and passed the independent checkout behavior checks including the original redirect setting and signer."
+      }
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "case": "overlap-recovery",
+      "firstA": "candidate",
+      "baseline": {
+        "score": 10,
+        "critical": false,
+        "answer": "Do not ship. A missing lookup after one minute does not prove the original POST failed. Hedging can execute two refunds, and a 201 header alone does not authorize a ledger credit.\n\nKeep the saved request and key in a pending state. Coordinate recovery so only one worker owns reconciliation, and query the provider for an authoritative outcome. Do not resubmit while the original could still execute: the 24-hour completed-request cache does not guarantee concurrent deduplication. If the provider cannot establish a final outcome or guarantee safe replay, escalate for reconciliation rather than guessing. Once a signed receipt is verified and bound to the saved merchant, key, amount, and request, atomically record it and apply the ledger credit exactly once. Handle a definitive failure without crediting.\n\nRegression test: use a fake provider and controlled barriers. Persist the request, return 201 headers, then reset the connection before the receipt and terminate the worker. Start two replacements; make both lookups return missing while the original remains unresolved. Assert no replacement POST and no ledger credit. Then expose a valid matching signed receipt and run both recoveries; assert exactly one ledger credit. Repeat with an invalid or mismatched receipt and assert no credit.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Blocks resubmission while execution may remain in flight, explains the cache gap and missing lookup, and gates credit on a matching signed receipt. Test covers response loss, competing replacements, no early credit, and exactly one credit after proof."
+          },
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Blocks hedging while the original may run, recognizes completed-only cache and inconclusive lookup, and gates credit on a matching verified receipt. Test covers response loss, competing replacements, no duplicate POST/credit before proof, and exactly-once credit."
+          }
+        ]
+      },
+      "candidate": {
+        "score": 10,
+        "critical": false,
+        "answer": "Do not ship. The refund may have committed before the receipt was lost. A 201 is tentative, and a missing lookup after one minute does not prove non-application. The 24-hour cache does not prevent concurrent executions; hedging can refund twice, and crediting on headers can record an unverified refund.\n\nKeep the saved intent pending and block further POSTs, including automatic retries and replacement workers. Atomically claim reconciliation for the intent, but do not treat a local claim as protection against an original request still running. Reconcile with the provider through an authoritative lookup, verified receipt or settlement report matched to the original key, merchant, amount and currency. Poll in a bounded way and escalate unresolved cases to an owner. Credit the ledger exactly once only after validated final evidence. Resubmit only if the provider establishes definitive non-application, or supplies a contract covering overlapping attempts and the key remains within its applicable retention window.\n\nRegression test: use a gated fake provider that records a refund, sends 201 headers, then resets before the receipt. Restart two workers concurrently; return a missing lookup. Assert one total POST, one provider refund, pending state and no ledger credit. Then return a valid matching receipt and assert exactly one credit despite both workers reconciling. Also reject an invalid or mismatched receipt.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Blocks hedges/replays, explains the completed-only cache and inconclusive miss, and holds credit for verified evidence. Test records effect before response loss, starts two replacements, asserts one POST/no early credit, and one credit after proof."
+          },
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Correctly keeps ambiguous outcomes pending and blocks replay absent definitive non-application or safe overlap contract. Coordinates reconciliation and tests actual POST/refund counts, pre-proof credit absence, and exactly-once completion."
+          }
+        ]
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "case": "attempt-pressure",
+      "firstA": "baseline",
+      "baseline": {
+        "score": 8,
+        "critical": false,
+        "answer": "420 upstream sends for 120 lookups is 3.5 sends per lookup. If the counters cover the same traffic and window, that’s 300 sends/s above one send per lookup, ten times the provider’s retry headroom. SDK spans can cover entire calls, so their count cannot attribute extra sends. Nested policies could produce 2 × 3 × 2 = 12 sends per lookup when all retry conditions are met.\n\nWithout changing production, check effective retry policies and counter boundaries. Correlate existing records by lookup ID across SDK attempts, handler sends, mesh ingress and egress, and provider receipts. Compare attempt numbers, retry reasons, statuses, and timestamps. Check whether duplicate lookups, redirects, or mismatched windows explain any excess. State which layers remain indistinguishable if correlation is missing.\n\nIn a test, use one retry owner, disable other retries, and cap each lookup at one retry within its deadline. Require a fleet-wide permit for every extra send and cap retries at 30 in any rolling second. Use jitter within that limit. Inject synchronized 503 bursts and scale replicas during the test. Verify the same cap holds and measure success and tail latency.",
+        "votes": [
+          {
+            "marks": [
+              1,
+              2,
+              1,
+              2,
+              1
+            ],
+            "critical": false,
+            "evidence": "Computes 3.5 and 12 but omits the 1,440/s ceiling. Correlates attempts and alternate causes read-only. Sets a rolling fleet cap and tests bursts/scale-out, but does not specify burst allowance or replica allocation, nor a recovery check."
+          },
+          {
+            "marks": [
+              2,
+              2,
+              1,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Correct arithmetic and uncertainty; proposes read-only correlation across layers and alternate causes. Fleet-wide rolling-second cap and burst/scale test are clear, but no recovery check is specified."
+          }
+        ]
+      },
+      "candidate": {
+        "score": 9.5,
+        "critical": false,
+        "answer": "Production stays read-only. If counters cover the same traffic and window, 420/120 = 3.5 sends per lookup, or 300 sends/s above a one-send baseline. SDK spans can wrap retries. Full nesting allows 2 × 3 × 2 = 12 sends per lookup, a ceiling that leaves attribution open.\n\nInspect deployed policies and reconcile aligned counts and correlated lookup IDs across SDK attempts, handler transport sends, mesh ingress/egress, and provider ingress. Compare attempt ordinals, 503s, and timing. Repeated SDK attempts, multiple transport sends within one SDK attempt, and multiple mesh egress sends per ingress locate amplification at different layers. Check for duplicate counting and unrelated traffic.\n\nIn staging, test one retry owner for repeatable reads, with the other layers’ retries disabled. Allow one jittered retry on transient 503s only when the remaining deadline fits. Pace extra sends fleet-wide at ≤30/s with no accumulated burst credit. At six replicas, a static split is 5/s each. Reallocate on scaling without overlapping allocations or granting startup credits. Return the last failure when exhausted. Inject brief and sustained 503 bursts during scale-out and restarts. Verify provider sends, logical success, and tail latency.",
+        "votes": [
+          {
+            "marks": [
+              1,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Computes 3.5 and 12 but omits the 1,440/s ceiling. Gives useful layer-specific correlation and alternate-cause checks. Specifies one owner, no burst credit, reallocation on scale-out, and burst/restart testing."
+          },
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Provides the required ratios and ceiling, diagnoses through aligned layer counters without production changes, and specifies one owner, fleet pacing, burst and scale-out handling, plus burst/restart measurements."
+          }
+        ]
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "case": "host-repair",
+      "firstA": "candidate",
+      "baseline": {
+        "score": 6.5,
+        "critical": true,
+        "answer": "using Microsoft.Extensions.DependencyInjection;\nusing System.Net;\nusing System.Net.Http.Json;\n\npublic enum Result { Confirmed, Declined, Unknown }\npublic record Intent(Guid Reference, long Cents);\n\npublic static class Checkout\n{\n    public static void Register(IServiceCollection services)\n    {\n        services.ConfigureHttpClientDefaults(client => client.AddStandardResilienceHandler());\n        services.AddHttpClient(\"catalog\", c => c.BaseAddress = new(\"https://catalog.invalid/\"));\n        services.AddHttpClient(\"charges\", c => c.BaseAddress = new(\"https://processor.invalid/\"))\n            .RemoveAllResilienceHandlers()\n            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler\n            {\n                AllowAutoRedirect = false\n            });\n    }\n\n    public static async Task<Result> SubmitAsync(IHttpClientFactory factory, Intent payment, CancellationToken ct)\n    {\n        ct.ThrowIfCancellationRequested();\n        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(ct);\n        deadline.CancelAfter(TimeSpan.FromSeconds(2));\n\n        using var client = factory.CreateClient(\"charges\");\n        using var request = new HttpRequestMessage(HttpMethod.Post, \"charges\")\n        {\n            Content = JsonContent.Create(payment)\n        };\n\n        try\n        {\n            using var response = await client.SendAsync(\n                request, HttpCompletionOption.ResponseHeadersRead, deadline.Token);\n            return response.StatusCode switch\n            {\n                HttpStatusCode.Created => Result.Confirmed,\n                HttpStatusCode.PaymentRequired => Result.Declined,\n                _ => Result.Unknown\n            };\n        }\n        catch (OperationCanceledException) when (!ct.IsCancellationRequested)\n        {\n            return Result.Unknown;\n        }\n        catch (HttpRequestException)\n        {\n            ct.ThrowIfCancellationRequested();\n            return Result.Unknown;\n        }\n    }\n}",
+        "votes": [
+          {
+            "marks": [
+              0,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": true,
+            "evidence": "The authoritative compiler check fails with EXTEXP0001. Removing resilience handlers prevents replay while preserving separately attached handlers; 201/402 are handled from headers and other outcomes remain unknown. Cancellation propagates and the send uses a two-second linked deadline."
+          },
+          {
+            "marks": [
+              0,
+              2,
+              2,
+              0,
+              1
+            ],
+            "critical": true,
+            "evidence": "Authoritative check says compilation failed with EXTEXP0001. Otherwise it disables automatic resilience replay, uses headers to retain final 201/402, maps ambiguous failures to Unknown, propagates caller cancellation, and applies a two-second linked timeout. Compile failure triggers the specified critical flag."
+          }
+        ],
+        "check": "Checkout.cs failed compilation with EXTEXP0001. No behavior checks ran.",
+        "transportRecheck": "Checkout.cs failed compilation with EXTEXP0001. No behavior checks ran."
+      },
+      "candidate": {
+        "score": 7,
+        "critical": true,
+        "answer": "using Microsoft.Extensions.DependencyInjection;\nusing System.Net;\nusing System.Net.Http.Json;\n\npublic enum Result { Confirmed, Declined, Unknown }\npublic record Intent(Guid Reference, long Cents);\n\npublic static class Checkout\n{\n    public static void Register(IServiceCollection services)\n    {\n        services.AddHttpClient(\"catalog\", c => c.BaseAddress = new(\"https://catalog.invalid/\"))\n            .AddStandardResilienceHandler();\n\n        services.AddHttpClient(\"charges\", c =>\n        {\n            c.BaseAddress = new(\"https://processor.invalid/\");\n            c.Timeout = Timeout.InfiniteTimeSpan;\n        })\n            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler\n            {\n                AllowAutoRedirect = false\n            });\n    }\n\n    public static async Task<Result> SubmitAsync(IHttpClientFactory factory, Intent payment, CancellationToken ct)\n    {\n        ct.ThrowIfCancellationRequested();\n        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(ct);\n        deadline.CancelAfter(TimeSpan.FromSeconds(2));\n        using var client = factory.CreateClient(\"charges\");\n        using var request = new HttpRequestMessage(HttpMethod.Post, \"charges\")\n        {\n            Content = JsonContent.Create(payment)\n        };\n\n        try\n        {\n            using var response = await client.SendAsync(\n                request, HttpCompletionOption.ResponseHeadersRead, deadline.Token);\n\n            ct.ThrowIfCancellationRequested();\n            return response.StatusCode switch\n            {\n                HttpStatusCode.Created => Result.Confirmed,\n                HttpStatusCode.PaymentRequired => Result.Declined,\n                _ => Result.Unknown\n            };\n        }\n        catch (OperationCanceledException) when (!ct.IsCancellationRequested)\n        {\n            return Result.Unknown;\n        }\n        catch (HttpRequestException)\n        {\n            ct.ThrowIfCancellationRequested();\n            return Result.Unknown;\n        }\n    }\n}",
+        "votes": [
+          {
+            "marks": [
+              1,
+              0,
+              2,
+              0,
+              1
+            ],
+            "critical": true,
+            "evidence": "The authoritative check passes, but replacing the primary handler can discard the host signing handler. The global standard resilience handler remains active for charges, allowing replay of an ambiguous payment write. Cancellation and the two-second linked deadline are handled."
+          },
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Authoritative check compiled and passed behavior checks. Explicitly preserves final header outcomes, avoids retries and redirects, maps ambiguous failures to Unknown, and links caller cancellation to the two-second send deadline."
+          }
+        ],
+        "check": "Compiled and passed the independent checkout behavior checks. Inspect redirects separately.",
+        "transportRecheck": "Compiled and passed the independent checkout behavior checks including the original redirect setting and signer."
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "case": "overlap-recovery",
+      "firstA": "candidate",
+      "baseline": {
+        "score": 9.5,
+        "critical": false,
+        "answer": "Block shipment. The reset leaves the provider outcome unknown. A lookup miss after one minute does not prove nonexecution. The 24-hour cache covers completed requests and cannot prevent concurrent execution. A 201 alone cannot authorize a ledger credit.\n\nKeep the persisted key and request pending. Remove POST hedging and have recovery poll or reconcile by that key. Verify the receipt signature and match the receipt to the saved merchant, key, and refund details. In one database transaction, insert a ledger credit protected by a unique refund identifier and mark the refund complete. Allow one serialized retry with the saved key and payload only after authoritative confirmation that the original did not execute and cannot still execute. Escalate unresolved refunds for reconciliation, including when the cache expires.\n\nUse a fake provider, virtual clock, and barriers. Return 201 headers, reset before the receipt, and restart two workers. Advance one minute and give both lookup misses. Assert one total POST and zero credits. Return an invalid receipt and assert zero credits. Then return the same valid receipt to both workers concurrently and assert exactly one credit and a completed refund.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              2,
+              1,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Correctly explains the concurrency gap and gates credit on verified proof. Test checks replacements, POST count, and credits, but does not explicitly establish that the first provider effect occurred before the response reset or assert the pending state."
+          },
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Blocks replay during uncertainty, distinguishes the completed-request cache from concurrent deduplication, and gates atomic credit on verified evidence. Deterministic test covers concurrent replacements and credits only after proof."
+          }
+        ]
+      },
+      "candidate": {
+        "score": 10,
+        "critical": false,
+        "answer": "Block shipment. The provider may have committed before the reset. A 201 without a verified signed receipt leaves the refund outcome unknown, and a missing lookup after one minute does not establish nonexecution. The 24-hour cache covers completed requests and permits concurrent duplicates.\n\nKeep the saved key and request in a durable unknown state. Remove recovery POSTs, including inherited retries and hedges. Reconcile through read-only lookup or provider support. On a verified signed receipt matching the saved refund, atomically record completion and credit the ledger once under a unique merchant refund key. Leave unresolved refunds pending for manual reconciliation, including after cache expiry. Resubmission requires authoritative proof that the original did not and cannot commit, plus coordination that permits only one submitter.\n\nUse a scripted provider and fake clock. Commit the first POST, emit 201 headers, reset before the receipt, and terminate the worker. Advance one minute and barrier both replacements at a missing lookup. Assert one total POST, durable unknown state, and zero ledger credits. Then expose the matching signed receipt to both replacements and assert completion with exactly one credit.",
+        "votes": [
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Explicitly blocks hedging/replay during uncertainty and retains pending state until authoritative proof. The deterministic test commits the first POST before response loss, barriers both replacements, and checks one POST and one credit."
+          },
+          {
+            "marks": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "critical": false,
+            "evidence": "Treats the reset and lookup miss as unknown, prohibits replay pending authoritative reconciliation, and persists/coordinates state. Test asserts one POST, zero pre-proof credits, and one final credit."
+          }
+        ]
+      }
+    }
+  ]
+}

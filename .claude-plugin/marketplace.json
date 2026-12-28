@@ -64,6 +64,12 @@
       "source": "./plugins/performance",
       "description": "Write and review efficient C# and .NET code, diagnose performance problems and verify improvements against real workloads.",
       "category": "development"
+    },
+    {
+      "name": "resilience",
+      "source": "./plugins/resilience",
+      "description": "Design, implement, troubleshoot and review outbound HTTP clients in .NET, including safe retries, deadlines, overload protection and recovery after lost responses.",
+      "category": "development"
     }
   ]
 }

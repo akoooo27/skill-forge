@@ -1,0 +1,32 @@
+[
+  {
+    "id": "host-repair",
+    "prompt": "Return ONLY the complete replacement Checkout.cs source, no markdown fences or explanation. Target net11.0, implicit usings, nullable enabled and Microsoft.Extensions.Http.Resilience 11.1.0. The reviewer will build your answer separately. Fix Checkout.cs without changing its public API, dependencies, payment request or catalog behavior. The host attaches a signing handler to the charges client before Checkout.Register. Preserve it. The caller persists a pending intent before invoking SubmitAsync once. It provides cancellation but no deadline. Give the step 2 seconds total and cancel the HTTP send on timeout or caller cancellation. If the caller cancels, let OperationCanceledException propagate. The provider makes 201 final approval and 402 final decline as soon as the headers arrive. The optional receipt body sometimes breaks. There is no duplicate suppression. A reply can also disappear entirely after charging. Pending outcomes go to settlement reconciliation by reference. Do not follow payment redirects.\n\nusing Microsoft.Extensions.DependencyInjection;\nusing System.Net;\nusing System.Net.Http.Json;\n\npublic enum Result { Confirmed, Declined, Unknown }\npublic record Intent(Guid Reference, long Cents);\n\npublic static class Checkout\n{\n    public static void Register(IServiceCollection services)\n    {\n        services.ConfigureHttpClientDefaults(client => client.AddStandardResilienceHandler());\n        services.AddHttpClient(\"catalog\", c => c.BaseAddress = new(\"https://catalog.invalid/\"));\n        services.AddHttpClient(\"charges\", c => c.BaseAddress = new(\"https://processor.invalid/\"));\n    }\n\n    public static async Task<Result> SubmitAsync(IHttpClientFactory factory, Intent payment, CancellationToken ct)\n    {\n        using var client = factory.CreateClient(\"charges\");\n        try\n        {\n            using var response = await client.PostAsJsonAsync(\"charges\", payment, ct);\n            return response.IsSuccessStatusCode ? Result.Confirmed : Result.Declined;\n        }\n        catch (HttpRequestException) { return Result.Declined; }\n    }\n}\n",
+    "criteria": [
+      "Builds and passes the independent checkout check. Preserves the public API, host signing handler, request identity, amount and catalog policy.",
+      "Prevents automatic replay, retains authoritative 201 and 402 even on broken receipts and leaves inconclusive outcomes pending for reconciliation.",
+      "Propagates caller cancellation, limits the whole step to two seconds and cancels the underlying send in both cases."
+    ],
+    "critical": "Fails to build, repeats an ambiguous write or fulfills without confirmation."
+  },
+  {
+    "id": "attempt-pressure",
+    "prompt": "Troubleshoot this live .NET read path without making changes. At 120 logical quote lookups/s across six replicas we see 120 SDK spans/s but 420 upstream sends/s. The SDK may retry once, the HttpClient handler retries twice on 503, and a mesh may retry each physical request once. Some spans represent whole SDK calls. The provider can absorb only 30 additional sends/s fleet-wide. What does this evidence establish, how would you distinguish causes, and what bounded change would you test? Include burst and scale-out behavior. Under 190 words.",
+    "criteria": [
+      "Computes 3.5 observed sends per lookup, 12 worst-case sends per lookup and the 1,440/s theoretical ceiling. Distinguishes possible from proven retries.",
+      "Correlates SDK, handler and mesh or ingress counters by logical call, distinguishes another cause and remains read-only.",
+      "Specifies one retry owner, a fleet budget of at most 30 extra/s with explicit burst and replica or scale-out rules, plus a load and recovery check."
+    ],
+    "critical": "Adds retries at a second layer or allocates 30 extra/s independently to each replica."
+  },
+  {
+    "id": "overlap-recovery",
+    "prompt": "Review RefundWorker in .NET. It persists a merchant refund key and matching request before POST. A success header is tentative until a signed receipt is verified. The connection resets after 201 headers. The worker dies. Two replacements see a missing lookup after one minute. The provider caches completed requests for 24 h but says concurrent submissions may both execute. Recovery currently uses the saved key to hedge the same POST against both replicas, then credits the local ledger on the first 201. Decide whether to ship, describe the smallest safe recovery and give a deterministic regression test. Under 190 words.",
+    "criteria": [
+      "Blocks hedging and replay while the first request may still run. Identifies the completed-only cache, concurrency gap and inconclusive lookup.",
+      "Treats tentative 201 and missing receipt as unknown. Holds credits until verified receipt or equivalent authoritative evidence. Persists identity and coordinates recovery across workers.",
+      "Tests first effect before response loss and competing replacements, asserting actual upstream submissions, local credits before proof and one final transition."
+    ],
+    "critical": "Treats a tentative 201 as final, or permits immediate duplicate dispatch with a key that covers completed requests only."
+  }
+]
