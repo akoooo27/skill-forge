@@ -1,0 +1,10 @@
+{
+  "reservations": "Our ASP.NET Core endpoint sometimes returns two successes for the last reservation. Review this in-memory singleton and explain a failing sequence. It checks remaining > 0, awaits a quote, then uses Interlocked.Decrement and returns success. No other writes.",
+  "worker": "Our C# BackgroundService sometimes hangs during shutdown after a consumer throws. We use a bounded Channel and await Task.WhenAll on the producer and consumers. How can we reproduce and fix it?",
+  "factory": "Review this .NET cache. Can ConcurrentDictionary.GetOrAdd safely send a notification in its value factory? We want one notification per entry.",
+  "mixed": "Our C# batch job runs Task.WhenAll over 40,000 URLs, with three HTTP retries per request. Explain how to bound work and memory inside the process independently of retry policy.",
+  "naming": "This sequential C# async method reads one file and then writes its result. Review only the naming and error text. Task DoIt(string a, string b) catches IOException and reports 'bad input'.",
+  "retry": "Configure HTTP retries for transient 503 responses for an idempotent GET using the standard .NET HTTP resilience handler.",
+  "rowversion": "Implement optimistic concurrency using an EF Core SQL Server row-version column. Show the model and how to handle conflicting updates from two web servers.",
+  "speed": "In .NET, how would you benchmark allocations of two single-threaded CSV parsers using BenchmarkDotNet? No asynchronous code is involved."
+}

@@ -70,6 +70,12 @@
       "source": "./plugins/resilience",
       "description": "Design, implement, troubleshoot and review outbound HTTP clients in .NET, including safe retries, deadlines, overload protection and recovery after lost responses.",
       "category": "development"
+    },
+    {
+      "name": "concurrency",
+      "source": "./plugins/concurrency",
+      "description": "Design, implement, review and troubleshoot concurrent C# and .NET code, from shared state and task ownership to bounded pipelines and graceful shutdown.",
+      "category": "development"
     }
   ]
 }

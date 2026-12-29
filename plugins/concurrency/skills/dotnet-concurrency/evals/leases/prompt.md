@@ -1,0 +1,1 @@
+Review this .NET 8 service for concurrency defects without edits. A cancelled request should skip work if possible. There must never be more than two users, and after all users leave we need both slots back. Someone proposed checking IsCancellationRequested before releasing in both methods. Is that safe? Only these two methods use the gate.

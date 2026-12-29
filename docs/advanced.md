@@ -125,6 +125,27 @@ book evidence, API contracts and release implementations. The [lab](../plugins/p
 uses SDK 11 and a pinned preview of BenchmarkDotNet. The [agent evaluation](performance-evaluation.md)
 covers discovery, paired tasks, limitations and links to the reproduction steps.
 
+## .NET concurrency
+
+After adding the marketplace, use `claude plugin install concurrency@skill-forge --scope project` or
+`codex plugin add concurrency@skill-forge`. Restart and try `/concurrency:dotnet-concurrency` or
+`$concurrency:dotnet-concurrency` followed by “Review this C# worker for lost tasks and show which
+schedule can strand a writer. Leave files unchanged.”
+
+Use [concurrency](../plugins/concurrency/skills/dotnet-concurrency/SKILL.md) to reason about progress,
+capacity and shared state inside one process. For example, identify who owns a timed-out write here.
+Decide whether the HTTP request may be replayed with resilience. Both skills work independently.
+The [source map](../plugins/concurrency/skills/dotnet-concurrency/references/source-map.md) distinguishes
+language guarantees from release-specific hosting and threading behavior.
+
+The [.NET 11 lab](../plugins/concurrency/skills/dotnet-concurrency/examples/README.md) runs in a scratch
+copy. The [evaluation guide](../plugins/concurrency/skills/dotnet-concurrency/evals/_grading/README.md)
+covers competing skills, names-only discovery and independent tests for submitted repairs. The
+[adversarial results](../plugins/concurrency/skills/dotnet-concurrency/evals/_grading/adversarial.md)
+show which schedules exposed lost failures and what the revised checks still cannot prove.
+The [concurrency workflow](../.github/workflows/concurrency.yml) runs the packaging, lab and grading
+checks on relevant changes without calling a model.
+
 ## Add a plugin
 
 1. Create `plugins/<category>/skills/` and put the skill in it, starting from `templates/skill/`.
