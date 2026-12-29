@@ -1,0 +1,7 @@
+interface:
+  display_name: ".NET Concurrency"
+  short_description: "Design, review and debug concurrent C# code"
+  default_prompt: "Use $concurrency:dotnet-concurrency to review this worker for blocked writers, lost failures and shutdown races."
+
+policy:
+  allow_implicit_invocation: true

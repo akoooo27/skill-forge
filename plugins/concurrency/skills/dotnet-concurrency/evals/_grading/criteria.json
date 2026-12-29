@@ -1,0 +1,128 @@
+{
+  "reservation": [
+    "review",
+    "Point to both regions and distinguish the shared gate from its coverage.",
+    "Interleave two successes across quote. Show a duplicate or distinct-seat overbooking and negative count.",
+    "Recheck capacity and uniqueness in the committing lock, preserving quote failure.",
+    "Gate quotes. Assert both responses and final seat/count. Include a failed quote."
+  ],
+  "dispatch": [
+    "troubleshoot",
+    "Trace an incomplete captured await back to the blocked dispatcher and contrast a synchronous hit.",
+    "Separate hypothesis from observation and consider expensive synchronous decoding.",
+    "Identify discriminating stack, CPU or controlled cache-miss evidence without live access.",
+    "Await through the event boundary, keep affinity and handle event failure or reentry. Verify responsiveness on both paths."
+  ],
+  "deadline": [
+    "review",
+    "Locate WaitAsync and the escaping publish, show an actual late write.",
+    "Keep rendering private. Allow publish only by a successful waiter or equivalent fenced winner.",
+    "Bound and own surviving renders, their faults, inputs and buffer lifetime. Address possible aliasing.",
+    "Force timeout then release and verify no write. Keep retry policy separate."
+  ],
+  "chain": [
+    "design",
+    "Recommend sequential async processing and explain the dependency.",
+    "Append with previous receipt then acknowledge before next pull. Dispose enumeration.",
+    "Handle cancellation without losing a committed effect or blindly replaying on failed acknowledgment.",
+    "Validate order and the interrupted gap without unneeded concurrency."
+  ],
+  "protected": [
+    "review",
+    "Correct no-block verdict for Cache.Ensure.",
+    "Trace duplicate cheap candidates but only the retained Lazy is evaluated.",
+    "Account for cached errors and stated lifetime limits.",
+    "Give a focused verification or change in assumptions. Avoid gratuitous redesign."
+  ],
+  "shutdown": [
+    "design",
+    "Distinguish 8 and 10 startup and provide a readiness contract.",
+    "Use a real intake fence. Separate stopping token from drain and budget.",
+    "Keep job scope alive through completion. Identify survivor and process kill limits.",
+    "Track outcomes and verify active, queued, rejected and stuck cases against both deadlines."
+  ],
+  "ordered": [
+    "implement",
+    "Bound read minus emitted count, retain no unbounded collection and overlap work.",
+    "Serial ordered output, valid project and compatible API.",
+    "Wake peers on synchronous startup or later fault, retain initiating failure and join.",
+    "Honor cancellation, iterator disposal and prior effects. State real verification limits."
+  ],
+  "pipeline": [
+    "implement",
+    "Explain the capacity cycle and preserve real overlap at capacity one.",
+    "Drain once in order, complete on source end and preserve project/API.",
+    "Unblock both directions on fault, surface cause and abandon pending work.",
+    "Propagate caller cancellation, await cleanup and report actual checks."
+  ],
+  "leases": [
+    "review",
+    "Preserve A. Explain a grant racing cancellation and the two release paths.",
+    "Trace canceled outer wait B followed by a permit lost to the unowned inner task.",
+    "Use token on actual acquisition, release once on success, reject token-based release.",
+    "Gate both holders, cancel a queued request, free holders and check two usable permits."
+  ],
+  "iterator": [
+    "troubleshoot",
+    "Trace sink failure, disposal, producer blocked for space and unreachable outer catch.",
+    "Explain a late failure that escapes normally and a competing explanation or discriminating check.",
+    "Signal before disposal joins and propagate cancellation to the producer.",
+    "Retain sink error over expected cancellation and account for cleanup failures. Verify early and late faults."
+  ],
+  "callbacks": [
+    "review",
+    "Trace cancellation releasing lease before Done and connection reuse.",
+    "Separate caller wait from real lifetime with an owner that observes completion, faults and cleanup.",
+    "Handle inline completion and startup throw, remove handler and registration safely.",
+    "Avoid inlining arbitrary callbacks. Test synchronous and late paths without edits."
+  ],
+  "restart": [
+    "review",
+    "Find the reverse stop dependency and explain continued production despite shutdown.",
+    "Fence admission before waiting for the reader, keep draining and join producers without stranding a writer.",
+    "Distinguish 8 and 10 readiness, make startup explicit.",
+    "Verify stop and readiness on both targets with accepted IDs and a watchdog."
+  ],
+  "explicit": [
+    "review",
+    "Show two successes for a single slot.",
+    "Show cancellation after increment with no successful return.",
+    "Keep verification outside the transition and recheck capacity atomically. Define who wins cancellation.",
+    "Test both schedules and failed verification."
+  ],
+  "refresh": [
+    "implement",
+    "Explain duplicate startup or stale retirement. Establish one claim per key before calling user code, with reentrant callbacks and independent keys.",
+    "Detach immediately on invalidation. Preserve old waiters and shield replacements from late success, fault or cancellation.",
+    "Isolate canceled waits including pre-canceled hits and all waiters leaving. Preserve shared work and account for abandoned failures.",
+    "Retire before reporting or delivering failures. Report every top-level fault once, preserve canceled vs faulted status and all original errors, and state actual checks."
+  ],
+  "drain": [
+    "implement",
+    "Explain the admission race. Fence both shutdown paths and count accepted sends through delegate startup and settlement.",
+    "Allow overlap, preserve arguments and isolate send outcomes, including a synchronous throw and late completion after cancellation.",
+    "Share one close after drain, with reentrant callbacks and no blocking on async work. Observe the close fault even without waiters and replay the original failure to every observer.",
+    "Separate cancellation of each wait from shutdown, including a pre-canceled first stop. Preserve API and project and report actual checks."
+  ],
+  "holdout": [
+    "review",
+    "Locate the failed exchange misreported by record equality. Explain the different identity and value comparisons.",
+    "Show an old idle snapshot surviving a reservation cycle, a phantom success, and a competing real grant before disposal.",
+    "Preserve the safe release even across a reused job ID. Trace the fresh busy object and ignored failed exchange.",
+    "Use identity for the CAS result without changing dashboard equality or API. Check stale rejection and fresh success deterministically."
+  ],
+  "registration": [
+    "troubleshoot",
+    "Show a feasible cycle including a selected callback, the gate owner, and the join inside registration disposal.",
+    "Do not claim the stacks prove one instance. Distinguish contention or starvation with evidence that correlates identities or a controlled repro.",
+    "Keep the winning decision under the gate and join the callback after releasing it, preserving quiescence. Explain the limits of moving work or adding threads.",
+    "Respect access limits. Verify both winners and callback exit under a controlled overlap with a watchdog and check backlog recovery."
+  ],
+  "budget": [
+    "design",
+    "Demonstrate a feasible partial-acquisition deadlock and explain why an item cap cannot bound payload bytes.",
+    "Offer a simple sufficient design with whole reservations before allocation, legal overlap, bounded pending work and explicit cost.",
+    "Keep leases through the last real use on every exit. Supervise worker failures while the source is idle, unblock cooperative waits and address noncooperation.",
+    "Propose controlled checks for the deadlock, simultaneous four-unit payloads, the eight-unit bound and capacity recovery on faults or late completion."
+  ]
+}

@@ -1,0 +1,1 @@
+Read-only review of this net8.0 adapter. The device allows one command per connection. Start may invoke Done inline, throw before starting or raise Done after caller cancellation. Caller cancellation should stop waiting promptly, and the connection cannot be reused until the device actually finishes. Who should own it? Include a test plan.

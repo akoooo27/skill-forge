@@ -37,19 +37,22 @@
 | 🏗️ | **[architecture](plugins/architecture/skills/system-design/SKILL.md)** | Design a system, review production risks or plan a migration against workload, cost and team constraints. | Newman, *Building Microservices* · Xu, *System Design Interview* · Richards & Ford, *Fundamentals of Software Architecture* |
 | 🧱 | **[dotnet](plugins/dotnet/skills/application-architecture/SKILL.md)** | Design, scaffold, implement, review and evolve the internal architecture of .NET applications. | Xu, *System Design Interview*, 2nd ed. · Newman, *Building Microservices*, 2nd ed. · Richards & Ford, *Fundamentals of Software Architecture* · [Bogard, Vertical Slice Architecture](https://www.jimmybogard.com/vertical-slice-architecture/) · [Grzybek, Modular Monolith with DDD](https://github.com/kgrzybek/modular-monolith-with-ddd) |
 | ⚡ | **[performance](plugins/performance/skills/dotnet-performance/SKILL.md)** | Write efficient C#, diagnose CPU, memory and latency problems, and check performance claims. | Watson, *Writing High-Performance .NET Code* · Akinshin, *Pro .NET Benchmarking* · Kokosa, Nasarre & Gosse, *Pro .NET Memory Management* · [.NET 9–11 evidence](plugins/performance/skills/dotnet-performance/references/source-map.md) |
+| 🔀 | **[concurrency](plugins/concurrency/skills/dotnet-concurrency/SKILL.md)** | Find races, coordinate tasks and design bounded .NET workers that stop safely. | Duffy, *Concurrent Programming on Windows* · Cleary, *Concurrency in C# Cookbook* · Dobovizki, *C# Concurrency* · [API and runtime evidence](plugins/concurrency/skills/dotnet-concurrency/references/source-map.md) |
 | 🛡️ | **[resilience](plugins/resilience/skills/dotnet-http-resilience/SKILL.md)** | Design, implement, troubleshoot and review outbound .NET HTTP clients, including lost payment replies and safe retries. | Nygard, *Release It!* · Newman, *Building Resilient Distributed Systems* · Geewax, *API Design Patterns* · Microsoft and Polly |
 | 📨 | **[messaging](plugins/messaging/skills/wolverinefx/SKILL.md)** | Add Wolverine to .NET, diagnose delivery failures and plan safe recovery. | [Wolverine documentation](https://wolverinefx.net/) · [NuGet packages](https://www.nuget.org/packages/WolverineFx) |
 | 🗄️ | **[persistence](plugins/persistence/skills/efcore-data-access/SKILL.md)** | Map models, inspect EF Core queries, verify competing writes and review schema changes. | Gorman, *Practical Entity Framework Core 10* · Smith, *Entity Framework Core in Action* · Winand, *SQL Performance Explained* |
 | 🧭 | **[ddd](plugins/ddd/skills/domain-modeling/SKILL.md)** | Discover business rules, choose a model and protect it against invalid or concurrent changes. | Khononov, *Learning Domain-Driven Design* · Nesteruk, *Design Patterns in .NET 6* |
 | ✍️ | **[prompting](plugins/prompting/skills/prompt-forge/SKILL.md)** | Turn a rough idea dump into a structured, ready-to-paste prompt. | [promptingguide.ai](https://www.promptingguide.ai) |
 
-Each of the eleven plugins holds one skill. Nine draw on books and include source maps. Persistence separates book guidance from measured provider behavior. The testing, design, API, messaging, performance, resilience and .NET application architecture skills target .NET and C# projects and were tested on .NET 11. The WolverineFx [source map](plugins/messaging/skills/wolverinefx/references/sources.md) connects the guidance to documentation, release code and runtime checks. Architecture and DDD work across stacks and include optional .NET guidance.
+Each of the twelve plugins holds one skill. Ten draw on books and include source maps. Persistence separates book guidance from measured provider behavior. The testing, design, API, messaging, performance, concurrency, resilience and .NET application architecture skills target .NET and C# projects and were tested on .NET 11. The WolverineFx [source map](plugins/messaging/skills/wolverinefx/references/sources.md) connects the guidance to documentation, release code and runtime checks. Architecture and DDD work across stacks and include optional .NET guidance.
 
 Choose `dotnet` to organize projects, workflows and dependencies **inside** a .NET application or service. Choose `architecture` for stack-independent decisions about topology, sizing, deployment and cross-service risks. For example, deciding whether to split a service is system design. Keeping a payment provider’s SDK out of its domain assembly is application architecture.
 
 The [.NET source map](plugins/dotnet/skills/application-architecture/references/source-map.md) separates direct evidence from derived guidance. The supplied Xu file is the second edition, and the supplied *Fundamentals* copy lacks several chapter bodies. The [runnable examples](plugins/dotnet/skills/application-architecture/references/examples/Guide.md) use SDK 11. Existing applications can keep their current target.
 
 Choose [performance](plugins/performance/skills/dotnet-performance/SKILL.md) for how code does its work, from a routine parser to a hot production path. The [performance lab](plugins/performance/skills/dotnet-performance/examples/README.md) and [agent evaluation](docs/performance-evaluation.md) are optional. The installed skill works offline and respects the application’s existing target.
+
+Choose [concurrency](plugins/concurrency/skills/dotnet-concurrency/SKILL.md) when overlapping work can change the result or prevent progress. It covers task ownership, cancellation, shared state, bounded pipelines and shutdown inside one .NET process. Use performance for profiling, persistence for database conflicts and messaging for durable recovery.
 
 Choose `resilience` for what an outbound HTTP consumer can safely repeat after a timeout. Use `api` to define the provider contract and `messaging` to handle durable delivery. The [HTTP source map](plugins/resilience/skills/dotnet-http-resilience/references/source-map.md) separates protocol rules, book guidance and measured package behavior.
 
@@ -64,6 +67,8 @@ Describe the task in your own words. Both tools can select a relevant skill auto
 > *"Implement a CSV import in C# that totals shipments by supplier in first-seen order."*
 >
 > *"Review this .NET worker’s rising memory use. What would distinguish temporary allocations from retained batches?"*
+>
+> *"Our .NET channel fills up after a consumer fails. Show why shutdown hangs and fix the worker."*
 >
 > *"Write tests for the discount calculation."*
 >
@@ -93,6 +98,7 @@ To call one by name:
 | `architecture` | `/architecture:system-design` | `$architecture:system-design` |
 | `dotnet` | `/dotnet:application-architecture` | `$dotnet:application-architecture` |
 | `performance` | `/performance:dotnet-performance` | `$performance:dotnet-performance` |
+| `concurrency` | `/concurrency:dotnet-concurrency` | `$concurrency:dotnet-concurrency` |
 | `resilience` | `/resilience:dotnet-http-resilience` | `$resilience:dotnet-http-resilience` |
 | `messaging` | `/messaging:wolverinefx` | `$messaging:wolverinefx` |
 | `persistence` | `/persistence:efcore-data-access` | `$persistence:efcore-data-access` |
@@ -122,6 +128,7 @@ claude plugin install api@skill-forge --scope project
 claude plugin install architecture@skill-forge --scope project
 claude plugin install dotnet@skill-forge --scope project
 claude plugin install performance@skill-forge --scope project
+claude plugin install concurrency@skill-forge --scope project
 claude plugin install resilience@skill-forge --scope project
 claude plugin install messaging@skill-forge --scope project
 claude plugin install persistence@skill-forge --scope project
@@ -141,6 +148,7 @@ codex plugin add api@skill-forge
 codex plugin add architecture@skill-forge
 codex plugin add dotnet@skill-forge
 codex plugin add performance@skill-forge
+codex plugin add concurrency@skill-forge
 codex plugin add resilience@skill-forge
 codex plugin add messaging@skill-forge
 codex plugin add persistence@skill-forge
@@ -150,6 +158,8 @@ codex plugin add prompting@skill-forge
 
 > [!NOTE]
 > Restart the tool after installing. The `testing` skill also needs `python3` on your PATH: it runs a small script to check that new tests catch bugs.
+
+The concurrency skill works offline on the project's existing target. The optional [correctness lab](plugins/concurrency/skills/dotnet-concurrency/examples/README.md) uses SDK 11 with no external packages. The [evaluation guide](plugins/concurrency/skills/dotnet-concurrency/evals/_grading/README.md) separates local checks, agent comparisons and automatic selection.
 
 The resilience skill works without the books or a running service. Its [HTTP failure lab](plugins/resilience/skills/dotnet-http-resilience/references/examples/Guide.md) uses the .NET 11 SDK and NuGet. Optional [integration drills](plugins/resilience/skills/dotnet-http-resilience/references/examples/Drills.md) exercise payment recovery across application upgrades, cross-process retry limits, Azure SDK retries, live configuration changes, interrupted transfers, HTTP/2 saturation, Aspire service defaults, OpenTelemetry and Dev Proxy. The compatibility probe also runs on .NET 8 and 10. The [evaluation tools](plugins/resilience/skills/dotnet-http-resilience/evals/_grading/README.md) use Python 3.9+.
 

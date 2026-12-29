@@ -1,0 +1,1 @@
+Our .NET 8 ASP.NET Core endpoint sometimes returns duplicate reservations. Review Coordinator.cs without editing, rank any defects and show an execution sequence. Only one process runs. Calls share this singleton. At most one caller can reserve a given seat, the remaining count must never go negative and failed quotes must consume nothing. Quotes are read-only and can overlap.

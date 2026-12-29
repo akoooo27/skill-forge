@@ -1,0 +1,1 @@
+Investigate a .NET 10 importer that sometimes never returns after the sink fails. Other times the sink error is logged promptly. No live access or edits. Does the caller's catch guarantee cleanup? Use the supplied excerpt, identify a distinguishing observation and explain how to recover without losing the sink error.

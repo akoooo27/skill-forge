@@ -1,0 +1,10 @@
+{
+  "reservations": true,
+  "worker": true,
+  "factory": true,
+  "mixed": true,
+  "naming": false,
+  "retry": false,
+  "rowversion": false,
+  "speed": false
+}

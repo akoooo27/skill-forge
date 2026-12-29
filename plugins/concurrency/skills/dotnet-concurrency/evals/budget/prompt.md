@@ -1,0 +1,5 @@
+Design a .NET 8 in-process thumbnail importer. No code changes. An effectively endless pull stream yields small descriptors. A descriptor tells us the exact size of its one payload, 1 to 6 MiB in whole units. The source and decoder hold no other payload buffers. The decoder fills caller-owned memory, then the store borrows that same memory through completion. Both may throw, cancel or outlive a caller's timed wait. Order doesn't matter. Stop the run on a fault.
+
+Across all work we must never retain more than 8 MiB of live payload, including items being filled or waiting to store. We need two 4 MiB items to be able to overlap. The source can pause indefinitely between descriptors. Already admitted work must keep moving.
+
+A teammate suggests a bounded channel of eight, four worker tasks and an eight-permit SemaphoreSlim. Each worker would await one permit at a time until it has one per MiB, allocate, process and release in finally. Evaluate that proposal. Give the simplest sufficient design and how to verify it under contention and failure. The payload limit is about live ownership, not GC heap size.

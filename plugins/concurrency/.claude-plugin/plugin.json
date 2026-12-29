@@ -1,0 +1,12 @@
+{
+  "name": "concurrency",
+  "version": "1.0.0",
+  "description": "Design, implement, review and troubleshoot concurrent C# and .NET code, from shared state and task ownership to bounded pipelines and graceful shutdown.",
+  "author": {
+    "name": "akoooo27"
+  },
+  "icon": "./assets/skill-forge-512.png",
+  "skills": [
+    "./skills/"
+  ]
+}

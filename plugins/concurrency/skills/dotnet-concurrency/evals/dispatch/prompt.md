@@ -1,0 +1,1 @@
+Our net8.0-windows WPF client freezes on some clicks. Cache hits feel instant. One operator saw a busy CPU and another saw low CPU. No dump yet. Diagnose from this excerpt and propose the least disruptive next investigation and repair. Do not modify files or collect data.

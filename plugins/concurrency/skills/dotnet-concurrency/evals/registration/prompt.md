@@ -1,0 +1,3 @@
+A .NET 8 service sometimes hangs inside Finish when a client disconnects. Other requests queue behind it. We saw a thread-pool thread count spike. One engineer wants to raise the minimum. Another wants to move the call to Task.Run.
+
+Use only the supplied excerpt and incident notes. Explain what the evidence establishes, give the next discriminating check and a safe correction that keeps the first decision final. Finish must return the outcome that won, and no callback may still be running when it returns. The request creates one Decision, calls Finish exactly once from ordinary service code, and owns cancellation and token lifetime separately. No live access or edits.

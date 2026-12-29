@@ -1,0 +1,7 @@
+This price cache sometimes loads twice and loses fresh entries. Repair only Answer.cs, keeping the API, target and dependencies. Explain a failing schedule and what you verified.
+
+Concurrent gets for a key must share one load and cache success until invalidation. Claim or join before GetAsync returns its task. Invalidate detaches immediately, even during startup. Existing waiters keep their outcome. Late completions must never change a replacement. Canceling a wait affects only that caller, even the first or last. If cancellation completes during the loader's synchronous prefix, that pending wait must cancel even if the loader then returns a completed success. A pre-canceled call should cancel without starting work, even on a hit.
+
+A loader can throw synchronously, return a canceled task or fault (even with OperationCanceledException). Preserve the task outcome and original failure for waiters. Retire failed or canceled loads before notifying waiters so the next get can retry. Report each original top-level exception of a failed load exactly once after retirement and before delivering the fault, even with no waiters. Preserve all of them on the returned tasks. Don't report cancellation. The reporter never throws.
+
+Keep user code outside locks. Either callback can synchronously call back into this cache, including requesting the same key without awaiting it. Unrelated keys must make progress independently.
